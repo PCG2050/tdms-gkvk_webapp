@@ -1,0 +1,79 @@
+.homePage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url("../Images/faviconics.png");
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: lighten;
+  overflow: hidden;
+
+  /* padding: 1rem; */
+}
+
+.card {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  height: 420px;
+  width: 100%;
+  text-align: center;
+  align-content: center;
+  justify-content: center;
+}
+
+.heading {
+  color: orange;
+  font-size: calc(1.3rem + .6vw);
+  font-weight: 700;
+}
+
+.subHeading {
+  color: black;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.controllerSelect__control {
+  border: 1px solid #ce5d13 !important;
+  border-radius: 8px !important;
+  background-color: whitesmoke !important;
+  font-size: clamp(0.85rem, 2vw, 1rem) !important;
+  width: 100% !important;
+}
+
+.controllerSelect__menu {
+  background-color: whitesmoke !important;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.buttonRow {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.buttonIn {
+  cursor: pointer;
+    height: 2.5rem;
+    width: 100px;
+    border: 2px solid #d98400 !important;
+    color: black !important;
+    background-color: orange !important;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.buttonIn:hover {
+  background-color: #ffb84d;
+}

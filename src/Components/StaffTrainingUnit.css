@@ -1,0 +1,139 @@
+/* === Layout for StaffTrainingUnit === */
+.staff-training-layout {
+  display: flex;
+  flex-direction: column; 
+  width: 140%;
+  max-width: 1211px;
+  margin: 50px auto;
+  padding: 20px;
+  /* gap: 20px; */
+} 
+
+/* Left menu (option buttons) */
+.staff-training-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 1%;
+}
+
+/* Menu buttons same look as your style */
+.staff-training-menu button {
+  padding: 10px;
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #d98400;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.staff-training-menu button:hover,
+.staff-training-menu button.active {
+  background-color: #d98400;
+  color: #fff;
+}
+
+/* Right form container */
+.staff-training-form {
+  flex-grow: 1;
+  width: 100%;
+  height: 600px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px #0003;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  /* gap: 15px; */
+}
+
+/* Form grid (inputs alignment) */
+.staff-training-form form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.staff-training-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: normal;
+  font-size: clamp(.8rem, 2vw, 1rem);
+  text-align: start;
+  padding: 0;
+}
+
+.staff-training-form input,
+.staff-training-form textarea {
+  padding: clamp(.1rem, 1vh, 1rem) clamp(.5rem, 1vw, 1.2rem);
+  border: 1px solid #ce5d13;
+  border-radius: 5px;
+  width: 100%;
+  font-size: clamp(.5rem, 10vw, 1rem);
+  font-weight: 700;
+  background-color: whitesmoke;
+  color: grey;
+  box-sizing: border-box;
+}
+
+/* Submit button inside form */
+.staff-training-form button[type="submit"] {
+  cursor: pointer;
+  height: 2.5rem;
+  width: 120px;
+  border: 2px solid #d98400;
+  background-color: orange;
+  margin-left: 25px;
+  color: black;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.staff-training-form button[type="submit"]:hover {
+  background-color: #d98400;
+  color: white;
+}
+
+/* Headings */
+.staff-training-form h2 {
+  color: orange;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  text-align: flex-start;
+  margin-bottom: 0px;
+}
+
+.staff-training-form h3 {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: #555;
+  margin-bottom: 0px;
+  margin-left: 0;
+  text-align: left;
+  grid-column: 1 / -1;
+}
+
+/* Responsive for larger screens */
+@media (min-width: 768px) {
+  .staff-training-layout {
+    flex-direction: row; /* side by side */
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .staff-training-menu {
+    width: 250px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+  }
+}

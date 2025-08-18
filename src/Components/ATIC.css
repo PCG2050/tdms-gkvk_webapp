@@ -1,0 +1,114 @@
+/*left */
+.ibtva-layout {
+  display: flex;
+  flex-direction: row; 
+  width: 100%;
+  max-width: 1350px;
+  margin: 40px auto;
+  padding: 20px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* left menu button*/
+.ibtva-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 240px;
+}
+
+.ibtva-menu button {
+  padding: 10px;
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #d98400;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.ibtva-menu button:hover {
+  background: #d98400;
+}
+
+.ibtva-menu button.active {
+  background-color: #d98400;
+  color: #fff;
+}
+
+/*  Right content */
+.ibtva-content {
+  flex: 1;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.ibtva-content h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+  color: #333;
+}
+
+.ibtva-content h3 {
+  margin: 20px 0 10px;
+  font-size: 18px;
+  color: #444;
+}
+
+/*  Form styles  */
+.ibtva-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ibtva-content label {
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.ibtva-content input,
+.ibtva-content textarea {
+  padding: clamp(.1rem, 1vh, 1rem) clamp(.5rem, 1vw, 1.2rem);
+  border: 1px solid #ce5d13;
+  border-radius: 5px;
+  width: 100%;
+  font-size: clamp(.5rem, 10vw, 1rem);
+  font-weight: 700;
+  background-color: whitesmoke;
+  color: grey;
+  box-sizing: border-box;
+}
+
+.ibtva-content input:focus,
+.ibtva-content textarea:focus {
+  border-color: #0077cc;
+  box-shadow: 0 0 3px rgba(0,119,204,0.3);
+}
+
+.ibtva-content button[type="submit"] {
+  cursor: pointer;
+  height: 2.5rem;
+  width: 120px;
+  border: 2px solid #d98400;
+  background-color: orange;
+  margin-left: 25px;
+  color: black;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.ibtva-content button[type="submit"]:hover {
+  background: #d98400;
+}

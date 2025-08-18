@@ -1,0 +1,183 @@
+/* ===============================
+   FIU PAGE LAYOUT
+================================= */
+.fiu-page {
+  margin: 0;
+  padding: 0;
+  background-image: url("../Images/faviconics.png");
+  background-position: bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===============================
+   FORM CONTAINER
+================================= */
+.fiu-container {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* ===============================
+   HEADINGS
+================================= */
+.fiu-container h2 {
+  color: orange;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  margin: 0 0 10px;
+  text-align: left;
+}
+
+.fiu-container h3 {
+  color: #d98400;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  margin: 0 0 10px;
+  text-align: left;
+}
+
+/* ===============================
+   LABELS
+================================= */
+.fiu-container label {
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 6px;
+  font-size: clamp(.8rem, 2vw, 1rem);
+  text-align: left;
+}
+
+/* ===============================
+   INPUTS & SELECT
+================================= */
+.fiu-container input,
+.fiu-container select,
+.fiu-container textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(.5rem, 1vh, 1rem) clamp(.5rem, 2vw, 1rem);
+  border: 1px solid #d98400;
+  border-radius: 6px;
+  font-size: clamp(.9rem, 2vw, 1rem);
+  font-weight: 600;
+  background-color: #fafafa;
+  color: #444;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  box-sizing: border-box;
+}
+
+.fiu-container input:focus,
+.fiu-container select:focus,
+.fiu-container textarea:focus {
+  outline: none;
+  border-color: #ff9900;
+  background: #fff;
+}
+
+/* Textarea resize */
+.fiu-container textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ===============================
+   SUBMIT BUTTON
+================================= */
+.fiu-container button {
+  cursor: pointer;
+  height: 2.5rem;
+  min-width: 120px;
+  border: 2px solid #d98400;
+  color: black;
+  background-color: orange;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.fiu-container button:hover {
+  background: #d98400;
+  color: white;
+}
+
+/* ===============================
+   NUMBER INPUT
+================================= */
+.number-input {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.number-input input {
+  text-align: center;
+  border: 1px solid #d98400;
+  border-radius: 6px;
+}
+
+.number-input .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.number-input button {
+  background: #eee;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 4px;
+}
+
+.number-input button:hover {
+  background: #ddd;
+}
+
+/* ===============================
+   RESPONSIVE (MOBILE)
+================================= */
+@media (max-width: 480px) {
+  .fiu-container {
+    padding: 20px;
+  }
+
+  .fiu-container h2 {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .fiu-container h3 {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .number-input {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .number-input .buttons {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .fiu-container button {
+    width: 100%;
+  }
+}
