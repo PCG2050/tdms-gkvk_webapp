@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../Components/NAEP.css"
+import "../Styles/NAEP.css"
 
 export default function NAEP() {
     const [selectedOption, setSelectedOption] = useState("");

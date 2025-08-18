@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../Components/ATIC.css";
+import "../Styles/ATIC.css";
 
 
 export default function ASM() {

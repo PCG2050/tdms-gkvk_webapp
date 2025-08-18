@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../Components/FIU.css";
+import "../Styles/FIU.css";
 
 export default function FIU() {
   const [number, setNumber] = useState("");

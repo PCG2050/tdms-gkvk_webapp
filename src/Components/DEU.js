@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../Components/IBT.css"
+import "../Styles/IBT.css"
 
 export default function DEU() {
     const [selectedOption, setSelectedOption] = useState("A");
