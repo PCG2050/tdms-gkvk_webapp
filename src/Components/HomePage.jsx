@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
-import styles from  "../Styles/HomePage.module.css";
+import styles from "../Styles/HomePage.module.css"; 
 
 export default function HomePage() {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../Styles/StaffTrainingUnit.css";
+import "../Styles/StaffTrainigUnit.css";
 
 export default function StaffTrainingUnit() {
   const [selectedOption, setSelectedOption] = useState("A"); 

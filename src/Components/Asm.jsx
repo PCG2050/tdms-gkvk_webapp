@@ -15,7 +15,7 @@ export default function ASM() {
         NoofCandidatesVisited: "",
     });
 
-   
+
 
     const handleChange = (e, formState, setFormState) => {
         setFormState({
@@ -41,7 +41,7 @@ export default function ASM() {
 
     return (
         <div className="ibtva-layout">
-            
+
 
             <div className="ibtva-content">
                 <h2>Agricultural Sciences Museum (ASM)</h2>
@@ -80,7 +80,7 @@ export default function ASM() {
                                 onChange={(e) =>
                                     handleChange(e, trainingForm, setTrainingForm)
                                 }
-                            />    
+                            />
                         </div>
                         <div>
                             <label htmlFor="NoofCandidatesVisited">No of Candidates Visited</label>
@@ -97,7 +97,7 @@ export default function ASM() {
                     </form>
                 )}
 
-               
+
             </div>
         </div>
     );

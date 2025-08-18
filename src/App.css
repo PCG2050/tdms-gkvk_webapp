@@ -1,126 +1,117 @@
-body {
-  background-image: url("./Images/faviconics.png");
-  background-size: cover;
-  background-position: bottom;
-  background-blend-mode: lighten;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* ===== Reset some browser defaults ===== */
+* {
   margin: 0;
-  padding: 1rem;
-  font-family: Arial, sans-serif;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App {
-  text-align: center;
-  width: 100%;
-  max-width: 900px;
-  padding: 2rem;
+/* ===== Body defaults ===== */
+body {
+  background-image: url("../src/assets/faviconics.png");
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: lighten;
+  overflow: hidden;
+  color: #333;
+  min-height: 100vh;
+  line-height: 1.6;
 }
 
-.form-container {
-  width: 100%;
-  max-width: 500px;
-  min-height: auto;
-  padding: 1.5rem;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+/* ===== Headings ===== */
+h1, h2, h4, h5, h6 {
+  color: orange;
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  text-align: flex-start;
+  margin-bottom: 0px;
+}
+h3 {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: #555;
+  margin-bottom: 0px;
+  margin-left: 0;
+  text-align: left;
+  grid-column: 1 / -1;
 }
 
-.controllerSelect__control {
-  border: 1px solid #ce5d13 !important;
-  border-radius: 5px !important;
-  width: 100% !important;
-  font-size: clamp(0.85rem, 2vw, 1rem) !important;
-  background-color: whitesmoke !important;
+/* ===== Links ===== */
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.controllerSelect__menu {
-  background-color: whitesmoke !important;
-  max-height: 350px;
-  width: 100%;
-  color: grey;
-  overflow-y: auto;
+a:hover {
+  color: #007bff;
 }
 
-.button-row {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  width: 100%;
-}
-
-.button-in {
-  height: 2.5rem;
-  min-width: 100px;
-  font-size: clamp(0.85rem, 1.5vw, 1rem);
-  border: 2px solid #d98400 !important;
-  color: black !important;
-  background-color: orange !important;
-  border-radius: 8px;
+/* ===== Buttons ===== */
+button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: 0.3s;
 }
 
-.button-in:hover {
-  background-color: #ffb84d !important;
+button:hover {
+  background-color: #d98400;
+  color: #fff;
 }
 
-
-@media (max-width: 1024px) {
-  body {
-    flex-direction: row;
-        justify-content: center;
-        align-items: center;
-  }
-  .form-container {
-    max-width: 600px;
-    padding: 1.2rem;
-  }
+/* ===== Forms ===== */
+input, select, textarea {
+  padding: clamp(.1rem, 1vh, 1rem) clamp(.5rem, 1vw, 1.2rem);
+  border: 1px solid #ce5d13;
+  border-radius: 5px;
+  width: 100%;
+  font-size: clamp(.5rem, 10vw, 1rem);
+  font-weight: 700;
+  background-color: whitesmoke;
+  color: grey;
+  box-sizing: border-box;
+}
+textarea {
+    min-height: 100px;
+  resize: vertical;
+}
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: normal;
+    font-size: clamp(.8rem, 2vw, 1rem);
+    text-align: start;
+    padding: 0;
 }
 
-@media (max-width: 768px) {
-  .form-container {
-    max-width: 90%;
-    padding: 1rem;
-  }
-
-  .button-row {
+/* ===== Containers ===== */
+.container {
+  display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .button-in {
-    width: 100%;
-  }
+    width: 140%;
+    max-width: 1270px;
+    margin: 50px auto;
+    padding: 20px;
+    gap: 20px;
 }
 
-@media (max-width: 480px) {
-  .App {
-    padding: 1rem;
-  }
-
-  .form-container {
-    padding: 0.8rem;
-  }
-
-  h2 {
-    font-size: 1.1rem;
-  }
-
-  h3 {
-    font-size: 1rem;
-  }
-
-  .button-in {
-    font-size: 0.9rem;
-    height: 2.2rem;
-  }
+/* ===== Utility classes ===== */
+.text-center {
+  text-align: center;
 }
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 2rem; }
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 2rem; }
+
+.p-1 { padding: 0.5rem; }
+.p-2 { padding: 1rem; }
+.p-3 { padding: 2rem; }

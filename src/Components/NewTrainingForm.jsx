@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import "../Styles/NewTrainningmodule.css";
+import "../Styles/NewTrainingmodule.css";
 
 export default function NewTrainingPage() {
   const [selectedOption, setSelectedOption] = useState("A");
