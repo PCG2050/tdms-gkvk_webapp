@@ -1,9 +1,7 @@
-
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
  
 import MainLayouts from './Layouts/MainLayouts.jsx'
-
 
 import EntriesDropDown from './Components/EntriesDropDown.jsx'
 import ProgramDetails from './Components/TrainigProgrammesOrganized/ProgramDetails.jsx'
@@ -20,8 +18,8 @@ function App() {
           <Route path="/createTraining" element={<ProgramDetails />} />
           <Route path="/modifyTraining" element={<ModifyProgramDetails />} />
       
-      </Routes>
-      </DropDownProvider>
+        </Routes>
+        </DropDownProvider>
     </>
   )
 }

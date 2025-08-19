@@ -7,7 +7,7 @@
 }
 .container1 {
   height: 100vh;
-  width: 100vw;
+  width: 100%;
   background-size: cover;
   position: relative;
   overflow-y: hidden;
@@ -51,18 +51,43 @@
     white-space: nowrap;  
 }
 
-.navButtons{
-    display:grid;
-    margin-top:5%;
-    gap:5px;
+.mainContent{
+    display: flex;
+    justify-content: space-between; /* buttons left, dropdown right */
+    align-items: center;            
+    height: 80vh;                 /* take full screen height */
     padding-left:5%;
+    padding-right:20%;
+
+}
+
+.navButtons{
+    display: flex;
+    flex-direction: column; /* stack buttons vertically */
+    gap: 1rem;  
 }
 
 .btn{
-    width:20%;
+    width:100%;
     background:white;
-    border: 2px solid #d98400;
+    border: 2px solid orangered;
+    border-radius:5px;
+    font-size: clamp(0.7rem, 1.2vw, 1.8rem);
+    height:60px;
 }
+
+.dropdown {
+  display: flex;
+  justify-content: center;  /* center horizontally */
+  width: 300px;             /* square width */
+  height: 250px;            /* square height */
+  background-color: white;
+  border-radius: 10px;      /* optional: rounded corners */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* optional: shadow */
+  margin: auto;             /* center if inside flex/parent */
+}
+
 .activeBtn{
-    background-color: #d98400;
+    background-color: orange;
 }
+
