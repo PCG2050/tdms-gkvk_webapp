@@ -53,7 +53,7 @@
 
 .navButtons{
     display:grid;
-    margin-top:5%;
+    margin-top:3%;
     gap:5px;
     padding-left:5%;
 }
@@ -61,7 +61,11 @@
 .btn{
     width:20%;
     background:white;
-    border: 2px solid #d98400;
+    border: 2px solid orangered;
+    border-radius:5px;
+    font-size: clamp(0.5rem, 0.9vw, 1.2rem);
+    height:35px;
+    
 }
 .activeBtn{
     background-color: #d98400;
