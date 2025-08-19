@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&display=swap');
+
+
+.container {
+    max-width: 100%;
+    margin: auto;
+}
+.container1 {
+  height: 100vh;
+  width: 100vw;
+  background-size: cover;
+  position: relative;
+  overflow-y: hidden;
+}
+
+/*Header Section */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content:space-between; /* pushes icons to right */
+  padding:10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    background-color: none;
+    padding-left:20px;
+    width:100%;
+    gap:10px;
+}
+
+.logo img {
+    width: 80px;
+}
+
+.landingIcons {
+    display: flex;
+    gap: 2em;
+    margin-left:65%;
+}
+
+.logo,
+.landingIcons {
+    width: 25%;
+}
+
+.whiteheader {
+    color: white;
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    white-space: nowrap;  
+}
+
+.navButtons{
+    display:grid;
+    margin-top:5%;
+    gap:5px;
+    padding-left:5%;
+}
+
+.btn{
+    width:20%;
+    background:white;
+    border: 2px solid #d98400;
+}
+.activeBtn{
+    background-color: #d98400;
+}

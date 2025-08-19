@@ -1,11 +1,11 @@
-/* ===== Reset some browser defaults ===== */
+/* 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* ===== Body defaults ===== */
+
 body {
   background-image: url("../src/assets/faviconics.png");
   background-position: bottom;
@@ -19,7 +19,7 @@ body {
   line-height: 1.6;
 }
 
-/* ===== Headings ===== */
+
 h1, h2, h4, h5, h6 {
   color: orange;
   font-size: clamp(1.3rem, 2vw, 2rem);
@@ -35,7 +35,7 @@ h3 {
   grid-column: 1 / -1;
 }
 
-/* ===== Links ===== */
+
 a {
   text-decoration: none;
   color: inherit;
@@ -45,7 +45,7 @@ a:hover {
   color: #007bff;
 }
 
-/* ===== Buttons ===== */
+
 button {
   background: #007bff;
   color: #fff;
@@ -61,7 +61,7 @@ button:hover {
   color: #fff;
 }
 
-/* ===== Forms ===== */
+
 input, select, textarea {
   padding: clamp(.1rem, 1vh, 1rem) clamp(.5rem, 1vw, 1.2rem);
   border: 1px solid #ce5d13;
@@ -88,7 +88,7 @@ label {
     padding: 0;
 }
 
-/* ===== Containers ===== */
+
 .container {
   display: flex;
     flex-direction: column;
@@ -99,7 +99,7 @@ label {
     gap: 20px;
 }
 
-/* ===== Utility classes ===== */
+
 .text-center {
   text-align: center;
 }
@@ -114,4 +114,4 @@ label {
 
 .p-1 { padding: 0.5rem; }
 .p-2 { padding: 1rem; }
-.p-3 { padding: 2rem; }
+.p-3 { padding: 2rem; } */
