@@ -57,21 +57,22 @@ const MainLayouts = () => {
             </div>
 
             <div className={styles.navButtons}>
-                <button className={`${styles.btn}
-                                    ${location.pathname === "/training" ? styles.activeBtn : ""}`}
+                <button className={styles.btn}
+                                    
                                     onClick={() => setActiveDropdown("training")}>Training Programmes Organized</button> 
-                <button className={`${styles.btn} 
-                                    ${location.pathname === "/training" ? styles.activeBtn : ""}`}   
+                <button className={styles.btn} 
+                                     
                                     onClick={() => setActiveDropdown("generalInfo")}>General Information</button> 
-                <button className={`${styles.btn}
-                                    ${location.pathname === "/training" ? styles.activeBtn : ""}`} 
+                <button className={styles.btn}
+                                     
                                     onClick={() => setActiveDropdown("otherActivities")}>Any other activities</button> 
-                <button className={`${styles.btn} 
-                                     ${location.pathname === "/training" ? styles.activeBtn : ""}`} 
+                <button className={styles.btn}
+                                     
                                     onClick={() => setActiveDropdown("researchPublication")}>Research Publications</button> 
 
-                                    {activeDropdown && <EntriesDropDown type={activeDropdown}/>}
+                                    
             </div>
+            {activeDropdown && <EntriesDropDown type={activeDropdown}/>}
     </div>
   );
 };

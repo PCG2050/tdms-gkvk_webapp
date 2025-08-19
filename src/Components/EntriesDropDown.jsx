@@ -9,20 +9,25 @@ const EntriesDropDown = ({ type, name = "training" }) => {
     const navigate = useNavigate();
     const { control } = useForm();
 
-    const { trainingEntries1, generalInfo1 } = useDropdownOptions();
+    const { trainingEntries1, generalInfo1, otherActivities1, researchPublication1 } = useDropdownOptions();
 
     const options = () => {
         if (type === "training") {
             return trainingEntries1;
         }  else if(type === "generalInfo") {
             return generalInfo1;
+        } else if (type === "otherActivities") { //layout button
+            return otherActivities1;
+        } else if(type === "researchPublication") {
+            return researchPublication1;
         }
         return [];
     }
 
     return (
         <>
-            <div className={styles.rightContainer}>
+
+                <div className={styles.rightContainer}>
                 <div className={styles.subRightContainer}>
                     <Controller
                         name={name}

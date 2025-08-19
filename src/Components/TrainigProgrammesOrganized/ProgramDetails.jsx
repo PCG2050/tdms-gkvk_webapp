@@ -1,12 +1,10 @@
 import React from 'react'
 import EntriesDropDown from '../EntriesDropDown'
+import ProgramContext from './ProgramContext'
 
 const ProgramDetails = () => {
   return (
-    <>
-    
-      Program Details
-    </>
+   <ProgramContext mode="create"/>
   )
 }
 
