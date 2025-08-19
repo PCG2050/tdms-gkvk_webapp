@@ -19,7 +19,7 @@ function App() {
     <>
       <DropDownProvider>
         <Routes>
-          <Route path="/" element={<EntriesDropDown type="entries" />} />
+          <Route path="/" element={<EntriesDropDown />} />
           <Route path="/createTraining" element={<ProgramDetails />} />
           
           {/* <Route path="/modify" element={<ModifyPage />} /> */}
