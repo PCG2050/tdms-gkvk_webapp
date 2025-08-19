@@ -10,10 +10,10 @@ import { useNavigate, useLocation } from "react-router-dom";
 import EntriesDropDown from "../Components/EntriesDropDown";
 
 
-const MainLayouts = () => {
+const MainLayouts = ({ activeDropdown, setActiveDropdown }) => {
      const navigate = useNavigate();
      const location = useLocation();
-     const [activeDropdown, setActiveDropdown] = useState("training");
+    //  const [activeDropdown, setActiveDropdown] = useState("training");
   return (
     <div
         className={styles.container1}
@@ -71,9 +71,9 @@ const MainLayouts = () => {
             </div>  
             
 
-            <div className={styles.dropdown}>
+            {/* <div className={styles.dropdown}>
             {activeDropdown && <EntriesDropDown type={activeDropdown}/>}
-            </div>
+            </div> */}
            </div> 
     </div>
   );

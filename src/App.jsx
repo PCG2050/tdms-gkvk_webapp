@@ -7,14 +7,18 @@ import EntriesDropDown from './Components/EntriesDropDown.jsx'
 import ProgramDetails from './Components/TrainigProgrammesOrganized/ProgramDetails.jsx'
 import { DropDownProvider } from './Components/DropDownContext.jsx'
 import ModifyProgramDetails from './Components/TrainigProgrammesOrganized/ModifyProgramDetails.jsx'
+import GeneralInfo from './Components/GeneralInformation/GeneralInfo.jsx'
+import InitialPage from './Components/InitialPage.jsx'
 function App() {
 
   return (
     <>
       <DropDownProvider>
         <Routes>
-        <Route path='/' element={<MainLayouts />} />
-          <Route path="/" element={<EntriesDropDown />} />
+          <Route path='/' element={<InitialPage/>} />
+          <Route path='/geninfo' element={<GeneralInfo/>} />
+          <Route path='/main' element={<MainLayouts />} />
+          <Route path="/fhgfh" element={<EntriesDropDown />} />
           <Route path="/createTraining" element={<ProgramDetails />} />
           <Route path="/modifyTraining" element={<ModifyProgramDetails />} />
       
