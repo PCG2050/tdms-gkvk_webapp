@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import backgroundimg from '/src/assets/Background2.png'
 import secheaderbg from '/src/assets/banner.png'
 import logo from "/src/assets/Okkaliga_Logo1.png";
@@ -7,11 +7,13 @@ import { faHome } from '@fortawesome/free-solid-svg-icons';
 import { faCircleUser } from '@fortawesome/free-solid-svg-icons';
 import styles from '/src/Styles/MainLayouts.module.css'
 import { useNavigate, useLocation } from "react-router-dom";
+import EntriesDropDown from "../Components/EntriesDropDown";
 
 
 const MainLayouts = () => {
      const navigate = useNavigate();
      const location = useLocation();
+     const [activeDropdown, setActiveDropdown] = useState(null);
   return (
     <div
         className={styles.container1}
@@ -57,16 +59,18 @@ const MainLayouts = () => {
             <div className={styles.navButtons}>
                 <button className={`${styles.btn}
                                     ${location.pathname === "/training" ? styles.activeBtn : ""}`}
-                                    onClick={() => navigate("/training")}>Training Programmes Organized</button> 
+                                    onClick={() => setActiveDropdown("training")}>Training Programmes Organized</button> 
                 <button className={`${styles.btn} 
                                     ${location.pathname === "/training" ? styles.activeBtn : ""}`}   
-                                    onClick={() => navigate("/generalInfo")}>General Information</button> 
+                                    onClick={() => setActiveDropdown("generalInfo")}>General Information</button> 
                 <button className={`${styles.btn}
                                     ${location.pathname === "/training" ? styles.activeBtn : ""}`} 
-                                    onClick={() => navigate("/activity")}>Any other activities</button> 
+                                    onClick={() => setActiveDropdown("otherActivities")}>Any other activities</button> 
                 <button className={`${styles.btn} 
                                      ${location.pathname === "/training" ? styles.activeBtn : ""}`} 
-                                    onClick={() => navigate("/research")}>Research Publications</button> 
+                                    onClick={() => setActiveDropdown("researchPublication")}>Research Publications</button> 
+
+                                    {activeDropdown && <EntriesDropDown type={activeDropdown}/>}
             </div>
     </div>
   );

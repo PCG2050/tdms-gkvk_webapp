@@ -6,7 +6,7 @@ const DropDownContext = createContext();
 export const DropDownProvider = ({children}) => {
 
     const trainingEntries = [
-        { name: 'Create Entries', url: '/createTrainig'},
+        { name: 'Create Entries', url: '/createTraining'},
         { name: 'Modify Entries', url: '/modifyTraining'}
     ];
 
@@ -15,14 +15,20 @@ export const DropDownProvider = ({children}) => {
         { name: 'Modify Entries', url: '/modifyGeneral'}
     ];
 
-    // const entryOptions = trainingEntries.map((item) => ({
-    //     value: item.name,
-    //     label: item.name,
-    //     url: item.url,
-    // }));
+    const trainingEntries1 = trainingEntries.map((item) => ({
+        value: item.name,
+        label: item.name,
+        url: item.url,
+    }));
+
+     const generalInfo1 = generalInfo.map((item) => ({
+        value: item.name,
+        label: item.name,
+        url: item.url,
+    }));
 
     return (
-        <DropDownContext.Provider value={{ trainingEntries, generalInfo }}>
+        <DropDownContext.Provider value={{ trainingEntries1, generalInfo1 }}>
             {children}
         </DropDownContext.Provider>
     );

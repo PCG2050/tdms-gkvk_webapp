@@ -5,17 +5,17 @@ import Select from "react-select";
 import { useDropdownOptions } from './DropDownContext';
 import styles from "../Styles/EntriesDropDown.module.css"
 
-const EntriesDropDown = ({ type }) => {
+const EntriesDropDown = ({ type, name = "training" }) => {
     const navigate = useNavigate();
     const { control } = useForm();
 
-    const { trainingEntries, generalInfo } = useDropdownOptions();
+    const { trainingEntries1, generalInfo1 } = useDropdownOptions();
 
     const options = () => {
-        if (type === "A") {
-            return trainingEntries;
-        }  else if(type === "B") {
-            return generalInfo;
+        if (type === "training") {
+            return trainingEntries1;
+        }  else if(type === "generalInfo") {
+            return generalInfo1;
         }
         return [];
     }
@@ -25,7 +25,7 @@ const EntriesDropDown = ({ type }) => {
             <div className={styles.rightContainer}>
                 <div className={styles.subRightContainer}>
                     <Controller
-                        name="entry"
+                        name={name}
                         control={control}
                         render={({ field }) => (
                             <Select
