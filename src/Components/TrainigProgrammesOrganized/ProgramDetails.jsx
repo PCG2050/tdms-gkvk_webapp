@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 import styles from '/src/Styles/Training.module.css'
 import { useForm, Controller } from "react-hook-form";
@@ -9,6 +9,7 @@ const ProgramDetails = () => {
 
   const { control, register, watch } = useForm();
 
+  const checkResourcePerson = watch("resourcePerson", true);
   const trainingMode = watch("modeOfTraining");
   const type = watch("Type");
   const thematicArea = watch("thematicArea");
@@ -385,9 +386,48 @@ const ProgramDetails = () => {
             />
 
           </div>
-
         </div>
+        <div className={`${styles.borderFields} ${styles.tabContent}`} >
+          <div className={` ${styles.formGroup3}`} style={{justifyContent: 'center'}}>
+            <label htmlFor='resourcePerson' > Resource Person <input type='checkbox' id='resourcePerson'
+              {...register("resourcePerson")}
+              defaultChecked={true}
+              style={{ width: '20px', height: '20px' }}
+              className={styles.colorCheck} />
+            </label>
+          </div>
+
+
+          {!checkResourcePerson &&
+            <>
+            <div className={`${styles.formGroup1}`} >
+              <div className={styles.formItem}>
+                <label>Name:</label>
+                <input
+                  type="text"
+                  placeholder="Enter Name"
+
+                />
+
+              </div>
+
+              <div className={styles.formItem}>
+                <label>Designation:</label>
+                <input
+                  type="text"
+                  placeholder="Enter Designation"
+
+                />
+
+              </div>
+              </div>
+
+            </>
+          }
+        </div>
+
       </div>
+
 
 
 
