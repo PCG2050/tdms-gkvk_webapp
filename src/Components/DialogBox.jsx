@@ -9,29 +9,24 @@ const DialogBox = ({
   defaultData,
   fields,
   isFilm,
+  isExpert,
 }) => {
   const [formData, setFormData] = useState({});
 
-  // pre-fill when editing
+  // Pre-fill on edit
   useEffect(() => {
     if (defaultData) {
       setFormData(defaultData);
     } else if (fields) {
-      // ✅ check before calling forEach
       const initialData = {};
       fields.forEach((f) => {
         initialData[f.name] = "";
       });
       setFormData(initialData);
     } else {
-      setFormData({}); // film case
+      setFormData({});
     }
   }, [defaultData, fields]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
 
   const handleSubmit = () => {
     let finalData;
@@ -53,8 +48,15 @@ const DialogBox = ({
           f: formData.ext_f || 0,
         },
       };
+    } else if (isExpert === "expert") {
+      finalData = {
+        date: formData.date,
+        center: formData.center,
+        purpose: formData.purpose,
+        farmers: formData.farmers || 0,
+        officials: formData.officials || 0,
+      };
     } else {
-      // normal sections
       const resetData = {};
       fields.forEach((f) => {
         resetData[f.name] = formData[f.name] || "";
@@ -64,8 +66,7 @@ const DialogBox = ({
 
     onSave(finalData);
 
-    // reset form
-    if (!isFilm) {
+    if (!isFilm && isExpert !== "expert") {
       const resetData = {};
       fields.forEach((f) => {
         resetData[f.name] = "";
@@ -83,9 +84,9 @@ const DialogBox = ({
       <div style={styles.dialog}>
         <h2>{title}</h2>
 
-        {isFilm ? (
+        {/* Film Section */}
+        {isFilm && (
           <>
-            {/* Hardcoded + Reusable Participant Counters for Film */}
             <input
               type="date"
               value={formData.date || ""}
@@ -94,7 +95,6 @@ const DialogBox = ({
               }
               placeholder="Date"
             />
-
             <input
               type="text"
               value={formData.place || ""}
@@ -103,7 +103,6 @@ const DialogBox = ({
               }
               placeholder="Place"
             />
-
             <input
               type="text"
               value={formData.eventtype || ""}
@@ -112,7 +111,6 @@ const DialogBox = ({
               }
               placeholder="Related to what event"
             />
-
             <input
               type="text"
               value={formData.film || ""}
@@ -121,101 +119,153 @@ const DialogBox = ({
               }
               placeholder="Title of the Film"
             />
-            <div
-              style={{ display: "flex", flexDirection: "column", gap: "16px" }}
-            >
-              {/* Male */}
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
-              >
-                <div>
-                  <strong>Male</strong>
-                </div>
-                <div
-                  style={{ display: "flex", gap: "16px", alignItems: "center" }}
-                >
-                  <label>SC/ST</label>
-                  <ParticipantCounter
-                    value={formData.male_scst || 0}
-                    onChange={(val) =>
-                      setFormData({ ...formData, male_scst: val })
-                    }
-                  />
-                  <label>Gen</label>
-                  <ParticipantCounter
-                    value={formData.male_gen || 0}
-                    onChange={(val) =>
-                      setFormData({ ...formData, male_gen: val })
-                    }
-                  />
-                </div>
-              </div>
 
-              {/* Female */}
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: "8px" }}
-              >
-                <div>
-                  <strong>Female</strong>
-                </div>
-                <div
-                  style={{ display: "flex", gap: "16px", alignItems: "center" }}
-                >
-                  <label>SC/ST</label>
-                  <ParticipantCounter
-                    value={formData.female_scst || 0}
-                    onChange={(val) =>
-                      setFormData({ ...formData, female_scst: val })
-                    }
-                  />
-                  <label>Gen</label>
-                  <ParticipantCounter
-                    value={formData.female_gen || 0}
-                    onChange={(val) =>
-                      setFormData({ ...formData, female_gen: val })
-                    }
-                  />
-                </div>
-              </div>
-
-              {/* Extension Personnel */}
+            {/* Participants */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div>
-                  <strong>Extension Personnel</strong>
-                </div>
-              <div
-                style={{ display: "flex", gap: "16px", alignItems: "center" }}
-              >
-                <label>(M)</label>
+                <strong>Male</strong>
+              </div>
+              <div style={{ display: "flex", gap: "16px" }}>
+                <label>SC/ST</label>
                 <ParticipantCounter
-                  
+                  value={formData.male_scst || 0}
+                  onChange={(val) =>
+                    setFormData({ ...formData, male_scst: val })
+                  }
+                />
+                <label>Gen</label>
+                <ParticipantCounter
+                  value={formData.male_gen || 0}
+                  onChange={(val) =>
+                    setFormData({ ...formData, male_gen: val })
+                  }
+                />
+              </div>
+
+              <div>
+                <strong>Female</strong>
+              </div>
+              <div style={{ display: "flex", gap: "16px" }}>
+                <label>SC/ST</label>
+                <ParticipantCounter
+                  value={formData.female_scst || 0}
+                  onChange={(val) =>
+                    setFormData({ ...formData, female_scst: val })
+                  }
+                />
+                <label>Gen</label>
+                <ParticipantCounter
+                  value={formData.female_gen || 0}
+                  onChange={(val) =>
+                    setFormData({ ...formData, female_gen: val })
+                  }
+                />
+              </div>
+
+              <div>
+                <strong>Extension Personnel</strong>
+              </div>
+              <div style={{ display: "flex", gap: "16px" }}>
+                <label>M</label>
+                <ParticipantCounter
                   value={formData.ext_m || 0}
                   onChange={(val) => setFormData({ ...formData, ext_m: val })}
                 />
-                <label>(F)</label>
+                <label>F</label>
                 <ParticipantCounter
-                  
                   value={formData.ext_f || 0}
                   onChange={(val) => setFormData({ ...formData, ext_f: val })}
                 />
               </div>
             </div>
           </>
-        ) : (
-          /* 👇 Your existing dynamic field rendering for all other sections */
-          fields.map((field) => (
-            <input
-              key={field.name}
-              type={field.type}
-              value={formData[field.name] || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, [field.name]: e.target.value })
-              }
-              placeholder={field.label}
-            />
-          ))
         )}
 
-        <div style={{ marginTop: "10px" }}>
+        {/* Expert Section */}
+        {!isFilm && isExpert === "expert" && (
+          <>
+            <input
+              type="date"
+              value={formData.date || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, date: e.target.value })
+              }
+            />
+            <input
+              type="text"
+              value={formData.center || ""}
+              placeholder="Participating Center"
+              onChange={(e) =>
+                setFormData({ ...formData, center: e.target.value })
+              }
+            />
+            <input
+              type="text"
+              value={formData.purpose || ""}
+              placeholder="Purpose"
+              onChange={(e) =>
+                setFormData({ ...formData, purpose: e.target.value })
+              }
+            />
+
+            <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+              <label>Farmers:</label>
+              <ParticipantCounter
+                value={formData.farmers || 0}
+                onChange={(val) =>
+                  setFormData({ ...formData, farmers: val })
+                }
+              />
+              <label>Officials:</label>
+              <ParticipantCounter
+                value={formData.officials || 0}
+                onChange={(val) =>
+                  setFormData({ ...formData, officials: val })
+                }
+              />
+              <label>
+                Total: {(formData.farmers || 0) + (formData.officials || 0)}
+              </label>
+            </div>
+          </>
+        )}
+
+        {/* Other Sections */}
+        {!isFilm && isExpert !== "expert" &&
+          fields.map((field) => (
+            <div key={field.name} style={{ marginBottom: "10px" }}>
+              <label>{field.label}:</label>
+              {field.type === "radio" ? (
+                field.options.map((opt) => (
+                  <label key={opt} style={{ marginRight: "10px" }}>
+                    <input
+                      type="radio"
+                      name={field.name}
+                      value={opt}
+                      checked={formData[field.name] === opt}
+                      onChange={(e) =>
+                        setFormData({ ...formData, [field.name]: e.target.value })
+                      }
+                    />
+                    {opt}
+                  </label>
+                ))
+              ) : (
+                <input
+                  type={field.type}
+                  value={formData[field.name] || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, [field.name]: e.target.value })
+                  }
+                  placeholder={field.placeholder || ""}
+                  min={field.type === "number" ? 0 : undefined}
+                />
+              )}
+            </div>
+          ))}
+
+        {/* Action Buttons */}
+        <div style={{ marginTop: "20px" }}>
           <button onClick={handleSubmit}>Save</button>
           <button onClick={onClose} style={{ marginLeft: "10px" }}>
             Cancel
@@ -244,10 +294,6 @@ const styles = {
     borderRadius: "8px",
     minWidth: "300px",
   },
-  inputGroup: {
-    marginBottom: "15px",
-    display: "flex",
-    flexDirection: "column",
-  },
 };
+
 export default DialogBox;

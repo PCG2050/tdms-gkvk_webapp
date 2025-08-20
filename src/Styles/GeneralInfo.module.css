@@ -58,3 +58,8 @@
   
   align-items: center;
 }
+
+.incDec{
+  display: flex;
+  flex-direction: column;
+}

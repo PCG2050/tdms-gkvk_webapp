@@ -43,7 +43,7 @@ function App() {
           <Route path='/' element={<MainLayouts />} />
           <Route path="/fhgfh" element={<EntriesDropDown />} />
           <Route path="/createTraining" element={<ProgramDetails />} />
-        <Route path='/' element={<MainLayouts />} />
+          <Route path='/' element={<MainLayouts />} />
           <Route path="/" element={<EntriesDropDown />} />
           <Route path="/createTraining" element={<StepperComponent stepsConfig = {CHECKOUT_STEPS}/>} />
           <Route path="/modifyTraining" element={<ModifyProgramDetails />} />
