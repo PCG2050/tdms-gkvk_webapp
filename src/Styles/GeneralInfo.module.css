@@ -1,0 +1,60 @@
+.container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.subContainer{
+    background-color: white;
+    width: 60%;
+    max-height: 80vh;
+    padding: 20px;
+    margin: 5em 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse; /* Removes double borders */
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ccc;  /* Adds cell borders */
+  padding: 10px;
+  text-align: left;
+}
+
+.table th {
+  background-color: #f2f2f2; /* Header background */
+  font-weight: bold;
+}
+
+.table tr:nth-child(even) {
+  background-color: #fafafa; /* Zebra striping */
+}
+
+.table tr:hover {
+  background-color: #e6f7ff; /* Highlight row on hover */
+}
+
+.addbtn{
+  border:2px solid orangered;
+  background:whitesmoke;
+  border-radius:10px;
+}
+
+.activeBtn{
+  background-color: orange;
+}
+
+.addTables{
+  display: flex;
+  flex-direction: column;
+  
+  align-items: center;
+}
