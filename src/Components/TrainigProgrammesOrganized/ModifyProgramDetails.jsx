@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import ProgramContext from './ProgramContext'
+import StepperComponent from './StepperComponent'
 
 const ModifyProgramDetails = () => {
-  // const [selectedId, setSelectedId] = useState(null);
-  // const savedEntries = JSON.parse(localStorage.getItem("entries")) || [];
+  
   return (
     <div>
       <h2>Modify Entry</h2>
-     <ProgramContext mode="modify"/>
+     <StepperComponent mode="modify"/>
     </div>
   )
 }
