@@ -1,0 +1,44 @@
+.container {
+    max-width: 100%;
+    margin: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content:space-between; /* pushes icons to right */
+  padding:5px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    background-color: none;
+    padding-left:20px;
+    width:100%;
+    gap:10px;
+
+}
+
+.whiteheader {
+    color: white;
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    white-space: nowrap;  
+}
+
+.landingIcons {
+    display: flex;
+    gap: 2em;
+    margin-left:65%;
+}
+
+.logo,
+.landingIcons {
+    width: 25%;
+}
+
+.logo img{
+    height:60px;
+    width:60px;
+    border-radius:50%;
+}

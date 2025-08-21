@@ -7,7 +7,8 @@ import EntriesDropDown from './Components/EntriesDropDown.jsx'
 import ProgramDetails from './Components/TrainigProgrammesOrganized/ProgramDetails.jsx'
 import { DropDownProvider } from './Components/DropDownContext.jsx'
 import ModifyProgramDetails from './Components/TrainigProgrammesOrganized/ModifyProgramDetails.jsx'
-import StepperComponent from './Components/StepperComponent.jsx'
+import GeneralInfo from './Components/GeneralInformation/GeneralInfo.jsx'
+import StepperComponent from './Components/TrainigProgrammesOrganized/StepperComponent.jsx'
 import { Component } from 'react'
 import TrainingContentResources from './Components/TrainigProgrammesOrganized/TrainingContentResources.jsx'
 import ParticipantDemographics from './Components/TrainigProgrammesOrganized/ParticipantDemographics.jsx'
@@ -23,10 +24,16 @@ function App() {
     <>
       <DropDownProvider>
         <Routes>
+         
+          <Route path='/' element={<MainLayouts />} />
+          <Route path="/fhgfh" element={<EntriesDropDown />} />
+          <Route path="/createTraining" element={<ProgramDetails />} />
         <Route path='/' element={<MainLayouts />} />
           <Route path="/" element={<EntriesDropDown />} />
           <Route path="/createTraining" element={<StepFieldsMap />} />
-          <Route path="/modifyTraining" element={<StepFieldsMap/>} />
+          
+          <Route path="/modifyTraining" element={<ModifyProgramDetails />} />
+          <Route path="/createGeneral" element={<GeneralInfo/>}/>
       
         </Routes>
         </DropDownProvider>

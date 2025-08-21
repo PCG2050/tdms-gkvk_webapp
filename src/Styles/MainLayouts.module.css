@@ -79,14 +79,19 @@
 .dropdown {
   display: flex;
   justify-content: center;  /* center horizontally */
-  width: 300px;             /* square width */
-  height: 250px;            /* square height */
+  width: 300px;              /*square width */
+  height: 250px;             /*square height*/
   background-color: white;
-  border-radius: 10px;      /* optional: rounded corners */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* optional: shadow */
-  margin: auto;             /* center if inside flex/parent */
-}
-
+  border-radius: 10px;       /*optional: rounded corners*/
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);  /*optional: shadow */
+  margin: auto;             /*center if inside flex/parent*/
+} 
+/* .dropdown{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+} */
 .activeBtn{
     background-color: orange;
 }
