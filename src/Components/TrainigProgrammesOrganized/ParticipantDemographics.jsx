@@ -1,75 +1,62 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import styles from '/src/Styles/Training.module.css'
+import ParticipantCounter from '../../Layouts/ParticipantCounter';
+import NumberField from './NumberField';
 
 const ParticipantDemographics = () => {
 
   const [checkGender, setCheckGender] = useState();
+  const [counter, setCounter] = useState({
+    numOfParticipant: 0,
+    numOfDealers: 0
+  });
+
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
         <div className={`${styles.formGroup1}`} >
-          <div className={styles.formItem}>
-            <label>Number of Participants:</label>
+          <div className={styles.formItemNumber}>
+            <label>No of Participants:</label>
+
             <input
               type="number"
-              placeholder="Enter number of participants"
+              placeholder="Enter No of Participants"
+
             />
 
           </div>
-        
 
-        
-          <div className={styles.formItem1} style={{border: '1px solid black'}}>
-            <label>Gender</label>
-            <div className={styles.radioGroup}>
-              <label >
-                <input type='radio' name='gender' value='male' className={styles.colorRadio} checked={checkGender === 'male'}
-                  onChange={(e) => setCheckGender(e.target.value)} />  Male
-              </label>
-              <label>
-                <input type='radio' name='gender' value='female' className={styles.colorRadio} checked={checkGender === 'female'}
-                  onChange={(e) => setCheckGender(e.target.value)} /> Female
-              </label>
-            </div>
-
-            {checkGender === 'male' &&
-              <div className={styles.radioGroup}>
-                <label >
-                  <input type='radio' name='genderCaste' value='sc/st' className={styles.colorRadio} 
-                     />  SC/ST
-                </label>
-                <label>
-                  <input type='radio' name='genderCaste' value='gen' className={styles.colorRadio} 
-                    /> Gen
-                </label>
-              </div>
-            }
-
-            {checkGender === 'female' &&
-              <div className={styles.radioGroup}>
-                <label >
-                  <input type='radio' name='genderCaste' value='sc/st' className={styles.colorRadio} 
-                     />  SC/ST
-                </label>
-                <label>
-                  <input type='radio' name='genderCaste' value='gen' className={styles.colorRadio} 
-                    /> Gen
-                </label>
-              </div>
-            }
-
-
-
-          </div>
-
-          <div className={styles.formItem}>
-            <label>Number of Dealers:</label>
+          <div className={styles.formItemNumber}>
+           <label>No of Dealers:</label>
             <input
               type="number"
-              placeholder="Enter number of dealers"
+              placeholder="Enter No of Dealers"
+
             />
 
+
           </div>
+
+
+
+          <div className={styles.formItemNumber}>
+            <label>No of Participants in Male:</label>
+            <label>SC/ST:</label>
+            <NumberField/>
+            <label>Gen:</label>
+            <NumberField/>
+
+          </div>
+          <div className={styles.formItemNumber}>
+            <label>No of Participants in Female:</label>
+            <label>SC/ST:</label>
+           <NumberField/>
+            <label>Gen:</label>
+            <NumberField/>
+
+          </div>
+
+          
         </div>
       </div>
 

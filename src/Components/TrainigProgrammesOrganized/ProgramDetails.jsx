@@ -3,17 +3,25 @@ import React, { useState } from 'react'
 import styles from '/src/Styles/Training.module.css'
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
-import OtherTextField from '/src/Components/TrainigProgrammesOrganized/OtherTextField'
+import OtherTextField from '../../Layouts/OtherTextField'
+import ParticipantCounter from '../../Layouts/ParticipantCounter';
+import NumberField from './NumberField';
 
 const ProgramDetails = () => {
 
   const { control, register, watch } = useForm();
+  const [counter, setCounter] = useState({
+    numOgTrainings: 0,
+    tpNum: 0,
+    batchNum: 0
+  });
 
   const checkResourcePerson = watch("resourcePerson", true);
   const trainingMode = watch("modeOfTraining");
   const type = watch("Type");
   const thematicArea = watch("thematicArea");
   const typeOfCourse = watch("typeOfCourse");
+  const CollaborativePrograms = watch ("CollaborativePrograms");
 
   const TrainingModeOptions = [
     { value: "OnCampus", label: "OnCampus" },
@@ -82,7 +90,18 @@ const ProgramDetails = () => {
     { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
 
-  ]
+  ];
+
+  const CollaborativeProgramsOptions = [
+    { value: "Kharif Campaigns", label: "Kharif Campaigns" },
+    { value: "Bhoochetana ", label: "Bhoochetana " },
+    { value: "ATMA activities ", label: "ATMA activities " },
+    { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
+    { value: "Not Applicable", label: "Not Applicable" },
+    { value: "Other", label: "Other" },
+  ];
+
+
 
   return (
     <>
@@ -92,6 +111,7 @@ const ProgramDetails = () => {
             <label>Name of Sponsored org:</label>
             <input
               type="text"
+              
               placeholder="Enter Name of Sponsored org"
             />
 
@@ -189,8 +209,8 @@ const ProgramDetails = () => {
             />
 
             {type?.value === "Village Adoptive Program" && (
-              <div className={styles.formItem}>
-                <label>Select Village:</label>
+              <div className={styles.formSubItem}>
+                <label> Village Adoptive Programs Options:</label>
                 <Controller
                   name="VillageAdoptiveProgram"
                   control={control}
@@ -294,12 +314,12 @@ const ProgramDetails = () => {
               type="date"
             />
           </div>
-          <div className={styles.formItem}>
-            <label>Number of Tranings:</label>
-            <input
-              type="number"
-              placeholder="Enter No of Trainings"
-            />
+          <div className={styles.formItemNumber}>
+
+              <label>No of Trainings:</label>
+
+            <NumberField/>
+        
           </div>
 
           <div className={styles.formItem}>
@@ -348,6 +368,53 @@ const ProgramDetails = () => {
               )}
             />
 
+            {typeOfCourse?.value === "Collaborative Programs" && (
+              <>
+                <div className={styles.formSubItem}>
+                  <label>Collaborative Programs Option:</label>
+                  <Controller
+                    name="CollaborativePrograms"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={CollaborativeProgramsOptions}
+                        placeholder="--Select--"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused ? "transparent" : "black",
+                            boxShadow: "none"
+
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
+                </div>
+
+                <OtherTextField
+                  watchValue={CollaborativePrograms}
+                  expectedValue="Other"
+                  register={register}
+                  name="otherCollaborativePrograms"
+                  label="Other Collaborative Programs" />
+              </>
+            )}
+
             <OtherTextField
               watchValue={typeOfCourse}
               expectedValue="Other"
@@ -367,28 +434,39 @@ const ProgramDetails = () => {
 
           </div>
 
-          <div className={styles.formItem}>
-            <label>TP No:</label>
-            <input
-              type="number"
-              placeholder="Enter Tp No"
+          <div className={styles.formItemNumber}>
 
-            />
+            {/* <ParticipantCounter
+              label={"TP No:"}
+              value={counter.tpNum}
+              onChange={(val) =>
+                setCounter({ ...counter, tpNum: val })}
+            /> */}
+
+            <label>TP No:</label>
+
+             <NumberField/>
 
           </div>
 
-          <div className={styles.formItem}>
-            <label>Batch No:</label>
-            <input
-              type="number"
-              placeholder="Enter Batch No"
+          <div className={styles.formItemNumber}>
 
-            />
+            {/* <ParticipantCounter
+              label={"Batch No:"}
+              value={counter.batchNum}
+              onChange={(val) =>
+                setCounter({ ...counter, batchNum: val })
+              }
+            /> */}
+
+            <label>Batch No:</label>
+
+            <NumberField/>
 
           </div>
         </div>
         <div className={`${styles.borderFields} ${styles.tabContent}`} >
-          <div className={` ${styles.formGroup3}`} style={{justifyContent: 'center'}}>
+          <div className={` ${styles.formGroup3}`} style={{ justifyContent: 'center' }}>
             <label htmlFor='resourcePerson' > Resource Person <input type='checkbox' id='resourcePerson'
               {...register("resourcePerson")}
               defaultChecked={true}
@@ -400,26 +478,26 @@ const ProgramDetails = () => {
 
           {!checkResourcePerson &&
             <>
-            <div className={`${styles.formGroup1}`} >
-              <div className={styles.formItem}>
-                <label>Name:</label>
-                <input
-                  type="text"
-                  placeholder="Enter Name"
+              <div className={`${styles.formGroup1}`} >
+                <div className={styles.formItem}>
+                  <label>Name:</label>
+                  <input
+                    type="text"
+                    placeholder="Enter Name"
 
-                />
+                  />
 
-              </div>
+                </div>
 
-              <div className={styles.formItem}>
-                <label>Designation:</label>
-                <input
-                  type="text"
-                  placeholder="Enter Designation"
+                <div className={styles.formItem}>
+                  <label>Designation:</label>
+                  <input
+                    type="text"
+                    placeholder="Enter Designation"
 
-                />
+                  />
 
-              </div>
+                </div>
               </div>
 
             </>

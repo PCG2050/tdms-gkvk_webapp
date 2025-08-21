@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import ProgramContext from './ProgramContext'
-import StepperComponent from '../StepperComponent'
+
+import StepperComponent from '../../Layouts/StepperComponent'
 
 const ModifyProgramDetails = () => {
   
