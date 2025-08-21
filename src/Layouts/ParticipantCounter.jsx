@@ -3,8 +3,9 @@ import React from "react";
 
 export default function ParticipantCounter({ label, value, onChange }) {
   return (
+    <>
+     <label>{label} </label>
     <div style={styles.counterWrapper}>
-      <label>{label} </label>
     <button
       type="button"
       style={styles.counterBtn}
@@ -21,6 +22,7 @@ export default function ParticipantCounter({ label, value, onChange }) {
       +
     </button>
   </div>
+  </>
   );
 }
 
@@ -51,5 +53,6 @@ const styles = {
     fontSize: "14px",
     fontWeight: "600",
     background: "#f9f9f9",
+    color:"black"
   }
 };

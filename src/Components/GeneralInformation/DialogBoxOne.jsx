@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import ParticipantCounter from "../Layouts/ParticipantCounter";
+import ParticipantCounter from "../../Layouts/ParticipantCounter";
 
-const DialogBox = ({
+const DialogBoxOne = ({
   isOpen,
   onClose,
   onSave,
@@ -296,4 +296,4 @@ const styles = {
   },
 };
 
-export default DialogBox;
+export default DialogBoxOne;

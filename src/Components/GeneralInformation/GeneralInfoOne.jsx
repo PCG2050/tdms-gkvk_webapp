@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import Header from "/src/Layouts/Header";
-import DialogBox from "/src/Components/DialogBox";
+import DialogBoxOne from "/src/Components/GeneralInformation/DialogBoxOne";
 import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
 import styles from "/src/Styles/GeneralInfo.module.css";
 import ParticipantCounter from "../../Layouts/ParticipantCounter";
-const GeneralInfo = () => {
+const GeneralInfoOne = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
   const [savedData, setSavedData] = useState({
@@ -14,6 +14,17 @@ const GeneralInfo = () => {
     service: [],
     message: [],
     expert: [],
+  });
+
+  const [counters, setCounters] = useState({
+    pressVisits: 0,
+    pressRelease: 0,
+    pressCoverage: 0,
+    tvCoordination: 0,
+    mediaCoordination: 0,
+    shortVideos: 0,
+    phoneProgram: 0,
+    technicalWorkshop: 0,
   });
 
   const [editIndex, setEditIndex] = useState(null); // track which row is being edited
@@ -403,9 +414,8 @@ const GeneralInfo = () => {
             {renderExpertTable()}
           </div>
 
-
           {isDialogOpen && activeSection && (
-            <DialogBox
+            <DialogBoxOne
               isOpen={isDialogOpen}
               onClose={() => {
                 setIsDialogOpen(false);
@@ -425,34 +435,82 @@ const GeneralInfo = () => {
           )}
           <div className={styles.incDec}>
             <div>
-          <label>Press Visits</label>
-          <ParticipantCounter/>
+              
+              <ParticipantCounter
+                label="Press Visits"
+                value={counters.pressVisits}
+                onChange={(val) =>
+                  setCounters({ ...counters, pressVisits: val })
+                }
+              />
 
-          <label>Press Release</label>
-          <ParticipantCounter/>
+          
+              <ParticipantCounter
+                label="Press Release"
+                value={counters.pressRelease}
+                onChange={(val) =>
+                  setCounters({ ...counters, pressRelease: val })
+                }
+              />
 
-          <label>Press Coverage</label>
-          <ParticipantCounter/>
-          </div>
+             
+              <ParticipantCounter
+                label="Press Coverage"
+                value={counters.pressCoverage}
+                onChange={(val) =>
+                  setCounters({ ...counters, pressCoverage: val })
+                }
+              />
+            </div>
 
-          <div>
-          <label>Co-ordination to TV & Radio Programs for Telecast / Broadcast</label>
-          <ParticipantCounter/>
+            <div>
+            
+              <ParticipantCounter
+                label="TV/Radio Programs Coordination"
+                value={counters.tvCoordination}
+                onChange={(val) =>
+                  setCounters({ ...counters, tvCoordination: val })
+                }
+              />
 
-          <label>Co-ordination to media persons for special articles</label>
-          <ParticipantCounter/>
+             
+              <ParticipantCounter
+                label="Media Coordination"
+                value={counters.mediaCoordination}
+                onChange={(val) =>
+                  setCounters({ ...counters, mediaCoordination: val })
+                }
+              />
 
-          <label>Short videos developed</label>
-          <ParticipantCounter/>
-          </div>
+       
+              <ParticipantCounter
+                label="Short Videos"
+                value={counters.shortVideos}
+                onChange={(val) =>
+                  setCounters({ ...counters, shortVideos: val })
+                }
+              />
+            </div>
 
-          <div>
-          <label>	Phone in Programme</label>
-          <ParticipantCounter/>
+            <div>
+             
+              <ParticipantCounter
+                label="Phone in Programme"
+                value={counters.phoneProgram}
+                onChange={(val) =>
+                  setCounters({ ...counters, phoneProgram: val })
+                }
+              />
 
-          <label>	Bi-Monthly Technical workshop participation</label>
-          <ParticipantCounter/>
-          </div>
+          
+              <ParticipantCounter
+                label="Technical Workshop"
+                value={counters.technicalWorkshop}
+                onChange={(val) =>
+                  setCounters({ ...counters, technicalWorkshop: val })
+                }
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -460,4 +518,4 @@ const GeneralInfo = () => {
   );
 };
 
-export default GeneralInfo;
+export default GeneralInfoOne;
