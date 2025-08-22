@@ -29,6 +29,7 @@ const EntriesDropDown = ({ type, name = "training" }) => {
 
                 <div className={styles.rightContainer}>
                 <div className={styles.subRightContainer}>
+                   
                     <Controller
                         name={name}
                         control={control}

@@ -6,14 +6,9 @@ import MainLayouts from './Layouts/MainLayouts.jsx'
 
 import EntriesDropDown from './Components/EntriesDropDown.jsx'
 
-import { DropDownProvider } from './Components/DropDownContext.jsx'
-
 import GeneralInfoThree from './Components/GeneralInformation/GeneralInfoThree.jsx'
-
-
 import { DropDownProvider } from './Components/DropDownContext.jsx'
 import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
-import GeneralInfo from './Components/GeneralInformation/GeneralInfo.jsx'
 
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
 
@@ -29,20 +24,25 @@ function App() {
 
   // Add or update training
   const handleAddOrUpdateTraining = (data) => {
+    console.log("Adding training:", data);
     if (editData) {
+      // update existing
       setTrainings(prev =>
-        prev.map(item => item.id === editData.id ? { ...data, id: editData.id } : item)
+        prev.map(item =>
+          item.id === editData.id ? { ...editData, ...data } : item
+        )
       )
       setEditData(null)
     } else {
+      // add new
       setTrainings(prev => [
         ...prev,
-        { id: Date.now(), title: "Personal Development", status: "", ...data },
+        { id: Date.now(), ...data },
       ])
     }
-    // After submit, navigate to history page
-    navigate('/trainingHistory')
+    // navigate('/trainingHistory')
   }
+
 
   const handleEdit = (id) => {
     const training = trainings.find(t => t.id === id)
@@ -65,23 +65,23 @@ function App() {
           <Route path='/' element={<MainLayouts />} />
           <Route path="/" element={<EntriesDropDown />} />
           <Route
-          path='/createTraining'
-          element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} />}
-        />
+            path='/createTraining'
+            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} />}
+          />
 
-         <Route
-          path='/trainingHistory'
-          element={
-            <HistoryPage
-              trainings={trainings}
-              onEdit={handleEdit}
-              onDelete={handleDelete}
-            />
-          }
-        />
+          <Route
+            path='/trainingHistory'
+            element={
+              <HistoryPage
+                trainings={trainings}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
+              />
+            }
+          />
           {/* <Route path="/createGeneral" element={<GeneralInfoOne/>}/> */}
           {/* <Route path="/createGeneral" element={<GeneralInfoTwo/>}/> */}
-          <Route path="/createGeneral" element={<GeneralInfoThree/>}/>
+          <Route path="/createGeneral" element={<GeneralInfoThree />} />
           {/* <Route path="/createGeneral" element={<GeneralInfoFour/>}/> */}
           {/* <Route path="/createGeneral" element={<GeneralInfoFive/>}/> */}
 

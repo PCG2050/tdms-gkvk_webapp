@@ -1,14 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
 import styles from '/src/Styles/Stepper.module.css'
-
+import { useNavigate } from 'react-router-dom';
+import Header from '../Layouts/Header'
 const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isComplete, setIsComplete] = useState(false);
+   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [margins, setMargins] = useState({
     marginLeft: 0,
     marginRight: 0
   });
+
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState(editData || {});
 
@@ -38,17 +42,25 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
   }
 
 
-
   const handleNext = () => {
     setCurrentStep(prevStep => {
       if (prevStep === stepsConfig.length) {
-        setIsComplete(true);
-        if (onSubmit) {
-          onSubmit(formData); // Add new training to history
+        if (!hasSubmitted) {  // ✅ prevent double submit
+          if (onSubmit) {
+            onSubmit(formData);
+          }
+          setIsComplete(true);
+          setHasSubmitted(true);
+
+          setTimeout(() => {
+            setFormData({});
+            setIsComplete(false);
+            setCurrentStep(1);
+            setHasSubmitted(false);
+            navigate("/trainingHistory");
+          }, 0);
         }
-        setFormData({});
-        setIsComplete(false);
-        return 1; // reset to first step
+        return prevStep;
       } else {
         return prevStep + 1;
       }
@@ -67,7 +79,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
       }
     })
   }
-  
+
 
   const ActiveComponent = stepsConfig[currentStep - 1]?.Component;
 
@@ -77,6 +89,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
 
   return (
     <>
+      <Header/>
       <div className={styles.subMain}>
         <div className={styles.whiteBgContainer}>
           <div className={styles.stepper}>
@@ -118,12 +131,12 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
             <>
               <div className={styles.backContinueBtn}>
                 {currentStep > 1 &&
-                  <button className={styles.continueButton} onClick={handleBack}>
+                  <button type='button' className={styles.continueButton} onClick={handleBack}>
 
                     Back
                   </button>
                 }
-                <button className={styles.continueButton} onClick={handleNext}>
+                <button type='button' className={styles.continueButton} onClick={handleNext}>
                   {currentStep === stepsConfig.length ? "Submit" : "Next"}
                 </button>
               </div>

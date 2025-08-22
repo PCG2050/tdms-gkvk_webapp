@@ -6,6 +6,7 @@ const DropDownContext = createContext();
 export const DropDownProvider = ({children}) => {
 
     const trainingEntries = [
+        
         { name: 'Create New Entries', url: '/createTraining'},
         { name: 'History', url: '/trainingHistory'}
     ];

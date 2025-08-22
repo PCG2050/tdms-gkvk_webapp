@@ -8,7 +8,7 @@
 .whiteBgContainer {
   background-color: white;
   width: 60%;
-  max-height: 80vh;
+  max-height: 70vh;
   padding: 20px;
   margin: 5em 0;
   border-radius: 10px;
@@ -94,6 +94,48 @@
     display: flex;
 
 }
+
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.historyTable th,
+.historyTable td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.actionButton {
+  border: none;
+  padding: 6px 10px;
+  margin: 0 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.editButton {
+  background-color: #28a745; /* Green */
+}
+
+.editButton:hover {
+  background-color: #218838;
+}
+
+.deleteButton {
+  background-color: #dc3545; /* Red */
+}
+
+.deleteButton:hover {
+  background-color: #c82333;
+}
+
 
 
 

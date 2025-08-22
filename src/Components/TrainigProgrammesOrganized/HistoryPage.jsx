@@ -1,12 +1,15 @@
 import React from "react";
-import styles from '/src/Styles/Stepper.module.css'
+import styles from "/src/Styles/Stepper.module.css";
+import { FaEdit, FaTrash } from "react-icons/fa";
+import Header from "../../Layouts/Header";
 
 const HistoryPage = ({ trainings, onEdit, onDelete }) => {
   return (
-    <>
+    <>  
+      <Header/>
       <div className={styles.subMain}>
         <div className={styles.whiteBgContainer}>
-          <table border="1" cellPadding="10">
+          <table className={styles.historyTable}>
             <thead>
               <tr>
                 <th>Sl No</th>
@@ -18,7 +21,9 @@ const HistoryPage = ({ trainings, onEdit, onDelete }) => {
             <tbody>
               {trainings.length === 0 && (
                 <tr>
-                  <td colSpan="4" align="center">No trainings added</td>
+                  <td colSpan="4" align="center">
+                    No trainings added
+                  </td>
                 </tr>
               )}
               {trainings.map((t, index) => (
@@ -27,8 +32,18 @@ const HistoryPage = ({ trainings, onEdit, onDelete }) => {
                   <td>{t.title}</td>
                   <td>{t.status}</td>
                   <td>
-                    <button onClick={() => onEdit(t.id)}>Edit</button>
-                    <button onClick={() => onDelete(t.id)}>Delete</button>
+                    <button
+                      className={`${styles.actionButton} ${styles.editButton}`}
+                      onClick={() => onEdit(t.id)}
+                    >
+                      <FaEdit /> Edit
+                    </button>
+                    <button
+                      className={`${styles.actionButton} ${styles.deleteButton}`}
+                      onClick={() => onDelete(t.id)}
+                    >
+                      <FaTrash /> Delete
+                    </button>
                   </td>
                 </tr>
               ))}

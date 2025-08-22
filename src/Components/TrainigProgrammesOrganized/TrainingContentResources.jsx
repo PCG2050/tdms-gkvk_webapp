@@ -1,28 +1,184 @@
-import React from 'react'
-import styles from '/src/styles/Training.module.css'
+import React, { useState } from "react";
+import { FaEdit, FaTrash } from "react-icons/fa";
+import styles from "/src/styles/Training.module.css";
+import NumberField from "./NumberField";
 
 const TrainingContentResources = ({ formData = {}, setFormData }) => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editIndex, setEditIndex] = useState(null);
+  const [aidForm, setAidForm] = useState({ type: "", purpose: "", number: "" });
+
+  // Open Add Dialog
+  const openAddDialog = () => {
+    setAidForm({ type: "", purpose: "", number: "" });
+    setEditIndex(null);
+    setDialogOpen(true);
+  };
+
+  // Open Edit Dialog
+  const openEditDialog = (index) => {
+    setAidForm(formData.aids?.[index] || { type: "", purpose: "", number: "" });
+    setEditIndex(index);
+    setDialogOpen(true);
+  };
+
+  // Save entry
+  const handleSave = () => {
+    const updated = [...(formData.aids || [])];
+    if (editIndex !== null) {
+      updated[editIndex] = aidForm;
+    } else {
+      updated.push(aidForm);
+    }
+    setFormData({ ...formData, aids: updated });
+    setDialogOpen(false);
+    setEditIndex(null);
+    setAidForm({ type: "", purpose: "", number: "" });
+  };
+
+  // Delete entry
+  const handleDelete = (index) => {
+    const updated = formData.aids.filter((_, i) => i !== index);
+    setFormData({ ...formData, aids: updated });
+  };
+
   return (
     <>
-      <div className={`${styles.borderFields} ${styles.tabContent}`} >
-        <div className={`${styles.formGroup1}`} >
-          <div className={styles.formItem}>
+      <div className={`${styles.borderFields} ${styles.tabContent}`}>
+        <div className={styles.formGroup5}>
+          <div className={styles.formItem5}>
             <label>Topics Covered in a class:</label>
-            <input
-              type="textArea"
+            <textarea
               value={formData?.coveredTopics || ""}
               onChange={(e) =>
                 setFormData({ ...formData, coveredTopics: e.target.value })
               }
               placeholder="Enter Name of Covered topics"
+              style={{ width: "100%", minHeight: "60px" }}
             />
-
           </div>
+
+          <div className={styles.formItem5Label}>
+           <label >Teaching Aids Developed</label> 
+            <button className= {styles.dialogbtn}
+              onClick={openAddDialog}
+              
+            >
+              Add
+            </button>
+          </div>
+
+
+          {formData.aids && formData.aids.length > 0 && (
+            <div className={styles.tableWrapper}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Sl No</th>
+                    <th>Type of Aid Developed</th>
+                    <th>Purpose</th>
+                    <th>Number</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {formData.aids.map((item, index) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>{item.type}</td>
+                      <td>{item.purpose}</td>
+                      <td>{item.number}</td>
+                      <td>
+                        <FaEdit
+                          onClick={() => openEditDialog(index)}
+                          style={{
+                            color: "blue",
+                            cursor: "pointer",
+                            marginRight: "10px",
+                          }}
+                        />
+                        <FaTrash
+                          onClick={() => handleDelete(index)}
+                          style={{ color: "red", cursor: "pointer" }}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
 
-    </>
-  )
-}
 
-export default TrainingContentResources
+      {/* Dialog Box */}
+      {dialogOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: "10%",
+            left: "50%",
+            transform: "translateX(-50%)",
+            backgroundColor: "white",
+            border: "1px solid #ccc",
+            padding: "20px",
+            zIndex: 1000,
+            width: "500px",
+            borderRadius: "8px",
+          }}
+        >
+         
+          <div className= {styles.formGroup1}>
+
+          <div className= {`${styles.formItem} ${styles.paddingDialog}`}>
+             <label>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
+            <label>
+              Type of Aid Developed:
+              <input
+                type="text"
+                value={aidForm.type}
+                onChange={(e) => setAidForm({ ...aidForm, type: e.target.value })}
+                style={{ width: "100%", padding: "6px" }}
+              />
+            </label>
+            <label>
+              Purpose:
+              <input
+                type="text"
+                value={aidForm.purpose}
+                onChange={(e) =>
+                  setAidForm({ ...aidForm, purpose: e.target.value })
+                }
+                style={{ width: "100%", padding: "6px" }}
+              />
+            </label>
+
+            <label>Number:</label>
+            <NumberField
+              value={aidForm.number}
+              onChange={(val) => setAidForm({ ...aidForm, number: val })}
+            />
+
+          </div>
+          </div>
+
+          <div className={styles.backContinueBtn}>
+            <button className={styles.continueButton}
+              onClick={() => {
+                setDialogOpen(false);
+                setEditIndex(null);
+              }}
+              style={{ marginRight: "10px" }}
+            >
+              Cancel
+            </button>
+            <button className={styles.continueButton} onClick={handleSave}>Save</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default TrainingContentResources;

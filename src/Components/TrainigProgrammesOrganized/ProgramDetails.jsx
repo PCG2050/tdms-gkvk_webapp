@@ -232,7 +232,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               )}
             />
 
-            {type?.value === "Village Adoptive Program" && (
+            {formData.type === "Village Adoptive Program" && (
               <div className={styles.formSubItem}>
                 <label> Village Adoptive Programs Options:</label>
                 <Controller
@@ -279,7 +279,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             )}
 
             <OtherTextField
-              watchValue={type}
+              watchValue={formData.type}
               expectedValue="Other"
               register={register}
               name="otherType"

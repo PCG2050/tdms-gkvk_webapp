@@ -4,8 +4,10 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHome } from '@fortawesome/free-solid-svg-icons';
 import { faCircleUser } from '@fortawesome/free-solid-svg-icons';
 import styles from '/src/Styles/Header.module.css'
+import { useNavigate } from 'react-router-dom';
 
 const Header = () => {
+    const navigate = useNavigate();
   return (
      <div className={styles.container}>
         <div
@@ -26,7 +28,7 @@ const Header = () => {
                         <FontAwesomeIcon
                         icon={faHome}
                         style={{ color: "white", height: "40px", width: "40px" }}
-                        onClick={() => navigate("/land")}
+                        onClick={() => navigate("/")}
                         />
                     </h3>
                     <h3>
