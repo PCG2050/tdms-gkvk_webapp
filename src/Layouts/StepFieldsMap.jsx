@@ -4,34 +4,40 @@ import ProgramDetails from '../Components/TrainigProgrammesOrganized/ProgramDeta
 import ParticipantDemographics from '../Components/TrainigProgrammesOrganized/ParticipantDemographics';
 import TrainingContentResources from '../Components/TrainigProgrammesOrganized/TrainingContentResources';
 import AdvisoryServices from '../Components/TrainigProgrammesOrganized/AdvisoryServices';
-import CreateDefaultData from '../Components/TrainigProgrammesOrganized/createDefaultData';
+// import CreateDefaultData from '../Components/TrainigProgrammesOrganized/createDefaultData';
 
 const TRAINING_STEPS = [
   {
     name: "Program Details",
-    Component: () => <ProgramDetails />
+    Component: ProgramDetails,   
   },
   {
     name: "Participant Demographics",
-    Component: () => <ParticipantDemographics />
+    Component: ParticipantDemographics,
   },
   {
     name: "Training Content And Resources",
-    Component: () => <TrainingContentResources />
+    Component: TrainingContentResources,
   },
   {
     name: "Advisory Services",
-    Component: () => <AdvisoryServices />
+    Component: AdvisoryServices,
   },
 ];
 
-const StepFieldsMap = () => {
+const StepFieldsMap = ({ onSubmit, editData }) => {
+console.log({
+  ProgramDetails,
+  ParticipantDemographics,
+  TrainingContentResources,
+  AdvisoryServices
+});
 
  
 
   return (
     <div>
-      <StepperComponent stepsConfig={TRAINING_STEPS}  />
+      <StepperComponent stepsConfig={TRAINING_STEPS} onSubmit={onSubmit} editData={editData} />
     </div>
   )
 }

@@ -7,21 +7,21 @@ import OtherTextField from '../../Layouts/OtherTextField'
 import ParticipantCounter from '../../Layouts/ParticipantCounter';
 import NumberField from './NumberField';
 
-const ProgramDetails = () => {
+const ProgramDetails = ({ formData = {}, setFormData }) => {
 
   const { control, register, watch } = useForm();
-  const [counter, setCounter] = useState({
-    numOgTrainings: 0,
-    tpNum: 0,
-    batchNum: 0
-  });
+  // const [counter, setCounter] = useState({
+  //   numOgTrainings: 0,
+  //   tpNum: 0,
+  //   batchNum: 0
+  // });
 
   const checkResourcePerson = watch("resourcePerson", true);
   const trainingMode = watch("modeOfTraining");
   const type = watch("Type");
   const thematicArea = watch("thematicArea");
   const typeOfCourse = watch("typeOfCourse");
-  const CollaborativePrograms = watch ("CollaborativePrograms");
+  const CollaborativePrograms = watch("CollaborativePrograms");
 
   const TrainingModeOptions = [
     { value: "OnCampus", label: "OnCampus" },
@@ -111,7 +111,10 @@ const ProgramDetails = () => {
             <label>Name of Sponsored org:</label>
             <input
               type="text"
-              
+              value={formData?.sponsoredName || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, sponsoredName: e.target.value })
+              }
               placeholder="Enter Name of Sponsored org"
             />
 
@@ -121,6 +124,10 @@ const ProgramDetails = () => {
             <label>Title of the Training:</label>
             <input
               type="text"
+              value={formData?.title || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
               placeholder="Enter Title of the Training"
 
             />
@@ -137,6 +144,14 @@ const ProgramDetails = () => {
                 <Select
                   {...field}
                   options={TrainingModeOptions}
+                  value={
+                    TrainingModeOptions.find(
+                      (opt) => opt.value === formData.modeOfTraining
+                    ) || null
+                  }
+                  onChange={(opt) =>
+                    setFormData({ ...formData, modeOfTraining: opt.value })
+                  }
                   placeholder="-- Select --"
                   classNamePrefix="controllerSelect"
                   className={styles.controllerSelect}
@@ -166,9 +181,10 @@ const ProgramDetails = () => {
             <OtherTextField
               watchValue={trainingMode}
               expectedValue="Other"
-              register={register}
               name="otherMode"
-              label="Other Training Mode" />
+              label="Other Training Mode"
+              value={formData?.otherMode || ""}
+              onChange={(val) => setFormData({ ...formData, otherMode: val })} />
 
           </div>
 
@@ -182,6 +198,14 @@ const ProgramDetails = () => {
                 <Select
                   {...field}
                   options={TypeOptions}
+                  value={
+                    TypeOptions.find(
+                      (opt) => opt.value === formData.type
+                    ) || null
+                  }
+                  onChange={(opt) =>
+                    setFormData({ ...formData, type: opt.value })
+                  }
                   placeholder="--Select--"
                   classNamePrefix="controllerSelect"
                   className={styles.controllerSelect}
@@ -218,6 +242,14 @@ const ProgramDetails = () => {
                     <Select
                       {...field}
                       options={SubTypeOptions}
+                      value={
+                        SubTypeOptions.find(
+                          (opt) => opt.value === formData.subType
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, subType: opt.value })
+                      }
                       placeholder="--Select--"
                       classNamePrefix="controllerSelect"
                       className={styles.controllerSelect}
@@ -251,7 +283,9 @@ const ProgramDetails = () => {
               expectedValue="Other"
               register={register}
               name="otherType"
-              label="Other Type" />
+              label="Other Type"
+              value={formData?.otherType || ""}
+              onChange={(val) => setFormData({ ...formData, otherType: val })} />
 
 
           </div>
@@ -266,6 +300,15 @@ const ProgramDetails = () => {
                 <Select
                   {...field}
                   options={ThematicAreaOptions}
+                  value={
+                    ThematicAreaOptions.find(
+                      (opt) => opt.value === formData.thematicArea1
+                    ) || null
+                  }
+                  onChange={(opt) =>
+                    setFormData({ ...formData, thematicArea1: opt.value })
+                  }
+
                   placeholder="-- Select --"
                   classNamePrefix="controllerSelect"
                   className={styles.controllerSelect}
@@ -297,7 +340,9 @@ const ProgramDetails = () => {
               expectedValue="Other"
               register={register}
               name="otherThematicArea"
-              label="Other Thematic Area" />
+              label="Other Thematic Area"
+              value={formData?.otherThematicArea || ""}
+              onChange={(val) => setFormData({ ...formData, otherThematicArea: val })} />
 
           </div>
 
@@ -305,6 +350,10 @@ const ProgramDetails = () => {
             <label>Start Date:</label>
             <input
               type="date"
+              value={formData?.startDate || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, startDate: e.target.value })
+              }
             />
           </div>
 
@@ -312,14 +361,23 @@ const ProgramDetails = () => {
             <label>End Date:</label>
             <input
               type="date"
+              value={formData?.endDate || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, endDate: e.target.value })
+              }
             />
           </div>
           <div className={styles.formItemNumber}>
 
-              <label>No of Trainings:</label>
+            <label>No of Trainings:</label>
 
-            <NumberField/>
-        
+            <NumberField
+              value={formData?.noOfTraining || 0}
+              onChange={(val) => setFormData({ ...formData, noOfTraining: val })}
+              min={0}
+              step={1}
+            />
+
           </div>
 
           <div className={styles.formItem}>
@@ -327,6 +385,10 @@ const ProgramDetails = () => {
             <input
               type="text"
               placeholder="Enter Activity"
+              value={formData?.activity || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, activity: e.target.value })
+              }
 
             />
 
@@ -342,6 +404,14 @@ const ProgramDetails = () => {
                 <Select
                   {...field}
                   options={courseOptions}
+                  value={
+                    courseOptions.find(
+                      (opt) => opt.value === formData.course
+                    ) || null
+                  }
+                  onChange={(opt) =>
+                    setFormData({ ...formData, course: opt.value })
+                  }
                   placeholder="-- Select --"
                   classNamePrefix="controllerSelect"
                   className={styles.controllerSelect}
@@ -379,6 +449,14 @@ const ProgramDetails = () => {
                       <Select
                         {...field}
                         options={CollaborativeProgramsOptions}
+                        value={
+                          CollaborativeProgramsOptions.find(
+                            (opt) => opt.value === formData.CollaborativeProgram
+                          ) || null
+                        }
+                        onChange={(opt) =>
+                          setFormData({ ...formData, CollaborativeProgram: opt.value })
+                        }
                         placeholder="--Select--"
                         classNamePrefix="controllerSelect"
                         className={styles.controllerSelect}
@@ -411,7 +489,9 @@ const ProgramDetails = () => {
                   expectedValue="Other"
                   register={register}
                   name="otherCollaborativePrograms"
-                  label="Other Collaborative Programs" />
+                  label="Other Collaborative Programs"
+                  value={formData?.otherCollaborativePrograms || ""}
+                  onChange={(val) => setFormData({ ...formData, otherCollaborativePrograms: val })} />
               </>
             )}
 
@@ -420,7 +500,9 @@ const ProgramDetails = () => {
               expectedValue="Other"
               register={register}
               name="otherTypeOfCourse"
-              label="Other Course" />
+              label="Other Course"
+              value={formData?.otherTypeOfCourse || ""}
+              onChange={(val) => setFormData({ ...formData, otherTypeOfCourse: val })} />
 
           </div>
 
@@ -429,6 +511,10 @@ const ProgramDetails = () => {
             <input
               type="text"
               placeholder="Enter Location"
+              value={formData?.location || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, location: e.target.value })
+              }
 
             />
 
@@ -436,32 +522,26 @@ const ProgramDetails = () => {
 
           <div className={styles.formItemNumber}>
 
-            {/* <ParticipantCounter
-              label={"TP No:"}
-              value={counter.tpNum}
-              onChange={(val) =>
-                setCounter({ ...counter, tpNum: val })}
-            /> */}
-
             <label>TP No:</label>
 
-             <NumberField/>
+            <NumberField
+              value={formData?.tpNo || 0}
+              onChange={(val) => setFormData({ ...formData, tpNo: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItemNumber}>
 
-            {/* <ParticipantCounter
-              label={"Batch No:"}
-              value={counter.batchNum}
-              onChange={(val) =>
-                setCounter({ ...counter, batchNum: val })
-              }
-            /> */}
-
             <label>Batch No:</label>
 
-            <NumberField/>
+            <NumberField
+              value={formData?.batchNo || 0}
+              onChange={(val) => setFormData({ ...formData, batchNo: val })}
+              min={0}
+              step={1}
+            />
 
           </div>
         </div>
@@ -484,6 +564,10 @@ const ProgramDetails = () => {
                   <input
                     type="text"
                     placeholder="Enter Name"
+                    value={formData?.resourceName || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, resourceName: e.target.value })
+                    }
 
                   />
 
@@ -494,6 +578,10 @@ const ProgramDetails = () => {
                   <input
                     type="text"
                     placeholder="Enter Designation"
+                    value={formData?.resourceDesignation || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, resourceDesignation: e.target.value })
+                    }
 
                   />
 

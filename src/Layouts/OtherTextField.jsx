@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from '/src/Styles/Training.module.css'
 
-const OtherTextField = ({ watchValue, expectedValue = "Other", register, name, label }) => {
+const OtherTextField = ({ watchValue, expectedValue = "Other", value, onChange, name, label }) => {
     return (
         <>
             {watchValue?.value === expectedValue && (
@@ -9,7 +9,9 @@ const OtherTextField = ({ watchValue, expectedValue = "Other", register, name, l
                     <label>{label || "Please specify:"}</label>
                     <input
                         type="text"
-                        {...register(name)}
+                        name = {name}
+                        value={value ?? ""}
+                        onChange={(e) => onChange(e.target.value)}
                         placeholder={`Enter ${label?.toLowerCase() || "value"}`}
                         className={styles.inputField}
                     />

@@ -6,23 +6,23 @@ const DropDownContext = createContext();
 export const DropDownProvider = ({children}) => {
 
     const trainingEntries = [
-        { name: 'Create Entries', url: '/createTraining'},
-        { name: 'Modify Entries', url: '/modifyTraining'}
+        { name: 'Create New Entries', url: '/createTraining'},
+        { name: 'History', url: '/trainingHistory'}
     ];
 
     const generalInfo = [
-        { name: 'Create Entries', url: '/createGeneral'},
-        { name: 'Modify Entries', url: '/modifyGeneral'}
+        { name: 'Create New Entries', url: '/createGeneral'},
+        { name: 'History', url: '/modifyGeneral'}
     ];
 
     const otherActivities = [
-         { name: 'Create Entries', url: '/createOtherActivity'},
-        { name: 'Modify Entries', url: '/modifyOtherActivity'}
+         { name: 'Create New Entries', url: '/createOtherActivity'},
+        { name: 'History', url: '/modifyOtherActivity'}
     ];
 
     const researchPublication = [
-         { name: 'Create Entries', url: '/createReasearch'},
-        { name: 'Modify Entries', url: '/modifyReasearch'}
+         { name: 'Create New Entries', url: '/createReasearch'},
+        { name: 'History', url: '/modifyReasearch'}
     ];
 
     const trainingEntries1 = trainingEntries.map((item) => ({

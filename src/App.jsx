@@ -1,12 +1,13 @@
 import './App.css'
 import { Routes, Route } from 'react-router-dom'
- 
+import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import MainLayouts from './Layouts/MainLayouts.jsx'
 
 import EntriesDropDown from './Components/EntriesDropDown.jsx'
 
 import { DropDownProvider } from './Components/DropDownContext.jsx'
-import ModifyProgramDetails from './Components/TrainigProgrammesOrganized/ModifyProgramDetails.jsx'
+import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
 import GeneralInfo from './Components/GeneralInformation/GeneralInfo.jsx'
 
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
@@ -15,24 +16,68 @@ import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
 
 
 function App() {
+  const navigate = useNavigate()
+
+  // State for trainings and edit
+  const [trainings, setTrainings] = useState([])
+  const [editData, setEditData] = useState(null)
+
+  // Add or update training
+  const handleAddOrUpdateTraining = (data) => {
+    if (editData) {
+      setTrainings(prev =>
+        prev.map(item => item.id === editData.id ? { ...data, id: editData.id } : item)
+      )
+      setEditData(null)
+    } else {
+      setTrainings(prev => [
+        ...prev,
+        { id: Date.now(), title: "Personal Development", status: "", ...data },
+      ])
+    }
+    // After submit, navigate to history page
+    navigate('/trainingHistory')
+  }
+
+  const handleEdit = (id) => {
+    const training = trainings.find(t => t.id === id)
+    setEditData(training)
+    navigate('/createTraining')
+  }
+
+  const handleDelete = (id) => {
+    setTrainings(prev => prev.filter(t => t.id !== id))
+  }
 
   return (
     <>
       <DropDownProvider>
         <Routes>
-         
+
           <Route path='/' element={<MainLayouts />} />
           <Route path="/fhgfh" element={<EntriesDropDown />} />
-         
-        <Route path='/' element={<MainLayouts />} />
+
+          <Route path='/' element={<MainLayouts />} />
           <Route path="/" element={<EntriesDropDown />} />
-          <Route path="/createTraining" element={<StepFieldsMap />} />
-          
-          <Route path="/modifyTraining" element={<ModifyProgramDetails />} />
-          <Route path="/createGeneral" element={<GeneralInfo/>}/>
-      
+          <Route
+          path='/createTraining'
+          element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} />}
+        />
+
+         <Route
+          path='/trainingHistory'
+          element={
+            <HistoryPage
+              trainings={trainings}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+            />
+          }
+        />
+          <Route path="/createGeneral" element={<GeneralInfo />} />
+
         </Routes>
-        </DropDownProvider>
+      </DropDownProvider>
     </>
   )
 }

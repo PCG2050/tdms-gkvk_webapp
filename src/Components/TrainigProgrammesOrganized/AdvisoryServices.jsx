@@ -1,144 +1,120 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import ParticipantCounter from '../../Layouts/ParticipantCounter'
 import styles from '/src/Styles/Training.module.css'
+import NumberField from './NumberField';
 
-const AdvisoryServices = () => {
+const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
-  const [counter, setCounter] = useState({
-    countFacebookSms: 0,
-    countRegisteredFarmerSms: 0,
-    countWhatsAppGrp: 0,
-    countWhatsAppSms: 0,
-    countAnsweredWhatsAppQuery: 0,
-    countPhoneCalls: 0,
-    countFtFDiscussion: 0,
-    countGD: 0,
-    countEmailSent: 0,
-    countNewsPaperCoverage: 0,
-    countBenefeciaries: 0
-  });
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
         <div className={`${styles.formGroup1}`} >
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of Facebook SMS"}
-              value={counter.countFacebookSms}
-              onChange={(val) => 
-                setCounter({...counter, countFacebookSms: val})
-              }
-            />
+            <label>No of Facebook SMS</label>
+            <NumberField
+              value={formData?.noOfFacebookSms || 0}
+              onChange={(val) => setFormData({ ...formData, noOfFacebookSms: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of SMS sent to registered farmers"}
-              value={counter.countRegisteredFarmerSms}
-              onChange={(val) => 
-                setCounter({...counter, countRegisteredFarmerSms: val})
-              }
-            />
+            <label>No of SMS sent to registered farmers</label>
+            <NumberField
+              value={formData?.noOfFarmerSms || 0}
+              onChange={(val) => setFormData({ ...formData, noOfFarmerSms: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of WhatsApp Groups"}
-              value={counter.countWhatsAppGrp}
-              onChange={(val) => 
-                setCounter({...counter, countWhatsAppGrp: val})
-              }
-            />
+            <label>No of WhatsApp Groups</label>
+            <NumberField
+              value={formData?.noOfWhatsAppGrp || 0}
+              onChange={(val) => setFormData({ ...formData, noOfWhatsAppGrp: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of WhatsApp SMS"}
-              value={counter.countWhatsAppSms}
-              onChange={(val) => 
-                setCounter({...counter, countWhatsAppSms: val})
-              }
-            />
+            <label>No of WhatsApp SMS</label>
+            <NumberField
+              value={formData?.noOfWhatsAppSms || 0}
+              onChange={(val) => setFormData({ ...formData, noOfWhatsAppSms: val })}
+              min={0}
+              step={1} />
+          </div>
+
+          <div className={styles.formItem}>
+            <label>No of Answered WhatsApp Queries</label>
+            <NumberField
+              value={formData?.noOfAnsQuery || 0}
+              onChange={(val) => setFormData({ ...formData, noOfAnsQuery: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of Answered WhatsApp Queries"}
-              value={counter.countAnsweredWhatsAppQuery}
-              onChange={(val) => 
-                setCounter({...counter, countAnsweredWhatsAppQuery: val})
-              }
-            />
+            <label>No of Phone Calls</label>
+            <NumberField
+              value={formData?.noOfPhoneCalls || 0}
+              onChange={(val) => setFormData({ ...formData, noOfPhoneCalls: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of Phone Calls"}
-              value={counter.countPhoneCalls}
-              onChange={(val) => 
-                setCounter({...counter, countPhoneCalls: val})
-              }
-            />
+            <label>No of Face to Face Discussions</label>
+            <NumberField
+              value={formData?.noOfFtFDisc || 0}
+              onChange={(val) => setFormData({ ...formData, noOfFtFDisc: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of Face to Face Discussions"}
-              value={counter.countFtFDiscussion}
-              onChange={(val) => 
-                setCounter({...counter, countFtFDiscussion: val})
-              }
-            />
+            <label>No of Group Discussions</label>
+            <NumberField
+              value={formData?.noOfGdDisc || 0}
+              onChange={(val) => setFormData({ ...formData, noOfGdDisc: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of Group Discussions"}
-              value={counter.countGD}
-              onChange={(val) => 
-                setCounter({...counter, countGD: val})
-              }
-            />
-
-          </div>
-          
-          <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of Emails sent"}
-              value={counter.countEmailSent}
-              onChange={(val) => 
-                setCounter({...counter, countEmailSent: val})
-              }
-            />
+            <label>No of Emails sent</label>
+            <NumberField
+              value={formData?.noOfEmaleSent || 0}
+              onChange={(val) => setFormData({ ...formData, noOfEmaleSent: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of News Paper Coverage"}
-              value={counter.countNewsPaperCoverage}
-              onChange={(val) => 
-                setCounter({...counter, countNewsPaperCoverage: val})
-              }
-            />
+            <label>No of News Paper Coverage</label>
+            <NumberField
+              value={formData?.noOfNewsCoverage || 0}
+              onChange={(val) => setFormData({ ...formData, noOfNewsCoverage: val })}
+              min={0}
+              step={1} />
 
           </div>
 
           <div className={styles.formItem}>
-            <ParticipantCounter
-              label = {"No of Benefeciaries"}
-              value={counter.countBenefeciaries}
-              onChange={(val) => 
-                setCounter({...counter, countBenefeciaries: val})
-              }
-            />
+            <label>No of Benefeciaries</label>
+            <NumberField
+              value={formData?.noOfBenefeciaries || 0}
+              onChange={(val) => setFormData({ ...formData, noOfBenefeciaries: val })}
+              min={0}
+              step={1} />
 
           </div>
         </div>

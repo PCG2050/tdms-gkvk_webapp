@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import styles from '/src/Styles/Stepper.module.css'
 
-const StepperComponent = ({ stepsConfig = [] }) => {
+const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isComplete, setIsComplete] = useState(false);
@@ -10,20 +10,28 @@ const StepperComponent = ({ stepsConfig = [] }) => {
     marginRight: 0
   });
 
-  const [formData, setFormData] = useState();
+  const [formData, setFormData] = useState(editData || {});
 
   const stepRef = useRef([]);
 
   useEffect(() => {
-    setMargins({
-      marginLeft: stepRef.current[0].offsetWidth / 2,
-      marginRight: stepRef.current[stepsConfig.length - 1].offsetWidth / 2,
-    });
+    if (stepRef.current[0] && stepRef.current[stepsConfig.length - 1]) {
+      setMargins({
+        marginLeft: stepRef.current[0].offsetWidth / 2,
+        marginRight: stepRef.current[stepsConfig.length - 1].offsetWidth / 2,
+      });
+    }
+  }, [stepsConfig]);
 
 
-  }, [stepRef])
+  useEffect(() => {
+    if (editData) {
+      setFormData(editData);
+      setCurrentStep(1);
+      setIsComplete(false);
+    }
+  }, [editData]);
 
-  
 
   if (!stepsConfig.length) {
     return <></>
@@ -35,33 +43,19 @@ const StepperComponent = ({ stepsConfig = [] }) => {
     setCurrentStep(prevStep => {
       if (prevStep === stepsConfig.length) {
         setIsComplete(true);
-        return prevStep;
+        if (onSubmit) {
+          onSubmit(formData); // Add new training to history
+        }
+        setFormData({});
+        setIsComplete(false);
+        return 1; // reset to first step
       } else {
         return prevStep + 1;
       }
-    })
-  }
+    });
+  };
 
-  // const handleNext = () => {
-  //   setCurrentStep(prevStep => {
-  //     if (prevStep === stepsConfig.length) {
-  //       setIsComplete(true);
 
-  //       // Save formData to localStorage here
-  //       let savedEntries = JSON.parse(localStorage.getItem("entries")) || [];
-  //       const newEntry = { id: Date.now(), ...formData };
-  //       savedEntries.push(newEntry);
-  //       localStorage.setItem("entries", JSON.stringify(savedEntries));
-  //       alert("Entry saved!!");
-
-  //       // console.log("Saved to localStorage:", formData);
-
-  //       return prevStep;
-  //     } else {
-  //       return prevStep + 1;
-  //     }
-  //   });
-  // };
 
 
   const handleBack = () => {
@@ -73,6 +67,7 @@ const StepperComponent = ({ stepsConfig = [] }) => {
       }
     })
   }
+  
 
   const ActiveComponent = stepsConfig[currentStep - 1]?.Component;
 
@@ -116,8 +111,8 @@ const StepperComponent = ({ stepsConfig = [] }) => {
             </div>
           </div>
 
-          <ActiveComponent
-            />
+          <ActiveComponent formData={formData} setFormData={setFormData}
+          />
 
           {!isComplete && (
             <>

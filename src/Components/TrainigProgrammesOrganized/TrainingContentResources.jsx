@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from '/src/styles/Training.module.css'
 
-const TrainingContentResources = () => {
+const TrainingContentResources = ({ formData = {}, setFormData }) => {
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
@@ -10,7 +10,11 @@ const TrainingContentResources = () => {
             <label>Topics Covered in a class:</label>
             <input
               type="textArea"
-              placeholder="Enter Name of Sponsored org"
+              value={formData?.coveredTopics || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, coveredTopics: e.target.value })
+              }
+              placeholder="Enter Name of Covered topics"
             />
 
           </div>
