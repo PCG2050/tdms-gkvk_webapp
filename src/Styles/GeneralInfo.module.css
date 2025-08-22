@@ -1,65 +1,77 @@
-.container{
+.container {
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start; /* Align to top */
+    padding: 2em 0;
 }
-.subContainer{
+
+.subContainer {
     background-color: white;
     width: 60%;
-    max-height: 80vh;
-    padding: 20px;
-    margin: 5em 0;
+    max-height: 60vh; /* limit overall container height */
+    padding: 20px 20px 80px 20px;
+    margin: 2em 0;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-    overflow-y: auto;
+    overflow-y: auto; /* scroll if content overflows */
+}
+
+/* Make each table scrollable independently if too tall */
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto; /* horizontal scroll for wide tables */
+    margin-bottom: 2em; /* spacing between tables */
 }
 
 .table {
-  width: 100%;
-  border-collapse: collapse; /* Removes double borders */
-  margin-top: 20px;
-  font-size: 14px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 700px; /* ensures horizontal scroll for narrow screens */
 }
 
 .table th,
 .table td {
-  border: 1px solid #ccc;  /* Adds cell borders */
-  padding: 10px;
-  text-align: left;
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
 }
 
 .table th {
-  background-color: #f2f2f2; /* Header background */
-  font-weight: bold;
+    background-color: #f2f2f2;
+    font-weight: bold;
 }
 
 .table tr:nth-child(even) {
-  background-color: #fafafa; /* Zebra striping */
+    background-color: #fafafa;
 }
 
 .table tr:hover {
-  background-color: #e6f7ff; /* Highlight row on hover */
+    background-color: #e6f7ff;
 }
 
-.addbtn{
-  border:2px solid orangered;
-  background:whitesmoke;
-  border-radius:10px;
+.addbtn {
+    border: 2px solid orangered;
+    background: whitesmoke;
+    border-radius: 10px;
+    padding: 5px 10px;
+    cursor: pointer;
 }
 
-.activeBtn{
-  background-color: orange;
+.activeBtn {
+    background-color: orange;
 }
 
-.addTables{
-  display: flex;
-  flex-direction: column;
-  
-  align-items: center;
+.addTables {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em; /* spacing between multiple tables */
 }
 
-.incDec{
-  display: flex;
-  flex-direction: column;
+.incDec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }

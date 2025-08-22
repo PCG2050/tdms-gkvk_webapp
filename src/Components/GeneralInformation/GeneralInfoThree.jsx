@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import Header from "/src/Layouts/Header";
 import DialogBoxThree from "/src/Components/GeneralInformation/DialogBoxThree";
 import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
@@ -22,7 +22,6 @@ const GeneralInfoThree = () => {
   const renderTable = (sectionKey, sectionTitle) =>
     savedData[sectionKey].length > 0 && (
       <>
-        <h3>{sectionTitle}</h3>
         <table className={styles.table}>
           <thead>
             <tr>
@@ -65,7 +64,6 @@ const GeneralInfoThree = () => {
   const renderTableThree = () =>
     savedData.table3.length > 0 && (
       <>
-        <h3>Film Show Organized</h3>
         <table className={styles.table}>
           <thead>
             <tr>
@@ -123,25 +121,20 @@ const GeneralInfoThree = () => {
   const renderTableFour = () =>
     savedData.table4.length > 0 && (
       <>
-        <h3>Extension Activity</h3>
         <table className={styles.table}>
           <thead>
             <tr>
               <th rowSpan="2">Date</th>
               <th rowSpan="2">Crop / Variety / Technology</th>
               <th rowSpan="2">Village & Taluk</th>
-              <th colSpan="4">No of Participants - Male</th>
-              <th colSpan="4">No of Participants - Female</th>
+              <th colSpan="2">No of Participants - Male</th>
+              <th colSpan="2">No of Participants - Female</th>
               <th colSpan="2" rowSpan="2">
                 Extension Personnel
               </th>
               <th rowSpan="2">Actions</th>
             </tr>
             <tr>
-              <th>SC/ST</th>
-              <th>Gen</th>
-              <th>SC/ST</th> {/* Assuming duplicate for clarity */}
-              <th>Gen</th> {/* Assuming duplicate for clarity */}
               <th>SC/ST</th>
               <th>Gen</th>
               <th>SC/ST</th> {/* Assuming duplicate for clarity */}
@@ -186,12 +179,12 @@ const GeneralInfoThree = () => {
   const renderTableFive = () =>
     savedData.table5.length > 0 && (
       <>
-        <h3>Farmer Participation Details</h3>
         <table className={styles.table}>
           <thead>
             <tr>
               <th colSpan="4">No of Farmers</th>
               <th rowSpan="2">Total</th>
+              <th rowSpan="2">Actions</th>
             </tr>
             <tr>
               <th>Male SC/ST</th>
@@ -214,6 +207,20 @@ const GeneralInfoThree = () => {
                     (item.female_scst || 0) +
                     (item.female_gen || 0)}
                 </td>
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "blue",
+                    }}
+                    onClick={() => handleEdit(index, "table5")}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, "table5")}
+                  />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -225,7 +232,6 @@ const GeneralInfoThree = () => {
   const renderTableSix = () =>
     savedData.table6.length > 0 && (
       <>
-        <h3>No. of Farmers Stayed in Hostel During the Month</h3>
         <table className={styles.table}>
           <thead>
             <tr>
@@ -236,6 +242,7 @@ const GeneralInfoThree = () => {
               <th rowSpan="2">No. of Days Stayed</th>
               <th rowSpan="2">Purpose</th>
               <th rowSpan="2">Amount Generated (Rs.)</th>
+              <th rowSpan="2">Actions</th>
             </tr>
             <tr>
               <th>SC/ST</th>
@@ -259,9 +266,24 @@ const GeneralInfoThree = () => {
                     (item.female_scst || 0) +
                     (item.female_gen || 0)}
                 </td>
+
                 <td>{item.daysStayed || 0}</td>
                 <td>{item.purpose || "-"}</td>
                 <td>{item.amountGenerated || 0}</td>
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "blue",
+                    }}
+                    onClick={() => handleEdit(index, "table6")}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, "table6")}
+                  />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -323,6 +345,7 @@ const GeneralInfoThree = () => {
         placeholder: "Associate staff accompined",
       },
     ],
+
     table7: [
       {
         name: "titleOfCrop",
@@ -396,7 +419,7 @@ const GeneralInfoThree = () => {
       <div className={styles.container}>
         <div className={styles.subContainer}>
           <div className={styles.addTables}>
-            <p>
+            <h2>
               Visitors
               <button
                 className={`${styles.addbtn} ${
@@ -410,10 +433,10 @@ const GeneralInfoThree = () => {
                 {" "}
                 Add
               </button>
-            </p>
+            </h2>
             {renderTable("table1", "Visitors")}
 
-            <p>
+            <h2>
               Exhibition & Krishimelas organized/participated
               <button
                 className={`${styles.addbtn} ${
@@ -427,10 +450,13 @@ const GeneralInfoThree = () => {
                 {" "}
                 Add
               </button>
-            </p>
-            {renderTable("table1", "Exhibition & Krishimelas organized/participated")}
+            </h2>
+            {renderTable(
+              "table2",
+              "Exhibition & Krishimelas organized/participated"
+            )}
 
-                      <p>
+            <h2>
               Exposure visits/Educational Tour organized
               <button
                 className={`${styles.addbtn} ${
@@ -444,11 +470,11 @@ const GeneralInfoThree = () => {
                 {" "}
                 Add
               </button>
-            </p>
+            </h2>
             {renderTableThree()}
 
-                         <p>
-              Field days Organized 
+            <h2>
+              Field days Organized
               <button
                 className={`${styles.addbtn} ${
                   activeSection === "table4" ? styles.activeBtn : ""
@@ -461,13 +487,11 @@ const GeneralInfoThree = () => {
                 {" "}
                 Add
               </button>
-            </p>
+            </h2>
             {renderTableFour()}
 
-                          
-
-                           <p>
-              o	Farmer visits to KVK for guidance 
+            <h2>
+              Farmer visits to KVK for guidance
               <button
                 className={`${styles.addbtn} ${
                   activeSection === "table5" ? styles.activeBtn : ""
@@ -480,11 +504,11 @@ const GeneralInfoThree = () => {
                 {" "}
                 Add
               </button>
-            </p>
+            </h2>
             {renderTableFive()}
 
-                           <p>
-              o	No of farmers stayed in hostel during the month
+            <h2>
+              No of farmers stayed in hostel during the month
               <button
                 className={`${styles.addbtn} ${
                   activeSection === "table6" ? styles.activeBtn : ""
@@ -497,11 +521,11 @@ const GeneralInfoThree = () => {
                 {" "}
                 Add
               </button>
-            </p>
+            </h2>
             {renderTableSix()}
 
-                 <p>
-              	FArm Trails conducted 
+            <h2>
+              Farm Trails conducted
               <button
                 className={`${styles.addbtn} ${
                   activeSection === "table7" ? styles.activeBtn : ""
@@ -514,30 +538,30 @@ const GeneralInfoThree = () => {
                 {" "}
                 Add
               </button>
-            </p>
-            {renderTableFour("table7","FArm Trails conducted ")}
+            </h2>
+            {renderTable("table7", "Farm Trials Conducted")}
 
-     {isDialogOpen && activeSection && (
-            <DialogBoxThree
-              isOpen={isDialogOpen}
-              onClose={() => {
-                setIsDialogOpen(false);
-                setEditIndex(null);
-              }}
-              onSave={handleSaveData}
-              title={editIndex !== null ? "Edit Entry" : "Add Entry"}
-              defaultData={
-                editIndex !== null ? savedData[activeSection][editIndex] : null
-              }
-              fields={activeSection === "Table1" ? [] : fieldConfigs[activeSection]}
-
-              isTable3={activeSection === "table3"}
-              isTable4={activeSection === "table4"}
-              isTable5={activeSection === "table5"}
-              isTable6={activeSection === "table6"} // 👈 custom prop
-            />
-          )}
-                
+            {isDialogOpen && activeSection && (
+              <DialogBoxThree
+                isOpen={isDialogOpen}
+                onClose={() => {
+                  setIsDialogOpen(false);
+                  setEditIndex(null);
+                }}
+                onSave={handleSaveData}
+                title={editIndex !== null ? "Edit Entry" : "Add Entry"}
+                defaultData={
+                  editIndex !== null
+                    ? savedData[activeSection][editIndex]
+                    : null
+                }
+                fields={fieldConfigs[activeSection] || []}
+                isTable3={activeSection === "table3"}
+                isTable4={activeSection === "table4"}
+                isTable5={activeSection === "table5"}
+                isTable6={activeSection === "table6"} // 👈 custom prop
+              />
+            )}
           </div>
         </div>
       </div>
