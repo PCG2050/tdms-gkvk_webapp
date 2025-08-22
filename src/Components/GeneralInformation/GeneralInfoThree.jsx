@@ -1,10 +1,11 @@
 import { useState } from "react";
-import Header from "/src/Layouts/Header";
 import DialogBoxThree from "/src/Components/GeneralInformation/DialogBoxThree";
 import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
 import styles from "/src/Styles/GeneralInfo.module.css";
-import ParticipantCounter from "../../Layouts/ParticipantCounter";
+
+
 const GeneralInfoThree = () => {
+  
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
   const [savedData, setSavedData] = useState({
@@ -415,7 +416,7 @@ const GeneralInfoThree = () => {
 
   return (
     <div>
-      <Header />
+ 
       <div className={styles.container}>
         <div className={styles.subContainer}>
           <div className={styles.addTables}>
@@ -563,6 +564,7 @@ const GeneralInfoThree = () => {
               />
             )}
           </div>
+     
         </div>
       </div>
     </div>

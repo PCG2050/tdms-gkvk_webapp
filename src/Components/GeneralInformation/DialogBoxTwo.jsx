@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import ParticipantCounter from "../../Layouts/ParticipantCounter";
+import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 
 const DialogBoxTwo = ({
   isOpen,
@@ -180,14 +180,14 @@ const DialogBoxTwo = ({
               <strong>Male</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_gen: val })
@@ -198,14 +198,14 @@ const DialogBoxTwo = ({
               <strong>Female</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_gen: val })
@@ -219,12 +219,12 @@ const DialogBoxTwo = ({
             </div>
             <div style={{ display: "flex", gap: "16px" }}>
               <label>M</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_m || 0}
                 onChange={(val) => setFormData({ ...formData, ext_m: val })}
               />
               <label>F</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_f || 0}
                 onChange={(val) => setFormData({ ...formData, ext_f: val })}
               />
@@ -319,14 +319,14 @@ const DialogBoxTwo = ({
               <strong>Male</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_gen: val })
@@ -337,14 +337,14 @@ const DialogBoxTwo = ({
               <strong>Female</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_gen: val })
@@ -356,14 +356,14 @@ const DialogBoxTwo = ({
             <strong>Farmers</strong>
             <div style={{ display: "flex", gap: "16px" }}>
               <label>SC/ST</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.farmers_scst || 0}
                 onChange={(val) =>
                   setFormData({ ...formData, farmers_scst: val })
                 }
               />
               <label>Gen</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.farmers_gen || 0}
                 onChange={(val) =>
                   setFormData({ ...formData, farmers_gen: val })
@@ -375,12 +375,12 @@ const DialogBoxTwo = ({
             </div>
             <div style={{ display: "flex", gap: "16px" }}>
               <label>M</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_m || 0}
                 onChange={(val) => setFormData({ ...formData, ext_m: val })}
               />
               <label>F</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_f || 0}
                 onChange={(val) => setFormData({ ...formData, ext_f: val })}
               />
@@ -447,14 +447,14 @@ const DialogBoxTwo = ({
               <strong>Male</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_gen: val })
@@ -465,14 +465,14 @@ const DialogBoxTwo = ({
               <strong>Female</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_gen: val })
@@ -486,12 +486,12 @@ const DialogBoxTwo = ({
             </div>
             <div style={{ display: "flex", gap: "16px" }}>
               <label>M</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_m || 0}
                 onChange={(val) => setFormData({ ...formData, ext_m: val })}
               />
               <label>F</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_f || 0}
                 onChange={(val) => setFormData({ ...formData, ext_f: val })}
               />
@@ -540,14 +540,14 @@ const DialogBoxTwo = ({
               <strong>Male</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_gen: val })
@@ -558,14 +558,14 @@ const DialogBoxTwo = ({
               <strong>Female</strong>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_gen: val })
@@ -579,12 +579,12 @@ const DialogBoxTwo = ({
             </div>
             <div style={{ display: "flex", gap: "16px" }}>
               <label>M</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_m || 0}
                 onChange={(val) => setFormData({ ...formData, ext_m: val })}
               />
               <label>F</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.ext_f || 0}
                 onChange={(val) => setFormData({ ...formData, ext_f: val })}
               />

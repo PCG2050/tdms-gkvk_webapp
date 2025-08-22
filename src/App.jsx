@@ -6,14 +6,15 @@ import MainLayouts from './Layouts/MainLayouts.jsx'
 
 import EntriesDropDown from './Components/EntriesDropDown.jsx'
 
-import { DropDownProvider } from './Components/DropDownContext.jsx'
-
+import GeneralInfoOne from './Components/GeneralInformation/GeneralInfoOne.jsx'
+import GeneralInfoTwo from './Components/GeneralInformation/GeneralInfoTwo.jsx'
 import GeneralInfoThree from './Components/GeneralInformation/GeneralInfoThree.jsx'
-
+import GeneralInfoFour from './Components/GeneralInformation/GeneralInfoFour.jsx'
+import GeneralInfoFive from './Components/GeneralInformation/GeneralInfoFive.jsx'
 
 import { DropDownProvider } from './Components/DropDownContext.jsx'
 import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
-import GeneralInfo from './Components/GeneralInformation/GeneralInfo.jsx'
+
 
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
 
@@ -66,7 +67,7 @@ function App() {
           <Route path="/" element={<EntriesDropDown />} />
           <Route
           path='/createTraining'
-          element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} />}
+          element={<StepFieldsMap type="training"onSubmit={handleAddOrUpdateTraining} editData={editData} />}
         />
 
          <Route
@@ -79,11 +80,11 @@ function App() {
             />
           }
         />
-          {/* <Route path="/createGeneral" element={<GeneralInfoOne/>}/> */}
-          {/* <Route path="/createGeneral" element={<GeneralInfoTwo/>}/> */}
-          <Route path="/createGeneral" element={<GeneralInfoThree/>}/>
-          {/* <Route path="/createGeneral" element={<GeneralInfoFour/>}/> */}
-          {/* <Route path="/createGeneral" element={<GeneralInfoFive/>}/> */}
+          <Route path="/createGeneral" element={<StepFieldsMap  type="generalInfo"/>} />
+          {/* <Route path="/createGeneraltwo" element={<GeneralInfoTwo/>}/>
+          <Route path="/createGeneralthree" element={<GeneralInfoThree/>}/>
+          <Route path="/createGeneralfour" element={<GeneralInfoFour/>}/> 
+           <Route path="/createGeneralfive" element={<GeneralInfoFive/>}/> */}
 
         </Routes>
       </DropDownProvider>

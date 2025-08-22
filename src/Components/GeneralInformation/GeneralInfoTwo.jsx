@@ -1,11 +1,11 @@
-import {useState} from "react";
-import Header from "/src/Layouts/Header";
+import { useState } from "react";
 import DialogBoxTwo from "/src/Components/GeneralInformation/DialogBoxTwo";
 import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
 import styles from "/src/Styles/GeneralInfo.module.css";
 
 
 const GeneralInfoTwo = () => {
+
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
   const [savedData, setSavedData] = useState({
@@ -489,7 +489,6 @@ const GeneralInfoTwo = () => {
     setIsDialogOpen(false);
   };
 
-
   const handleEdit = (index) => {
     setEditIndex(index);
     setIsDialogOpen(true);
@@ -505,7 +504,7 @@ const GeneralInfoTwo = () => {
 
   return (
     <div>
-      <Header />
+ 
 
       <div className={styles.container}>
         <div className={styles.subContainer}>
@@ -599,9 +598,6 @@ const GeneralInfoTwo = () => {
               "Participation in important meeting/Trainings/workshop/bi monthly/seminars/conferences"
             )}
 
-
-            
-
             <p>
               Special Reports Prepared
               <button
@@ -688,14 +684,16 @@ const GeneralInfoTwo = () => {
               defaultData={
                 editIndex !== null ? savedData[activeSection][editIndex] : null
               }
-              fields={activeSection === "Table1" ? [] : fieldConfigs[activeSection]}
-
+              fields={
+                activeSection === "Table1" ? [] : fieldConfigs[activeSection]
+              }
               isTable1={activeSection === "Table1"}
               isTable2={activeSection === "Table2"}
               isTable3={activeSection === "Table3"}
               isTable4={activeSection === "Table4"} // 👈 custom prop
             />
           )}
+        
         </div>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
 
 const GeneralInfoFive = () => {
+
   const [text1, setText1] = useState("");
   const [image1, setImage1] = useState(null);
   const [text2, setText2] = useState("");
@@ -130,7 +131,9 @@ const GeneralInfoFive = () => {
             Recommendations & Actions
             <button
               onClick={openAddDialog}
-              className={`${styles.addbtn} ${addBtnActive ? styles.activeBtn : ""}`}
+              className={`${styles.addbtn} ${
+                addBtnActive ? styles.activeBtn : ""
+              }`}
               style={{ marginLeft: "20px" }}
             >
               Add
@@ -159,7 +162,11 @@ const GeneralInfoFive = () => {
                       <td>
                         <FaEdit
                           onClick={() => openEditDialog(index)}
-                          style={{ color: "blue", cursor: "pointer", marginRight: "10px" }}
+                          style={{
+                            color: "blue",
+                            cursor: "pointer",
+                            marginRight: "10px",
+                          }}
                         />
                         <FaTrash
                           onClick={() => handleDelete(index)}
@@ -211,13 +218,22 @@ const GeneralInfoFive = () => {
               >
                 <h4>{editIndex !== null ? "Edit Entry" : "Add Entry"}</h4>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "15px",
+                  }}
+                >
                   <label>
                     Recommendation:
                     <textarea
                       value={formData.recommendation}
                       onChange={(e) =>
-                        setFormData({ ...formData, recommendation: e.target.value })
+                        setFormData({
+                          ...formData,
+                          recommendation: e.target.value,
+                        })
                       }
                       rows={3}
                       style={{ width: "100%" }}
@@ -229,7 +245,10 @@ const GeneralInfoFive = () => {
                     <textarea
                       value={formData.actionTaken}
                       onChange={(e) =>
-                        setFormData({ ...formData, actionTaken: e.target.value })
+                        setFormData({
+                          ...formData,
+                          actionTaken: e.target.value,
+                        })
                       }
                       rows={3}
                       style={{ width: "100%" }}
@@ -241,7 +260,9 @@ const GeneralInfoFive = () => {
                     <input
                       type="date"
                       value={formData.date}
-                      onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, date: e.target.value })
+                      }
                       style={{ width: "100%", padding: "6px" }}
                     />
                   </label>
@@ -262,6 +283,7 @@ const GeneralInfoFive = () => {
             </>
           )}
         </div>
+  
       </div>
     </div>
   );

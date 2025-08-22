@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import ParticipantCounter from "../../Layouts/ParticipantCounter";
+import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 
 const DialogBoxOne = ({
   isOpen,
@@ -127,14 +127,14 @@ const DialogBoxOne = ({
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.male_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, male_gen: val })
@@ -147,14 +147,14 @@ const DialogBoxOne = ({
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>SC/ST</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_scst || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_scst: val })
                   }
                 />
                 <label>Gen</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.female_gen || 0}
                   onChange={(val) =>
                     setFormData({ ...formData, female_gen: val })
@@ -167,12 +167,12 @@ const DialogBoxOne = ({
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <label>M</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.ext_m || 0}
                   onChange={(val) => setFormData({ ...formData, ext_m: val })}
                 />
                 <label>F</label>
-                <ParticipantCounter
+                <NumberField
                   value={formData.ext_f || 0}
                   onChange={(val) => setFormData({ ...formData, ext_f: val })}
                 />
@@ -210,14 +210,14 @@ const DialogBoxOne = ({
 
             <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
               <label>Farmers:</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.farmers || 0}
                 onChange={(val) =>
                   setFormData({ ...formData, farmers: val })
                 }
               />
               <label>Officials:</label>
-              <ParticipantCounter
+              <NumberField
                 value={formData.officials || 0}
                 onChange={(val) =>
                   setFormData({ ...formData, officials: val })

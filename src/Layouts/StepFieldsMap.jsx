@@ -1,15 +1,20 @@
-import React, { useState } from 'react'
-import StepperComponent from './StepperComponent';
-import ProgramDetails from '../Components/TrainigProgrammesOrganized/ProgramDetails';
-import ParticipantDemographics from '../Components/TrainigProgrammesOrganized/ParticipantDemographics';
-import TrainingContentResources from '../Components/TrainigProgrammesOrganized/TrainingContentResources';
-import AdvisoryServices from '../Components/TrainigProgrammesOrganized/AdvisoryServices';
+import React, { useState } from "react";
+import StepperComponent from "./StepperComponent";
+import ProgramDetails from "../Components/TrainigProgrammesOrganized/ProgramDetails";
+import ParticipantDemographics from "../Components/TrainigProgrammesOrganized/ParticipantDemographics";
+import TrainingContentResources from "../Components/TrainigProgrammesOrganized/TrainingContentResources";
+import AdvisoryServices from "../Components/TrainigProgrammesOrganized/AdvisoryServices";
+import GeneralInfoOne from "../Components/GeneralInformation/GeneralInfoOne";
+import GeneralInfoTwo from "../Components/GeneralInformation/GeneralInfoTwo";
+import GeneralInfoThree from "../Components/GeneralInformation/GeneralInfoThree";
+import GeneralInfoFour from "../Components/GeneralInformation/GeneralInfoFour";
+import GeneralInfoFive from "../Components/GeneralInformation/GeneralInfoFive";
 // import CreateDefaultData from '../Components/TrainigProgrammesOrganized/createDefaultData';
 
 const TRAINING_STEPS = [
   {
     name: "Program Details",
-    Component: ProgramDetails,   
+    Component: ProgramDetails,
   },
   {
     name: "Participant Demographics",
@@ -25,21 +30,57 @@ const TRAINING_STEPS = [
   },
 ];
 
-const StepFieldsMap = ({ onSubmit, editData }) => {
-console.log({
-  ProgramDetails,
-  ParticipantDemographics,
-  TrainingContentResources,
-  AdvisoryServices
-});
+const GENERAL_INFO = [
+  {
+    name: "Information Dissemination & Communication ",
+    Component: GeneralInfoOne,
+  },
+  {
+    name: "Training, Education, & Capacity Building ",
+    Component: GeneralInfoTwo,
+  },
+  {
+    name: "Outreach & Field Activities ",
+    Component: GeneralInfoThree,
+  },
+  {
+    name: "Event Management & Planning ",
+    Component: GeneralInfoFour,
+  },
+  {
+    name: "Feedback and Recommendations ",
+    Component: GeneralInfoFive,
+  },
+];
 
- 
+const StepFieldsMap = ({ type, onSubmit, editData }) => {
+  console.log({
+    ProgramDetails,
+    ParticipantDemographics,
+    TrainingContentResources,
+    AdvisoryServices,
+  });
 
-  return (
-    <div>
-      <StepperComponent stepsConfig={TRAINING_STEPS} onSubmit={onSubmit} editData={editData} />
-    </div>
-  )
-}
+  if (type == "training") {
+    return (
+      <StepperComponent
+        stepsConfig={TRAINING_STEPS}
+        onSubmit={onSubmit}
+        editData={editData}
+      />
+    );
+  }
 
-export default StepFieldsMap
+  if (type == "generalInfo") {
+    return (
+      <StepperComponent
+        stepsConfig={GENERAL_INFO}
+        onSubmit={onSubmit}
+        editData={editData}
+      />
+    );
+  }
+  return null;
+};
+
+export default StepFieldsMap;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import ParticipantCounter from "../../Layouts/ParticipantCounter";
+import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 
 const DialogBoxThree = ({
   isOpen,
@@ -146,14 +146,14 @@ const DialogBoxThree = ({
       <strong>Male</strong>
       <div style={{ display: "flex", gap: "16px" }}>
         <label>SC/ST</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.male_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_scst: val })
           }
         />
         <label>Gen</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.male_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_gen: val })
@@ -164,14 +164,14 @@ const DialogBoxThree = ({
       <strong>Female</strong>
       <div style={{ display: "flex", gap: "16px" }}>
         <label>SC/ST</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.female_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_scst: val })
           }
         />
         <label>Gen</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.female_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_gen: val })
@@ -185,12 +185,12 @@ const DialogBoxThree = ({
     </div>
     <div style={{ display: "flex", gap: "16px" }}>
       <label>M</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.ext_m || 0}
         onChange={(val) => setFormData({ ...formData, ext_m: val })}
       />
       <label>F</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.ext_f || 0}
         onChange={(val) => setFormData({ ...formData, ext_f: val })}
       />
@@ -229,14 +229,14 @@ const DialogBoxThree = ({
       <strong>Male</strong>
       <div style={{ display: "flex", gap: "16px" }}>
         <label>SC/ST</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.male_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_scst: val })
           }
         />
         <label>Gen</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.male_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_gen: val })
@@ -247,14 +247,14 @@ const DialogBoxThree = ({
       <strong>Female</strong>
       <div style={{ display: "flex", gap: "16px" }}>
         <label>SC/ST</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.female_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_scst: val })
           }
         />
         <label>Gen</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.female_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_gen: val })
@@ -268,12 +268,12 @@ const DialogBoxThree = ({
     </div>
     <div style={{ display: "flex", gap: "16px" }}>
       <label>M</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.ext_m || 0}
         onChange={(val) => setFormData({ ...formData, ext_m: val })}
       />
       <label>F</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.ext_f || 0}
         onChange={(val) => setFormData({ ...formData, ext_f: val })}
       />
@@ -287,12 +287,12 @@ const DialogBoxThree = ({
     <strong>Male</strong>
     <div style={{ display: "flex", gap: "16px" }}>
       <label>SC/ST</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.male_scst || 0}
         onChange={(val) => setFormData({ ...formData, male_scst: val })}
       />
       <label>Gen</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.male_gen || 0}
         onChange={(val) => setFormData({ ...formData, male_gen: val })}
       />
@@ -301,12 +301,12 @@ const DialogBoxThree = ({
     <strong>Female</strong>
     <div style={{ display: "flex", gap: "16px" }}>
       <label>SC/ST</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.female_scst || 0}
         onChange={(val) => setFormData({ ...formData, female_scst: val })}
       />
       <label>Gen</label>
-      <ParticipantCounter
+      <NumberField
         value={formData.female_gen || 0}
         onChange={(val) => setFormData({ ...formData, female_gen: val })}
       />
@@ -331,12 +331,12 @@ const DialogBoxThree = ({
       <strong>Male</strong>
       <div style={{ display: "flex", gap: "16px" }}>
         <label>SC/ST</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.male_scst || 0}
           onChange={(val) => setFormData({ ...formData, male_scst: val })}
         />
         <label>Gen</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.male_gen || 0}
           onChange={(val) => setFormData({ ...formData, male_gen: val })}
         />
@@ -345,12 +345,12 @@ const DialogBoxThree = ({
       <strong>Female</strong>
       <div style={{ display: "flex", gap: "16px" }}>
         <label>SC/ST</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.female_scst || 0}
           onChange={(val) => setFormData({ ...formData, female_scst: val })}
         />
         <label>Gen</label>
-        <ParticipantCounter
+        <NumberField
           value={formData.female_gen || 0}
           onChange={(val) => setFormData({ ...formData, female_gen: val })}
         />

@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import Header from "/src/Layouts/Header";
+
 import DialogBoxOne from "/src/Components/GeneralInformation/DialogBoxOne";
 import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
 import styles from "/src/Styles/GeneralInfo.module.css";
-import ParticipantCounter from "../../Layouts/ParticipantCounter";
+import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 const GeneralInfoOne = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
+
   const [savedData, setSavedData] = useState({
     newspaper: [],
     film: [],
@@ -327,184 +328,158 @@ const GeneralInfoOne = () => {
   };
 
   return (
-    <div>
-      <Header />
-
-      <div className={styles.container}>
-        <div className={styles.subContainer}>
-          <div className={styles.addTables}>
-            <p>
-              News Paper Coverage
-              <button
-                className={`${styles.addbtn} ${
-                  activeSection === "newspaper" ? styles.activeBtn : ""
-                }`}
-                onClick={() => {
-                  setActiveSection("newspaper");
-                  setIsDialogOpen(true);
-                }}
-              >
-                {" "}
-                Add
-              </button>
-            </p>
-            {renderTable("newspaper", "News Paper Coverage")}
-            <p>
-              Film show organized
-              <button
-                className={`${styles.addbtn} ${
-                  activeSection === "film" ? styles.activeBtn : ""
-                }`}
-                onClick={() => {
-                  setActiveSection("film");
-                  setIsDialogOpen(true);
-                }}
-              >
-                {" "}
-                Add
-              </button>
-            </p>
-            {renderFilmTable()}
-            <p>
-              TV/Radio Program
-              <button
-                className={`${styles.addbtn} ${
-                  activeSection === "program" ? styles.activeBtn : ""
-                }`}
-                onClick={() => {
-                  setActiveSection("program");
-                  setIsDialogOpen(true);
-                }}
-              >
-                {" "}
-                Add
-              </button>
-            </p>
-            {renderTable("program", "TV/Radio Program")}
-            <p>
-              Consultancy services/Farm Advisory services
-              <button
-                className={`${styles.addbtn} ${
-                  activeSection === "service" ? styles.activeBtn : ""
-                }`}
-                onClick={() => {
-                  setActiveSection("service");
-                  setIsDialogOpen(true);
-                }}
-              >
-                {" "}
-                Add
-              </button>
-            </p>
-            {renderTable("service", "Consultancy/Farm Advisory services ")}
-            <p>
-              Expert Center (Video Conferencing)
-              <button
-                className={`${styles.addbtn} ${
-                  activeSection === "expert" ? styles.activeBtn : ""
-                }`}
-                onClick={() => {
-                  setActiveSection("expert");
-                  setIsDialogOpen(true);
-                }}
-              >
-                Add
-              </button>
-            </p>
-            {renderExpertTable()}
-          </div>
-
-          {isDialogOpen && activeSection && (
-            <DialogBoxOne
-              isOpen={isDialogOpen}
-              onClose={() => {
-                setIsDialogOpen(false);
-                setEditIndex(null);
+    <div className={styles.borderFields}>
+      <div className={styles.tabContent}>
+        <div className={styles.addTables}>
+          <p>
+            News Paper Coverage
+            <button
+              className={`${styles.addbtn} ${
+                activeSection === "newspaper" ? styles.activeBtn : ""
+              }`}
+              onClick={() => {
+                setActiveSection("newspaper");
+                setIsDialogOpen(true);
               }}
-              onSave={handleSaveData}
-              title={editIndex !== null ? "Edit Entry" : "Add Entry"}
-              defaultData={
-                editIndex !== null ? savedData[activeSection][editIndex] : null
-              }
-              fields={
-                activeSection === "film" ? null : fieldConfigs[activeSection]
-              } // 👈 condition
-              isFilm={activeSection === "film"} // 👈 custom prop
-              isExpert={activeSection}
-            />
-          )}
-          <div className={styles.incDec}>
-            <div>
-              
-              <ParticipantCounter
-                label="Press Visits"
+            >
+              {" "}
+              Add
+            </button>
+          </p>
+          {renderTable("newspaper", "News Paper Coverage")}
+          <p>
+            Film show organized
+            <button
+              className={`${styles.addbtn} ${
+                activeSection === "film" ? styles.activeBtn : ""
+              }`}
+              onClick={() => {
+                setActiveSection("film");
+                setIsDialogOpen(true);
+              }}
+            >
+              {" "}
+              Add
+            </button>
+          </p>
+          {renderFilmTable()}
+          <p>
+            TV/Radio Program
+            <button
+              className={`${styles.addbtn} ${
+                activeSection === "program" ? styles.activeBtn : ""
+              }`}
+              onClick={() => {
+                setActiveSection("program");
+                setIsDialogOpen(true);
+              }}
+            >
+              {" "}
+              Add
+            </button>
+          </p>
+          {renderTable("program", "TV/Radio Program")}
+          <p>
+            Consultancy services/Farm Advisory services
+            <button
+              className={`${styles.addbtn} ${
+                activeSection === "service" ? styles.activeBtn : ""
+              }`}
+              onClick={() => {
+                setActiveSection("service");
+                setIsDialogOpen(true);
+              }}
+            >
+              {" "}
+              Add
+            </button>
+          </p>
+          {renderTable("service", "Consultancy/Farm Advisory services ")}
+          <p>
+            Expert Center (Video Conferencing)
+            <button
+              className={`${styles.addbtn} ${
+                activeSection === "expert" ? styles.activeBtn : ""
+              }`}
+              onClick={() => {
+                setActiveSection("expert");
+                setIsDialogOpen(true);
+              }}
+            >
+              Add
+            </button>
+          </p>
+          {renderExpertTable()}
+        </div>
+
+        <div className={styles.formGroup1}>
+          <div className={styles.formItemNumber}>
+            <div className={styles.formItem}>
+              <label>Press Visits</label>
+              <NumberField
                 value={counters.pressVisits}
                 onChange={(val) =>
                   setCounters({ ...counters, pressVisits: val })
                 }
               />
-
-          
-              <ParticipantCounter
-                label="Press Release"
+            </div>
+            <div className={styles.formItem}>
+              <label>Press Release</label>
+              <NumberField
                 value={counters.pressRelease}
                 onChange={(val) =>
                   setCounters({ ...counters, pressRelease: val })
                 }
               />
-
-             
-              <ParticipantCounter
-                label="Press Coverage"
+            </div>
+            <div className={styles.formItem}>
+              <label>Press Coverage</label>
+              <NumberField
                 value={counters.pressCoverage}
                 onChange={(val) =>
                   setCounters({ ...counters, pressCoverage: val })
                 }
               />
             </div>
-
-            <div>
-            
-              <ParticipantCounter
-                label="TV/Radio Programs Coordination"
+            <div className={styles.formItem}>
+              <label>TV/Radio Programs Coordination</label>
+              <NumberField
                 value={counters.tvCoordination}
                 onChange={(val) =>
                   setCounters({ ...counters, tvCoordination: val })
                 }
               />
-
-             
-              <ParticipantCounter
-                label="Media Coordination"
+            </div>
+            <div className={styles.formItem}>
+              <label>Media Coordination</label>
+              <NumberField
                 value={counters.mediaCoordination}
                 onChange={(val) =>
                   setCounters({ ...counters, mediaCoordination: val })
                 }
               />
-
-       
-              <ParticipantCounter
-                label="Short Videos"
+            </div>
+            <div className={styles.formItem}>
+              <label>Short Videos</label>
+              <NumberField
                 value={counters.shortVideos}
                 onChange={(val) =>
                   setCounters({ ...counters, shortVideos: val })
                 }
               />
             </div>
-
-            <div>
-             
-              <ParticipantCounter
-                label="Phone in Programme"
+            <div className={styles.formItem}>
+              <label>Phone in Programme</label>
+              <NumberField
                 value={counters.phoneProgram}
                 onChange={(val) =>
                   setCounters({ ...counters, phoneProgram: val })
                 }
               />
-
-          
-              <ParticipantCounter
-                label="Technical Workshop"
+            </div>
+            <div className={styles.formItem}>
+              <label>Technical Workshop</label>
+              <NumberField
                 value={counters.technicalWorkshop}
                 onChange={(val) =>
                   setCounters({ ...counters, technicalWorkshop: val })
@@ -513,6 +488,26 @@ const GeneralInfoOne = () => {
             </div>
           </div>
         </div>
+
+        {isDialogOpen && activeSection && (
+          <DialogBoxOne
+            isOpen={isDialogOpen}
+            onClose={() => {
+              setIsDialogOpen(false);
+              setEditIndex(null);
+            }}
+            onSave={handleSaveData}
+            title={editIndex !== null ? "Edit Entry" : "Add Entry"}
+            defaultData={
+              editIndex !== null ? savedData[activeSection][editIndex] : null
+            }
+            fields={
+              activeSection === "film" ? null : fieldConfigs[activeSection]
+            } // 👈 condition
+            isFilm={activeSection === "film"} // 👈 custom prop
+            isExpert={activeSection}
+          />
+        )}
       </div>
     </div>
   );

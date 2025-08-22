@@ -2,9 +2,10 @@ import React, { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
 
-import Header from "/src/Layouts/Header";
+
 
 const GeneralInfoFour = () => {
+
   const [data, setData] = useState([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormState());
@@ -58,7 +59,7 @@ const GeneralInfoFour = () => {
 
   return (
     <div>
-      <Header />
+
       <div className={styles.container}>
         <div className={styles.subContainer}>
           <div className={styles.addTables}>
@@ -225,6 +226,7 @@ const GeneralInfoFour = () => {
               </div>
             )}
           </div>
+         
         </div>
       </div>
     </div>
