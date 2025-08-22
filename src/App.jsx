@@ -7,6 +7,11 @@ import MainLayouts from './Layouts/MainLayouts.jsx'
 import EntriesDropDown from './Components/EntriesDropDown.jsx'
 
 import { DropDownProvider } from './Components/DropDownContext.jsx'
+
+import GeneralInfoThree from './Components/GeneralInformation/GeneralInfoThree.jsx'
+
+
+import { DropDownProvider } from './Components/DropDownContext.jsx'
 import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
 import GeneralInfo from './Components/GeneralInformation/GeneralInfo.jsx'
 
@@ -74,7 +79,11 @@ function App() {
             />
           }
         />
-          <Route path="/createGeneral" element={<GeneralInfo />} />
+          {/* <Route path="/createGeneral" element={<GeneralInfoOne/>}/> */}
+          {/* <Route path="/createGeneral" element={<GeneralInfoTwo/>}/> */}
+          <Route path="/createGeneral" element={<GeneralInfoThree/>}/>
+          {/* <Route path="/createGeneral" element={<GeneralInfoFour/>}/> */}
+          {/* <Route path="/createGeneral" element={<GeneralInfoFive/>}/> */}
 
         </Routes>
       </DropDownProvider>

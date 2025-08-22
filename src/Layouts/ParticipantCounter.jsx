@@ -62,5 +62,6 @@ const styles = {
     fontSize: "14px",
     fontWeight: "600",
     background: "#f9f9f9",
+    color:"black"
   }
 };

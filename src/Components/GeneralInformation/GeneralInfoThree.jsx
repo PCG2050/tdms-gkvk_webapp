@@ -1,0 +1,572 @@
+import { useState } from "react";
+import Header from "/src/Layouts/Header";
+import DialogBoxThree from "/src/Components/GeneralInformation/DialogBoxThree";
+import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
+import styles from "/src/Styles/GeneralInfo.module.css";
+import ParticipantCounter from "../../Layouts/ParticipantCounter";
+const GeneralInfoThree = () => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState(null);
+  const [savedData, setSavedData] = useState({
+    table1: [],
+    table2: [],
+    table3: [],
+    table4: [],
+    table5: [],
+    table6: [],
+    table7: [],
+  });
+  const [editIndex, setEditIndex] = useState(null);
+
+  //normal table rendering
+  const renderTable = (sectionKey, sectionTitle) =>
+    savedData[sectionKey].length > 0 && (
+      <>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>Sl no</th>
+              {fieldConfigs[sectionKey].map((f) => (
+                <th key={f.name}>{f.label}</th>
+              ))}
+              <th>Edit & Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {savedData[sectionKey].map((item, index) => (
+              <tr key={index}>
+                <td>{index + 1}</td>
+                {fieldConfigs[sectionKey].map((f) => (
+                  <td key={f.name}>{item[f.name]}</td>
+                ))}
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "blue",
+                    }}
+                    onClick={() => handleEdit(index, sectionKey)}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, sectionKey)}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+
+  //for table3
+  const renderTableThree = () =>
+    savedData.table3.length > 0 && (
+      <>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th rowSpan="2">Sl No</th>
+              <th rowSpan="2">Date</th>
+              <th rowSpan="2">Places Visited</th>
+              <th colSpan="4">No of Participants</th>
+              <th colSpan="2" rowSpan="2">
+                Extn. Personnel
+              </th>
+              <th rowSpan="2">Actions</th>
+            </tr>
+            <tr>
+              <th>Male SC/ST</th>
+              <th>Male Gen</th>
+              <th>Female SC/ST</th>
+              <th>Female Gen</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {savedData.table3.map((item, index) => (
+              <tr key={index}>
+                <td>{index + 1}</td>
+                <td>{item.date}</td>
+                <td>{item.place}</td>
+                <td>{item.participants?.male_scst || 0}</td>
+                <td>{item.participants?.male_gen || 0}</td>
+                <td>{item.participants?.female_scst || 0}</td>
+                <td>{item.participants?.female_gen || 0}</td>
+                <td>{item.ext?.m || 0}</td>
+                <td>{item.ext?.f || 0}</td>
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "blue",
+                    }}
+                    onClick={() => handleEdit(index, "table3")}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, "table3")}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+
+  //for table4
+  const renderTableFour = () =>
+    savedData.table4.length > 0 && (
+      <>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th rowSpan="2">Date</th>
+              <th rowSpan="2">Crop / Variety / Technology</th>
+              <th rowSpan="2">Village & Taluk</th>
+              <th colSpan="2">No of Participants - Male</th>
+              <th colSpan="2">No of Participants - Female</th>
+              <th colSpan="2" rowSpan="2">
+                Extension Personnel
+              </th>
+              <th rowSpan="2">Actions</th>
+            </tr>
+            <tr>
+              <th>SC/ST</th>
+              <th>Gen</th>
+              <th>SC/ST</th> {/* Assuming duplicate for clarity */}
+              <th>Gen</th> {/* Assuming duplicate for clarity */}
+            </tr>
+          </thead>
+
+          <tbody>
+            {savedData.table4.map((item, index) => (
+              <tr key={index}>
+                <td>{item.date}</td>
+                <td>{item.crop}</td>
+                <td>{item.village}</td>
+                <td>{item.participants?.male_scst || 0}</td>
+                <td>{item.participants?.male_gen || 0}</td>
+                <td>{item.participants?.female_scst || 0}</td>
+                <td>{item.participants?.female_gen || 0}</td>
+                <td>{item.extensionPersonnel?.m || 0}</td>
+                <td>{item.extensionPersonnel?.f || 0}</td>
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "blue",
+                    }}
+                    onClick={() => handleEdit(index, "table4")}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, "table4")}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+
+  //for table 5
+  const renderTableFive = () =>
+    savedData.table5.length > 0 && (
+      <>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th colSpan="4">No of Farmers</th>
+              <th rowSpan="2">Total</th>
+              <th rowSpan="2">Actions</th>
+            </tr>
+            <tr>
+              <th>Male SC/ST</th>
+              <th>Male Gen</th>
+              <th>Female SC/ST</th>
+              <th>Female Gen</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {savedData.table5.map((item, index) => (
+              <tr key={index}>
+                <td>{item.male_scst || 0}</td>
+                <td>{item.male_gen || 0}</td>
+                <td>{item.female_scst || 0}</td>
+                <td>{item.female_gen || 0}</td>
+                <td>
+                  {(item.male_scst || 0) +
+                    (item.male_gen || 0) +
+                    (item.female_scst || 0) +
+                    (item.female_gen || 0)}
+                </td>
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "blue",
+                    }}
+                    onClick={() => handleEdit(index, "table5")}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, "table5")}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+
+  //for table6
+  const renderTableSix = () =>
+    savedData.table6.length > 0 && (
+      <>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th rowSpan="2">Date</th>
+              <th colSpan="2">Male</th>
+              <th colSpan="2">Female</th>
+              <th rowSpan="2">Total</th>
+              <th rowSpan="2">No. of Days Stayed</th>
+              <th rowSpan="2">Purpose</th>
+              <th rowSpan="2">Amount Generated (Rs.)</th>
+              <th rowSpan="2">Actions</th>
+            </tr>
+            <tr>
+              <th>SC/ST</th>
+              <th>Gen</th>
+              <th>SC/ST</th>
+              <th>Gen</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {savedData.table6.map((item, index) => (
+              <tr key={index}>
+                <td>{item.date}</td>
+                <td>{item.male_scst || 0}</td>
+                <td>{item.male_gen || 0}</td>
+                <td>{item.female_scst || 0}</td>
+                <td>{item.female_gen || 0}</td>
+                <td>
+                  {(item.male_scst || 0) +
+                    (item.male_gen || 0) +
+                    (item.female_scst || 0) +
+                    (item.female_gen || 0)}
+                </td>
+
+                <td>{item.daysStayed || 0}</td>
+                <td>{item.purpose || "-"}</td>
+                <td>{item.amountGenerated || 0}</td>
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "blue",
+                    }}
+                    onClick={() => handleEdit(index, "table6")}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, "table6")}
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+
+  const fieldConfigs = {
+    table1: [
+      {
+        name: "visitorname",
+        label: "Name of visitor",
+        type: "text",
+        placeholder: "Enter visitor name",
+      },
+      {
+        name: "date",
+        label: "Date",
+        type: "date",
+        placeholder: "Enter Date",
+      },
+      {
+        name: "purpose",
+        label: "Purpose",
+        type: "text",
+        placeholder: "Enter Purpose",
+      },
+    ],
+
+    table2: [
+      {
+        name: "date",
+        label: "Date ",
+        type: "date",
+        placeholder: "Enter Date",
+      },
+      {
+        name: "participate",
+        label: "Organised/Participated",
+        type: "text",
+        placeholder: "Organiser/Participated",
+      },
+      {
+        name: "place",
+        label: "Place/taluk",
+        type: "text",
+        placeholder: "Enter Place/taluk",
+      },
+      {
+        name: "organiser",
+        label: "oragniser/Collaboration",
+        type: "text",
+        placeholder: "Enter Organiser",
+      },
+      {
+        name: "staff",
+        label: "Associate staff accompined",
+        type: "text",
+        placeholder: "Associate staff accompined",
+      },
+    ],
+
+    table7: [
+      {
+        name: "titleOfCrop",
+        label: "Title of trial/crop",
+        type: "text",
+      },
+      { name: "date", label: "Date of sowing/initation", type: "date" },
+      {
+        name: "trial",
+        label: "No of trials",
+        type: "number",
+      },
+      {
+        name: "area",
+        label: "Area(ha)/units",
+        type: "number",
+      },
+      {
+        name: "place",
+        label: "Village/taluk",
+        type: "text",
+      },
+      {
+        name: "cropstage",
+        label: "Stage of crop",
+        type: "text",
+      },
+      {
+        name: "piaddress",
+        label: "PI Address",
+        type: "text",
+      },
+    ],
+  };
+
+  const handleSaveData = (data) => {
+    if (!activeSection) return;
+
+    setSavedData((prev) => {
+      const updated = { ...prev };
+
+      if (editIndex !== null) {
+        updated[activeSection][editIndex] = data; // edit
+      } else {
+        updated[activeSection] = [...updated[activeSection], data]; // add
+      }
+
+      return updated;
+    });
+
+    setEditIndex(null);
+    setIsDialogOpen(false);
+  };
+
+  const handleEdit = (index) => {
+    setEditIndex(index);
+    setIsDialogOpen(true);
+  };
+
+  const handleDelete = (index, sectionKey) => {
+    setSavedData((prev) => {
+      const updated = { ...prev };
+      updated[sectionKey] = prev[sectionKey].filter((_, i) => i !== index);
+      return updated;
+    });
+  };
+
+  return (
+    <div>
+      <Header />
+      <div className={styles.container}>
+        <div className={styles.subContainer}>
+          <div className={styles.addTables}>
+            <h2>
+              Visitors
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "table1" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("table1");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                Add
+              </button>
+            </h2>
+            {renderTable("table1", "Visitors")}
+
+            <h2>
+              Exhibition & Krishimelas organized/participated
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "table2" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("table2");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                Add
+              </button>
+            </h2>
+            {renderTable(
+              "table2",
+              "Exhibition & Krishimelas organized/participated"
+            )}
+
+            <h2>
+              Exposure visits/Educational Tour organized
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "table3" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("table3");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                Add
+              </button>
+            </h2>
+            {renderTableThree()}
+
+            <h2>
+              Field days Organized
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "table4" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("table4");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                Add
+              </button>
+            </h2>
+            {renderTableFour()}
+
+            <h2>
+              Farmer visits to KVK for guidance
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "table5" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("table5");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                Add
+              </button>
+            </h2>
+            {renderTableFive()}
+
+            <h2>
+              No of farmers stayed in hostel during the month
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "table6" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("table6");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                Add
+              </button>
+            </h2>
+            {renderTableSix()}
+
+            <h2>
+              Farm Trails conducted
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "table7" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("table7");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                Add
+              </button>
+            </h2>
+            {renderTable("table7", "Farm Trials Conducted")}
+
+            {isDialogOpen && activeSection && (
+              <DialogBoxThree
+                isOpen={isDialogOpen}
+                onClose={() => {
+                  setIsDialogOpen(false);
+                  setEditIndex(null);
+                }}
+                onSave={handleSaveData}
+                title={editIndex !== null ? "Edit Entry" : "Add Entry"}
+                defaultData={
+                  editIndex !== null
+                    ? savedData[activeSection][editIndex]
+                    : null
+                }
+                fields={fieldConfigs[activeSection] || []}
+                isTable3={activeSection === "table3"}
+                isTable4={activeSection === "table4"}
+                isTable5={activeSection === "table5"}
+                isTable6={activeSection === "table6"} // 👈 custom prop
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default GeneralInfoThree;
