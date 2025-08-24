@@ -95,11 +95,12 @@ function App() {
               />
             }
           />
-          {/* <Route path="/createGeneral" element={<GeneralInfoOne/>}/> */}
-          {/* <Route path="/createGeneral" element={<GeneralInfoTwo/>}/> */}
-          <Route path="/createGeneral" element={<GeneralInfoThree />} />
-          {/* <Route path="/createGeneral" element={<GeneralInfoFour/>}/> */}
-          {/* <Route path="/createGeneral" element={<GeneralInfoFive/>}/> */}
+
+          <Route path="/createGeneral" element={<StepFieldsMap  type="generalInfo"/>} />
+          {/* <Route path="/createGeneraltwo" element={<GeneralInfoTwo/>}/>
+          <Route path="/createGeneralthree" element={<GeneralInfoThree/>}/>
+          <Route path="/createGeneralfour" element={<GeneralInfoFour/>}/> 
+           <Route path="/createGeneralfive" element={<GeneralInfoFive/>}/> */}
 
         </Routes>
       </DropDownProvider>
