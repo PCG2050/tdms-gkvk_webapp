@@ -9,6 +9,9 @@ import GeneralInfoTwo from "../Components/GeneralInformation/GeneralInfoTwo";
 import GeneralInfoThree from "../Components/GeneralInformation/GeneralInfoThree";
 import GeneralInfoFour from "../Components/GeneralInformation/GeneralInfoFour";
 import GeneralInfoFive from "../Components/GeneralInformation/GeneralInfoFive";
+import { Component } from "react";
+import Publications from "../Components/ResearchPublications/Publications";
+import ExtensionLiterature from "../Components/ResearchPublications/ExtensionLiterature";
 // import CreateDefaultData from '../Components/TrainigProgrammesOrganized/createDefaultData';
 
 const TRAINING_STEPS = [
@@ -53,6 +56,19 @@ const GENERAL_INFO = [
   },
 ];
 
+const RESEARCH_PUBLICATION = [
+  {
+    name: "Publications",
+    Component: Publications,
+  },
+  {
+    name: "Extension Literature",
+    Component: ExtensionLiterature,
+
+  }
+
+]
+
 const StepFieldsMap = ({ type, onSubmit, editData }) => {
   console.log({
     ProgramDetails,
@@ -80,11 +96,21 @@ const StepFieldsMap = ({ type, onSubmit, editData }) => {
       />
     );
   }
+
+
+
+  if (type == "researchPublication") {
+    return (
+      <StepperComponent
+        stepsConfig={RESEARCH_PUBLICATION}
+        onSubmit={onSubmit}
+        editData={editData}
+      />
+    );
+
+  }
+
   return null;
 };
-
-if (type == "researchPublication") {
-  
-}
 
 export default StepFieldsMap;
