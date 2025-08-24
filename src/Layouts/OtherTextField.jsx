@@ -2,23 +2,27 @@ import React from 'react'
 import styles from '/src/Styles/Training.module.css'
 
 const OtherTextField = ({ watchValue, expectedValue = "Other", value, onChange, name, label }) => {
-    return (
-        <>
-            {watchValue?.value === expectedValue && (
-                <div className={styles.formItem1}>
-                    <label>{label || "Please specify:"}</label>
-                    <input
-                        type="text"
-                        name = {name}
-                        value={value ?? ""}
-                        onChange={(e) => onChange(e.target.value)}
-                        placeholder={`Enter ${label?.toLowerCase() || "value"}`}
-                        className={styles.inputField}
-                    />
-                </div>
-            )}
-        </>
-    )
-}
+  // Support both string and object formats
+  const isOther =
+    (typeof watchValue === "string" && watchValue === expectedValue) ||
+    (typeof watchValue === "object" && watchValue?.value === expectedValue);
 
-export default OtherTextField
+  return (
+    <>
+      {isOther && (
+        <div className={styles.formItem1}>
+          <label>{label || "Please specify:"}</label>
+          <input
+            type="text"
+            name={name}
+            value={value ?? ""}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={`Enter ${label?.toLowerCase() || "value"}`}
+            className={styles.inputField}
+          />
+        </div>
+      )}
+    </>
+  );
+};
+export default OtherTextField;

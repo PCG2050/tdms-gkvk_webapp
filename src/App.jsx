@@ -79,6 +79,22 @@ function App() {
               />
             }
           />
+
+           <Route
+            path='/createResearch'
+            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} />}
+          />
+
+          <Route
+            path='/modifyReasearch'
+            element={
+              <HistoryPage
+                trainings={trainings}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
+              />
+            }
+          />
           {/* <Route path="/createGeneral" element={<GeneralInfoOne/>}/> */}
           {/* <Route path="/createGeneral" element={<GeneralInfoTwo/>}/> */}
           <Route path="/createGeneral" element={<GeneralInfoThree />} />

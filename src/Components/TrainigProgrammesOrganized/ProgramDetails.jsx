@@ -17,11 +17,11 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   // });
 
   const checkResourcePerson = watch("resourcePerson", true);
-  const trainingMode = watch("modeOfTraining");
-  const type = watch("Type");
-  const thematicArea = watch("thematicArea");
-  const typeOfCourse = watch("typeOfCourse");
-  const CollaborativePrograms = watch("CollaborativePrograms");
+  // const trainingMode = watch("modeOfTraining");
+  // const type = watch("Type");
+  // const thematicArea = watch("thematicArea");
+  // const typeOfCourse = watch("typeOfCourse");
+  // const CollaborativePrograms = watch("CollaborativePrograms");
 
   const TrainingModeOptions = [
     { value: "OnCampus", label: "OnCampus" },
@@ -73,7 +73,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Soil Health & Fertility Management", label: "Soil Health & Fertility Management" },
     { value: "Species", label: "Species" },
     { value: "Tuber Crops", label: "Tuber Crops" },
-    { value: "Vegetable Crops & Women Empowerment", label: "SAGY" },
+    { value: "Vegetable Crops & Women Empowerment", label: "Vegetable Crops & Women EmpowermentAGY" },
     { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
   ];
@@ -178,9 +178,11 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               )}
             />
 
+
             <OtherTextField
-              watchValue={trainingMode}
+              watchValue={formData.modeOfTraining}
               expectedValue="Other"
+              register={register}
               name="otherMode"
               label="Other Training Mode"
               value={formData?.otherMode || ""}
@@ -193,7 +195,6 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             <Controller
               name="Type"
               control={control}
-              // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
               render={({ field }) => (
                 <Select
                   {...field}
@@ -291,7 +292,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           </div>
 
           <div className={styles.formItem}>
-            <label>Mode of Training:</label>
+            <label>Thematic Area:</label>
             <Controller
               name="thematicArea"
               control={control}
@@ -336,7 +337,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             />
 
             <OtherTextField
-              watchValue={thematicArea}
+              watchValue={formData.thematicArea1}
               expectedValue="Other"
               register={register}
               name="otherThematicArea"
@@ -399,7 +400,6 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             <Controller
               name="typeOfCourse"
               control={control}
-              // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
               render={({ field }) => (
                 <Select
                   {...field}
@@ -438,7 +438,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               )}
             />
 
-            {typeOfCourse?.value === "Collaborative Programs" && (
+            {formData.course === "Collaborative Programs" && (
               <>
                 <div className={styles.formSubItem}>
                   <label>Collaborative Programs Option:</label>
@@ -485,7 +485,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 </div>
 
                 <OtherTextField
-                  watchValue={CollaborativePrograms}
+                  watchValue={formData.CollaborativeProgram}
                   expectedValue="Other"
                   register={register}
                   name="otherCollaborativePrograms"
@@ -496,7 +496,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             )}
 
             <OtherTextField
-              watchValue={typeOfCourse}
+              watchValue={formData.course}
               expectedValue="Other"
               register={register}
               name="otherTypeOfCourse"
