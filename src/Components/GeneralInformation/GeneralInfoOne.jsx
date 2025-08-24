@@ -33,7 +33,7 @@ const GeneralInfoOne = () => {
   const renderTable = (sectionKey, sectionTitle) =>
     savedData[sectionKey].length > 0 && (
       <>
-        <h3>{sectionTitle}</h3>
+        
         <table className={styles.table}>
           <thead>
             <tr>
@@ -75,7 +75,7 @@ const GeneralInfoOne = () => {
   const renderFilmTable = () =>
     savedData.film.length > 0 && (
       <>
-        <h3>Film Show Organized</h3>
+       
         <table className={styles.table}>
           <thead>
             <tr>
@@ -142,7 +142,7 @@ const GeneralInfoOne = () => {
   const renderExpertTable = () =>
     savedData.expert.length > 0 && (
       <>
-        <h3>Expert Center (Video Conferencing)</h3>
+   
         <table className={styles.table}>
           <thead>
             <tr>
@@ -490,7 +490,18 @@ const GeneralInfoOne = () => {
         </div>
 
         {isDialogOpen && activeSection && (
-          <DialogBoxOne
+          <DialogBoxOne    style={{
+            position: "fixed",
+            top: "10%",
+            left: "50%",
+            transform: "translateX(-50%)",
+            backgroundColor: "white",
+            border: "1px solid #ccc",
+            padding: "20px",
+            zIndex: 1000,
+            width: "500px",
+            borderRadius: "8px",
+          }}
             isOpen={isDialogOpen}
             onClose={() => {
               setIsDialogOpen(false);

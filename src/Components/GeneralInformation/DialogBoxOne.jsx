@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
+import styles from "/src/Styles/GeneralInfo.module.css";
 
 const DialogBoxOne = ({
   isOpen,
@@ -80,14 +81,17 @@ const DialogBoxOne = ({
   if (!isOpen) return null;
 
   return (
-    <div style={styles.overlay}>
-      <div style={styles.dialog}>
-        <h2>{title}</h2>
+    <div className={styles.dialogOverlay}>
+      <div className={styles.dialogBox}>
+        <h2 className={styles.dialogTitle}>{title}</h2>
 
         {/* Film Section */}
         {isFilm && (
-          <>
+          
+          <div className={styles.formGroup}>
+            <label className={styles.formLabel}>Date</label>
             <input
+            className={styles.formInput}
               type="date"
               value={formData.date || ""}
               onChange={(e) =>
@@ -95,7 +99,9 @@ const DialogBoxOne = ({
               }
               placeholder="Date"
             />
+               <label className={styles.formLabel}>Place</label>
             <input
+            className={styles.formInput}
               type="text"
               value={formData.place || ""}
               onChange={(e) =>
@@ -103,7 +109,9 @@ const DialogBoxOne = ({
               }
               placeholder="Place"
             />
+            <label className={styles.formLabel}>Related to what event</label>
             <input
+            className={styles.formInput}
               type="text"
               value={formData.eventtype || ""}
               onChange={(e) =>
@@ -111,7 +119,9 @@ const DialogBoxOne = ({
               }
               placeholder="Related to what event"
             />
+            <label className={styles.formLabel}>Title of film</label>
             <input
+            className={styles.formInput}
               type="text"
               value={formData.film || ""}
               onChange={(e) =>
@@ -178,20 +188,24 @@ const DialogBoxOne = ({
                 />
               </div>
             </div>
-          </>
+          </div>
         )}
 
         {/* Expert Section */}
         {!isFilm && isExpert === "expert" && (
-          <>
+             <div className={styles.formGroup}>
+            <label className={styles.formLabel}>Date</label>
             <input
+            className={styles.formInput}
               type="date"
               value={formData.date || ""}
               onChange={(e) =>
                 setFormData({ ...formData, date: e.target.value })
               }
             />
+             <label className={styles.formLabel}>Center</label>
             <input
+            className={styles.formInput}
               type="text"
               value={formData.center || ""}
               placeholder="Participating Center"
@@ -199,7 +213,9 @@ const DialogBoxOne = ({
                 setFormData({ ...formData, center: e.target.value })
               }
             />
+             <label className={styles.formLabel}>Purpose</label>
             <input
+            className={styles.formInput}
               type="text"
               value={formData.purpose || ""}
               placeholder="Purpose"
@@ -227,18 +243,19 @@ const DialogBoxOne = ({
                 Total: {(formData.farmers || 0) + (formData.officials || 0)}
               </label>
             </div>
-          </>
+          </div>
         )}
 
         {/* Other Sections */}
         {!isFilm && isExpert !== "expert" &&
           fields.map((field) => (
-            <div key={field.name} style={{ marginBottom: "10px" }}>
-              <label>{field.label}:</label>
+                <div className={styles.formGroup} key={field.name}>
+              <label className={styles.formLabel}>{field.label}</label>
               {field.type === "radio" ? (
                 field.options.map((opt) => (
-                  <label key={opt} style={{ marginRight: "10px" }}>
+                  <label key={opt} className={styles.radioOption}>
                     <input
+                    className={styles.formInput}
                       type="radio"
                       name={field.name}
                       value={opt}
@@ -253,6 +270,7 @@ const DialogBoxOne = ({
               ) : (
                 <input
                   type={field.type}
+                  className={styles.formInput}
                   value={formData[field.name] || ""}
                   onChange={(e) =>
                     setFormData({ ...formData, [field.name]: e.target.value })
@@ -265,9 +283,9 @@ const DialogBoxOne = ({
           ))}
 
         {/* Action Buttons */}
-        <div style={{ marginTop: "20px" }}>
-          <button onClick={handleSubmit}>Save</button>
-          <button onClick={onClose} style={{ marginLeft: "10px" }}>
+        <div className={styles.backContinueBtn}>
+          <button className={styles.continueButton} onClick={handleSubmit}>Save</button>
+          <button   className={styles.continueButton} onClick={onClose} style={{ marginLeft: "10px" }}>
             Cancel
           </button>
         </div>
@@ -276,24 +294,6 @@ const DialogBoxOne = ({
   );
 };
 
-const styles = {
-  overlay: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: "rgba(0,0,0,0.3)",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  dialog: {
-    background: "white",
-    padding: "20px",
-    borderRadius: "8px",
-    minWidth: "300px",
-  },
-};
+
 
 export default DialogBoxOne;
