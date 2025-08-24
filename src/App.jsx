@@ -66,7 +66,7 @@ function App() {
           <Route path="/" element={<EntriesDropDown />} />
           <Route
             path='/createTraining'
-            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} />}
+            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} type = "training"/>}
           />
 
           <Route
@@ -82,7 +82,7 @@ function App() {
 
            <Route
             path='/createResearch'
-            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} />}
+            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} type = "researchPublication"/>}
           />
 
           <Route

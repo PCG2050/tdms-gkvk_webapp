@@ -83,4 +83,8 @@ const StepFieldsMap = ({ type, onSubmit, editData }) => {
   return null;
 };
 
+if (type == "researchPublication") {
+  
+}
+
 export default StepFieldsMap;
