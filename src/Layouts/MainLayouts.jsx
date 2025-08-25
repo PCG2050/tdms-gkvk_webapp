@@ -8,36 +8,43 @@ import EntriesDropDown from '../Components/EntriesDropDown';
 
 
 const MainLayouts = () => {
-    const [activeDropdown, setActiveDropdown] = useState("training");
+  const [activeDropdown, setActiveDropdown] = useState("training");
+
+  const labels = {
+    training: "Training Programmes Organized",
+    generalInfo: "General Information",
+    otherActivities: "Any other activities",
+    researchPublication: "Research Publications",
+  };
   return (
     <div
-        className={styles.container1}
-        style={{
-            backgroundImage: `url(${backgroundimg})`,
-            backgroundPosition: "bottom",
-        }}
-        >
-           <Header/>
+      className={styles.container1}
+      style={{
+        backgroundImage: `url(${backgroundimg})`,
+        backgroundPosition: "bottom",
+      }}
+    >
+      <Header />
 
-            <div className={styles.mainContent}>        
-            <div className={styles.navButtons}>
-                <button className={`${styles.btn} ${activeDropdown === "training" ? styles.activeBtn : ""}`}  
-                                    onClick={() => setActiveDropdown("training")}>Training Programmes Organized</button> 
-                <button className={`${styles.btn} ${activeDropdown === "generalInfo" ? styles.activeBtn : ""}`}     
-                                    onClick={() => setActiveDropdown("generalInfo")}>General Information</button> 
-                <button className={`${styles.btn} ${activeDropdown === "otherActivities" ? styles.activeBtn : ""}`}
-                                    onClick={() => setActiveDropdown("otherActivities")}>Any other activities</button> 
-                <button className={`${styles.btn} ${activeDropdown === "researchPublication" ? styles.activeBtn : ""}`}
-                                    onClick={() => setActiveDropdown("researchPublication")}>Research Publications</button> 
+      <div className={styles.mainContent}>
+        <div className={styles.navButtons}>
+          <button className={`${styles.btn} ${activeDropdown === "training" ? styles.activeBtn : ""}`}
+            onClick={() => setActiveDropdown("training")}>Training Programmes Organized</button>
+          <button className={`${styles.btn} ${activeDropdown === "generalInfo" ? styles.activeBtn : ""}`}
+            onClick={() => setActiveDropdown("generalInfo")}>General Information</button>
+          <button className={`${styles.btn} ${activeDropdown === "otherActivities" ? styles.activeBtn : ""}`}
+            onClick={() => setActiveDropdown("otherActivities")}>Any other activities</button>
+          <button className={`${styles.btn} ${activeDropdown === "researchPublication" ? styles.activeBtn : ""}`}
+            onClick={() => setActiveDropdown("researchPublication")}>Research Publications</button>
 
-                                    
-            </div>  
-            
 
-            <div className={styles.dropdown}>
-            {activeDropdown && <EntriesDropDown type={activeDropdown}/>}
-            </div>
-           </div> 
+        </div>
+
+
+        <div className={styles.dropdown}>
+          {activeDropdown && <EntriesDropDown type={activeDropdown} label={labels[activeDropdown]}/>}
+        </div>
+      </div>
     </div>
   );
 };

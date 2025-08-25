@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react'
 import styles from '/src/Styles/Stepper.module.css'
 import { useNavigate } from 'react-router-dom';
 import Header from '../Layouts/Header'
-const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
+const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }) => {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isComplete, setIsComplete] = useState(false);
-   const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [shouldSubmit, setShouldSubmit] = useState(false);
   const [margins, setMargins] = useState({
     marginLeft: 0,
     marginRight: 0
@@ -36,6 +37,13 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
     }
   }, [editData]);
 
+  useEffect(() => {
+    if (shouldSubmit && onSubmit) {
+      onSubmit(formData)
+      setShouldSubmit(false)
+    }
+  }, [shouldSubmit, onSubmit, formData])
+
 
   if (!stepsConfig.length) {
     return <></>
@@ -45,10 +53,11 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
   const handleNext = () => {
     setCurrentStep(prevStep => {
       if (prevStep === stepsConfig.length) {
-        if (!hasSubmitted) {  // ✅ prevent double submit
-          if (onSubmit) {
-            onSubmit(formData);
-          }
+        if (!hasSubmitted) {
+          // if (onSubmit) {
+          //   onSubmit(formData);
+          // }
+          setShouldSubmit(true);
           setIsComplete(true);
           setHasSubmitted(true);
 
@@ -57,7 +66,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
             setIsComplete(false);
             setCurrentStep(1);
             setHasSubmitted(false);
-            navigate("/trainingHistory");
+            navigate(redirectPath || "/");
           }, 0);
         }
         return prevStep;
@@ -71,13 +80,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
 
 
   const handleBack = () => {
-    setCurrentStep(prevStep => {
-      if (prevStep === 1) {
-        return 1;
-      } else {
-        return prevStep - 1;
-      }
-    })
+    setCurrentStep((prevStep) => (prevStep === 1 ? 1 : prevStep - 1))
   }
 
 
@@ -89,7 +92,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
 
   return (
     <>
-      <Header/>
+      <Header />
       <div className={styles.subMain}>
         <div className={styles.whiteBgContainer}>
           <div className={styles.stepper}>
@@ -110,19 +113,21 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData }) => {
               )
             })
             }
+            {stepsConfig.length > 1 && (
+              <div className={styles.progressBar}
+                style={{
+                  width: `calc(100% - ${margins.marginLeft + margins.marginRight}px)`,
+                  marginLeft: margins.marginLeft,
+                  marginRight: margins.marginRight,
+                }}>
+                <div className={styles.progress} style={{ width: `${calculateProgressBarWidth()}%` }}>
 
-            <div className={styles.progressBar}
-              style={{
-                width: `calc(100% - ${margins.marginLeft + margins.marginRight}px)`,
-                marginLeft: margins.marginLeft,
-                marginRight: margins.marginRight,
-              }}>
-              <div className={styles.progress} style={{ width: `${calculateProgressBarWidth()}%` }}>
+                </div>
 
               </div>
-
-            </div>
+            )}
           </div>
+
 
           <ActiveComponent formData={formData} setFormData={setFormData}
           />

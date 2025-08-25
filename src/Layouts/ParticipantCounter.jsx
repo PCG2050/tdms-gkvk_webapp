@@ -31,7 +31,7 @@ const styles = {
   counterWrapper: {
     display: "inline-flex",
     alignItems: "center",
-    border: "1px solid #ccc",
+    // border: "1px solid #ccc",
     overflow: "hidden",
     fontFamily: "Segoe UI, sans-serif",
 

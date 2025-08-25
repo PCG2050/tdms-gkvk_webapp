@@ -12,7 +12,7 @@ import GeneralInfoFive from "../Components/GeneralInformation/GeneralInfoFive";
 import { Component } from "react";
 import Publications from "../Components/ResearchPublications/Publications";
 import ExtensionLiterature from "../Components/ResearchPublications/ExtensionLiterature";
-// import CreateDefaultData from '../Components/TrainigProgrammesOrganized/createDefaultData';
+import AnyOtherActivity from "../Components/OtherActivities/AnyOtherActivity";
 
 const TRAINING_STEPS = [
   {
@@ -67,9 +67,16 @@ const RESEARCH_PUBLICATION = [
 
   }
 
+];
+
+const OTHER_ACTIVITY = [
+  {
+    name: "Other Activity",
+    Component: AnyOtherActivity
+  }
 ]
 
-const StepFieldsMap = ({ type, onSubmit, editData }) => {
+const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
   console.log({
     ProgramDetails,
     ParticipantDemographics,
@@ -83,6 +90,7 @@ const StepFieldsMap = ({ type, onSubmit, editData }) => {
         stepsConfig={TRAINING_STEPS}
         onSubmit={onSubmit}
         editData={editData}
+        redirectPath={redirectPath}
       />
     );
   }
@@ -105,10 +113,25 @@ const StepFieldsMap = ({ type, onSubmit, editData }) => {
         stepsConfig={RESEARCH_PUBLICATION}
         onSubmit={onSubmit}
         editData={editData}
+        redirectPath={redirectPath}
       />
     );
 
   }
+
+  if (type == "otherActivities") {
+    return (
+      <StepperComponent
+        stepsConfig={OTHER_ACTIVITY}
+        onSubmit={onSubmit}
+        editData={editData}
+        redirectPath={redirectPath}
+      />
+    );
+
+  }
+
+
 
   return null;
 };

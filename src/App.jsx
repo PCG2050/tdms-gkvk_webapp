@@ -18,40 +18,50 @@ import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
 function App() {
   const navigate = useNavigate()
 
-  // State for trainings and edit
-  const [trainings, setTrainings] = useState([])
-  const [editData, setEditData] = useState(null)
 
-  // Add or update training
-  const handleAddOrUpdateTraining = (data) => {
-    console.log("Adding training:", data);
-    if (editData) {
-      // update existing
-      setTrainings(prev =>
-        prev.map(item =>
-          item.id === editData.id ? { ...editData, ...data } : item
-        )
-      )
-      setEditData(null)
-    } else {
-      // add new
-      setTrainings(prev => [
-        ...prev,
-        { id: Date.now(), ...data },
-      ])
-    }
-    // navigate('/trainingHistory')
+  const [records, setRecords] = useState({
+    trainings: [],
+    reasearchPublications: [],
+    otherActivities: []
+  });
+
+  const [editData, setEditData] = useState(null);
+
+  const handleAddOrUpdate = (type, data) => {
+    setRecords((prev) => {
+      const existingList = prev[type] || []; // fallback to empty array
+
+      if (editData && editData.type === type) {
+        // update
+        return {
+          ...prev,
+          [type]: existingList.map((item) =>
+            item.id === editData.item.id ? { ...editData.item, ...data } : item
+          ),
+        };
+      } else {
+        // add new
+        return {
+          ...prev,
+          [type]: [...existingList, { id: Date.now(), ...data }],
+        };
+      }
+    });
+    setEditData(null);
+  };
+
+
+  const handleEdit = (type, id, redirectPath) => {
+    const item = records[type].find((r) => r.id === id);
+    setEditData({ type, item });
+    navigate(redirectPath);
   }
 
-
-  const handleEdit = (id) => {
-    const training = trainings.find(t => t.id === id)
-    setEditData(training)
-    navigate('/createTraining')
-  }
-
-  const handleDelete = (id) => {
-    setTrainings(prev => prev.filter(t => t.id !== id))
+  const handleDelete = (type, id) => {
+    setRecords((prev) => ({
+      ...prev,
+      [type]: prev[type].filter((r) => r.id !== id)
+    }))
   }
 
   return (
@@ -66,41 +76,57 @@ function App() {
           <Route path="/" element={<EntriesDropDown />} />
           <Route
             path='/createTraining'
-            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} type = "training"/>}
+            element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate('trainings', data)}
+              editData={editData?.type === 'trainings' ? editData.item : null} type="training" />}
           />
 
           <Route
             path='/trainingHistory'
             element={
               <HistoryPage
-                trainings={trainings}
-                onEdit={handleEdit}
-                onDelete={handleDelete}
+                data={records.trainings}
+                onEdit={(id) => handleEdit('trainings', id, '/createTraining')}
+                onDelete={(id) => handleDelete('trainings', id)}
               />
             }
-          />
-
-           <Route
-            path='/createResearch'
-            element={<StepFieldsMap onSubmit={handleAddOrUpdateTraining} editData={editData} type = "researchPublication"/>}
           />
 
           <Route
-            path='/modifyReasearch'
+            path='/createResearch'
+            element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate('researchPublications', data)}
+              editData={editData?.type === 'researchPublications' ? editData.item : null} type="researchPublication" />}
+          />
+
+          <Route
+            path='/modifyResearch'
             element={
               <HistoryPage
-                trainings={trainings}
-                onEdit={handleEdit}
-                onDelete={handleDelete}
+                data={records.researchPublications}
+                onEdit={(id) => handleEdit('researchPublications', id, '/createResearch')}
+                onDelete={(id) => handleDelete('researchPublications', id)}
               />
             }
           />
 
-          <Route path="/createGeneral" element={<StepFieldsMap  type="generalInfo"/>} />
-          {/* <Route path="/createGeneraltwo" element={<GeneralInfoTwo/>}/>
-          <Route path="/createGeneralthree" element={<GeneralInfoThree/>}/>
-          <Route path="/createGeneralfour" element={<GeneralInfoFour/>}/> 
-           <Route path="/createGeneralfive" element={<GeneralInfoFive/>}/> */}
+          <Route path="/createGeneral" element={<StepFieldsMap type="generalInfo" />} />
+
+          <Route
+            path='/createOtherActivity'
+            element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate('otherActivities', data)}
+              editData={editData?.type === 'otherActivities' ? editData.item : null} type="otherActivities" />}
+          />
+
+          <Route
+            path='/modifyOtherActivity'
+            element={
+              <HistoryPage
+                data={records.otherActivities}
+                onEdit={(id) => handleEdit('otherActivities', id, '/createOtherActivity')}
+                onDelete={(id) => handleDelete('otherActivities', id)}
+              />
+            }
+          />
+      
 
         </Routes>
       </DropDownProvider>
