@@ -1,16 +1,15 @@
 import React, { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
-
-
+import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 
 const GeneralInfoFour = () => {
-
   const [data, setData] = useState([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormState());
   const [editIndex, setEditIndex] = useState(null);
   const [addActive, setAddActive] = useState(false);
+
   function initialFormState() {
     return {
       date: "",
@@ -59,11 +58,10 @@ const GeneralInfoFour = () => {
 
   return (
     <div>
-
       <div className={styles.container}>
         <div className={styles.subContainer}>
           <div className={styles.addTables}>
-            <h3>
+            <h3 style={{fontSize:"24px"}}>
               Celebration of Important Events / Days / Programs
               <button
                 onClick={openAddDialog}
@@ -143,90 +141,203 @@ const GeneralInfoFour = () => {
               <div
                 style={{
                   position: "fixed",
-                  top: "10%",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  backgroundColor: "white",
-                  border: "1px solid #ccc",
-                  padding: "20px",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  background: "rgba(0, 0, 0, 0.3)", // overlay
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
                   zIndex: 1000,
-                  width: "600px",
-                  maxHeight: "80vh",
-                  overflowY: "auto",
-                  borderRadius: "8px",
                 }}
               >
-                <h4>{editIndex !== null ? "Edit Entry" : "Add Entry"}</h4>
-
                 <div
                   style={{
+                    background: "white",
+                    padding: "20px",
+                    borderRadius: "8px",
+                    width: "600px",
+                    border: "1px solid #ccc",
                     display: "flex",
-                    flexWrap: "wrap",
-                    gap: "15px",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    maxHeight: "93vh",
+                    overflowY: "auto",
                   }}
                 >
-                  {[
-                    { name: "date", label: "Date", type: "date" },
-                    {
-                      name: "eventName",
-                      label: "Name of the Event",
-                      type: "text",
-                    },
-                    {
-                      name: "activities",
-                      label: "Activities Carried Out",
-                      type: "text",
-                    },
-                    { name: "village", label: "Village & Taluk", type: "text" },
-                    { name: "male_scst", label: "Male SC/ST", type: "number" },
-                    { name: "male_gen", label: "Male Gen", type: "number" },
-                    {
-                      name: "female_scst",
-                      label: "Female SC/ST",
-                      type: "number",
-                    },
-                    { name: "female_gen", label: "Female Gen", type: "number" },
-                    { name: "ext_m", label: "Extn. Male", type: "number" },
-                    { name: "ext_f", label: "Extn. Female", type: "number" },
-                  ].map((field) => (
-                    <div
-                      key={field.name}
-                      style={{ flex: "1 1 48%", minWidth: "150px" }}
-                    >
-                      <label style={{ display: "block", marginBottom: "5px" }}>
-                        {field.label}
-                      </label>
-                      <input
-                        type={field.type}
-                        value={formData[field.name]}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            [field.name]: e.target.value,
-                          })
-                        }
-                        style={{ width: "100%", padding: "6px" }}
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ textAlign: "right", marginTop: "20px" }}>
-                  <button
-                    onClick={() => {
-                      setDialogOpen(false);
-                      setEditIndex(null);
+                  <h4
+                    style={{
+                      fontSize: "20px",
+                      fontWeight: "bold",
+                      marginBottom: "15px",
                     }}
-                    style={{ marginRight: "10px" }}
                   >
-                    Cancel
-                  </button>
-                  <button onClick={handleSave}>Save</button>
+                    {editIndex !== null ? "Edit Entry" : "Add Entry"}
+                  </h4>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "15px",
+                      width: "100%",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {/* Normal text/date inputs */}
+                    {[
+                      { name: "date", label: "Date", type: "date" },
+                      {
+                        name: "eventName",
+                        label: "Name of the Event",
+                        type: "text",
+                      },
+                      {
+                        name: "activities",
+                        label: "Activities Carried Out",
+                        type: "text",
+                      },
+                      {
+                        name: "village",
+                        label: "Village & Taluk",
+                        type: "text",
+                      },
+                    ].map((field) => (
+                      <div
+                        key={field.name}
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          width: "45%",
+                          marginBottom: "12px",
+                        }}
+                      >
+                        <label
+                          style={{
+                            fontWeight: "bold",
+                            marginBottom: "5px",
+                            textAlign: "left",
+                            fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                          }}
+                        >
+                          {field.label}
+                        </label>
+                        <input
+                          type={field.type}
+                          value={formData[field.name]}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              [field.name]: e.target.value,
+                            })
+                          }
+                          style={{
+                            border: "1px solid #ce5d13",
+                            borderRadius: "5px",
+                            width: "100%",
+                            fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                            backgroundColor: "whitesmoke",
+                            padding: "8px",
+                            boxSizing: "border-box",
+                          }}
+                        />
+                      </div>
+                    ))}
+
+                    {/* Numeric fields using NumberField */}
+                    {[
+                      { name: "male_scst", label: "Male SC/ST" },
+                      { name: "male_gen", label: "Male Gen" },
+                      { name: "female_scst", label: "Female SC/ST" },
+                      { name: "female_gen", label: "Female Gen" },
+                      { name: "ext_m", label: "Extn. Male" },
+                      { name: "ext_f", label: "Extn. Female" },
+                    ].map((field) => (
+                      <div
+                        key={field.name}
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          marginBottom: "15px",
+                          width: "40%",
+                        }}
+                      >
+                          <label
+                          style={{
+                            fontWeight: "bold",
+                            marginBottom: "5px",
+                            textAlign: "start",
+                            fontSize: "clamp(0.5rem, 10vw, 1rem)",
+                          }}
+                        >
+                          {field.label}
+                        </label>
+                        <div className= {styles.formItemNumber}>
+                      
+
+                        <NumberField
+                          value={formData[field.name]}
+                          onChange={(val) =>
+                            setFormData({ ...formData, [field.name]: val })
+                          }
+                          
+                        />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      marginTop: "20px",
+                      width: "100%",
+                    }}
+                  >
+                    <button
+                      onClick={() => {
+                        setDialogOpen(false);
+                        setEditIndex(null);
+                      }}
+                      style={{
+                        display: "block",
+                        marginRight: "10px",
+                        cursor: "pointer",
+                        height: "1.8rem",
+                        width: "80px",
+                        border: "2px solid #d98400",
+                        color: "white",
+                        backgroundColor: "orange",
+                        borderRadius: "20px",
+                        fontSize: "15px",
+                      }}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      onClick={handleSave}
+                      style={{
+                        display: "block",
+                        cursor: "pointer",
+                        height: "1.8rem",
+                        width: "80px",
+                        border: "2px solid #d98400",
+                        color: "white",
+                        backgroundColor: "orange",
+                        borderRadius: "20px",
+                        fontSize: "15px",
+                      }}
+                    >
+                      Save
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
           </div>
-         
         </div>
       </div>
     </div>
