@@ -1,6 +1,6 @@
 import { useState } from "react";
 import DialogBoxThree from "/src/Components/GeneralInformation/DialogBoxThree";
-import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
+import { FaEdit, FaTrash, FaPlus  } from "react-icons/fa"; // edit & delete icons
 import styles from "/src/Styles/GeneralInfo.module.css";
 
 
@@ -20,277 +20,313 @@ const GeneralInfoThree = () => {
   const [editIndex, setEditIndex] = useState(null);
 
   //normal table rendering
-  const renderTable = (sectionKey, sectionTitle) =>
-    savedData[sectionKey].length > 0 && (
-      <>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Sl no</th>
+ const renderTable = (sectionKey, sectionTitle) => (
+  <>
+    
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th>Sl no</th>
+          {fieldConfigs[sectionKey].map((f) => (
+            <th key={f.name}>{f.label}</th>
+          ))}
+          <th>Edit & Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {savedData[sectionKey].length > 0 ? (
+          savedData[sectionKey].map((item, index) => (
+            <tr key={index}>
+              <td>{index + 1}</td>
               {fieldConfigs[sectionKey].map((f) => (
-                <th key={f.name}>{f.label}</th>
+                <td key={f.name}>{item[f.name]}</td>
               ))}
-              <th>Edit & Delete</th>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "green",
+                  }}
+                  onClick={() => handleEdit(index, sectionKey)}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, sectionKey)}
+                />
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {savedData[sectionKey].map((item, index) => (
-              <tr key={index}>
-                <td>{index + 1}</td>
-                {fieldConfigs[sectionKey].map((f) => (
-                  <td key={f.name}>{item[f.name]}</td>
-                ))}
-                <td>
-                  <FaEdit
-                    style={{
-                      cursor: "pointer",
-                      marginRight: "10px",
-                      color: "blue",
-                    }}
-                    onClick={() => handleEdit(index, sectionKey)}
-                  />
-                  <FaTrash
-                    style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDelete(index, sectionKey)}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    );
+          ))
+        ) : (
+          <tr>
+            <td colSpan={fieldConfigs[sectionKey].length + 2} style={{ textAlign: "center", color: "#999" }}>
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
+
 
   //for table3
-  const renderTableThree = () =>
-    savedData.table3.length > 0 && (
-      <>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th rowSpan="2">Sl No</th>
-              <th rowSpan="2">Date</th>
-              <th rowSpan="2">Places Visited</th>
-              <th colSpan="4">No of Participants</th>
-              <th colSpan="2" rowSpan="2">
-                Extn. Personnel
-              </th>
-              <th rowSpan="2">Actions</th>
-            </tr>
-            <tr>
-              <th>Male SC/ST</th>
-              <th>Male Gen</th>
-              <th>Female SC/ST</th>
-              <th>Female Gen</th>
-            </tr>
-          </thead>
+const renderTableThree = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th rowSpan="2">Sl No</th>
+          <th rowSpan="2">Date</th>
+          <th rowSpan="2">Places Visited</th>
+          <th colSpan="4">No of Participants</th>
+          <th colSpan="2" rowSpan="2">Extn. Personnel</th>
+          <th rowSpan="2">Actions</th>
+        </tr>
+        <tr>
+          <th>Male SC/ST</th>
+          <th>Male Gen</th>
+          <th>Female SC/ST</th>
+          <th>Female Gen</th>
+        </tr>
+      </thead>
 
-          <tbody>
-            {savedData.table3.map((item, index) => (
-              <tr key={index}>
-                <td>{index + 1}</td>
-                <td>{item.date}</td>
-                <td>{item.place}</td>
-                <td>{item.participants?.male_scst || 0}</td>
-                <td>{item.participants?.male_gen || 0}</td>
-                <td>{item.participants?.female_scst || 0}</td>
-                <td>{item.participants?.female_gen || 0}</td>
-                <td>{item.ext?.m || 0}</td>
-                <td>{item.ext?.f || 0}</td>
-                <td>
-                  <FaEdit
-                    style={{
-                      cursor: "pointer",
-                      marginRight: "10px",
-                      color: "blue",
-                    }}
-                    onClick={() => handleEdit(index, "table3")}
-                  />
-                  <FaTrash
-                    style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDelete(index, "table3")}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    );
+      <tbody>
+        {savedData.table3.length > 0 ? (
+          savedData.table3.map((item, index) => (
+            <tr key={index}>
+              <td>{index + 1}</td>
+              <td>{item.date}</td>
+              <td>{item.place}</td>
+              <td>{item.participants?.male_scst || 0}</td>
+              <td>{item.participants?.male_gen || 0}</td>
+              <td>{item.participants?.female_scst || 0}</td>
+              <td>{item.participants?.female_gen || 0}</td>
+              <td>{item.ext?.m || 0}</td>
+              <td>{item.ext?.f || 0}</td>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "blue",
+                  }}
+                  onClick={() => handleEdit(index, "table3")}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, "table3")}
+                />
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan={10} style={{ textAlign: "center", color: "#999" }}>
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
+
 
   //for table4
-  const renderTableFour = () =>
-    savedData.table4.length > 0 && (
-      <>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th rowSpan="2">Date</th>
-              <th rowSpan="2">Crop / Variety / Technology</th>
-              <th rowSpan="2">Village & Taluk</th>
-              <th colSpan="2">No of Participants - Male</th>
-              <th colSpan="2">No of Participants - Female</th>
-              <th colSpan="2" rowSpan="2">
-                Extension Personnel
-              </th>
-              <th rowSpan="2">Actions</th>
-            </tr>
-            <tr>
-              <th>SC/ST</th>
-              <th>Gen</th>
-              <th>SC/ST</th> {/* Assuming duplicate for clarity */}
-              <th>Gen</th> {/* Assuming duplicate for clarity */}
-            </tr>
-          </thead>
+const renderTableFour = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th rowSpan="2">Date</th>
+          <th rowSpan="2">Crop / Variety / Technology</th>
+          <th rowSpan="2">Village & Taluk</th>
+          <th colSpan="2">No of Participants - Male</th>
+          <th colSpan="2">No of Participants - Female</th>
+          <th colSpan="2" rowSpan="2">Extension Personnel</th>
+          <th rowSpan="2">Actions</th>
+        </tr>
+        <tr>
+          <th>SC/ST</th>
+          <th>Gen</th>
+          <th>SC/ST</th>
+          <th>Gen</th>
+        </tr>
+      </thead>
 
-          <tbody>
-            {savedData.table4.map((item, index) => (
-              <tr key={index}>
-                <td>{item.date}</td>
-                <td>{item.crop}</td>
-                <td>{item.village}</td>
-                <td>{item.participants?.male_scst || 0}</td>
-                <td>{item.participants?.male_gen || 0}</td>
-                <td>{item.participants?.female_scst || 0}</td>
-                <td>{item.participants?.female_gen || 0}</td>
-                <td>{item.extensionPersonnel?.m || 0}</td>
-                <td>{item.extensionPersonnel?.f || 0}</td>
-                <td>
-                  <FaEdit
-                    style={{
-                      cursor: "pointer",
-                      marginRight: "10px",
-                      color: "blue",
-                    }}
-                    onClick={() => handleEdit(index, "table4")}
-                  />
-                  <FaTrash
-                    style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDelete(index, "table4")}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    );
+      <tbody>
+        {savedData.table4.length > 0 ? (
+          savedData.table4.map((item, index) => (
+            <tr key={index}>
+              <td>{item.date}</td>
+              <td>{item.crop}</td>
+              <td>{item.village}</td>
+              <td>{item.participants?.male_scst || 0}</td>
+              <td>{item.participants?.male_gen || 0}</td>
+              <td>{item.participants?.female_scst || 0}</td>
+              <td>{item.participants?.female_gen || 0}</td>
+              <td>{item.extensionPersonnel?.m || 0}</td>
+              <td>{item.extensionPersonnel?.f || 0}</td>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "blue",
+                  }}
+                  onClick={() => handleEdit(index, "table4")}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, "table4")}
+                />
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan={10} style={{ textAlign: "center", color: "#999" }}>
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
+
 
   //for table 5
-  const renderTableFive = () =>
-    savedData.table5.length > 0 && (
-      <>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th colSpan="4">No of Farmers</th>
-              <th rowSpan="2">Total</th>
-              <th rowSpan="2">Actions</th>
-            </tr>
-            <tr>
-              <th>Male SC/ST</th>
-              <th>Male Gen</th>
-              <th>Female SC/ST</th>
-              <th>Female Gen</th>
-            </tr>
-          </thead>
+const renderTableFive = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th colSpan="4">No of Farmers</th>
+          <th rowSpan="2">Total</th>
+          <th rowSpan="2">Actions</th>
+        </tr>
+        <tr>
+          <th>Male SC/ST</th>
+          <th>Male Gen</th>
+          <th>Female SC/ST</th>
+          <th>Female Gen</th>
+        </tr>
+      </thead>
 
-          <tbody>
-            {savedData.table5.map((item, index) => (
-              <tr key={index}>
-                <td>{item.male_scst || 0}</td>
-                <td>{item.male_gen || 0}</td>
-                <td>{item.female_scst || 0}</td>
-                <td>{item.female_gen || 0}</td>
-                <td>
-                  {(item.male_scst || 0) +
-                    (item.male_gen || 0) +
-                    (item.female_scst || 0) +
-                    (item.female_gen || 0)}
-                </td>
-                <td>
-                  <FaEdit
-                    style={{
-                      cursor: "pointer",
-                      marginRight: "10px",
-                      color: "blue",
-                    }}
-                    onClick={() => handleEdit(index, "table5")}
-                  />
-                  <FaTrash
-                    style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDelete(index, "table5")}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    );
+      <tbody>
+        {savedData.table5.length > 0 ? (
+          savedData.table5.map((item, index) => (
+            <tr key={index}>
+              <td>{item.male_scst || 0}</td>
+              <td>{item.male_gen || 0}</td>
+              <td>{item.female_scst || 0}</td>
+              <td>{item.female_gen || 0}</td>
+              <td>
+                {(item.male_scst || 0) +
+                  (item.male_gen || 0) +
+                  (item.female_scst || 0) +
+                  (item.female_gen || 0)}
+              </td>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "blue",
+                  }}
+                  onClick={() => handleEdit(index, "table5")}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, "table5")}
+                />
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan={6} style={{ textAlign: "center", color: "#999" }}>
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
+
 
   //for table6
-  const renderTableSix = () =>
-    savedData.table6.length > 0 && (
-      <>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th rowSpan="2">Date</th>
-              <th colSpan="2">Male</th>
-              <th colSpan="2">Female</th>
-              <th rowSpan="2">Total</th>
-              <th rowSpan="2">No. of Days Stayed</th>
-              <th rowSpan="2">Purpose</th>
-              <th rowSpan="2">Amount Generated (Rs.)</th>
-              <th rowSpan="2">Actions</th>
-            </tr>
-            <tr>
-              <th>SC/ST</th>
-              <th>Gen</th>
-              <th>SC/ST</th>
-              <th>Gen</th>
-            </tr>
-          </thead>
+ const renderTableSix = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th rowSpan="2">Date</th>
+          <th colSpan="2">Male</th>
+          <th colSpan="2">Female</th>
+          <th rowSpan="2">Total</th>
+          <th rowSpan="2">No. of Days Stayed</th>
+          <th rowSpan="2">Purpose</th>
+          <th rowSpan="2">Amount Generated (Rs.)</th>
+          <th rowSpan="2">Actions</th>
+        </tr>
+        <tr>
+          <th>SC/ST</th>
+          <th>Gen</th>
+          <th>SC/ST</th>
+          <th>Gen</th>
+        </tr>
+      </thead>
 
-          <tbody>
-            {savedData.table6.map((item, index) => (
-              <tr key={index}>
-                <td>{item.date}</td>
-                <td>{item.male_scst || 0}</td>
-                <td>{item.male_gen || 0}</td>
-                <td>{item.female_scst || 0}</td>
-                <td>{item.female_gen || 0}</td>
-                <td>
-                  {(item.male_scst || 0) +
-                    (item.male_gen || 0) +
-                    (item.female_scst || 0) +
-                    (item.female_gen || 0)}
-                </td>
+      <tbody>
+        {savedData.table6.length > 0 ? (
+          savedData.table6.map((item, index) => (
+            <tr key={index}>
+              <td>{item.date || "-"}</td>
+              <td>{item.male_scst || 0}</td>
+              <td>{item.male_gen || 0}</td>
+              <td>{item.female_scst || 0}</td>
+              <td>{item.female_gen || 0}</td>
+              <td>
+                {(item.male_scst || 0) +
+                  (item.male_gen || 0) +
+                  (item.female_scst || 0) +
+                  (item.female_gen || 0)}
+              </td>
+              <td>{item.daysStayed || 0}</td>
+              <td>{item.purpose || "-"}</td>
+              <td>{item.amountGenerated || 0}</td>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "blue",
+                  }}
+                  onClick={() => handleEdit(index, "table6")}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, "table6")}
+                />
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td colSpan={10} style={{ textAlign: "center", color: "#999" }}>
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
 
-                <td>{item.daysStayed || 0}</td>
-                <td>{item.purpose || "-"}</td>
-                <td>{item.amountGenerated || 0}</td>
-                <td>
-                  <FaEdit
-                    style={{
-                      cursor: "pointer",
-                      marginRight: "10px",
-                      color: "blue",
-                    }}
-                    onClick={() => handleEdit(index, "table6")}
-                  />
-                  <FaTrash
-                    style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDelete(index, "table6")}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    );
 
   const fieldConfigs = {
     table1: [
@@ -421,12 +457,10 @@ const GeneralInfoThree = () => {
   };
 
   return (
-    <div>
- 
-      <div className={styles.container}>
-        <div className={styles.subContainer}>
+   <div className={styles.borderFields}>
+              <div className={styles.tabContent}>
           <div className={styles.addTables}>
-            <h2>
+            <p  className={styles.titleaddbtn}>
               Visitors
               <button
                 className={`${styles.addbtn} ${
@@ -439,11 +473,12 @@ const GeneralInfoThree = () => {
               >
                 {" "}
                 Add
+                 <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h2>
+            </p>
             {renderTable("table1", "Visitors")}
 
-            <h2>
+            <p  className={styles.titleaddbtn}>
               Exhibition & Krishimelas organized/participated
               <button
                 className={`${styles.addbtn} ${
@@ -456,14 +491,15 @@ const GeneralInfoThree = () => {
               >
                 {" "}
                 Add
+                 <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h2>
+            </p>
             {renderTable(
               "table2",
               "Exhibition & Krishimelas organized/participated"
             )}
 
-            <h2>
+            <p  className={styles.titleaddbtn}>
               Exposure visits/Educational Tour organized
               <button
                 className={`${styles.addbtn} ${
@@ -476,11 +512,12 @@ const GeneralInfoThree = () => {
               >
                 {" "}
                 Add
+                 <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h2>
+            </p>
             {renderTableThree()}
 
-            <h2>
+            <p  className={styles.titleaddbtn}>
               Field days Organized
               <button
                 className={`${styles.addbtn} ${
@@ -493,11 +530,12 @@ const GeneralInfoThree = () => {
               >
                 {" "}
                 Add
+                 <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h2>
+            </p>
             {renderTableFour()}
 
-            <h2>
+            <p  className={styles.titleaddbtn}>
               Farmer visits to KVK for guidance
               <button
                 className={`${styles.addbtn} ${
@@ -510,11 +548,12 @@ const GeneralInfoThree = () => {
               >
                 {" "}
                 Add
+                 <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h2>
+            </p>
             {renderTableFive()}
 
-            <h2>
+            <p  className={styles.titleaddbtn}>
               No of farmers stayed in hostel during the month
               <button
                 className={`${styles.addbtn} ${
@@ -527,11 +566,12 @@ const GeneralInfoThree = () => {
               >
                 {" "}
                 Add
+                 <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h2>
+            </p>
             {renderTableSix()}
 
-            <h2>
+            <p  className={styles.titleaddbtn}>
               Farm Trails conducted
               <button
                 className={`${styles.addbtn} ${
@@ -544,8 +584,9 @@ const GeneralInfoThree = () => {
               >
                 {" "}
                 Add
+                <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h2>
+            </p>
             {renderTable("table7", "Farm Trials Conducted")}
 
             {isDialogOpen && activeSection && (
@@ -573,7 +614,7 @@ const GeneralInfoThree = () => {
      
         </div>
       </div>
-    </div>
+
   );
 };
 

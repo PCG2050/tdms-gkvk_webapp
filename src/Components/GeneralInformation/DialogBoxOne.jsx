@@ -319,16 +319,17 @@ const DialogBoxOne = ({
 
         {/* Action Buttons */}
         <div className={styles.backContinueBtn}>
-          <button className={styles.continueButton} onClick={handleSubmit}>
-            Save
-          </button>
-          <button
+           <button
             className={styles.continueButton}
             onClick={onClose}
-            style={{ marginLeft: "10px" }}
+            
           >
             Cancel
           </button>
+          <button className={styles.continueButton} onClick={handleSubmit} style={{ marginLeft: "10px" }}>
+            Save
+          </button>
+         
         </div>
       </div>
     </div>

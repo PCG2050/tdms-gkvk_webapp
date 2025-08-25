@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { FaEdit, FaTrash, FaPlus  } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
 
 const GeneralInfoFive = () => {
@@ -73,8 +73,8 @@ const GeneralInfoFive = () => {
   }, [dialogOpen]);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.subContainer}>
+    <div className={styles.borderFields}>
+         <div className={styles.tabContent}>
         {/* Existing text+image blocks */}
         <div className={styles.textareaalign}>
           <label className={styles.label}>
@@ -135,7 +135,7 @@ const GeneralInfoFive = () => {
             alignItems: "center",
           }}
         >
-          <h3>
+          <p  className={styles.titleaddbtn}>
             Recommendations & Actions
             <button
               onClick={openAddDialog}
@@ -145,10 +145,11 @@ const GeneralInfoFive = () => {
               style={{ marginLeft: "20px" }}
             >
               Add
+               <FaPlus style={{color:"orangered"}}></FaPlus>
             </button>
-          </h3>
+          </p>
 
-          {data.length > 0 && (
+          {(
             <div className={styles.tableWrapper}>
               <table className={styles.table}>
                 <thead>
@@ -161,28 +162,39 @@ const GeneralInfoFive = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.map((item, index) => (
-                    <tr key={index}>
-                      <td>{index + 1}</td>
-                      <td>{item.recommendation}</td>
-                      <td>{item.actionTaken}</td>
-                      <td>{item.date}</td>
-                      <td>
-                        <FaEdit
-                          onClick={() => openEditDialog(index)}
-                          style={{
-                            color: "blue",
-                            cursor: "pointer",
-                            marginRight: "10px",
-                          }}
-                        />
-                        <FaTrash
-                          onClick={() => handleDelete(index)}
-                          style={{ color: "red", cursor: "pointer" }}
-                        />
+                  {data.length > 0 ? (
+                    data.map((item, index) => (
+                      <tr key={index}>
+                        <td>{index + 1}</td>
+                        <td>{item.recommendation}</td>
+                        <td>{item.actionTaken}</td>
+                        <td>{item.date}</td>
+                        <td>
+                          <FaEdit
+                            onClick={() => openEditDialog(index)}
+                            style={{
+                              color: "green",
+                              cursor: "pointer",
+                              marginRight: "10px",
+                            }}
+                          />
+                          <FaTrash
+                            onClick={() => handleDelete(index)}
+                            style={{ color: "red", cursor: "pointer" }}
+                          />
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td
+                        colSpan="5"
+                        style={{ textAlign: "center", color: "#999" }}
+                      >
+                        No records yet
                       </td>
                     </tr>
-                  ))}
+                  )}
                 </tbody>
               </table>
             </div>
@@ -276,9 +288,8 @@ const GeneralInfoFive = () => {
                       }}
                     />
                   </label>
-                  <div className= {styles.formItem}>
-                  <label style={{ fontWeight: "bold" }}>
-                    Date: </label>
+                  <div className={styles.formItem}>
+                    <label style={{ fontWeight: "bold" }}>Date: </label>
                     <input
                       type="date"
                       value={formData.date}
@@ -292,10 +303,10 @@ const GeneralInfoFive = () => {
                         fontSize: "clamp(0.5rem, 10vw, 1rem)",
                         boxSizing: "border-box",
                         backgroundColor: "whitesmoke",
-                        padding: "clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw,1.2rem)",
+                        padding:
+                          "clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw,1.2rem)",
                       }}
                     />
-                 
                   </div>
                 </div>
 
