@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/styles/Training.module.css";
 import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
+import { FaPlus } from "react-icons/fa";
 
 const ExtensionLiterature = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -10,14 +11,14 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
 
   // Open Add Dialog
   const openAddDialog = () => {
-    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: ""  });
+    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
     setEditIndex(null);
     setDialogOpen(true);
   };
 
   // Open Edit Dialog
   const openEditDialog = (index) => {
-    setExtensionLiterature(formData.extensions?.[index] || { extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: ""  });
+    setExtensionLiterature(formData.extensions?.[index] || { extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
     setEditIndex(index);
     setDialogOpen(true);
   };
@@ -33,7 +34,7 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
     setFormData({ ...formData, extensions: updated });
     setDialogOpen(false);
     setEditIndex(null);
-    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: ""  });
+    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
   };
 
   // Delete entry
@@ -50,28 +51,33 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
           <div className={styles.formItem5Label}>
             <label >Extension Literature any publication sold or distributed</label>
             <button className={styles.dialogbtn}
-              onClick={openAddDialog} >
+              onClick={openAddDialog}
+              >
+
               Add
+              <FaPlus
+                className={styles.plusIcon}  />
             </button>
           </div>
 
 
-          {formData.extensions && formData.extensions.length > 0 && (
-            <div className={styles.tableWrapper}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>SLNo</th>
-                    <th>Date</th>
-                    <th>Name of the Publication</th>
-                    <th>Number sold / distributed</th>
-                    <th>Total Number of farmers</th>
-                    <th>Actions</th>
 
-                  </tr>
-                </thead>
-                <tbody>
-                  {formData.extensions.map((item, index) => (
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>SLNo</th>
+                  <th>Date</th>
+                  <th>Name of the Publication</th>
+                  <th>Number sold / distributed</th>
+                  <th>Total Number of farmers</th>
+                  <th>Actions</th>
+
+                </tr>
+              </thead>
+              <tbody>
+                {formData.extensions && formData.extensions.length > 0 ? (
+                  formData.extensions.map((item, index) => (
                     <tr key={index}>
                       <td>{index + 1}</td>
                       <td>{item.extensionDate}</td>
@@ -82,7 +88,7 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                         <FaEdit
                           onClick={() => openEditDialog(index)}
                           style={{
-                            color: "blue",
+                            color: "#28a745",
                             cursor: "pointer",
                             marginRight: "10px",
                           }}
@@ -93,11 +99,17 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                         />
                       </td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                  ))
+                ) : (<tr>
+                  <td colSpan="6" style={{ textAlign: "center", padding: "10px" }}>
+                    No data added yet
+                  </td>
+                </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
         </div>
       </div>
 
@@ -123,7 +135,7 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
 
             <div className={`${styles.formItem} ${styles.paddingDialog}`}>
               <label>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
-              
+
               <label>
                 Date:
                 <input

@@ -11,10 +11,6 @@ export const DropDownProvider = ({children}) => {
         { name: 'History', url: '/trainingHistory'}
     ];
 
-    const generalInfo = [
-        { name: 'Create New Entries', url: '/createGeneral'},
-        
-    ];
 
     const otherActivities = [
          { name: 'Create New Entries', url: '/createOtherActivity'},
@@ -32,11 +28,11 @@ export const DropDownProvider = ({children}) => {
         url: item.url,
     }));
 
-     const generalInfo1 = generalInfo.map((item) => ({
-        value: item.name,
-        label: item.name,
-        url: item.url,
-    }));
+    //  const generalInfo1 = generalInfo.map((item) => ({
+    //     value: item.name,
+    //     label: item.name,
+    //     url: item.url,
+    // }));
 
     const otherActivities1 = otherActivities.map((item) => ({
         value: item.name,
@@ -51,7 +47,7 @@ export const DropDownProvider = ({children}) => {
     }));
 
     return (
-        <DropDownContext.Provider value={{ trainingEntries1, generalInfo1, otherActivities1, researchPublication1 }}>
+        <DropDownContext.Provider value={{ trainingEntries1, otherActivities1, researchPublication1 }}>
             {children}
         </DropDownContext.Provider>
     );

@@ -2,11 +2,16 @@ import React, { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/styles/Training.module.css";
 import NumberField from "./NumberField";
+import { useForm, Controller } from "react-hook-form";
+import Select from "react-select";
+import OtherTextField from '../../Layouts/OtherTextField'
+import { FaPlus } from "react-icons/fa";
 
 const TrainingContentResources = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
   const [aidForm, setAidForm] = useState({ type: "", purpose: "", number: "" });
+  const { control, register, watch } = useForm();
 
   // Open Add Dialog
   const openAddDialog = () => {
@@ -42,6 +47,16 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
     setFormData({ ...formData, aids: updated });
   };
 
+  const AidDevelopedOptions = [
+    { value: "Posters", label: "Posters" },
+    { value: "Power Point Presentations", label: "Power Point Presentations" },
+    { value: "Short Videos", label: "Short Videos" },
+    { value: "CDs", label: "CDs" },
+    { value: "Not Applicable", label: "Not Applicable" },
+    { value: "Other", label: "Other" },
+
+  ];
+
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
@@ -60,39 +75,49 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
           <div className={styles.formItem5Label}>
             <label >Teaching Aids Developed</label>
+
             <button className={styles.dialogbtn}
               onClick={openAddDialog}
 
             >
+             
               Add
+               <FaPlus className={styles.plusIcon}/>
             </button>
           </div>
 
 
-          {formData.aids && formData.aids.length > 0 && (
-            <div className={styles.tableWrapper}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>Sl No</th>
-                    <th>Type of Aid Developed</th>
-                    <th>Purpose</th>
-                    <th>Number</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {formData.aids.map((item, index) => (
+
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Sl No</th>
+                  <th>Type of Aid Developed</th>
+                  <th>Other</th>
+                  <th>Purpose</th>
+                  <th>Number</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {formData.aids && formData.aids.length > 0 ? (
+                  formData.aids.map((item, index) => (
                     <tr key={index}>
                       <td>{index + 1}</td>
-                      <td>{item.type}</td>
+                      <td>{item.aidDevelop}</td>
+                      <td>
+                        {item.aidDevelop === "Other"
+                          ? `${item.otherAid || ""}`
+                          : "NA"}
+                      </td>
                       <td>{item.purpose}</td>
                       <td>{item.number}</td>
                       <td>
                         <FaEdit
                           onClick={() => openEditDialog(index)}
                           style={{
-                            color: "blue",
+                            color: "#28a745",
                             cursor: "pointer",
                             marginRight: "10px",
                           }}
@@ -103,11 +128,17 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
                         />
                       </td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                  ))
+                ) : (<tr>
+                  <td colSpan="6" style={{ textAlign: "center", padding: "10px" }}>
+                    No data added yet
+                  </td>
+                </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
         </div>
       </div>
 
@@ -136,13 +167,56 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
               <span style={{ height: '1px', width: '100%', backgroundColor: 'gray', marginBottom: '1em' }}></span>
               <label>
                 Type of Aid Developed:
-                <input
-                  type="text"
-                  value={aidForm.type}
-                  onChange={(e) => setAidForm({ ...aidForm, type: e.target.value })}
-                  style={{ width: "100%", padding: "6px" }}
-                />
+
               </label>
+
+              <Controller
+                name="aidDevelop"
+                control={control}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={AidDevelopedOptions}
+                    value={AidDevelopedOptions.find(opt => opt.value === aidForm.aidDevelop) || null}
+                    onChange={(opt) =>
+                      setAidForm({ ...aidForm, aidDevelop: opt.value })
+                    }
+                    placeholder="-- Select --"
+                    classNamePrefix="controllerSelect"
+                    className={styles.controllerSelect}
+                    isSearchable={true}
+                    styles={{
+                      control: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? "transparent" : "black",
+                        boxShadow: "none"
+                      }),
+                      option: (base) => ({
+                        ...base,
+                        backgroundColor: undefined,
+                        color: undefined,
+                      }),
+                      placeholder: (base) => ({
+                        ...base,
+                        color: "gray",
+                      }),
+                    }}
+                  />
+                )}
+              />
+
+
+
+              <OtherTextField
+                watchValue={aidForm.aidDevelop}
+                expectedValue="Other"
+                register={register}
+                name="otherAid"
+                label="Other Type of Aid"
+                value={aidForm?.otherAid || ""}
+                onChange={(val) => setAidForm({ ...aidForm, otherAid: val })} />
+
+              {/* </div> */}
               <label>
                 Purpose:
                 <input
