@@ -3,7 +3,6 @@ import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
 
 const GeneralInfoFive = () => {
-
   const [text1, setText1] = useState("");
   const [image1, setImage1] = useState(null);
   const [text2, setText2] = useState("");
@@ -77,13 +76,15 @@ const GeneralInfoFive = () => {
     <div className={styles.container}>
       <div className={styles.subContainer}>
         {/* Existing text+image blocks */}
-        <div>
+        <div className={styles.textareaalign}>
+          <label className={styles.label}>
+            Significant achievements and upload photo
+          </label>
           <textarea
             value={text1}
             onChange={(e) => setText1(e.target.value)}
             placeholder="Enter text here"
             className={styles.textarea}
-            style={{ width: "100%", minHeight: "80px", marginBottom: "10px" }}
           />
           <input
             type="file"
@@ -96,18 +97,18 @@ const GeneralInfoFive = () => {
               src={URL.createObjectURL(image1)}
               alt="preview"
               className={styles.imagePreview}
-              style={{ maxWidth: "200px", marginTop: "10px" }}
+              style={{ maxWidth: "200px", marginTop: "30px" }}
             />
           )}
         </div>
 
-        <div style={{ marginTop: "20px" }}>
+        <div className={styles.textareaalign}>
+          <label className={styles.label}>Success Story and upload photo</label>
           <textarea
             value={text2}
             onChange={(e) => setText2(e.target.value)}
             placeholder="Enter text here"
             className={styles.textarea}
-            style={{ width: "100%", minHeight: "80px", marginBottom: "10px" }}
           />
           <input
             type="file"
@@ -126,7 +127,14 @@ const GeneralInfoFive = () => {
         </div>
 
         {/* Recommendations section */}
-        <div style={{ marginTop: "40px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
           <h3>
             Recommendations & Actions
             <button
@@ -225,7 +233,7 @@ const GeneralInfoFive = () => {
                     gap: "15px",
                   }}
                 >
-                  <label>
+                  <label style={{ fontWeight: "bold" }}>
                     Recommendation:
                     <textarea
                       value={formData.recommendation}
@@ -236,11 +244,18 @@ const GeneralInfoFive = () => {
                         })
                       }
                       rows={3}
-                      style={{ width: "100%" }}
+                      style={{
+                        width: "60%",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        border: "2px solid orangered",
+                      }}
                     />
                   </label>
 
-                  <label>
+                  <label style={{ fontWeight: "bold" }}>
                     Action Taken:
                     <textarea
                       value={formData.actionTaken}
@@ -251,31 +266,81 @@ const GeneralInfoFive = () => {
                         })
                       }
                       rows={3}
-                      style={{ width: "100%" }}
+                      style={{
+                        width: "60%",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        border: "2px solid orangered",
+                      }}
                     />
                   </label>
-
-                  <label>
-                    Date:
+                  <div className= {styles.formItem}>
+                  <label style={{ fontWeight: "bold" }}>
+                    Date: </label>
                     <input
                       type="date"
                       value={formData.date}
                       onChange={(e) =>
                         setFormData({ ...formData, date: e.target.value })
                       }
-                      style={{ width: "100%", padding: "6px" }}
+                      style={{
+                        border: "1px solid #ce5d13",
+                        borderRadius: "5px",
+                        width: "60%",
+                        fontSize: "clamp(0.5rem, 10vw, 1rem)",
+                        boxSizing: "border-box",
+                        backgroundColor: "whitesmoke",
+                        padding: "clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw,1.2rem)",
+                      }}
                     />
-                  </label>
+                 
+                  </div>
                 </div>
 
-                <div style={{ textAlign: "right", marginTop: "20px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "flex-end",
+                    marginTop: "20px",
+                    width: "100%",
+                  }}
+                >
                   <button
-                    onClick={closeDialog}
-                    style={{ marginRight: "10px", cursor: "pointer" }}
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setEditIndex(null);
+                    }}
+                    style={{
+                      display: "block",
+                      marginRight: "10px",
+                      cursor: "pointer",
+                      height: "1.8rem",
+                      width: "80px",
+                      border: "2px solid #d98400",
+                      color: "white",
+                      backgroundColor: "orange",
+                      borderRadius: "20px",
+                      fontSize: "15px",
+                    }}
                   >
                     Cancel
                   </button>
-                  <button onClick={handleSave} style={{ cursor: "pointer" }}>
+                  <button
+                    onClick={handleSave}
+                    style={{
+                      display: "block",
+                      cursor: "pointer",
+                      height: "1.8rem",
+                      width: "80px",
+                      border: "2px solid #d98400",
+                      color: "white",
+                      backgroundColor: "orange",
+                      borderRadius: "20px",
+                      fontSize: "15px",
+                    }}
+                  >
                     Save
                   </button>
                 </div>
@@ -283,7 +348,6 @@ const GeneralInfoFive = () => {
             </>
           )}
         </div>
-  
       </div>
     </div>
   );

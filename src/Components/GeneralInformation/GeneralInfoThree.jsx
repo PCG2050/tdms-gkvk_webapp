@@ -352,32 +352,38 @@ const GeneralInfoThree = () => {
         name: "titleOfCrop",
         label: "Title of trial/crop",
         type: "text",
+        placeholder:"Title of trial/crop"
       },
       { name: "date", label: "Date of sowing/initation", type: "date" },
       {
         name: "trial",
         label: "No of trials",
         type: "number",
+        placeholder:"No of trials"
       },
       {
         name: "area",
         label: "Area(ha)/units",
         type: "number",
+        placeholder:"Area(ha)/units"
       },
       {
         name: "place",
         label: "Village/taluk",
         type: "text",
+        placeholder:"Village/taluk"
       },
       {
         name: "cropstage",
         label: "Stage of crop",
         type: "text",
+        placeholder:"stage of crop"
       },
       {
         name: "piaddress",
         label: "PI Address",
         type: "text",
+        placeholder:"PI Address"
       },
     ],
   };

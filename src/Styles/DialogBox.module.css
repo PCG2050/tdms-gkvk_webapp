@@ -1,44 +1,156 @@
-.overlay {
+
+/* dialogBox Styles */
+.dialogOverlay {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+
 }
 
-.dialog {
+.dialogBox {
   background: white;
   padding: 20px;
-  border-radius: 10px;
-  min-width: 300px;
-  max-width: 500px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  text-align: center;
-}
-
-.input {
-  width: 90%;
-  padding: 10px;
-  margin: 10px 0;
+  border-radius: 8px;
+  width: 500px;
   border: 1px solid #ccc;
-  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+}
+.dialogBox2{
+    background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 600px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+   overflow-y: auto;
+   max-height:93vh;
+}
+.dialogTitle {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
-.saveBtn {
-  margin-top: 15px;
-  background: #28a745;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 6px;
+.formGroup {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  width:60%;
+
+}
+
+.formGrouptable2{
+    margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  width:100%;
+  gap:5px;
+}
+.formLabel {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+}
+
+.formInput {
+    border: 1px solid #ce5d13;
+    border-radius: 5px;
+    width: 100%;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: whitesmoke;
+    padding: 8px;  
+    
+}
+
+
+
+
+.backContinueBtn {
+  display: flex;
+  justify-content: flex-end;
+
+}
+
+.continueButton {
+ display: block;
+    margin: auto;
+    cursor: pointer;
+    height: 1.8rem;
+    width: 80px;
+    border: 2px solid #d98400;
+    color: white;
+    background-color: orange;
+    border-radius: 20px;
+    font-size: 15px;
+   
+}
+.continueButton:hover {
+  background-color: rgb(255, 102, 0) !important;
+}
+
+.formGroup1 {
+  margin-bottom: 15px;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.formItemNumber input {
+    padding: clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 15px;
+    width: 40%;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: whitesmoke;
+    padding:10px;
+
+}
+
+.formItem label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+}
+
+.counterflex{
+  display: flex;
+  width:100%;
+  gap:5px;
+}
+
+.radioGroup {
+  display: flex;
+  flex-wrap: wrap; /* wrap to next line if too many options */
+  width:100%;
+   text-align: start;
+   gap:0;
+
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
   cursor: pointer;
-}
-
-.saveBtn:hover {
-  background: #218838;
+  width:35%;
+  padding:10px;
 }

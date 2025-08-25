@@ -258,7 +258,7 @@ const GeneralInfoOne = () => {
         name: "particulars",
         label: "Particulars",
         type: "radio",
-        options: ["Farmers", "Extension Personnel", "rural Youths", "Women"], // radio options
+        options: ["Farmers", "Extension Personnel", "Rural Youths", "Women"], // radio options
       },
       { name: "date", label: "Through phone(No's)", type: "number" },
       {

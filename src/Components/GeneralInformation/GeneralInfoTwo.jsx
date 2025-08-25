@@ -668,8 +668,10 @@ const GeneralInfoTwo = () => {
               </button>
             </p>
             {renderTable("Table9", "Farmer recognized for organic farming")}
-            <label>Other E-KVK activities conducted</label>
-            <textarea></textarea>
+            <div style={{display:"flex", flexDirection:"column",justifyContent:"center", alignItems:"center"}}>
+            <label style={{fontSize:"24px", fontWeight:"bold"}}>Other E-KVK activities conducted</label>
+            <textarea style={{width:"60%", border:"2px, solid, orange", marginBottom:"10px"}}></textarea>
+            </div>
           </div>
 
           {isDialogOpen && activeSection && (

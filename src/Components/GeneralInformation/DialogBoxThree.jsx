@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
-
+import styles from "/src/Styles/DialogBox.module.css";
 const DialogBoxThree = ({
   isOpen,
   onClose,
@@ -118,13 +118,15 @@ const DialogBoxThree = ({
    if (!isOpen) return null;
 
   return (
-    <div style={styles.overlay}>
-      <div style={styles.dialog}>
-        <h2>{title}</h2>
+        <div className={styles.dialogOverlay}>
+          <div className={styles.dialogBox}>
+            <h2 className={styles.dialogTitle}>{title}</h2>
         
         {isTable3 && (
-  <>
+      <div className={styles.formGroup}>
+             <label className={styles.formLabel}>Date</label>
     <input
+    className={styles.formInput}
       type="date"
       value={formData.date || ""}
       onChange={(e) =>
@@ -132,7 +134,9 @@ const DialogBoxThree = ({
       }
       placeholder="Date"
     />
+    <label className={styles.formLabel}>Village / Place</label>
     <input
+    className={styles.formInput}
       type="text"
       value={formData.village || ""}
       onChange={(e) =>
@@ -142,65 +146,76 @@ const DialogBoxThree = ({
     />
    
 
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className={styles.formGroup1}>
+                  <div className={styles.formItemNumber}>
       <strong>Male</strong>
-      <div style={{ display: "flex", gap: "16px" }}>
+      <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
         <label>SC/ST</label>
         <NumberField
           value={formData.male_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_scst: val })
           }
-        />
+        /></div>
+        <div className={styles.formItem}>
         <label>Gen</label>
         <NumberField
           value={formData.male_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_gen: val })
           }
-        />
+        /></div>
       </div>
 
       <strong>Female</strong>
-      <div style={{ display: "flex", gap: "16px" }}>
+       <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
         <label>SC/ST</label>
         <NumberField
           value={formData.female_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_scst: val })
           }
-        />
+        /></div>
+        <div className={styles.formItem}>
         <label>Gen</label>
         <NumberField
           value={formData.female_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_gen: val })
           }
-        />
+        /></div>
       </div>
-    </div>
+   
 
     <div>
       <strong>Extension Personnel</strong>
     </div>
-    <div style={{ display: "flex", gap: "16px" }}>
+     <div className={styles.counterflex}>
+                    <div className={styles.formItem}>
       <label>M</label>
       <NumberField
         value={formData.ext_m || 0}
         onChange={(val) => setFormData({ ...formData, ext_m: val })}
-      />
+      /></div>
+       <div className={styles.formItem}>
       <label>F</label>
       <NumberField
         value={formData.ext_f || 0}
         onChange={(val) => setFormData({ ...formData, ext_f: val })}
-      />
+      /></div>
     </div>
-  </>
+  </div>
+   </div>
+    </div>
 )}
 
 {isTable4 && (
-  <>
+  <div className={styles.formGroup}>
+              <label className={styles.formLabel}>Date</label>
     <input
+    className={styles.formInput}
       type="date"
       value={formData.date || ""}
       onChange={(e) =>
@@ -208,7 +223,9 @@ const DialogBoxThree = ({
       }
       placeholder="Date"
     />
+    <label className={styles.formLabel}>Crop / Variety / Technology</label>
     <input
+    className={styles.formInput}
       type="text"
       value={formData.crop || ""}
       onChange={(e) =>
@@ -216,7 +233,9 @@ const DialogBoxThree = ({
       }
       placeholder="Crop / Variety / Technology"
     />
+     <label className={styles.formLabel}>Village / Taluk</label>
     <input
+    className={styles.formInput}
       type="text"
       value={formData.village || ""}
       onChange={(e) =>
@@ -225,100 +244,120 @@ const DialogBoxThree = ({
       placeholder="Village / Taluk"
     />
 
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className={styles.formGroup1}>
+                  <div className={styles.formItemNumber}>
       <strong>Male</strong>
-      <div style={{ display: "flex", gap: "16px" }}>
+      <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
         <label>SC/ST</label>
         <NumberField
           value={formData.male_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_scst: val })
           }
-        />
+        /></div>
+               <div className={styles.formItem}>
         <label>Gen</label>
         <NumberField
           value={formData.male_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, male_gen: val })
           }
-        />
+        /></div>
       </div>
 
       <strong>Female</strong>
-      <div style={{ display: "flex", gap: "16px" }}>
+         <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
         <label>SC/ST</label>
         <NumberField
           value={formData.female_scst || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_scst: val })
           }
-        />
+        /></div>
+         <div className={styles.formItem}>
         <label>Gen</label>
         <NumberField
           value={formData.female_gen || 0}
           onChange={(val) =>
             setFormData({ ...formData, female_gen: val })
           }
-        />
+        /></div>
       </div>
-    </div>
+   
 
     <div>
       <strong>Extension Personnel</strong>
     </div>
-    <div style={{ display: "flex", gap: "16px" }}>
+    <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
       <label>M</label>
       <NumberField
         value={formData.ext_m || 0}
         onChange={(val) => setFormData({ ...formData, ext_m: val })}
-      />
+      /></div>
+      <div className={styles.formItem}>
       <label>F</label>
       <NumberField
         value={formData.ext_f || 0}
         onChange={(val) => setFormData({ ...formData, ext_f: val })}
-      />
+      /></div>
     </div>
-  </>
+  </div>
+   </div>
+    </div>
 )}
 
 
 {isTable5 && (
-  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+  <div className={styles.formGroup}>
+<div className={styles.formGroup1}>
+                  <div className={styles.formItemNumber}>
     <strong>Male</strong>
-    <div style={{ display: "flex", gap: "16px" }}>
+    <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
       <label>SC/ST</label>
       <NumberField
         value={formData.male_scst || 0}
         onChange={(val) => setFormData({ ...formData, male_scst: val })}
-      />
+      /></div>
+         <div className={styles.formItem}>
       <label>Gen</label>
       <NumberField
         value={formData.male_gen || 0}
         onChange={(val) => setFormData({ ...formData, male_gen: val })}
-      />
+      /></div>
     </div>
 
     <strong>Female</strong>
-    <div style={{ display: "flex", gap: "16px" }}>
+    <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
       <label>SC/ST</label>
       <NumberField
         value={formData.female_scst || 0}
         onChange={(val) => setFormData({ ...formData, female_scst: val })}
-      />
+      /></div>
+      <div className={styles.formItem}>
       <label>Gen</label>
       <NumberField
         value={formData.female_gen || 0}
         onChange={(val) => setFormData({ ...formData, female_gen: val })}
-      />
+      /></div>
     </div>
+  </div>
+  </div>
   </div>
 )}
 
 
 
 {isTable6 && (
-  <>
+  <div className={styles.formGroup}>
+  
+                 <label className={styles.formLabel}>Village / Taluk</label>
     <input
+    className={styles.formInput}
       type="date"
       value={formData.date || ""}
       onChange={(e) =>
@@ -327,37 +366,46 @@ const DialogBoxThree = ({
       placeholder="Date"
     />
 
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className={styles.formGroup1}>
+      <div className={styles.formItemNumber}>
       <strong>Male</strong>
-      <div style={{ display: "flex", gap: "16px" }}>
-        <label>SC/ST</label>
-        <NumberField
-          value={formData.male_scst || 0}
-          onChange={(val) => setFormData({ ...formData, male_scst: val })}
-        />
-        <label>Gen</label>
-        <NumberField
-          value={formData.male_gen || 0}
-          onChange={(val) => setFormData({ ...formData, male_gen: val })}
-        />
+      <div className={styles.counterflex}>
+            <div className={styles.formItem}>
+              <label>SC/ST</label>
+              <NumberField
+                value={formData.male_scst || 0}
+                onChange={(val) => setFormData({ ...formData, male_scst: val })}
+              />
+            </div>
+            <div className={styles.formItem}>
+            <label>Gen</label>
+            <NumberField
+              value={formData.male_gen || 0}
+              onChange={(val) => setFormData({ ...formData, male_gen: val })}
+            />
+            </div>
       </div>
 
-      <strong>Female</strong>
-      <div style={{ display: "flex", gap: "16px" }}>
+      <strong>Female</strong> 
+      <div className={styles.counterflex}>
+                        <div className={styles.formItem}>
         <label>SC/ST</label>
         <NumberField
           value={formData.female_scst || 0}
           onChange={(val) => setFormData({ ...formData, female_scst: val })}
-        />
+        /></div>
+        <div className={styles.formItem}>
         <label>Gen</label>
         <NumberField
           value={formData.female_gen || 0}
           onChange={(val) => setFormData({ ...formData, female_gen: val })}
-        />
+        /></div>
       </div>
     </div>
-
+    </div>
+      <label className={styles.formLabel}>Village / Taluk</label>
     <input
+    className={styles.formInput}
       type="number"
       value={formData.daysStayed || 0}
       onChange={(e) =>
@@ -365,7 +413,9 @@ const DialogBoxThree = ({
       }
       placeholder="No. of Days Stayed"
     />
+    <label className={styles.formLabel}>Purpose</label>
     <input
+    className={styles.formInput}
       type="text"
       value={formData.purpose || ""}
       onChange={(e) =>
@@ -373,7 +423,9 @@ const DialogBoxThree = ({
       }
       placeholder="Purpose"
     />
+    <label className={styles.formLabel}>Amount Generated (Rs.)</label>
     <input
+    className={styles.formInput}
       type="number"
       value={formData.amountGenerated || 0}
       onChange={(e) =>
@@ -381,7 +433,8 @@ const DialogBoxThree = ({
       }
       placeholder="Amount Generated (Rs.)"
     />
-  </>
+  </div>
+
 )}
 
 
@@ -394,8 +447,8 @@ const DialogBoxThree = ({
           !isTable5 &&
           !isTable6 &&
           fields?.map((field) => (
-            <div key={field.name} style={{ marginBottom: "10px" }}>
-              <label>{field.label}:</label>
+              <div className={styles.formGroup} key={field.name}>
+              <label className={styles.formLabel}>{field.label}</label>
               {field.type === "radio" ? (
                 field.options.map((opt) => (
                   <label key={opt} style={{ marginRight: "10px" }}>
@@ -417,6 +470,7 @@ const DialogBoxThree = ({
               ) : (
                 <input
                   type={field.type}
+                  className={styles.formInput}
                   value={formData[field.name] || ""}
                   onChange={(e) =>
                     setFormData({ ...formData, [field.name]: e.target.value })
@@ -428,12 +482,18 @@ const DialogBoxThree = ({
             </div>
           ))}
 
-        <div style={{ marginTop: "20px" }}>
-          <button onClick={handleSubmit}>Save</button>
-          <button onClick={onClose} style={{ marginLeft: "10px" }}>
-            Cancel
-          </button>
-        </div>
+        <div className={styles.backContinueBtn}>
+                  <button className={styles.continueButton} onClick={handleSubmit}>
+                    Save
+                  </button>
+                  <button
+                    className={styles.continueButton}
+                    onClick={onClose}
+                    style={{ marginLeft: "10px" }}
+                  >
+                    Cancel
+                  </button>
+                </div>
 
 
 
@@ -447,26 +507,6 @@ const DialogBoxThree = ({
   
 };
 
-const styles = {
-  overlay: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: "rgba(0,0,0,0.3)",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  dialog: {
-    background: "white",
-    padding: "20px",
-    borderRadius: "8px",
-    minWidth: "300px",
-    maxHeight: "90vh",
-    overflowY: "auto",
-  },
-};
+
 
 export default DialogBoxThree;
