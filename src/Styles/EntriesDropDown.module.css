@@ -3,10 +3,17 @@
     border: 1px solid #ce5d13 !important;
     border-radius: 5px !important;
     width: 100% !important;
+    min-width: 150px;
     max-width: 320px !important;
     font-size: clamp(0.5rem, 10vw, 1rem) !important;
     box-sizing: border-box !important;
     background-color: whitesmoke !important;
+}
+
+:global(.controllerSelect__control--is-focused) {
+  border-color: #ce4813 !important;
+   box-shadow: 0 0 0 2px rgba(240, 152, 38, 0.884) !important;
+
 }
 :global(.controllerSelect__menu) {
     background-color: whitesmoke !important;
@@ -37,6 +44,12 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  width:200px;
+  width:300px;
 }
 
+.dropdownLabel {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}

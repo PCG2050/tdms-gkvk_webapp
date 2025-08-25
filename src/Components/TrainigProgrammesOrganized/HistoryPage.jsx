@@ -3,7 +3,7 @@ import styles from "/src/Styles/Stepper.module.css";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import Header from "../../Layouts/Header";
 
-const HistoryPage = ({ trainings, onEdit, onDelete }) => {
+const HistoryPage = ({ data = [], onEdit, onDelete }) => {
   return (
     <>  
       <Header/>
@@ -19,14 +19,14 @@ const HistoryPage = ({ trainings, onEdit, onDelete }) => {
               </tr>
             </thead>
             <tbody>
-              {trainings.length === 0 && (
+              {data.length === 0 && (
                 <tr>
                   <td colSpan="4" align="center">
                     No trainings added
                   </td>
                 </tr>
               )}
-              {trainings.map((t, index) => (
+              {data.map((t, index) => (
                 <tr key={t.id}>
                   <td>{index + 1}</td>
                   <td>{t.title}</td>

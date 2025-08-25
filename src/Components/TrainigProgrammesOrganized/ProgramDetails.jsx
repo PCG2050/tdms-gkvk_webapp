@@ -4,24 +4,13 @@ import styles from '/src/Styles/Training.module.css'
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from '../../Layouts/OtherTextField'
-import ParticipantCounter from '../../Layouts/ParticipantCounter';
 import NumberField from './NumberField';
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
 
   const { control, register, watch } = useForm();
-  // const [counter, setCounter] = useState({
-  //   numOgTrainings: 0,
-  //   tpNum: 0,
-  //   batchNum: 0
-  // });
 
   const checkResourcePerson = watch("resourcePerson", true);
-  // const trainingMode = watch("modeOfTraining");
-  // const type = watch("Type");
-  // const thematicArea = watch("thematicArea");
-  // const typeOfCourse = watch("typeOfCourse");
-  // const CollaborativePrograms = watch("CollaborativePrograms");
 
   const TrainingModeOptions = [
     { value: "OnCampus", label: "OnCampus" },

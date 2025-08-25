@@ -5,7 +5,7 @@ import Select from "react-select";
 import { useDropdownOptions } from './DropDownContext';
 import styles from "../Styles/EntriesDropDown.module.css"
 
-const EntriesDropDown = ({ type, name = "training" }) => {
+const EntriesDropDown = ({ type, label, name = "training" }) => {
     const navigate = useNavigate();
     const { control } = useForm();
 
@@ -29,7 +29,7 @@ const EntriesDropDown = ({ type, name = "training" }) => {
 
                 <div className={styles.rightContainer}>
                 <div className={styles.subRightContainer}>
-                   
+                   {label && <h3 className={styles.dropdownLabel}>{label}</h3>}
                     <Controller
                         name={name}
                         control={control}

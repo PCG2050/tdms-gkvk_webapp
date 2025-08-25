@@ -9,7 +9,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
         <div className={`${styles.formGroup1}`} >
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of Facebook SMS</label>
             <NumberField
               value={formData?.noOfFacebookSms || 0}
@@ -19,7 +19,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of SMS sent to registered farmers</label>
             <NumberField
               value={formData?.noOfFarmerSms || 0}
@@ -29,7 +29,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of WhatsApp Groups</label>
             <NumberField
               value={formData?.noOfWhatsAppGrp || 0}
@@ -39,7 +39,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of WhatsApp SMS</label>
             <NumberField
               value={formData?.noOfWhatsAppSms || 0}
@@ -48,7 +48,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
               step={1} />
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of Answered WhatsApp Queries</label>
             <NumberField
               value={formData?.noOfAnsQuery || 0}
@@ -58,7 +58,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of Phone Calls</label>
             <NumberField
               value={formData?.noOfPhoneCalls || 0}
@@ -68,7 +68,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of Face to Face Discussions</label>
             <NumberField
               value={formData?.noOfFtFDisc || 0}
@@ -78,7 +78,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of Group Discussions</label>
             <NumberField
               value={formData?.noOfGdDisc || 0}
@@ -88,7 +88,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of Emails sent</label>
             <NumberField
               value={formData?.noOfEmaleSent || 0}
@@ -98,7 +98,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of News Paper Coverage</label>
             <NumberField
               value={formData?.noOfNewsCoverage || 0}
@@ -108,7 +108,7 @@ const AdvisoryServices = ({ formData = {}, setFormData }) => {
 
           </div>
 
-          <div className={styles.formItem}>
+          <div className={styles.formItemNumber}>
             <label>No of Benefeciaries</label>
             <NumberField
               value={formData?.noOfBenefeciaries || 0}

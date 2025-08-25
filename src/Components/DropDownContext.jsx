@@ -13,7 +13,7 @@ export const DropDownProvider = ({children}) => {
 
     const generalInfo = [
         { name: 'Create New Entries', url: '/createGeneral'},
-        { name: 'History', url: '/modifyGeneral'}
+        
     ];
 
     const otherActivities = [
@@ -22,8 +22,8 @@ export const DropDownProvider = ({children}) => {
     ];
 
     const researchPublication = [
-         { name: 'Create New Entries', url: '/createReasearch'},
-        { name: 'History', url: '/modifyReasearch'}
+         { name: 'Create New Entries', url: '/createResearch'},
+        { name: 'History', url: '/modifyResearch'}
     ];
 
     const trainingEntries1 = trainingEntries.map((item) => ({

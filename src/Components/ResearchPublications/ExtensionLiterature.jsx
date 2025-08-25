@@ -1,9 +1,181 @@
-import React from 'react'
+import React, { useState } from "react";
+import { FaEdit, FaTrash } from "react-icons/fa";
+import styles from "/src/styles/Training.module.css";
+import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 
-const ExtensionLiterature = () => {
+const ExtensionLiterature = ({ formData = {}, setFormData }) => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editIndex, setEditIndex] = useState(null);
+  const [extensionLiterature, setExtensionLiterature] = useState({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
+
+  // Open Add Dialog
+  const openAddDialog = () => {
+    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: ""  });
+    setEditIndex(null);
+    setDialogOpen(true);
+  };
+
+  // Open Edit Dialog
+  const openEditDialog = (index) => {
+    setExtensionLiterature(formData.extensions?.[index] || { extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: ""  });
+    setEditIndex(index);
+    setDialogOpen(true);
+  };
+
+  // Save entry
+  const handleSave = () => {
+    const updated = [...(formData.extensions || [])];
+    if (editIndex !== null) {
+      updated[editIndex] = extensionLiterature;
+    } else {
+      updated.push(extensionLiterature);
+    }
+    setFormData({ ...formData, extensions: updated });
+    setDialogOpen(false);
+    setEditIndex(null);
+    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: ""  });
+  };
+
+  // Delete entry
+  const handleDelete = (index) => {
+    const updated = formData.extensions.filter((_, i) => i !== index);
+    setFormData({ ...formData, extensions: updated });
+  };
+
   return (
-    <div>ExtensionLiterature</div>
-  )
-}
+    <>
+      <div className={`${styles.borderFields} ${styles.tabContent}`}>
+        <div className={styles.formGroup5}>
 
-export default ExtensionLiterature
+          <div className={styles.formItem5Label}>
+            <label >Extension Literature any publication sold or distributed</label>
+            <button className={styles.dialogbtn}
+              onClick={openAddDialog} >
+              Add
+            </button>
+          </div>
+
+
+          {formData.extensions && formData.extensions.length > 0 && (
+            <div className={styles.tableWrapper}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>SLNo</th>
+                    <th>Date</th>
+                    <th>Name of the Publication</th>
+                    <th>Number sold / distributed</th>
+                    <th>Total Number of farmers</th>
+                    <th>Actions</th>
+
+                  </tr>
+                </thead>
+                <tbody>
+                  {formData.extensions.map((item, index) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>{item.extensionDate}</td>
+                      <td>{item.extensionPubName}</td>
+                      <td>{item.numberSoldOrDistributed}</td>
+                      <td>{item.totalNumberOfFarmers}</td>
+                      <td>
+                        <FaEdit
+                          onClick={() => openEditDialog(index)}
+                          style={{
+                            color: "blue",
+                            cursor: "pointer",
+                            marginRight: "10px",
+                          }}
+                        />
+                        <FaTrash
+                          onClick={() => handleDelete(index)}
+                          style={{ color: "red", cursor: "pointer" }}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+
+
+      {/* Dialog Box */}
+      {dialogOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: "10%",
+            left: "50%",
+            transform: "translateX(-50%)",
+            backgroundColor: "white",
+            border: "1px solid #ccc",
+            padding: "20px",
+            zIndex: 1000,
+            width: "500px",
+            borderRadius: "8px",
+          }}
+        >
+
+          <div className={styles.formGroup1}>
+
+            <div className={`${styles.formItem} ${styles.paddingDialog}`}>
+              <label>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
+              
+              <label>
+                Date:
+                <input
+                  type="date"
+                  value={extensionLiterature.extensionDate}
+                  onChange={(e) => setExtensionLiterature({ ...extensionLiterature, extensionDate: e.target.value })}
+                  style={{ width: "100%", padding: "6px" }}
+                />
+              </label>
+              <label>
+                Name of the Publication:
+                <input
+                  type="text"
+                  value={extensionLiterature.extensionPubName}
+                  onChange={(e) =>
+                    setExtensionLiterature({ ...extensionLiterature, extensionPubName: e.target.value })
+                  }
+                  style={{ width: "100%", padding: "6px" }}
+                />
+              </label>
+
+              <label>Number sold / distributed:</label>
+              <NumberField
+                value={extensionLiterature.numberSoldOrDistributed}
+                onChange={(val) => setExtensionLiterature({ ...extensionLiterature, numberSoldOrDistributed: val })}
+              />
+
+              <label>Total Number of farmers:</label>
+              <NumberField
+                value={extensionLiterature.totalNumberOfFarmers}
+                onChange={(val) => setExtensionLiterature({ ...extensionLiterature, totalNumberOfFarmers: val })}
+              />
+
+            </div>
+          </div>
+
+          <div className={styles.backContinueBtn}>
+            <button className={styles.continueButton}
+              onClick={() => {
+                setDialogOpen(false);
+                setEditIndex(null);
+              }}
+              style={{ marginRight: "10px" }}
+            >
+              Cancel
+            </button>
+            <button className={styles.continueButton} onClick={handleSave}>Save</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default ExtensionLiterature;
