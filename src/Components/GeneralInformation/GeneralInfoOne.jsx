@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import DialogBoxOne from "/src/Components/GeneralInformation/DialogBoxOne";
-import { FaEdit, FaTrash } from "react-icons/fa"; // edit & delete icons
+import { FaEdit, FaTrash, FaPlus } from "react-icons/fa"; // edit & delete icons
 import styles from "/src/Styles/GeneralInfo.module.css";
 import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 const GeneralInfoOne = () => {
@@ -30,173 +30,200 @@ const GeneralInfoOne = () => {
 
   const [editIndex, setEditIndex] = useState(null); // track which row is being edited
 
-  const renderTable = (sectionKey, sectionTitle) =>
-    savedData[sectionKey].length > 0 && (
-      <>
-        
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Sl no</th>
+ const renderTable = (sectionKey, sectionTitle) => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th>Sl no</th>
+          {fieldConfigs[sectionKey].map((f) => (
+            <th key={f.name}>{f.label}</th>
+          ))}
+          <th>Edit & Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {savedData[sectionKey].length > 0 ? (
+          savedData[sectionKey].map((item, index) => (
+            <tr key={index}>
+              <td>{index + 1}</td>
               {fieldConfigs[sectionKey].map((f) => (
-                <th key={f.name}>{f.label}</th>
+                <td key={f.name}>{item[f.name]}</td>
               ))}
-              <th>Edit & Delete</th>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "blue",
+                  }}
+                  onClick={() => handleEdit(index, sectionKey)}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, sectionKey)}
+                />
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {savedData[sectionKey].map((item, index) => (
-              <tr key={index}>
-                <td>{index + 1}</td>
-                {fieldConfigs[sectionKey].map((f) => (
-                  <td key={f.name}>{item[f.name]}</td>
-                ))}
-                <td>
-                  <FaEdit
-                    style={{
-                      cursor: "pointer",
-                      marginRight: "10px",
-                      color: "blue",
-                    }}
-                    onClick={() => handleEdit(index, sectionKey)}
-                  />
-                  <FaTrash
-                    style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDelete(index, sectionKey)}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    );
+          ))
+        ) : (
+          <tr>
+            <td
+              colSpan={fieldConfigs[sectionKey].length + 2}
+              style={{ textAlign: "center", color: "#999" }}
+            >
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
 
-  const renderFilmTable = () =>
-    savedData.film.length > 0 && (
-      <>
-       
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th rowSpan="3">Sl No</th>
-              <th rowSpan="3">Date</th>
-              <th rowSpan="3">Place</th>
-              <th rowSpan="3">Related to what event</th>
-              <th rowSpan="3">Title of the film</th>
-              <th colSpan="4">No of Participants</th>
-              <th colSpan="2" rowSpan="2">
-                Extn. Personnel
-              </th>
-              <th rowSpan="3">Actions</th>
-            </tr>
-            <tr>
-              <th colSpan="2">Male</th>
-              <th colSpan="2">Female</th>
-            </tr>
-            <tr>
-              <th>SC/ST</th>
-              <th>Gen</th>
-              <th>SC/ST</th>
-              <th>Gen</th>
-              <th>M</th>
-              <th>F</th>
-            </tr>
-          </thead>
 
-          <tbody>
-            {savedData.film.map((item, index) => (
+const renderFilmTable = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th rowSpan="3">Sl No</th>
+          <th rowSpan="3">Date</th>
+          <th rowSpan="3">Place</th>
+          <th rowSpan="3">Related to what event</th>
+          <th rowSpan="3">Title of the film</th>
+          <th colSpan="4">No of Participants</th>
+          <th colSpan="2" rowSpan="2">
+            Extn. Personnel
+          </th>
+          <th rowSpan="3">Actions</th>
+        </tr>
+        <tr>
+          <th colSpan="2">Male</th>
+          <th colSpan="2">Female</th>
+        </tr>
+        <tr>
+          <th>SC/ST</th>
+          <th>Gen</th>
+          <th>SC/ST</th>
+          <th>Gen</th>
+          <th>M</th>
+          <th>F</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {savedData.film.length > 0 ? (
+          savedData.film.map((item, index) => (
+            <tr key={index}>
+              <td>{index + 1}</td>
+              <td>{item.date}</td>
+              <td>{item.place}</td>
+              <td>{item.eventtype}</td>
+              <td>{item.film}</td>
+              <td>{item.participants?.male_scst || 0}</td>
+              <td>{item.participants?.male_gen || 0}</td>
+              <td>{item.participants?.female_scst || 0}</td>
+              <td>{item.participants?.female_gen || 0}</td>
+              <td>{item.ext?.m || 0}</td>
+              <td>{item.ext?.f || 0}</td>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "blue",
+                  }}
+                  onClick={() => handleEdit(index, "film")}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, "film")}
+                />
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td
+              colSpan={12}
+              style={{ textAlign: "center", color: "#999" }}
+            >
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
+
+
+ const renderExpertTable = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th>Sl No</th>
+          <th>Date</th>
+          <th>Participating Center</th>
+          <th>Purpose</th>
+          <th colSpan="3">Participants</th>
+          <th>Actions</th>
+        </tr>
+        <tr>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th></th>
+          <th>Farmers</th>
+          <th>Officials</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {savedData.expert.length > 0 ? (
+          savedData.expert.map((item, index) => {
+            const total = (item.farmers || 0) + (item.officials || 0);
+            return (
               <tr key={index}>
                 <td>{index + 1}</td>
                 <td>{item.date}</td>
-                <td>{item.place}</td>
-                <td>{item.eventtype}</td>
-                <td>{item.film}</td>
-                <td>{item.participants?.male_scst || 0}</td>
-                <td>{item.participants?.male_gen || 0}</td>
-                <td>{item.participants?.female_scst || 0}</td>
-                <td>{item.participants?.female_gen || 0}</td>
-                <td>{item.ext?.m || 0}</td>
-                <td>{item.ext?.f || 0}</td>
+                <td>{item.center}</td>
+                <td>{item.purpose}</td>
+                <td>{item.farmers}</td>
+                <td>{item.officials}</td>
+                <td>{total}</td>
                 <td>
                   <FaEdit
                     style={{
                       cursor: "pointer",
                       marginRight: "10px",
-                      color: "blue",
+                      color: "green",
                     }}
-                    onClick={() => handleEdit(index, "film")}
+                    onClick={() => handleEdit(index, "expert")}
                   />
                   <FaTrash
                     style={{ cursor: "pointer", color: "red" }}
-                    onClick={() => handleDelete(index, "film")}
+                    onClick={() => handleDelete(index, "expert")}
                   />
                 </td>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    );
+            );
+          })
+        ) : (
+          <tr>
+            <td colSpan={8} style={{ textAlign: "center", color: "#999" }}>
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
 
-  const renderExpertTable = () =>
-    savedData.expert.length > 0 && (
-      <>
-   
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Sl No</th>
-              <th>Date</th>
-              <th>Participating Center</th>
-              <th>Purpose</th>
-              <th colSpan="3">Participants</th>
-              <th>Actions</th>
-            </tr>
-            <tr>
-              <th></th>
-              <th></th>
-              <th></th>
-              <th></th>
-              <th>Farmers</th>
-              <th>Officials</th>
-              <th>Total</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {savedData.expert.map((item, index) => {
-              const total = (item.farmers || 0) + (item.officials || 0);
-              return (
-                <tr key={index}>
-                  <td>{index + 1}</td>
-                  <td>{item.date}</td>
-                  <td>{item.center}</td>
-                  <td>{item.purpose}</td>
-                  <td>{item.farmers}</td>
-                  <td>{item.officials}</td>
-                  <td>{total}</td>
-                  <td>
-                    <FaEdit
-                      style={{
-                        cursor: "pointer",
-                        marginRight: "10px",
-                        color: "blue",
-                      }}
-                      onClick={() => handleEdit(index, "expert")}
-                    />
-                    <FaTrash
-                      style={{ cursor: "pointer", color: "red" }}
-                      onClick={() => handleDelete(index, "expert")}
-                    />
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </>
-    );
 
   const fieldConfigs = {
     newspaper: [
@@ -331,7 +358,7 @@ const GeneralInfoOne = () => {
     <div className={styles.borderFields}>
       <div className={styles.tabContent}>
         <div className={styles.addTables}>
-          <p>
+          <p  className={styles.titleaddbtn}>
             News Paper Coverage
             <button
               className={`${styles.addbtn} ${
@@ -343,11 +370,13 @@ const GeneralInfoOne = () => {
               }}
             >
               {" "}
-              Add
+               Add
+              <FaPlus style={{color:"orangered"}}></FaPlus>
+             
             </button>
           </p>
           {renderTable("newspaper", "News Paper Coverage")}
-          <p>
+          <p  className={styles.titleaddbtn}>
             Film show organized
             <button
               className={`${styles.addbtn} ${
@@ -360,10 +389,11 @@ const GeneralInfoOne = () => {
             >
               {" "}
               Add
+               <FaPlus style={{color:"orangered"}}></FaPlus>
             </button>
           </p>
           {renderFilmTable()}
-          <p>
+          <p  className={styles.titleaddbtn}>
             TV/Radio Program
             <button
               className={`${styles.addbtn} ${
@@ -376,10 +406,11 @@ const GeneralInfoOne = () => {
             >
               {" "}
               Add
+               <FaPlus style={{color:"orangered"}}></FaPlus>
             </button>
           </p>
           {renderTable("program", "TV/Radio Program")}
-          <p>
+          <p  className={styles.titleaddbtn}>
             Consultancy services/Farm Advisory services
             <button
               className={`${styles.addbtn} ${
@@ -391,11 +422,12 @@ const GeneralInfoOne = () => {
               }}
             >
               {" "}
-              Add
+              Add 
+              <FaPlus style={{color:"orangered"}}></FaPlus>
             </button>
           </p>
           {renderTable("service", "Consultancy/Farm Advisory services ")}
-          <p>
+          <p  className={styles.titleaddbtn}>
             Expert Center (Video Conferencing)
             <button
               className={`${styles.addbtn} ${
@@ -407,6 +439,7 @@ const GeneralInfoOne = () => {
               }}
             >
               Add
+               <FaPlus style={{color:"orangered"}}></FaPlus>
             </button>
           </p>
           {renderExpertTable()}

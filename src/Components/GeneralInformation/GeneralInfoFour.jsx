@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { FaEdit, FaTrash, FaPlus  } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
 import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
 
@@ -57,11 +57,10 @@ const GeneralInfoFour = () => {
   };
 
   return (
-    <div>
-      <div className={styles.container}>
-        <div className={styles.subContainer}>
+   <div className={styles.borderFields}>
+        <div className={styles.tabContent}>
           <div className={styles.addTables}>
-            <h3 style={{fontSize:"24px"}}>
+            <p  className={styles.titleaddbtn}>
               Celebration of Important Events / Days / Programs
               <button
                 onClick={openAddDialog}
@@ -70,16 +69,17 @@ const GeneralInfoFour = () => {
                   padding: "5px 10px",
                   backgroundColor: addActive ? "orange" : "whitesmoke",
                   color: "black",
-                  border: "2px solid black",
+                  border: "2px solid orangered",
                   borderRadius: "4px",
                   cursor: "pointer",
                 }}
               >
                 Add
+                 <FaPlus style={{color:"orangered"}}></FaPlus>
               </button>
-            </h3>
+            </p>
 
-            {data.length > 0 && (
+            { (
               <div className={styles.tableWrapper}>
                 <table className={styles.table}>
                   <thead>
@@ -103,35 +103,46 @@ const GeneralInfoFour = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {data.map((item, index) => (
-                      <tr key={index}>
-                        <td>{index + 1}</td>
-                        <td>{item.date}</td>
-                        <td>{item.eventName}</td>
-                        <td>{item.activities}</td>
-                        <td>{item.village}</td>
-                        <td>{item.male_scst}</td>
-                        <td>{item.male_gen}</td>
-                        <td>{item.female_scst}</td>
-                        <td>{item.female_gen}</td>
-                        <td>{item.ext_m}</td>
-                        <td>{item.ext_f}</td>
-                        <td>
-                          <FaEdit
-                            onClick={() => openEditDialog(index)}
-                            style={{
-                              color: "blue",
-                              cursor: "pointer",
-                              marginRight: "10px",
-                            }}
-                          />
-                          <FaTrash
-                            onClick={() => handleDelete(index)}
-                            style={{ color: "red", cursor: "pointer" }}
-                          />
+                    {data.length > 0 ? (
+                      data.map((item, index) => (
+                        <tr key={index}>
+                          <td>{index + 1}</td>
+                          <td>{item.date}</td>
+                          <td>{item.eventName}</td>
+                          <td>{item.activities}</td>
+                          <td>{item.village}</td>
+                          <td>{item.male_scst}</td>
+                          <td>{item.male_gen}</td>
+                          <td>{item.female_scst}</td>
+                          <td>{item.female_gen}</td>
+                          <td>{item.ext_m}</td>
+                          <td>{item.ext_f}</td>
+                          <td>
+                            <FaEdit
+                              onClick={() => openEditDialog(index)}
+                              style={{
+                                color: "green",
+                                cursor: "pointer",
+                                marginRight: "10px",
+                              }}
+                            />
+                            <FaTrash
+                              onClick={() => handleDelete(index)}
+                              style={{ color: "red", cursor: "pointer" }}
+                            />
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td
+                          colSpan={12}
+                          style={{ textAlign: "center", color: "#999" }}
+                        >
+                          No records yet
                         </td>
                       </tr>
-                    ))}
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -264,7 +275,7 @@ const GeneralInfoFour = () => {
                           width: "40%",
                         }}
                       >
-                          <label
+                        <label
                           style={{
                             fontWeight: "bold",
                             marginBottom: "5px",
@@ -274,16 +285,13 @@ const GeneralInfoFour = () => {
                         >
                           {field.label}
                         </label>
-                        <div className= {styles.formItemNumber}>
-                      
-
-                        <NumberField
-                          value={formData[field.name]}
-                          onChange={(val) =>
-                            setFormData({ ...formData, [field.name]: val })
-                          }
-                          
-                        />
+                        <div className={styles.formItemNumber}>
+                          <NumberField
+                            value={formData[field.name]}
+                            onChange={(val) =>
+                              setFormData({ ...formData, [field.name]: val })
+                            }
+                          />
                         </div>
                       </div>
                     ))}
@@ -340,7 +348,7 @@ const GeneralInfoFour = () => {
           </div>
         </div>
       </div>
-    </div>
+
   );
 };
 
