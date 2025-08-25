@@ -39,8 +39,9 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
 
   useEffect(() => {
     if (shouldSubmit && onSubmit) {
-      onSubmit(formData)
-      setShouldSubmit(false)
+      onSubmit(formData);
+      alert("Form Successfully Submitted");
+      setShouldSubmit(false);
     }
   }, [shouldSubmit, onSubmit, formData])
 
@@ -54,9 +55,6 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
     setCurrentStep(prevStep => {
       if (prevStep === stepsConfig.length) {
         if (!hasSubmitted) {
-          // if (onSubmit) {
-          //   onSubmit(formData);
-          // }
           setShouldSubmit(true);
           setIsComplete(true);
           setHasSubmitted(true);
@@ -66,7 +64,8 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
             setIsComplete(false);
             setCurrentStep(1);
             setHasSubmitted(false);
-            navigate(redirectPath || "/");
+            
+            navigate("/");
           }, 0);
         }
         return prevStep;

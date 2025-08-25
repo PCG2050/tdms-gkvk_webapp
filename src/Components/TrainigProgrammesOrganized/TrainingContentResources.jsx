@@ -59,10 +59,10 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
           </div>
 
           <div className={styles.formItem5Label}>
-           <label >Teaching Aids Developed</label> 
-            <button className= {styles.dialogbtn}
+            <label >Teaching Aids Developed</label>
+            <button className={styles.dialogbtn}
               onClick={openAddDialog}
-              
+
             >
               Add
             </button>
@@ -128,39 +128,43 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
             borderRadius: "8px",
           }}
         >
-         
-          <div className= {styles.formGroup1}>
 
-          <div className= {`${styles.formItem} ${styles.paddingDialog}`}>
-             <label>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
-            <label>
-              Type of Aid Developed:
-              <input
-                type="text"
-                value={aidForm.type}
-                onChange={(e) => setAidForm({ ...aidForm, type: e.target.value })}
-                style={{ width: "100%", padding: "6px" }}
-              />
-            </label>
-            <label>
-              Purpose:
-              <input
-                type="text"
-                value={aidForm.purpose}
-                onChange={(e) =>
-                  setAidForm({ ...aidForm, purpose: e.target.value })
-                }
-                style={{ width: "100%", padding: "6px" }}
-              />
-            </label>
+          <div className={styles.formGroup1}>
 
-            <label>Number:</label>
-            <NumberField
-              value={aidForm.number}
-              onChange={(val) => setAidForm({ ...aidForm, number: val })}
-            />
+            <div className={`${styles.formItem} ${styles.paddingDialog}`}>
+              <label style={{ paddingLeft: '5em' }}>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
+              <span style={{ height: '1px', width: '100%', backgroundColor: 'gray', marginBottom: '1em' }}></span>
+              <label>
+                Type of Aid Developed:
+                <input
+                  type="text"
+                  value={aidForm.type}
+                  onChange={(e) => setAidForm({ ...aidForm, type: e.target.value })}
+                  style={{ width: "100%", padding: "6px" }}
+                />
+              </label>
+              <label>
+                Purpose:
+                <input
+                  type="text"
+                  value={aidForm.purpose}
+                  onChange={(e) =>
+                    setAidForm({ ...aidForm, purpose: e.target.value })
+                  }
+                  style={{ width: "100%", padding: "6px" }}
+                />
+              </label>
 
-          </div>
+              <div className={styles.formItemNumber} style={{ paddingLeft: '0' }}>
+                <label>Number:</label>
+                <NumberField
+                  value={aidForm.number}
+                  onChange={(val) => setAidForm({ ...aidForm, number: val })}
+                />
+              </div>
+            </div>
+
+
           </div>
 
           <div className={styles.backContinueBtn}>

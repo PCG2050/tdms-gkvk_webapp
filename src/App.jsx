@@ -29,7 +29,7 @@ function App() {
 
   const handleAddOrUpdate = (type, data) => {
     setRecords((prev) => {
-      const existingList = prev[type] || []; // fallback to empty array
+      const existingList = prev[type] || []; 
 
       if (editData && editData.type === type) {
         // update
