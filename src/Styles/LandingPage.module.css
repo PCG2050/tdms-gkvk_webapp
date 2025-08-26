@@ -1,0 +1,79 @@
+.subMain {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.whiteBgContainer {
+  background-color: white;
+  width: 40%;
+  min-height: 40vh;
+  padding: 20px;
+  margin: 5em 0;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+.dropDownContainer {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+:global(.controllerSelect1__control) {
+
+    border: 1px solid #ce5d13 !important;
+    border-radius: 5px !important;
+    width: 100% !important;
+    min-width: 320px !important;
+    font-size: clamp(0.5rem, 10vw, 1rem) !important;
+    box-sizing: border-box !important;
+    background-color: whitesmoke !important;
+}
+
+:global(.controllerSelect1__menu) {
+    background-color: whitesmoke !important;
+}
+
+:global(.controllerSelect1__option) {
+    background-color: transparent;
+    color: black;
+    cursor: pointer;
+}
+
+:global(.controllerSelect1__option--is-focused) {
+    background-color: rgba(189, 188, 188, 0.654);
+    color: black;
+}
+
+:global(.controllerSelect1__option--is-selected) {
+    background-color: gray;
+    color: black;
+}
+
+:global(.controllerSelect1__option:active) {
+    background-color: rgba(128, 128, 128, 0.683) !important;
+}
+
+.continueButton {
+    display: block;
+    margin: auto;
+    cursor: pointer;
+    height: 2.5rem;
+    width: 100px;
+    border: 2px solid #d98400;
+    color: white;
+    background-color: orange;
+    border-radius: 20px;
+    font-size: 20px;
+    margin-top: 2em;
+
+}
+
+.continueButton:hover {
+    background-color: rgb(255, 102, 0) !important;
+}

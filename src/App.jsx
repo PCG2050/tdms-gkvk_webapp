@@ -6,6 +6,7 @@ import EntriesDropDown from './Components/EntriesDropDown.jsx'
 import { DropDownProvider } from './Components/DropDownContext.jsx'
 import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
+import LandingPage from './Components/LandingPage.jsx'
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -78,8 +79,9 @@ function App() {
       <DropDownProvider>
         <Routes>
           {/* <Route path='/sfg' element={<HomePage />} /> */}
-          <Route path='/' element={<MainLayouts />} />
+          <Route path='/mainLayout' element={<MainLayouts />} />
           <Route path="/fhgfh" element={<EntriesDropDown />} />
+          <Route path='/' element={<LandingPage/>}/>
              {/* <Route path="/fiu" element={<Fiu />} />
              <Route path="/asm" element={<Asm />} />
              <Route path="/atic" element={<Atic />} />
