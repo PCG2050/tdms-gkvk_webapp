@@ -35,7 +35,7 @@ const DialogBoxTwo = ({
     if (isTable1) {
       finalData = {
         date: formData.date || "",
-        place: formData.village || "", // use village key
+        village: formData.village || "", // use village key
         title: formData.title || "", // use purpose key
         participants: {
           male_scst: formData.male_scst || 0,

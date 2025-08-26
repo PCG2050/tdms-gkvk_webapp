@@ -541,8 +541,6 @@ const renderDemonstrationTable = () => (
 
   return (
 
- 
-
      <div className={styles.borderFields}>
            <div className={styles.tabContent}>
           <div className={styles.addTables}>
