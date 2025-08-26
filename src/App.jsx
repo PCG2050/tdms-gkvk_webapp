@@ -7,6 +7,7 @@ import { DropDownProvider } from './Components/DropDownContext.jsx'
 import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
 import LandingPage from './Components/LandingPage.jsx'
+import { UserProvider } from './Components/UserNameContext.jsx'
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -76,13 +77,14 @@ function App() {
 
   return (
     <>
-      <DropDownProvider>
-        <Routes>
-          {/* <Route path='/sfg' element={<HomePage />} /> */}
-          <Route path='/mainLayout' element={<MainLayouts />} />
-          <Route path="/fhgfh" element={<EntriesDropDown />} />
-          <Route path='/' element={<LandingPage/>}/>
-             {/* <Route path="/fiu" element={<Fiu />} />
+      <UserProvider>
+        <DropDownProvider>
+          <Routes>
+            {/* <Route path='/sfg' element={<HomePage />} /> */}
+            <Route path='/mainLayout' element={<MainLayouts />} />
+            <Route path="/fhgfh" element={<EntriesDropDown />} />
+            <Route path='/' element={<LandingPage />} />
+            {/* <Route path="/fiu" element={<Fiu />} />
              <Route path="/asm" element={<Asm />} />
              <Route path="/atic" element={<Atic />} />
              <Route path="/deu" element={<Deu />} />
@@ -90,93 +92,94 @@ function App() {
              <Route path="/naep" element={<Naep/>} />
              <Route path="/new-training" element={<NewTrainingForm/>} />
                 <Route path="/staff-training" element={<StaffTrainingUnit/>} /> */}
-          <Route
-            path="/createTraining"
-            element={
-              <StepFieldsMap
-                onSubmit={(data) => handleAddOrUpdate("training", data)}
-                editData={editData?.type === "training" ? editData.item : null}
-                type="training"
-                redirectPath="training"
-              />
-            }
-          />
-          <Route
-            path="/trainingHistory"
-            element={
-              <HistoryPage
-                data={records.training}
-                onEdit={(id) => handleEdit("training", id, "/createTraining")}
-                onDelete={(id) => handleDelete("training", id)}
-                redirectPath="training"
-              />
-            }
-          />
+            <Route
+              path="/createTraining"
+              element={
+                <StepFieldsMap
+                  onSubmit={(data) => handleAddOrUpdate("training", data)}
+                  editData={editData?.type === "training" ? editData.item : null}
+                  type="training"
+                  redirectPath="training"
+                />
+              }
+            />
+            <Route
+              path="/trainingHistory"
+              element={
+                <HistoryPage
+                  data={records.training}
+                  onEdit={(id) => handleEdit("training", id, "/createTraining")}
+                  onDelete={(id) => handleDelete("training", id)}
+                  redirectPath="training"
+                />
+              }
+            />
 
-          {/* Research Publication */}
-          <Route
-            path="/createResearch"
-            element={
-              <StepFieldsMap
-                onSubmit={(data) => handleAddOrUpdate("researchPublications", data)}
-                editData={
-                  editData?.type === "researchPublications" ? editData.item : null
-                }
-                type="researchPublication"
-                redirectPath="researchPublication"
-              />
-            }
-          />
-          <Route
-            path="/modifyResearch"
-            element={
-              <HistoryPage
-                data={records.researchPublications}
-                onEdit={(id) =>
-                  handleEdit("researchPublications", id, "/createResearch")
-                }
-                onDelete={(id) => handleDelete("researchPublications", id)}
-                redirectPath="researchPublication"
-              />
-            }
-          />
+            {/* Research Publication */}
+            <Route
+              path="/createResearch"
+              element={
+                <StepFieldsMap
+                  onSubmit={(data) => handleAddOrUpdate("researchPublications", data)}
+                  editData={
+                    editData?.type === "researchPublications" ? editData.item : null
+                  }
+                  type="researchPublication"
+                  redirectPath="researchPublication"
+                />
+              }
+            />
+            <Route
+              path="/modifyResearch"
+              element={
+                <HistoryPage
+                  data={records.researchPublications}
+                  onEdit={(id) =>
+                    handleEdit("researchPublications", id, "/createResearch")
+                  }
+                  onDelete={(id) => handleDelete("researchPublications", id)}
+                  redirectPath="researchPublication"
+                />
+              }
+            />
 
-          {/* General Info */}
-          <Route path="/createGeneral" element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate("generalInfo", data)}  
-            editData={editData?.type === "generalInfo" ? editData.item : null} 
-            type="generalInfo"
-            redirectPath="generalInfo"
-          />} />
+            {/* General Info */}
+            <Route path="/createGeneral" element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate("generalInfo", data)}
+              editData={editData?.type === "generalInfo" ? editData.item : null}
+              type="generalInfo"
+              redirectPath="generalInfo"
+            />} />
 
-          {/* Other Activity */}
-          <Route
-            path="/createOtherActivity"
-            element={
-              <StepFieldsMap
-                onSubmit={(data) => handleAddOrUpdate("otherActivities", data)}
-                editData={
-                  editData?.type === "otherActivities" ? editData.item : null
-                }
-                type="otherActivities"
-                redirectPath="otherActivities"
-              />
-            }
-          />
-          <Route
-            path="/modifyOtherActivity"
-            element={
-              <HistoryPage
-                data={records.otherActivities}
-                onEdit={(id) =>
-                  handleEdit("otherActivities", id, "/createOtherActivity")
-                }
-                onDelete={(id) => handleDelete("otherActivities", id)}
-                redirectPath="otherActivities"
-              />
-            }
-          />
-        </Routes>
-      </DropDownProvider>
+            {/* Other Activity */}
+            <Route
+              path="/createOtherActivity"
+              element={
+                <StepFieldsMap
+                  onSubmit={(data) => handleAddOrUpdate("otherActivities", data)}
+                  editData={
+                    editData?.type === "otherActivities" ? editData.item : null
+                  }
+                  type="otherActivities"
+                  redirectPath="otherActivities"
+                />
+              }
+            />
+            <Route
+              path="/modifyOtherActivity"
+              element={
+                <HistoryPage
+                  data={records.otherActivities}
+                  onEdit={(id) =>
+                    handleEdit("otherActivities", id, "/createOtherActivity")
+                  }
+                  onDelete={(id) => handleDelete("otherActivities", id)}
+                  redirectPath="otherActivities"
+                />
+              }
+            />
+          </Routes>
+        </DropDownProvider>
+      </UserProvider>
     </>
   );
 }

@@ -4,21 +4,23 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHome, faCircleUser, faTimes } from '@fortawesome/free-solid-svg-icons';
 import styles from '/src/Styles/Header.module.css';
 import { useNavigate } from 'react-router-dom';
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { UserNameContext } from '../Components/UserNameContext';
 
 const Header = () => {
   const navigate = useNavigate();
 
+const { userDetails, setUserDetails} = useContext(UserNameContext);
   const [showDialog, setShowDialog] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
 
-  const [userDetails, setUserDetails] = useState({
-    username: "",
-    phone: "",
-    email: "",
-    image: null,
-  });
+//   const [userDetails, setUserDetails] = useState({
+//     username: "",
+//     phone: "",
+//     email: "",
+//     image: null,
+//   });
 
   // Handle file upload
   const handleImageUpload = (e) => {

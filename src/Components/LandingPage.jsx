@@ -1,15 +1,17 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import styles from '/src/Styles/LandingPage.module.css'
 import Header from '../Layouts/Header';
+import { UserNameContext } from './UserNameContext';
 
 const LandingPage = () => {
 
     const navigate = useNavigate();
     const { control } = useForm();
     const [selectedOption, setSelectedOption] = useState(null);
+    const { userDetails } = useContext(UserNameContext);
 
     const SelectOptions = [
         { value: "Farmers Training Institute(FTI)", label: "Farmers Training Institute(FTI)", url: "/mainLayout" },
@@ -34,7 +36,7 @@ const LandingPage = () => {
             <div className={styles.subMain}>
                 <div className={styles.whiteBgContainer}>
                     <div className= {styles.dropDownContainer}>
-                        <h3 className={styles.dropdownLabel}>Welcome User!!</h3>
+                        <h3 className={styles.dropdownLabel}>Welcome{ userDetails.username ? ` ${userDetails.username}` : " User"}!!</h3>
                         <Controller
                             name="mainDropDown"
                             control={control}
