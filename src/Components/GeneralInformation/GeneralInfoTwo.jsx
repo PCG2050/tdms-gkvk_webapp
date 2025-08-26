@@ -916,7 +916,7 @@ const renderDemonstrationTable = () => (
             {renderTable("Table9", "Farmer recognized for organic farming")}
             <div style={{display:"flex", flexDirection:"column",justifyContent:"center", alignItems:"center"}}>
             <label style={{fontSize:"24px", fontWeight:"bold"}}>Other E-KVK activities conducted</label>
-            <textarea style={{width:"30%", border:"2px solid orange", marginBottom:"10px"}}></textarea>
+            <textarea style={{width:"100%", border:"2px solid orange", marginBottom:"10px"}}></textarea>
             </div>
           </div>
 
