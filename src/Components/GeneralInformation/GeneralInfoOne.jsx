@@ -55,7 +55,7 @@ const GeneralInfoOne = () => {
                   style={{
                     cursor: "pointer",
                     marginRight: "10px",
-                    color: "blue",
+                    color: "green",
                   }}
                   onClick={() => handleEdit(index, sectionKey)}
                 />
@@ -132,7 +132,7 @@ const renderFilmTable = () => (
                   style={{
                     cursor: "pointer",
                     marginRight: "10px",
-                    color: "blue",
+                    color: "green",
                   }}
                   onClick={() => handleEdit(index, "film")}
                 />

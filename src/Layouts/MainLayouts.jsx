@@ -2,16 +2,25 @@
 import backgroundimg from '/src/assets/Background2.png'
 
 import styles from '/src/Styles/MainLayouts.module.css'
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from '/src/Layouts/Header.jsx'
 import EntriesDropDown from '../Components/EntriesDropDown';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 
 const MainLayouts = () => {
-  const [activeDropdown, setActiveDropdown] = useState("training");
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const [activeDropdown, setActiveDropdown] = useState(
+    location.state?.active || "training"
+  );
+  useEffect(() => {
+    if (location.state?.active) {
+      setActiveDropdown(location.state.active);
+    }
+  }, [location.state]);
+
 
   const labels = {
     training: "Training Programmes Organized",

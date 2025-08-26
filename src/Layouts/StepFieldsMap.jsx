@@ -101,6 +101,7 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
         stepsConfig={GENERAL_INFO}
         onSubmit={onSubmit}
         editData={editData}
+         redirectPath={redirectPath}
       />
     );
   }

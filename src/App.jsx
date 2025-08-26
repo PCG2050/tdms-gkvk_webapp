@@ -13,12 +13,13 @@ function App() {
   const [records, setRecords] = useState({
     trainings: [],
     researchPublications: [],
-    otherActivities: []
+    otherActivities: [],
+    generalInfo: []
   });
 
   const [editData, setEditData] = useState(null);
 
- 
+
   const handleAddOrUpdate = (type, data) => {
     setRecords((prev) => {
       const existingList = prev[type] || [];
@@ -28,14 +29,15 @@ function App() {
         normalizedData.title = data.titleOfPublication;
       } else if (type === "otherActivities") {
         normalizedData.title = data.activityTitle;
-      } 
+      }
 
       if (!editData) {
         normalizedData.status = "Pending";
+        normalizedData.date = new Date().toLocaleString();
       }
 
       if (editData && editData.type === type) {
-       
+        normalizedData.date = new Date().toLocaleString();
         return {
           ...prev,
           [type]: existingList.map((item) =>
@@ -45,7 +47,7 @@ function App() {
           ),
         };
       } else {
-        
+
         return {
           ...prev,
           [type]: [...existingList, { id: Date.now(), ...normalizedData }],
@@ -55,7 +57,7 @@ function App() {
     setEditData(null);
   };
 
- 
+
   const handleEdit = (type, id, redirectPath) => {
     const item = records[type].find((r) => r.id === id);
     setEditData({ type, item });
@@ -85,6 +87,7 @@ function App() {
                 onSubmit={(data) => handleAddOrUpdate("trainings", data)}
                 editData={editData?.type === "trainings" ? editData.item : null}
                 type="training"
+                redirectPath="trainings"
               />
             }
           />
@@ -95,6 +98,7 @@ function App() {
                 data={records.trainings}
                 onEdit={(id) => handleEdit("trainings", id, "/createTraining")}
                 onDelete={(id) => handleDelete("trainings", id)}
+                redirectPath="trainings"
               />
             }
           />
@@ -109,6 +113,7 @@ function App() {
                   editData?.type === "researchPublications" ? editData.item : null
                 }
                 type="researchPublication"
+                redirectPath="researchPublication"
               />
             }
           />
@@ -121,12 +126,17 @@ function App() {
                   handleEdit("researchPublications", id, "/createResearch")
                 }
                 onDelete={(id) => handleDelete("researchPublications", id)}
+                redirectPath="researchPublication"
               />
             }
           />
 
           {/* General Info */}
-          <Route path="/createGeneral" element={<StepFieldsMap type="generalInfo" />} />
+          <Route path="/createGeneral" element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate("generalInfo", data)}  
+            editData={editData?.type === "generalInfo" ? editData.item : null} 
+            type="generalInfo"
+            redirectPath="generalInfo"
+          />} />
 
           {/* Other Activity */}
           <Route
@@ -138,6 +148,7 @@ function App() {
                   editData?.type === "otherActivities" ? editData.item : null
                 }
                 type="otherActivities"
+                redirectPath="otherActivities"
               />
             }
           />
@@ -150,6 +161,7 @@ function App() {
                   handleEdit("otherActivities", id, "/createOtherActivity")
                 }
                 onDelete={(id) => handleDelete("otherActivities", id)}
+                redirectPath="otherActivities"
               />
             }
           />

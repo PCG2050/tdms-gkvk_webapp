@@ -65,7 +65,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
             setCurrentStep(1);
             setHasSubmitted(false);
             
-            navigate("/");
+            navigate("/", { state: { active: redirectPath }});
           }, 0);
         }
         return prevStep;

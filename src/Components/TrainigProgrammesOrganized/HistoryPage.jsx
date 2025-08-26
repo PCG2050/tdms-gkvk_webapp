@@ -15,13 +15,14 @@ const HistoryPage = ({ data = [], onEdit, onDelete }) => {
                 <th>Sl No</th>
                 <th>Title</th>
                 <th>Status</th>
+                <th>Date</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {data.length === 0 && (
                 <tr>
-                  <td colSpan="4" align="center">
+                  <td colSpan="5" align="center">
                     No trainings added
                   </td>
                 </tr>
@@ -31,6 +32,7 @@ const HistoryPage = ({ data = [], onEdit, onDelete }) => {
                   <td>{index + 1}</td>
                   <td>{t.title}</td>
                   <td>{t.status}</td>
+                  <td>{t.date}</td>
                   <td>
                     <button
                       className={`${styles.actionButton} ${styles.editButton}`}
