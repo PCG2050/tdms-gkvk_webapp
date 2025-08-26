@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/styles/Training.module.css";
-import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
+import NumberField from "/src/Layouts/NumberField";
 
 const ExtensionLiterature = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);

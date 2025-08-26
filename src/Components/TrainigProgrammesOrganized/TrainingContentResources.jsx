@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/styles/Training.module.css";
-import NumberField from "./NumberField";
+import NumberField from '../../Layouts/NumberField';
 
 const TrainingContentResources = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);

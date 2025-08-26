@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaEdit, FaTrash, FaPlus  } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
-import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
+import NumberField from "/src/Layouts/NumberField";
 
 const GeneralInfoFour = () => {
   const [data, setData] = useState([]);
@@ -74,8 +74,9 @@ const GeneralInfoFour = () => {
                   cursor: "pointer",
                 }}
               >
-                Add
                  <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                
               </button>
             </p>
 

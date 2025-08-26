@@ -109,7 +109,7 @@ const renderTableThree = () => (
                   style={{
                     cursor: "pointer",
                     marginRight: "10px",
-                    color: "blue",
+                    color: "green",
                   }}
                   onClick={() => handleEdit(index, "table3")}
                 />
@@ -173,7 +173,7 @@ const renderTableFour = () => (
                   style={{
                     cursor: "pointer",
                     marginRight: "10px",
-                    color: "blue",
+                    color: "green",
                   }}
                   onClick={() => handleEdit(index, "table4")}
                 />
@@ -234,7 +234,7 @@ const renderTableFive = () => (
                   style={{
                     cursor: "pointer",
                     marginRight: "10px",
-                    color: "blue",
+                    color:"green",
                   }}
                   onClick={() => handleEdit(index, "table5")}
                 />
@@ -304,7 +304,7 @@ const renderTableFive = () => (
                   style={{
                     cursor: "pointer",
                     marginRight: "10px",
-                    color: "blue",
+                    color: "green",
                   }}
                   onClick={() => handleEdit(index, "table6")}
                 />
@@ -473,8 +473,9 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderTable("table1", "Visitors")}
@@ -491,8 +492,9 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
+                   <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+              
               </button>
             </p>
             {renderTable(
@@ -512,8 +514,9 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderTableThree()}
@@ -530,8 +533,9 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                Add
                  <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                
               </button>
             </p>
             {renderTableFour()}
@@ -548,8 +552,9 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                Add
                  <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                
               </button>
             </p>
             {renderTableFive()}
@@ -566,8 +571,9 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderTableSix()}
@@ -584,8 +590,9 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
+                  <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+              
               </button>
             </p>
             {renderTable("table7", "Farm Trials Conducted")}

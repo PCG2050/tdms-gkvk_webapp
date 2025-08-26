@@ -144,8 +144,9 @@ const GeneralInfoFive = () => {
               }`}
               style={{ marginLeft: "20px" }}
             >
+              <FaPlus style={{color:"orangered"}}></FaPlus>
               Add
-               <FaPlus style={{color:"orangered"}}></FaPlus>
+               
             </button>
           </p>
 

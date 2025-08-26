@@ -1,4 +1,4 @@
-import './App.css'
+// import './App.css'
 import { Routes, Route } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
@@ -11,10 +11,16 @@ import { DropDownProvider } from './Components/DropDownContext.jsx'
 import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
 
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
+// import HomePage from './Components/HomePage.jsx'
 
-
-
-
+// import Fiu from './Components/Fiu'
+// import Asm from './Components/Asm'
+// import Atic from './Components/Atic'
+// import Deu from './Components/Deu'
+// import IbtandVa from './Components/IbtAndVa'
+// import Naep from './Components/Naep'
+// import NewTrainingForm from './Components/NewTrainingForm'
+// import StaffTrainingUnit from './Components/StaffTrainingUnit'
 function App() {
   const navigate = useNavigate()
 
@@ -68,12 +74,17 @@ function App() {
     <>
       <DropDownProvider>
         <Routes>
-
+          {/* <Route path='/sfg' element={<HomePage />} /> */}
           <Route path='/' element={<MainLayouts />} />
           <Route path="/fhgfh" element={<EntriesDropDown />} />
-
-          <Route path='/' element={<MainLayouts />} />
-          <Route path="/" element={<EntriesDropDown />} />
+             {/* <Route path="/fiu" element={<Fiu />} />
+             <Route path="/asm" element={<Asm />} />
+             <Route path="/atic" element={<Atic />} />
+             <Route path="/deu" element={<Deu />} />
+             <Route path="/ibtandva" element={<IbtandVa/>} />
+             <Route path="/naep" element={<Naep/>} />
+             <Route path="/new-training" element={<NewTrainingForm/>} />
+                <Route path="/staff-training" element={<StaffTrainingUnit/>} /> */}
           <Route
             path='/createTraining'
             element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate('trainings', data)}

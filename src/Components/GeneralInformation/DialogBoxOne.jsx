@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
+import NumberField from "/src/Layouts/NumberField";
 import styles from "/src/Styles/DialogBox.module.css";
 
 const DialogBoxOne = ({
