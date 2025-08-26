@@ -1,4 +1,4 @@
-// import './App.css'
+import './App.css'
 import { Routes, Route } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'

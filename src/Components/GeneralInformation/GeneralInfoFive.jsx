@@ -136,7 +136,7 @@ const GeneralInfoFive = () => {
           }}
         >
           <p  className={styles.titleaddbtn}>
-            Recommendations & Actions
+            <span style={{fontSize:"24px", fontWeight:"bold"}}>Recommendations & Actions</span>
             <button
               onClick={openAddDialog}
               className={`${styles.addbtn} ${
