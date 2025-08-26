@@ -11,7 +11,7 @@ function App() {
   const navigate = useNavigate()
 
   const [records, setRecords] = useState({
-    trainings: [],
+    training: [],
     researchPublications: [],
     otherActivities: [],
     generalInfo: []
@@ -84,10 +84,10 @@ function App() {
             path="/createTraining"
             element={
               <StepFieldsMap
-                onSubmit={(data) => handleAddOrUpdate("trainings", data)}
-                editData={editData?.type === "trainings" ? editData.item : null}
+                onSubmit={(data) => handleAddOrUpdate("training", data)}
+                editData={editData?.type === "training" ? editData.item : null}
                 type="training"
-                redirectPath="trainings"
+                redirectPath="training"
               />
             }
           />

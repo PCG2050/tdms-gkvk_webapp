@@ -12,12 +12,12 @@ const MainLayouts = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
-  const [activeDropdown, setActiveDropdown] = useState(
-    location.state?.active || "training"
-  );
+  const [activeDropdown, setActiveDropdown] = useState("training");
   useEffect(() => {
     if (location.state?.active) {
       setActiveDropdown(location.state.active);
+    } else {
+      setActiveDropdown("training");
     }
   }, [location.state]);
 

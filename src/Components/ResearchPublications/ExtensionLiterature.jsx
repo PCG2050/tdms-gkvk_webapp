@@ -52,11 +52,11 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
             <label >Extension Literature any publication sold or distributed</label>
             <button className={styles.dialogbtn}
               onClick={openAddDialog}
-              >
-
-              Add
+            >
               <FaPlus
-                className={styles.plusIcon}  />
+                className={styles.plusIcon} />
+              Add
+
             </button>
           </div>
 

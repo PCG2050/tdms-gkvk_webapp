@@ -80,9 +80,9 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
               onClick={openAddDialog}
 
             >
-             
+             <FaPlus className={styles.plusIcon}/>
               Add
-               <FaPlus className={styles.plusIcon}/>
+               
             </button>
           </div>
 

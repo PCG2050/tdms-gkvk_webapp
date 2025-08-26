@@ -23,7 +23,7 @@ const HistoryPage = ({ data = [], onEdit, onDelete }) => {
               {data.length === 0 && (
                 <tr>
                   <td colSpan="5" align="center">
-                    No trainings added
+                    No Data added
                   </td>
                 </tr>
               )}
@@ -36,8 +36,7 @@ const HistoryPage = ({ data = [], onEdit, onDelete }) => {
                   <td>
                     <button
                       className={`${styles.actionButton} ${styles.editButton}`}
-                      onClick={() => onEdit(t.id)}
-                    >
+                      onClick={() => onEdit(t.id)}>
                       <FaEdit /> Edit
                     </button>
                     <button
