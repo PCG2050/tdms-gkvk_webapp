@@ -96,7 +96,7 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
   }
 
   if (type == "generalInfo") {
-    return (
+    return ( 
       <StepperComponent
         stepsConfig={GENERAL_INFO}
         onSubmit={onSubmit}
