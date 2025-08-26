@@ -6,6 +6,7 @@ import EntriesDropDown from './Components/EntriesDropDown.jsx'
 import { DropDownProvider } from './Components/DropDownContext.jsx'
 import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
+// import HomePage from './Components/HomePage.jsx'
 
 function App() {
   const navigate = useNavigate()
@@ -76,10 +77,17 @@ function App() {
     <>
       <DropDownProvider>
         <Routes>
-          <Route path="/" element={<MainLayouts />} />
+          {/* <Route path='/sfg' element={<HomePage />} /> */}
+          <Route path='/' element={<MainLayouts />} />
           <Route path="/fhgfh" element={<EntriesDropDown />} />
-
-          {/* Training */}
+             {/* <Route path="/fiu" element={<Fiu />} />
+             <Route path="/asm" element={<Asm />} />
+             <Route path="/atic" element={<Atic />} />
+             <Route path="/deu" element={<Deu />} />
+             <Route path="/ibtandva" element={<IbtandVa/>} />
+             <Route path="/naep" element={<Naep/>} />
+             <Route path="/new-training" element={<NewTrainingForm/>} />
+                <Route path="/staff-training" element={<StaffTrainingUnit/>} /> */}
           <Route
             path="/createTraining"
             element={

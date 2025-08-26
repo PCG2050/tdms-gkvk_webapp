@@ -20,8 +20,7 @@ const Header = () => {
             <div className={styles.header}>
                 <div className={styles.logo}>
                     <img src={logo} alt="OkkaligaLogo" />
-                    <div  className={styles.whiteheader}>
-                    <h1>Extension Database Management</h1></div>
+                    <h1 className={styles.whiteheader}>Extension Database Management</h1>
                 </div>
 
                 <div className={styles.landingIcons}>

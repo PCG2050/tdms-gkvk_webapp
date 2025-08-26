@@ -136,7 +136,7 @@ const GeneralInfoFive = () => {
           }}
         >
           <p  className={styles.titleaddbtn}>
-            Recommendations & Actions
+            <span style={{fontSize:"24px", fontWeight:"bold"}}>Recommendations & Actions</span>
             <button
               onClick={openAddDialog}
               className={`${styles.addbtn} ${
@@ -144,8 +144,9 @@ const GeneralInfoFive = () => {
               }`}
               style={{ marginLeft: "20px" }}
             >
+              <FaPlus style={{color:"orangered"}}></FaPlus>
               Add
-               <FaPlus style={{color:"orangered"}}></FaPlus>
+               
             </button>
           </p>
 

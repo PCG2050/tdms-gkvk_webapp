@@ -1,4 +1,4 @@
-.number-input {
+.numberInput {
 
   display: flex;
 
@@ -8,7 +8,7 @@
 
  
 
-.number-input input {
+.numberInput input {
 
   width: 60px;
 
@@ -18,7 +18,7 @@
 
  
 
-.number-input button {
+.numberInput button {
 
   padding: 5px 10px;
 

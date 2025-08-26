@@ -4,7 +4,7 @@ import styles from '/src/Styles/Training.module.css'
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from '../../Layouts/OtherTextField'
-import NumberField from './NumberField';
+import NumberField from '../../Layouts/NumberField';
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
 

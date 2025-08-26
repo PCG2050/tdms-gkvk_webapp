@@ -1,5 +1,5 @@
 import React from 'react'
-import '/src/Components/TrainigProgrammesOrganized/Number.css'
+import '/src/Styles/Number.css'
 
 const NumberField = ({ value, onChange, min = 0, step = 1 }) => {
   const increment = (e) => {
@@ -27,7 +27,7 @@ const NumberField = ({ value, onChange, min = 0, step = 1 }) => {
   };
 
   return (
-    <div className="number-input">
+    <div className="numberInput">
       <button type="button" onClick={decrement} className="decrement">-</button>
 
       <input

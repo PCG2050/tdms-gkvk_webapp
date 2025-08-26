@@ -9,6 +9,8 @@ const GeneralInfoTwo = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
   const [savedData, setSavedData] = useState({
+    TableOFT:[],
+    TableFLD:[],
     Table1: [],
     Table2: [],
     Table3: [],
@@ -75,6 +77,160 @@ const renderTable = (sectionKey, sectionTitle) => (
   </>
 );
 
+//for table oft
+const renderOFTTable = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th rowSpan="3">Sl No</th>
+          <th rowSpan="3">Title</th>
+          <th rowSpan="3">Area (ha)</th>
+          <th rowSpan="3">Village / Taluk</th>
+          <th colSpan="4">No of Trials</th>
+          <th colSpan="2">Result</th>
+          <th rowSpan="3">Actions</th>
+        </tr>
+        <tr>
+          <th colSpan="2">Male</th>
+          <th colSpan="2">Female</th>
+          <th rowSpan="2">T1</th>
+          <th rowSpan="2">T2</th>
+        </tr>
+        <tr>
+          <th>SC/ST</th>
+          <th>Gen</th>
+          <th>SC/ST</th>
+          <th>Gen</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {savedData.TableOFT && savedData.TableOFT.length > 0 ? (
+          savedData.TableOFT.map((item, index) => {
+            const maleTotal =
+              (item.participants?.male_scst || 0) +
+              (item.participants?.male_gen || 0);
+            const femaleTotal =
+              (item.participants?.female_scst || 0) +
+              (item.participants?.female_gen || 0);
+
+            return (
+              <tr key={index}>
+                <td>{index + 1}</td>
+                <td>{item.title}</td>
+                <td>{item.area}</td>
+                <td>{item.village}</td>
+                <td>{item.participants?.male_scst || 0}</td>
+                <td>{item.participants?.male_gen || 0}</td>
+                <td>{item.participants?.female_scst || 0}</td>
+                <td>{item.participants?.female_gen || 0}</td>
+                <td>{item.result?.t1 || ""}</td>
+                <td>{item.result?.t2 || ""}</td>
+                <td>
+                  <FaEdit
+                    style={{
+                      cursor: "pointer",
+                      marginRight: "10px",
+                      color: "green",
+                    }}
+                    onClick={() => handleEdit(index, "TableOFT")}
+                  />
+                  <FaTrash
+                    style={{ cursor: "pointer", color: "red" }}
+                    onClick={() => handleDelete(index, "TableOFT")}
+                  />
+                </td>
+              </tr>
+            );
+          })
+        ) : (
+          <tr>
+            <td
+              colSpan={11} // total columns in header
+              style={{ textAlign: "center", color: "#999" }}
+            >
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
+
+//for table fld
+const renderFLDTable = () => (
+  <>
+    <table className={styles.table}>
+      <thead>
+        <tr>
+          <th rowSpan="3">Sl No</th>
+          <th rowSpan="3">Title</th>
+          <th rowSpan="3">Area (ha)</th>
+          <th rowSpan="3">Village / Taluk</th>
+          <th colSpan="4">No. of Demos</th>
+          <th colSpan="2">Result</th>
+          <th rowSpan="3">Actions</th>
+        </tr>
+        <tr>
+          <th colSpan="2">Male</th>
+          <th colSpan="2">Female</th>
+          <th rowSpan="2">Demo</th>
+          <th rowSpan="2">Check</th>
+        </tr>
+        <tr>
+          <th>SC/ST</th>
+          <th>Gen</th>
+          <th>SC/ST</th>
+          <th>Gen</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {savedData.TableFLD && savedData.TableFLD.length > 0 ? (
+          savedData.TableFLD.map((item, index) => (
+            <tr key={index}>
+              <td>{index + 1}</td>
+              <td>{item.title}</td>
+              <td>{item.area || ""}</td>
+              <td>{item.village || ""}</td>
+              <td>{item.participants?.male_scst || 0}</td>
+              <td>{item.participants?.male_gen || 0}</td>
+              <td>{item.participants?.female_scst || 0}</td>
+              <td>{item.participants?.female_gen || 0}</td>
+              <td>{item.result?.demo || ""}</td>
+              <td>{item.result?.check || ""}</td>
+              <td>
+                <FaEdit
+                  style={{
+                    cursor: "pointer",
+                    marginRight: "10px",
+                    color: "green",
+                  }}
+                  onClick={() => handleEdit(index, "TableFLD")}
+                />
+                <FaTrash
+                  style={{ cursor: "pointer", color: "red" }}
+                  onClick={() => handleDelete(index, "TableFLD")}
+                />
+              </td>
+            </tr>
+          ))
+        ) : (
+          <tr>
+            <td
+              colSpan={11} // total columns after removal
+              style={{ textAlign: "center", color: "#999" }}
+            >
+              No records yet
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  </>
+);
 
   //for table 1
 const renderGroupDiscussionTable = () => (
@@ -119,7 +275,7 @@ const renderGroupDiscussionTable = () => (
                 <td>{index + 1}</td>
                 <td>{item.date}</td>
                 <td>{item.village}</td>
-                <td>{item.purpose}</td>
+                <td>{item.title}</td>
                 <td>{item.participants?.male_scst || 0}</td>
                 <td>{item.participants?.male_gen || 0}</td>
                 <td>{item.participants?.female_scst || 0}</td>
@@ -525,9 +681,10 @@ const renderDemonstrationTable = () => (
     setIsDialogOpen(false);
   };
 
-  const handleEdit = (index) => {
+  const handleEdit = (index,sectionKey ) => {
     setEditIndex(index);
     setIsDialogOpen(true);
+    setActiveSection(sectionKey);
   };
 
   const handleDelete = (index, sectionKey) => {
@@ -540,11 +697,47 @@ const renderDemonstrationTable = () => (
 
   return (
 
- 
-
      <div className={styles.borderFields}>
            <div className={styles.tabContent}>
           <div className={styles.addTables}>
+             <p  className={styles.titleaddbtn}>
+              OFT
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "TableOFT" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("TableOFT");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                 
+              </button>
+            </p>
+            {renderOFTTable()}
+
+             <p  className={styles.titleaddbtn}>
+              FLD
+              <button
+                className={`${styles.addbtn} ${
+                  activeSection === "TableFLD" ? styles.activeBtn : ""
+                }`}
+                onClick={() => {
+                  setActiveSection("TableFLD");
+                  setIsDialogOpen(true);
+                }}
+              >
+                {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                 
+              </button>
+            </p>
+            {renderFLDTable()}
+
             <p  className={styles.titleaddbtn}>
               Group Discussions Meetings
               <button
@@ -557,8 +750,9 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderGroupDiscussionTable()}
@@ -575,8 +769,9 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderSoilHealthCamp()}
@@ -593,8 +788,8 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add   
               </button>
             </p>
             {renderHealthCampTable()}
@@ -611,8 +806,9 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderDemonstrationTable()}
@@ -630,8 +826,9 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderTable(
@@ -651,8 +848,9 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                Add
                  <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                
               </button>
             </p>
             {renderTable("Table6", "Special Reports Prepared")}
@@ -669,8 +867,9 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                Add
                  <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                
               </button>
             </p>
             {renderTable("Table7", "IFS Farmer recognized")}
@@ -687,8 +886,9 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                Add
                  <FaPlus style={{color:"orangered"}}></FaPlus>
+                Add
+                
               </button>
             </p>
             {renderTable(
@@ -708,14 +908,15 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
+                <FaPlus style={{color:"orangered"}}></FaPlus>
                 Add
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 
               </button>
             </p>
             {renderTable("Table9", "Farmer recognized for organic farming")}
             <div style={{display:"flex", flexDirection:"column",justifyContent:"center", alignItems:"center"}}>
             <label style={{fontSize:"24px", fontWeight:"bold"}}>Other E-KVK activities conducted</label>
-            <textarea style={{width:"60%", border:"2px, solid, orange", marginBottom:"10px"}}></textarea>
+            <textarea style={{width:"30%", border:"2px solid orange", marginBottom:"10px"}}></textarea>
             </div>
           </div>
 
@@ -734,6 +935,8 @@ const renderDemonstrationTable = () => (
               fields={
                 activeSection === "Table1" ? [] : fieldConfigs[activeSection]
               }
+              isTableOFT={activeSection === "TableOFT"}
+              isTableFLD={activeSection === "TableFLD"}
               isTable1={activeSection === "Table1"}
               isTable2={activeSection === "Table2"}
               isTable3={activeSection === "Table3"}

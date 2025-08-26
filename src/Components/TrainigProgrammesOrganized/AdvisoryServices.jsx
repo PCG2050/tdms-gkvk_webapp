@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import ParticipantCounter from '../../Layouts/ParticipantCounter'
 import styles from '/src/Styles/Training.module.css'
-import NumberField from './NumberField';
+import NumberField from '../../Layouts/NumberField';
 
 const AdvisoryServices = ({ formData = {}, setFormData }) => {
 

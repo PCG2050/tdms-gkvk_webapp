@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import DialogBoxOne from "/src/Components/GeneralInformation/DialogBoxOne";
 import { FaEdit, FaTrash, FaPlus } from "react-icons/fa"; // edit & delete icons
 import styles from "/src/Styles/GeneralInfo.module.css";
-import NumberField from "/src/Components/TrainigProgrammesOrganized/NumberField";
+import NumberField from "/src/Layouts/NumberField";
 const GeneralInfoOne = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
@@ -341,9 +341,10 @@ const renderFilmTable = () => (
     setIsDialogOpen(false);
   };
 
-  const handleEdit = (index) => {
+  const handleEdit = (index,sectionKey) => {
     setEditIndex(index);
     setIsDialogOpen(true);
+     setActiveSection(sectionKey);
   };
 
   const handleDelete = (index, sectionKey) => {
@@ -370,8 +371,9 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
-               Add
               <FaPlus style={{color:"orangered"}}></FaPlus>
+               Add
+              
              
             </button>
           </p>
@@ -388,8 +390,9 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
+              <FaPlus style={{color:"orangered"}}></FaPlus>
               Add
-               <FaPlus style={{color:"orangered"}}></FaPlus>
+               
             </button>
           </p>
           {renderFilmTable()}
@@ -405,8 +408,9 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
-              Add
                <FaPlus style={{color:"orangered"}}></FaPlus>
+              Add
+              
             </button>
           </p>
           {renderTable("program", "TV/Radio Program")}
@@ -422,8 +426,9 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
+               <FaPlus style={{color:"orangered"}}></FaPlus>
               Add 
-              <FaPlus style={{color:"orangered"}}></FaPlus>
+             
             </button>
           </p>
           {renderTable("service", "Consultancy/Farm Advisory services ")}
@@ -438,8 +443,9 @@ const renderFilmTable = () => (
                 setIsDialogOpen(true);
               }}
             >
+              <FaPlus style={{color:"orangered"}}></FaPlus>
               Add
-               <FaPlus style={{color:"orangered"}}></FaPlus>
+               
             </button>
           </p>
           {renderExpertTable()}

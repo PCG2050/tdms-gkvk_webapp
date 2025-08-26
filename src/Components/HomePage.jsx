@@ -52,6 +52,7 @@ export default function HomePage() {
         <h3 className={styles.subHeading}>Select department to entry data</h3>
 
         <form onSubmit={handleSubmit(onSubmit)}>
+          <div style={{ display: "flex", justifyContent: "center",width:"100%"}}>
           <Controller
             name="department"
             control={control}
@@ -78,10 +79,10 @@ export default function HomePage() {
                   }),
                 }}
               />
-
+                
             )}
           />
-
+</div>
           <div className={styles.buttonRow}>
             <button type="submit" className={styles.buttonIn}>
               Next
