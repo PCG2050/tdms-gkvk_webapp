@@ -103,10 +103,10 @@ function App() {
             path="/trainingHistory"
             element={
               <HistoryPage
-                data={records.trainings}
-                onEdit={(id) => handleEdit("trainings", id, "/createTraining")}
-                onDelete={(id) => handleDelete("trainings", id)}
-                redirectPath="trainings"
+                data={records.training}
+                onEdit={(id) => handleEdit("training", id, "/createTraining")}
+                onDelete={(id) => handleDelete("training", id)}
+                redirectPath="training"
               />
             }
           />
