@@ -36,7 +36,7 @@ const DialogBoxTwo = ({
       finalData = {
         date: formData.date || "",
         place: formData.village || "", // use village key
-        title: formData.purpose || "", // use purpose key
+        title: formData.title || "", // use purpose key
         participants: {
           male_scst: formData.male_scst || 0,
           male_gen: formData.male_gen || 0,
@@ -124,9 +124,9 @@ const DialogBoxTwo = ({
     // Reset form after save
     if (
       !isTable1 &&
-      isTable2 !== "Table2" &&
-      isTable3 !== "Table3" &&
-      isTable4 !== "Table4"
+      !isTable2  &&
+      !isTable3  &&
+      !isTable4 
     ) {
       const resetData = {};
       fields.forEach((f) => {
@@ -172,9 +172,9 @@ const DialogBoxTwo = ({
             <input
              className={styles.formInput}
               type="text"
-              value={formData.purpose || ""}
+              value={formData.title || ""}
               onChange={(e) =>
-                setFormData({ ...formData, purpose: e.target.value })
+                setFormData({ ...formData, title: e.target.value })
               }
               placeholder="Purpose / Title"
             />

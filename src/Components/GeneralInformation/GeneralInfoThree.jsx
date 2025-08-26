@@ -443,9 +443,10 @@ const renderTableFive = () => (
     setIsDialogOpen(false);
   };
 
-  const handleEdit = (index) => {
+  const handleEdit = (index,sectionKey) => {
     setEditIndex(index);
     setIsDialogOpen(true);
+    setActiveSection(sectionKey);
   };
 
   const handleDelete = (index, sectionKey) => {

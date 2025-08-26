@@ -119,7 +119,7 @@ const renderGroupDiscussionTable = () => (
                 <td>{index + 1}</td>
                 <td>{item.date}</td>
                 <td>{item.village}</td>
-                <td>{item.purpose}</td>
+                <td>{item.title}</td>
                 <td>{item.participants?.male_scst || 0}</td>
                 <td>{item.participants?.male_gen || 0}</td>
                 <td>{item.participants?.female_scst || 0}</td>
@@ -525,9 +525,10 @@ const renderDemonstrationTable = () => (
     setIsDialogOpen(false);
   };
 
-  const handleEdit = (index) => {
+  const handleEdit = (index,sectionKey ) => {
     setEditIndex(index);
     setIsDialogOpen(true);
+    setActiveSection(sectionKey);
   };
 
   const handleDelete = (index, sectionKey) => {
