@@ -118,6 +118,7 @@ select {
 
 :global(.controllerSelect__menu) {
     background-color: whitesmoke !important;
+    width: 80% !important;
 }
 
 :global(.controllerSelect__option) {
@@ -139,6 +140,44 @@ select {
 :global(.controllerSelect__option:active) {
     background-color: rgba(128, 128, 128, 0.683) !important;
 }
+
+:global(.controllerSelect2__control) {
+
+    border: 1px solid #ce5d13 !important;
+    border-radius: 5px !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    font-size: clamp(0.5rem, 10vw, 1rem) !important;
+    box-sizing: border-box !important;
+    background-color: whitesmoke !important;
+}
+
+:global(.controllerSelect2__menu) {
+    background-color: whitesmoke !important;
+    width: 40% !important;
+}
+
+:global(.controllerSelect2__option) {
+    background-color: transparent;
+    color: black;
+    cursor: pointer;
+}
+
+:global(.controllerSelect2__option--is-focused) {
+    background-color: rgba(189, 188, 188, 0.654);
+    color: black;
+}
+
+:global(.controllerSelect2__option--is-selected) {
+    background-color: gray;
+    color: black;
+}
+
+:global(.controllerSelect2__option:active) {
+    background-color: rgba(128, 128, 128, 0.683) !important;
+}
+
+
 
 
 .formItem1 {
@@ -189,6 +228,10 @@ select {
 
 .colorCheck {
     accent-color: #ce5d13;
+}
+
+.colorRadio {
+    accent-color: #ce5d13 ;
 }
 
 .tableWrapper {

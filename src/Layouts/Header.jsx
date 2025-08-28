@@ -46,8 +46,10 @@ const { userDetails, setUserDetails} = useContext(UserNameContext);
       <div
         className={styles.header2}
         style={{
-          backgroundImage: `url(${secheaderbg})`,
-          backgroundPosition: "center",
+          // backgroundImage: `url(${secheaderbg})`,
+          // backgroundPosition: "top",
+
+          backgroundColor:"#FFC90E"
         }}
       >
         <div className={styles.header}>

@@ -11,23 +11,27 @@ const LandingPage = () => {
     const navigate = useNavigate();
     const { control } = useForm();
     const [selectedOption, setSelectedOption] = useState(null);
+
     const { userDetails } = useContext(UserNameContext);
 
     const SelectOptions = [
-        { value: "Farmers Training Institute(FTI)", label: "Farmers Training Institute(FTI)", url: "/mainLayout" },
-        { value: "Institute of Baking Technology and Value Addition(IBT & VA)", label: "Institute of Baking Technology and Value Addition(IBT & VA)", url: "/mainLayout" },
-        { value: "Krishi Vigyan Kendras(KVK)", label: "Krishi Vigyan Kendras(KVK)", url: "/mainLayout" },
+        { value: "fti", label: "Farmers Training Institute(FTI)", url: "/mainLayout" },
+        { value: "ibt_va", label: "Institute of Baking Technology and Value Addition(IBT & VA)", url: "/mainLayout" },
+        { value: "kvk", label: "Krishi Vigyan Kendras(KVK)", url: "/mainLayout" },
 
     ];
 
     const handleNextDropDown = () => {
-        if(selectedOption?.url) {
-            navigate(selectedOption.url);
+        if (selectedOption?.url) {
+            // ✅ Save in localStorage so it's available everywhere
+            localStorage.setItem("selectedInstitute", selectedOption.value);
 
+            // Navigate to main layout
+            navigate(selectedOption.url);
+        } else {
+            alert("Please select an option before proceeding!!");
         }
-        else {
-            alert("Please select an option before proceeding!!")
-        }
+
     };
 
     return (
@@ -35,8 +39,8 @@ const LandingPage = () => {
             <Header />
             <div className={styles.subMain}>
                 <div className={styles.whiteBgContainer}>
-                    <div className= {styles.dropDownContainer}>
-                        <h3 className={styles.dropdownLabel}>Welcome{ userDetails.username ? ` ${userDetails.username}` : " User"}!!</h3>
+                    <div className={styles.dropDownContainer}>
+                        <h3 className={styles.dropdownLabel}>Welcome{userDetails.username ? ` ${userDetails.username}` : " User"}!!</h3>
                         <Controller
                             name="mainDropDown"
                             control={control}
@@ -49,11 +53,11 @@ const LandingPage = () => {
                                     isSearchable
                                     onChange={(selected) => {
                                         field.onChange(selected);
-                                       setSelectedOption(selected);
+                                        setSelectedOption(selected);
                                     }}
 
                                 />
-                
+
 
                             )}
                         />

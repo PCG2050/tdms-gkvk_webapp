@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-
+import { useLocation } from 'react-router-dom';
 import styles from '/src/Styles/Training.module.css'
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
@@ -8,8 +8,12 @@ import NumberField from '../../Layouts/NumberField';
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
 
-  const { control, register, watch } = useForm();
 
+  const { control, register, watch } = useForm();
+  const location = useLocation();
+  const selectedInstitute =
+    localStorage.getItem("selectedInstitute") || location.state?.selectedInstitute;
+  // console.log("Selected Institute from navigation:", selectedInstitute);
   const checkResourcePerson = watch("resourcePerson", true);
 
   const TrainingModeOptions = [
@@ -90,10 +94,30 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Other", label: "Other" },
   ];
 
+  const bakeryItems = [
+    { value: "Bread", label: "Bread" },
+    { value: "Bun", label: "Bun" },
+    { value: "Biscuits/Rich Biscuit", label: "Biscuits/Rich Biscuit" },
+    { value: "Cakes/Rich cupcake", label: "Cakes/Rich cupcake" },
+    { value: "Cakes/Rich cakes", label: "Cakes/Rich cakes" },
+    { value: "Special Product", label: "Special Product" },
+    { value: "Other", label: "Others" },
+  ];
+
+  const valueAddedItems = [
+    { value: "Ragi Based Product", label: "Ragi Based Product" },
+    { value: "Nutri rich flax seed ladoo", label: "Nutri rich flax seed ladoo" },
+    { value: "Millet based product", label: "Millet based product" },
+    { value: "Other", label: "Others" },
+  ];
+
+
 
 
   return (
     <>
+
+
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
         <div className={`${styles.formGroup1}`} >
           <div className={styles.formItem}>
@@ -175,7 +199,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               name="otherMode"
               label="Other Training Mode"
               value={formData?.otherMode || ""}
-              onChange={(val) => setFormData({ ...formData, otherMode: val })} />
+              onChange={(val) => setFormData({ ...formData, otherMode: val })} 
+              className= {styles.formItem1}/>
 
           </div>
 
@@ -275,7 +300,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               name="otherType"
               label="Other Type"
               value={formData?.otherType || ""}
-              onChange={(val) => setFormData({ ...formData, otherType: val })} />
+              onChange={(val) => setFormData({ ...formData, otherType: val })} 
+              className= {styles.formItem1}/>
 
 
           </div>
@@ -332,7 +358,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               name="otherThematicArea"
               label="Other Thematic Area"
               value={formData?.otherThematicArea || ""}
-              onChange={(val) => setFormData({ ...formData, otherThematicArea: val })} />
+              onChange={(val) => setFormData({ ...formData, otherThematicArea: val })}
+              className= {styles.formItem1} />
 
           </div>
 
@@ -480,7 +507,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   name="otherCollaborativePrograms"
                   label="Other Collaborative Programs"
                   value={formData?.otherCollaborativePrograms || ""}
-                  onChange={(val) => setFormData({ ...formData, otherCollaborativePrograms: val })} />
+                  onChange={(val) => setFormData({ ...formData, otherCollaborativePrograms: val })}
+                  className= {styles.formItem1} />
               </>
             )}
 
@@ -491,7 +519,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               name="otherTypeOfCourse"
               label="Other Course"
               value={formData?.otherTypeOfCourse || ""}
-              onChange={(val) => setFormData({ ...formData, otherTypeOfCourse: val })} />
+              onChange={(val) => setFormData({ ...formData, otherTypeOfCourse: val })} 
+              className= {styles.formItem1}/>
 
           </div>
 
@@ -581,12 +610,159 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           }
         </div>
 
+        {selectedInstitute === "ibt_va" && (
+          <div className={`${styles.borderFields} ${styles.tabContent}`} >
+            <div className={` ${styles.formGroup3}`} style={{ justifyContent: 'center' }}>
+              <label>Products: </label>
+              <label>
+                <input type='radio' name='productType' value="bakery"
+                  checked={formData?.productType === "bakery"}
+                  onChange={(e) =>
+                    setFormData({ ...formData, productType: e.target.value })
+                  } className={styles.colorRadio} />Bakery Products</label>
+
+              <label>
+                <input type='radio' name='productType' value="valueAdded"
+                  checked={formData?.productType === "valueAdded"}
+                  onChange={(e) =>
+                    setFormData({ ...formData, productType: e.target.value })
+                  } className={styles.colorRadio} />Value Added Products </label>
+            </div>
+
+            {formData?.productType === "bakery" && (
+              <>
+                <div className={styles.formItem} style={{ marginLeft: '17.5em' }}>
+                  <Controller
+                    name="bakeryProduct"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={bakeryItems}
+                        value={
+                          bakeryItems.find(
+                            (opt) => opt.value === formData.otherBakery
+                          ) || null
+                        }
+                        onChange={(opt) =>
+                          setFormData({ ...formData, otherBakery: opt.value })
+                        }
+                        placeholder="-- Select Bakery Product --"
+                        classNamePrefix="controllerSelect2"
+                        className={styles.controllerSelect2}
+                        isSearchable={true}
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused ? "transparent" : "black",
+                            boxShadow: "none"
+
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+
+
+                    )}
+                  />
+
+                </div>
+
+                <OtherTextField
+                  watchValue={formData.otherBakery}
+                  expectedValue="Other"
+                  register={register}
+                  name="otherTypeOfBakery"
+                  label="Other Bakery Product"
+                  value={formData?.otherTypeOfBakery || ""}
+                  onChange={(val) => setFormData({ ...formData, otherTypeOfBakery: val })}
+                  style={{paddingLeft: '19.5em'}}
+                  className= {styles.formItem1}/>
+              </>
+            )}
+
+            {formData?.productType === "valueAdded" && (
+              <>
+                <div className={styles.formItem} style={{ marginLeft: '17.5em' }}>
+
+                  <Controller
+                    name="valueAddedProduct"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={valueAddedItems}
+                        value={
+                          valueAddedItems.find(
+                            (opt) => opt.value === formData.otherValueAdded
+                          ) || null
+                        }
+                        onChange={(opt) =>
+                          setFormData({ ...formData, otherValueAdded: opt.value })
+                        }
+                        placeholder="-- Select Value Added Product --"
+                        classNamePrefix="controllerSelect2"
+                        className={styles.controllerSelect2}
+                        isSearchable={true}
+                        styles={{
+                          menu: (provided) => ({
+                            ...provided,
+                            width: 200,
+                          }),
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused ? "transparent" : "black",
+                            boxShadow: "none"
+
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
+                </div>
+                <OtherTextField
+                  watchValue={formData.otherValueAdded}
+                  expectedValue="Other"
+                  register={register}
+                  name="otherTypeOfValueAdded"
+                  label="Other Value Added Product"
+                  value={formData?.otherTypeOfValueAdded || ""}
+                  onChange={(val) => setFormData({ ...formData, otherTypeOfValueAdded: val })} 
+                  style={{paddingLeft: '19.5em'}}
+                  className= {styles.formItem1}/>
+              </>
+            )}
+
+
+          </div>
+        )}
+
       </div>
 
 
 
 
     </>
+
   )
 }
 
