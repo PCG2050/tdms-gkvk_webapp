@@ -2,9 +2,7 @@ import React from 'react'
 import styles from '/src/Styles/Training.module.css'
 
 const OtherTextField = ({ watchValue, expectedValue = "Other", value, onChange, name, label, className = "",
-  style = {},
-  inputClassName = "",
-  inputStyle = {}, }) => {
+  style = {}, }) => {
   // Support both string and object formats
   const isOther =
     (typeof watchValue === "string" && watchValue === expectedValue) ||

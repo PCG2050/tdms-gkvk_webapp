@@ -1,0 +1,91 @@
+.subMain {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.whiteBgContainer {
+  background-color: white;
+  width: 40%;
+  max-height: 70vh;
+  padding: 20px;
+  margin: 5em 0;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+.logContainer {
+    display: flex;
+    justify-content: center;
+}
+.formItem {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* padding-left: 2em; */
+     font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+}
+
+.formItem label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+}
+
+.formInput{
+    padding: clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 350px;
+    min-width: 260px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background-color: whitesmoke;
+    margin-bottom: 5px;
+}
+
+.formInput input::placeholder {
+    color: rgba(0, 0, 0, 0.452);
+   
+}
+
+
+
+/* .formSubContainer {
+    width: 50%;
+    margin: auto;
+
+} */
+
+.formLabel {
+    font-size: 'clamp(0.5rem, 2vw, 1rem)' !important;
+    font-weight: 600 !important;
+}
+
+
+.buttons{
+    display: flex;
+    justify-content: center;
+}
+.submitButton {
+    margin-bottom: 16px;
+    margin-right: 15px;
+    height: 2.5rem;
+    width:100px;
+    border:2px solid #d98400!important;
+    color:black!important;
+    background-color:   #FFC90E!important;
+    border-radius:20px;
+    margin-top: 1em;
+}
+
+.submitButton:hover,.backButton:hover {
+    background-color:   orange!important;
+}
+

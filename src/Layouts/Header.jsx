@@ -1,58 +1,73 @@
 import secheaderbg from '/src/assets/banner.png';
 import logo from "/src/assets/logo.jpeg";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHome, faCircleUser, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { faHome, faCircleUser, faTimes, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
 import styles from '/src/Styles/Header.module.css';
-import { useNavigate } from 'react-router-dom';
-import { useState, useContext } from "react";
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useState, useContext, useEffect, useRef } from "react";
 import { UserNameContext } from '../Components/UserNameContext';
 
-const Header = () => {
+const Header = ({ style = {} }) => {
   const navigate = useNavigate();
 
-const { userDetails, setUserDetails} = useContext(UserNameContext);
+  const { userDetails, setUserDetails } = useContext(UserNameContext);
   const [showDialog, setShowDialog] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
 
-//   const [userDetails, setUserDetails] = useState({
-//     username: "",
-//     phone: "",
-//     email: "",
-//     image: null,
-//   });
+  const location = useLocation();
 
-  // Handle file upload
+  const dropdownRef = useRef(null); // 👈 create ref
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setUserDetails({ ...userDetails, image: URL.createObjectURL(file) });
+      setTempUserDetails({ ...tempUserDetails, image: URL.createObjectURL(file) });
     }
   };
 
-  // Open dialog for create or edit
+  const [tempUserDetails, setTempUserDetails] = useState(userDetails);
+
   const openDialog = (editMode) => {
     setIsEdit(editMode);
     setShowDialog(true);
     setDropdownOpen(false);
-    if (!editMode) {
-      // Clear fields for create user
-      setUserDetails({ username: "", phone: "", email: "", image: null });
+
+    // Always start with a fresh copy
+    if (editMode) {
+      setTempUserDetails({ ...userDetails });
+    } else {
+      setTempUserDetails({ username: "", phone: "", email: "", image: null });
     }
   };
 
+
+  const hideHomeIcon = location.pathname === "/" || location.pathname === "/land";
+  const hideProfileIcon = location.pathname === "/";
+
   return (
-    <div className={styles.container}>
+    <div className={styles.container} >
       <div
         className={styles.header2}
         style={{
-          // backgroundImage: `url(${secheaderbg})`,
-          // backgroundPosition: "top",
-
-          backgroundColor:"#FFC90E"
+          backgroundColor: "#FFC90E"
         }}
       >
-        <div className={styles.header}>
+        <div className={styles.header} style={style}>
           {/* Logo and Title */}
           <div className={styles.logo}>
             <img src={logo} alt="OkkaligaLogo" />
@@ -61,42 +76,56 @@ const { userDetails, setUserDetails} = useContext(UserNameContext);
 
           {/* Icons Section */}
           <div className={styles.landingIcons}>
-            <h3>
-              <FontAwesomeIcon
-                icon={faHome}
-                style={{ color: "white", height: "40px", width: "40px" }}
-                onClick={() => navigate("/")}
-              />
-            </h3>
-            <h3 style={{ position: "relative" }}>
-              {userDetails.image ? (
-                <img
-                  src={userDetails.image}
-                  alt="user"
-                  style={{
-                    height: "40px",
-                    width: "40px",
-                    borderRadius: "50%",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
-                />
-              ) : (
+            {!hideHomeIcon && (
+              <h3>
                 <FontAwesomeIcon
-                  icon={faCircleUser}
-                  style={{ color: "white", height: "40px", width: "40px", cursor: "pointer" }}
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  icon={faHome}
+                  style={{ color: "white", height: "40px", width: "40px" }}
+                  onClick={() => navigate("/land")}
                 />
-              )}
+              </h3>
+            )}
 
-              {/* Dropdown Menu */}
-              {dropdownOpen && (
-                <div className={styles.dropdownMenu}>
-                  <p onClick={() => openDialog(false)}>Create User</p>
-                  <p onClick={() => openDialog(true)}>Edit User</p>
-                </div>
-              )}
-            </h3>
+            {!hideProfileIcon && (
+              <h3 style={{ position: "relative" }}  ref={dropdownRef}>
+                {userDetails.image ? (
+                  <img
+                    src={userDetails.image}
+                    alt="user"
+                    style={{
+                      height: "40px",
+                      width: "40px",
+                      borderRadius: "50%",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                  />
+                ) : (
+                  <FontAwesomeIcon
+                    icon={faCircleUser}
+                    style={{ color: "white", height: "40px", width: "40px", cursor: "pointer" }}
+                    onClick={() => setDropdownOpen(!dropdownOpen)}
+                  />
+                )}
+
+                {/* Dropdown Menu */}
+                {dropdownOpen && (
+                  <div className={styles.dropdownMenu}>
+                    <p onClick={() => openDialog(true)}>Edit User</p>
+                    <p
+                      onClick={() => {
+                        setDropdownOpen(false);
+                        navigate('/');
+                        setUserDetails({ username: "", phone: "", email: "", image: null });
+                      }}
+                      style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}
+                    >
+                      <FontAwesomeIcon icon={faSignOutAlt} /> Sign Out
+                    </p>
+                  </div>
+                )}
+              </h3>
+            )}
           </div>
         </div>
       </div>
@@ -114,11 +143,11 @@ const { userDetails, setUserDetails} = useContext(UserNameContext);
                 fontSize: "20px",
                 color: "red",
               }}
-              onClick={() => setShowDialog(false)}
+              onClick={() => { setShowDialog(false) }}
             />
 
             <h2 className={styles.dialogTitle}>
-              {isEdit ? "Edit User Details" : "Create User"}
+              {isEdit ? "Edit User" : "Create User"}
             </h2>
 
             <div className={styles.formGroup}>
@@ -126,9 +155,9 @@ const { userDetails, setUserDetails} = useContext(UserNameContext);
               <input
                 type="text"
                 className={styles.formInput}
-                value={userDetails.username}
+                value={tempUserDetails.username}
                 onChange={(e) =>
-                  setUserDetails({ ...userDetails, username: e.target.value })
+                  setTempUserDetails({ ...tempUserDetails, username: e.target.value })
                 }
               />
             </div>
@@ -138,9 +167,9 @@ const { userDetails, setUserDetails} = useContext(UserNameContext);
               <input
                 type="tel"
                 className={styles.formInput}
-                value={userDetails.phone}
+                value={tempUserDetails.phone}
                 onChange={(e) =>
-                  setUserDetails({ ...userDetails, phone: e.target.value })
+                  setTempUserDetails({ ...tempUserDetails, phone: e.target.value })
                 }
               />
             </div>
@@ -150,14 +179,13 @@ const { userDetails, setUserDetails} = useContext(UserNameContext);
               <input
                 type="email"
                 className={styles.formInput}
-                value={userDetails.email}
+                value={tempUserDetails.email}
                 onChange={(e) =>
-                  setUserDetails({ ...userDetails, email: e.target.value })
+                  setTempUserDetails({ ...tempUserDetails, email: e.target.value })
                 }
               />
             </div>
-            
-            {!isEdit && (
+
             <div className={styles.formGroup}>
               <label className={styles.formLabel}>Upload Image</label>
               <input
@@ -167,12 +195,16 @@ const { userDetails, setUserDetails} = useContext(UserNameContext);
                 onChange={handleImageUpload}
               />
             </div>
-            )}
 
             <div className={styles.backContinueBtn}>
+
               <button
+                type="button"
                 className={styles.continueButton}
-                onClick={() => setShowDialog(false)}
+                onClick={() => {
+                  setUserDetails(tempUserDetails);
+                  setShowDialog(false);
+                }}
               >
                 Save
               </button>

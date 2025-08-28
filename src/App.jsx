@@ -8,6 +8,7 @@ import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx
 import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
 import LandingPage from './Components/LandingPage.jsx'
 import { UserProvider } from './Components/UserNameContext.jsx'
+import Login from './Components/Login.jsx'
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -83,7 +84,8 @@ function App() {
             {/* <Route path='/sfg' element={<HomePage />} /> */}
             <Route path='/mainLayout' element={<MainLayouts />} />
             <Route path="/fhgfh" element={<EntriesDropDown />} />
-            <Route path='/' element={<LandingPage />} />
+            <Route path='/' element={<Login/>}/>
+            <Route path='/land' element={<LandingPage />} />
             {/* <Route path="/fiu" element={<Fiu />} />
              <Route path="/asm" element={<Asm />} />
              <Route path="/atic" element={<Atic />} />
