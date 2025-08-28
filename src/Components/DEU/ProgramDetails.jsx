@@ -234,7 +234,7 @@ const ProgramDetails = () => {
                         style={{
                           border: "1px solid #ce5d13",
                           borderRadius: "5px",
-                          width: "100%",
+                          width: "60%",
                           padding: "8px",
                           backgroundColor: "whitesmoke",
                         }}
@@ -256,7 +256,7 @@ const ProgramDetails = () => {
                       style={{
                         border: "1px solid #ce5d13",
                         borderRadius: "5px",
-                        width: "100%",
+                        width: "60%",
                         padding: "8px",
                         backgroundColor: "whitesmoke",
                       }}
@@ -323,18 +323,20 @@ const ProgramDetails = () => {
                     >
                       Cancel
                     </button>
-                    <button
+               <button
                       onClick={handleSave}
                       style={{
                         cursor: "pointer",
-                        padding: "5px 15px",
+                        height: "1.8rem",
+                        width: "80px",
                         border: "2px solid #d98400",
                         color: "white",
                         backgroundColor: "orange",
                         borderRadius: "20px",
+                        fontSize: "15px",
                       }}
                     >
-                      Save
+                      {editIndex !== null ? "Save" : "Add"}
                     </button>
                   </div>
                 </div>

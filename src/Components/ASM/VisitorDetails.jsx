@@ -160,26 +160,48 @@ const VisitorDetails = () => {
                     alignItems: "center",
                   }}
                 >
-                  <h4 style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "15px" }}>
+                  <h4
+                    style={{
+                      fontSize: "20px",
+                      fontWeight: "bold",
+                      marginBottom: "15px",
+                    }}
+                  >
                     {editIndex !== null ? "Edit Entry" : "Add Entry"}
                   </h4>
 
                   {/* Text fields */}
                   {[
-                    { name: "institute", label: "Name of Institute", type: "text" },
+                    {
+                      name: "institute",
+                      label: "Name of Institute",
+                      type: "text",
+                    },
                     { name: "startDate", label: "Start Date", type: "date" },
                     { name: "endDate", label: "End Date", type: "date" },
                   ].map((field) => (
                     <div
                       key={field.name}
-                      style={{ display: "flex", flexDirection: "column", marginBottom: "15px", width: "100%" }}
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        marginBottom: "15px",
+                        width: "100%",
+                      }}
                     >
-                      <label style={{ fontWeight: "bold", marginBottom: "5px" }}>{field.label}</label>
+                      <label
+                        style={{ fontWeight: "bold", marginBottom: "5px" }}
+                      >
+                        {field.label}
+                      </label>
                       <input
                         type={field.type}
                         value={formData[field.name]}
                         onChange={(e) =>
-                          setFormData({ ...formData, [field.name]: e.target.value })
+                          setFormData({
+                            ...formData,
+                            [field.name]: e.target.value,
+                          })
                         }
                         style={{
                           border: "1px solid #ce5d13",
@@ -199,9 +221,18 @@ const VisitorDetails = () => {
                   ].map((field) => (
                     <div
                       key={field.name}
-                      style={{ display: "flex", flexDirection: "column", marginBottom: "15px", width: "100%" }}
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        marginBottom: "15px",
+                        width: "100%",
+                      }}
                     >
-                      <label style={{ fontWeight: "bold", marginBottom: "5px" }}>{field.label}</label>
+                      <label
+                        style={{ fontWeight: "bold", marginBottom: "5px" }}
+                      >
+                        {field.label}
+                      </label>
                       <div className={styles.formItemNumber}>
                         <div className={styles.formItem}>
                           <NumberField
@@ -216,7 +247,14 @@ const VisitorDetails = () => {
                   ))}
 
                   {/* Buttons */}
-                  <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "20px", width: "100%" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      marginTop: "20px",
+                      width: "100%",
+                    }}
+                  >
                     <button
                       onClick={() => {
                         setDialogOpen(false);
@@ -249,7 +287,7 @@ const VisitorDetails = () => {
                         fontSize: "15px",
                       }}
                     >
-                      Save
+                      {editIndex !== null ? "Save" : "Add"}
                     </button>
                   </div>
                 </div>

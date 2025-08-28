@@ -57,7 +57,7 @@ const AticMain = () => {
             }`}
             onClick={() => setActiveBtn("other")}
           >
-            Add other activity
+            Any other activity
           </button>
         </div>
          <div className={styles.rightContainer}>

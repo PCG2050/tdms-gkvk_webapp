@@ -277,21 +277,21 @@ const Advisory = () => {
                   >
                     Cancel
                   </button>
-                  <button
-                    onClick={handleSave}
-                    style={{
-                      cursor: "pointer",
-                      height: "1.8rem",
-                      width: "80px",
-                      border: "2px solid #d98400",
-                      color: "white",
-                      backgroundColor: "orange",
-                      borderRadius: "20px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    Save
-                  </button>
+            <button
+                      onClick={handleSave}
+                      style={{
+                        cursor: "pointer",
+                        height: "1.8rem",
+                        width: "80px",
+                        border: "2px solid #d98400",
+                        color: "white",
+                        backgroundColor: "orange",
+                        borderRadius: "20px",
+                        fontSize: "15px",
+                      }}
+                    >
+                      {editIndex !== null ? "Save" : "Add"}
+                    </button>
                 </div>
               </div>
             </div>

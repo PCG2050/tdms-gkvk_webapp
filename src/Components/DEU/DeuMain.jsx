@@ -46,7 +46,7 @@ const DeuMain = () => {
             }`}
             onClick={() => setActiveBtn("other")}
           >
-            Add Other Activity
+            Any Other Activity
           </button>
         </div>
 

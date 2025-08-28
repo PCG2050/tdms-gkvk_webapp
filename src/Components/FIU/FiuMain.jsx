@@ -48,7 +48,7 @@ const FiuMain = () => {
             }`}
             onClick={() => setActiveBtn("other")}
           >
-            Add other activity
+            Any other activity
           </button>
         </div>
 

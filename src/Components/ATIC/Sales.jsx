@@ -308,7 +308,7 @@ const Sales = () => {
                     >
                       Cancel
                     </button>
-                    <button
+                 <button
                       onClick={handleSave}
                       style={{
                         cursor: "pointer",
@@ -321,7 +321,7 @@ const Sales = () => {
                         fontSize: "15px",
                       }}
                     >
-                      Save
+                      {editIndex !== null ? "Save" : "Add"}
                     </button>
                   </div>
                 </div>
