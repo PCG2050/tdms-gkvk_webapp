@@ -12,6 +12,7 @@ import AticMain from "./Components/ATIC/AticMain.jsx";
 import FiuMain from "./Components/FIU/FiuMain.jsx";
 import AsmMain from "./Components/ASM/AsmMain.jsx";
 import DeuMain from "./Components/DEU/DeuMain.jsx";
+import Login from "./Components/Login.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {

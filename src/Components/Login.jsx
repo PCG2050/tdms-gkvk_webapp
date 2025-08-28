@@ -30,7 +30,7 @@ const Login = () => {
         }
 
         if (hardCodedUser.password === enteredPassword) {
-            alert("Login successful");
+
             navigate("/land");
         } else {
             alert("Incorrect Password");
@@ -39,26 +39,26 @@ const Login = () => {
 
     return (
         <>
-            <Header style={{padding:"1em 0" }}/>
+            <Header style={{ padding: "1em 0" }} />
             <div className={styles.subMain}>
                 <div className={styles.whiteBgContainer}>
                     <div className={styles.logContainer}>
                         <Form className="mt-5" onSubmit={handleSubmit(onSubmit)} >
-                            
+
                             {/* Email / Mobile */}
                             <Form.Group className={`mb-3 ${styles.formSubContainer}`}>
                                 <Form.Label className={`mt-5 ${styles.formItem} ${styles.formLabel}`}>
-                                    Enter email or mobile number
+                                    Enter Email or Mobile Number
                                 </Form.Label>
                                 <div style={{ position: "relative", width: "100%" }}>
-                                <Form.Control
-                                   
-                                    className={styles.formInput}
-                                    placeholder="Enter email or mobile number"
-                                    {...register("email", { required: true })}
-                                />
+                                    <Form.Control
+
+                                        className={styles.formInput}
+                                        placeholder="Enter Email or Mobile Number"
+                                        {...register("email", { required: true })}
+                                    />
                                 </div>
-                                {errors.email && <span style={{color: 'red'}}>This field is required</span>}
+                                {errors.email && <span style={{ color: 'red' }}>This field is required</span>}
                             </Form.Group>
 
                             {/* Password */}
@@ -66,14 +66,26 @@ const Login = () => {
                                 <Form.Label className={styles.formLabel}>Password</Form.Label>
                                 <div style={{ position: "relative", width: "100%" }}>
                                     <Form.Control
-                                       
+                                        type={showPassword ? "text" : "password"}
                                         className={styles.formInput}
                                         placeholder="Enter Password"
                                         {...register("password", { required: true })}
                                     />
-                                   
+                                    <span
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        style={{
+                                            position: "absolute",
+                                            right: "10px",
+                                            top: "50%",
+                                            transform: "translateY(-50%)",
+                                            cursor: "pointer"
+                                        }}
+                                    >
+                                        {showPassword ? <BsEyeSlash /> : <BsEye />}
+                                    </span>
+
                                 </div>
-                                {errors.password && <span style={{color: 'red'}}>Password is required</span>}
+                                {errors.password && <span style={{ color: 'red' }}>Password is required</span>}
                             </Form.Group>
 
                             {/* Submit */}

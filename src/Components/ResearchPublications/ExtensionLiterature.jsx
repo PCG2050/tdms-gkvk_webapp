@@ -182,7 +182,8 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
             >
               Cancel
             </button>
-            <button className={styles.continueButton} onClick={handleSave}>Save</button>
+            <button className={styles.continueButton} onClick={handleSave}>
+             {editIndex !== null ? "Save" : "Add"} </button>
           </div>
         </div>
       )}
