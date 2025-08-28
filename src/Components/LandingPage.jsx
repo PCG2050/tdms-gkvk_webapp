@@ -18,6 +18,10 @@ const LandingPage = () => {
         { value: "fti", label: "Farmers Training Institute(FTI)", url: "/mainLayout" },
         { value: "ibt_va", label: "Institute of Baking Technology and Value Addition(IBT & VA)", url: "/mainLayout" },
         { value: "kvk", label: "Krishi Vigyan Kendras(KVK)", url: "/mainLayout" },
+        { value: "Agricultural Technology Information Center(ATIC)", label: "Agricultural Technology Information Center(ATIC)", url: "/atic" },
+        { value: "Farm Information Unit(FIU)", label: "Farm Information Unit(FIU)", url: "/fiu" },
+        { value: "Agriculatural Science Museum(ASM)", label: "Agriculatural Science Museum(ASM)", url: "/asm" },
+        { value: "Distance Education Unit(DEU)", label: "Distance Education Unit(DEU)", url: "/deu" },
 
     ];
 

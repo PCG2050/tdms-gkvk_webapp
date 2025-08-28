@@ -1,0 +1,162 @@
+.container1 {
+  height: 100vh;
+  width: 100%;
+  background-size: cover;
+  position: relative;
+  overflow-y: hidden;
+}
+
+.mainContent{
+    display: flex;
+    justify-content: space-between; /* buttons left, dropdown right */
+    align-items: center;            
+    height: 80vh;                 /* take full screen height */
+    padding-left:5%;
+    padding-right:10%;
+
+}
+
+
+
+.navButtons{
+    display: flex;
+    flex-direction: column; /* stack buttons vertically */
+    gap: 1rem;  
+}
+
+.btn{
+    width:100%;
+    background:white;
+    border: 2px solid orangered;
+    border-radius:5px;
+    font-size: clamp(0.7rem, 1.2vw, 1.8rem);
+    height:60px;
+}
+
+.activeBtn{
+    background-color: orange;
+}
+
+.borderFields {
+    border: 1px solid #333;
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+ 
+    overflow-y: auto;
+    overflow-x: auto;
+   
+}
+
+.tabContent {
+
+    padding: 20px;
+    background: transparent;
+    margin-top: 10px;
+    border-radius: 10px;
+    
+}
+.addTables p{
+    font-size: 24px;
+    font-weight:bold;
+}
+
+.addTables {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /*gap: 2em;  spacing between multiple tables */
+}
+
+.titleaddbtn{
+  display: flex;
+  width:100%;
+  justify-content: space-between;
+}
+
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto; /* horizontal scroll for wide tables */
+    margin-bottom: 2em; /* spacing between tables */
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 700px; /* ensures horizontal scroll for narrow screens */
+}
+
+.table th,
+.table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    font-size:18px;
+}
+.table td {
+    font-size: 20px;
+}
+
+.table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.table tr:hover {
+    background-color: #e6f7ff;
+}
+
+.rightContainer {
+  flex: 1; /* take remaining space after buttons */
+  display: flex;
+  justify-content: center; /* center child horizontally */
+  align-items: center;     /* center child vertically */
+}
+
+.container {
+  background-color: white;
+  height: auto;
+  padding: 20px;
+  width: 70%;       /* keep same width for all tabs */
+  border-radius: 10px;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.formItem {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.formItem label{
+    font-size:18px;
+}
+
+
+.formItemNumber input {
+    padding: clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 15px;
+ 
+
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: whitesmoke;
+
+}
+
+.formItemNumber label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+}
+
+.formItemNumber input::placeholder {
+    color: rgba(0, 0, 0, 0.452);
+    
+}

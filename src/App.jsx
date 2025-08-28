@@ -1,28 +1,30 @@
-import './App.css'
-import { Routes, Route, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
-import MainLayouts from './Layouts/MainLayouts.jsx'
-import EntriesDropDown from './Components/EntriesDropDown.jsx'
-import { DropDownProvider } from './Components/DropDownContext.jsx'
-import HistoryPage from './Components/TrainigProgrammesOrganized/HistoryPage.jsx'
-import StepFieldsMap from '/src/Layouts/StepFieldsMap.jsx'
-import LandingPage from './Components/LandingPage.jsx'
-import { UserProvider } from './Components/UserNameContext.jsx'
-import Login from './Components/Login.jsx'
+import "./App.css";
+import { Routes, Route, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import MainLayouts from "./Layouts/MainLayouts.jsx";
+import EntriesDropDown from "./Components/EntriesDropDown.jsx";
+import { DropDownProvider } from "./Components/DropDownContext.jsx";
+import HistoryPage from "./Components/TrainigProgrammesOrganized/HistoryPage.jsx";
+import StepFieldsMap from "/src/Layouts/StepFieldsMap.jsx";
+import LandingPage from "./Components/LandingPage.jsx";
+import { UserProvider } from "./Components/UserNameContext.jsx";
+import AticMain from "./Components/ATIC/AticMain.jsx";
+import FiuMain from "./Components/FIU/FiuMain.jsx";
+import AsmMain from "./Components/ASM/AsmMain.jsx";
+import DeuMain from "./Components/DEU/DeuMain.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const [records, setRecords] = useState({
     training: [],
     researchPublications: [],
     otherActivities: [],
-    generalInfo: []
+    generalInfo: [],
   });
 
   const [editData, setEditData] = useState(null);
-
 
   const handleAddOrUpdate = (type, data) => {
     setRecords((prev) => {
@@ -51,7 +53,6 @@ function App() {
           ),
         };
       } else {
-
         return {
           ...prev,
           [type]: [...existingList, { id: Date.now(), ...normalizedData }],
@@ -61,13 +62,11 @@ function App() {
     setEditData(null);
   };
 
-
   const handleEdit = (type, id, redirectPath) => {
     const item = records[type].find((r) => r.id === id);
     setEditData({ type, item });
     navigate(redirectPath);
   };
-
 
   const handleDelete = (type, id) => {
     setRecords((prev) => ({
@@ -81,25 +80,24 @@ function App() {
       <UserProvider>
         <DropDownProvider>
           <Routes>
-            {/* <Route path='/sfg' element={<HomePage />} /> */}
-            <Route path='/mainLayout' element={<MainLayouts />} />
+            <Route path="/mainLayout" element={<MainLayouts />} />
             <Route path="/fhgfh" element={<EntriesDropDown />} />
             <Route path='/' element={<Login/>}/>
             <Route path='/land' element={<LandingPage />} />
-            {/* <Route path="/fiu" element={<Fiu />} />
-             <Route path="/asm" element={<Asm />} />
-             <Route path="/atic" element={<Atic />} />
-             <Route path="/deu" element={<Deu />} />
-             <Route path="/ibtandva" element={<IbtandVa/>} />
-             <Route path="/naep" element={<Naep/>} />
-             <Route path="/new-training" element={<NewTrainingForm/>} />
-                <Route path="/staff-training" element={<StaffTrainingUnit/>} /> */}
+           
+            <Route path="/deu" element={<DeuMain />} />
+            <Route path="/atic" element={<AticMain />} />
+            <Route path="/asm" element={<AsmMain />} />
+            <Route path="/fiu" element={<FiuMain />} />
+
             <Route
               path="/createTraining"
               element={
                 <StepFieldsMap
                   onSubmit={(data) => handleAddOrUpdate("training", data)}
-                  editData={editData?.type === "training" ? editData.item : null}
+                  editData={
+                    editData?.type === "training" ? editData.item : null
+                  }
                   type="training"
                   redirectPath="training"
                 />
@@ -122,9 +120,13 @@ function App() {
               path="/createResearch"
               element={
                 <StepFieldsMap
-                  onSubmit={(data) => handleAddOrUpdate("researchPublications", data)}
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("researchPublications", data)
+                  }
                   editData={
-                    editData?.type === "researchPublications" ? editData.item : null
+                    editData?.type === "researchPublications"
+                      ? editData.item
+                      : null
                   }
                   type="researchPublication"
                   redirectPath="researchPublication"
@@ -146,18 +148,28 @@ function App() {
             />
 
             {/* General Info */}
-            <Route path="/createGeneral" element={<StepFieldsMap onSubmit={(data) => handleAddOrUpdate("generalInfo", data)}
-              editData={editData?.type === "generalInfo" ? editData.item : null}
-              type="generalInfo"
-              redirectPath="generalInfo"
-            />} />
+            <Route
+              path="/createGeneral"
+              element={
+                <StepFieldsMap
+                  onSubmit={(data) => handleAddOrUpdate("generalInfo", data)}
+                  editData={
+                    editData?.type === "generalInfo" ? editData.item : null
+                  }
+                  type="generalInfo"
+                  redirectPath="generalInfo"
+                />
+              }
+            />
 
             {/* Other Activity */}
             <Route
               path="/createOtherActivity"
               element={
                 <StepFieldsMap
-                  onSubmit={(data) => handleAddOrUpdate("otherActivities", data)}
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("otherActivities", data)
+                  }
                   editData={
                     editData?.type === "otherActivities" ? editData.item : null
                   }
