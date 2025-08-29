@@ -13,6 +13,7 @@ import FiuMain from "./Components/FIU/FiuMain.jsx";
 import AsmMain from "./Components/ASM/AsmMain.jsx";
 import DeuMain from "./Components/DEU/DeuMain.jsx";
 import Login from "./Components/Login.jsx";
+import Other from "./Components/ATIC/Other.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
     researchPublications: [],
     otherActivities: [],
     generalInfo: [],
+    anyOtherActivities: [],
   });
 
   const [editData, setEditData] = useState(null);
@@ -83,9 +85,9 @@ function App() {
           <Routes>
             <Route path="/mainLayout" element={<MainLayouts />} />
             <Route path="/fhgfh" element={<EntriesDropDown />} />
-            <Route path='/' element={<Login/>}/>
+            <Route path='/' element={<Login />} />
             <Route path='/land' element={<LandingPage />} />
-           
+
             <Route path="/deu" element={<DeuMain />} />
             <Route path="/atic" element={<AticMain />} />
             <Route path="/asm" element={<AsmMain />} />
@@ -192,7 +194,33 @@ function App() {
                 />
               }
             />
+            <Route path="/createAnyActivity"
+              element={<Other onSubmit={(data) =>
+                handleAddOrUpdate("anyOtherActivities", data)
+              }
+                editData={
+                  editData?.type === "anyOtherActivities" ? editData.item : null
+                }
+                type="anyOtherActivities"
+                redirectPath="anyOtherActivities" />} />
+
+
+               <Route
+              path="/modifyAnyActivity"
+              element={
+                <HistoryPage
+                  data={records.anyOtherActivities}
+                  onEdit={(id) =>
+                    handleEdit("anyOtherActivities", id, "/createAnyActivity")
+                  }
+                  onDelete={(id) => handleDelete("anyOtherActivities", id)}
+                  redirectPath="anyOtherActivities"
+                />
+              }
+            />  
           </Routes>
+
+
         </DropDownProvider>
       </UserProvider>
     </>

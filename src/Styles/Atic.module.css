@@ -160,3 +160,20 @@
     color: rgba(0, 0, 0, 0.452);
     
 }
+
+.dropdown {
+    display: flex;
+    justify-content: center;
+    /* center horizontally */
+    width: 300px;
+    /*square width */
+    height: 250px;
+    /*square height*/
+    background-color: white;
+    border-radius: 10px;
+    /*optional: rounded corners*/
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /*optional: shadow */
+    margin: auto;
+    /*center if inside flex/parent*/
+}

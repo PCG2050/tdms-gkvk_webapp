@@ -9,7 +9,7 @@ const EntriesDropDown = ({ type, label, name = "training" }) => {
     const navigate = useNavigate();
     const { control } = useForm();
 
-    const { trainingEntries1, generalInfo1, otherActivities1, researchPublication1 } = useDropdownOptions();
+    const { trainingEntries1, generalInfo1, otherActivities1, researchPublication1, anyOtherActivities1 } = useDropdownOptions();
 
     const options = () => {
         if (type === "training") {
@@ -20,6 +20,8 @@ const EntriesDropDown = ({ type, label, name = "training" }) => {
             return otherActivities1;
         } else if(type === "researchPublication") {
             return researchPublication1;
+        } else if(type === "anyOtherActivities") {
+            return anyOtherActivities1;
         }
         return [];
     }
