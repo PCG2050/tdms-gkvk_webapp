@@ -77,7 +77,7 @@
     margin: auto;
     cursor: pointer;
     height: 2.5rem;
-    width: 100px;
+    width: 200px;
     border: 2px solid #d98400;
     color: black;
     background-color: #FFC90E;
@@ -93,6 +93,25 @@
 .backContinueBtn {
     display: flex;
 
+}
+ 
+.backButton {
+   display: block;
+    margin: auto;
+    cursor: pointer;
+    height: 2.5rem;
+    width: 100px;
+    border: 2px solid #d98400;
+    color: black;
+    background-color: #FFC90E;
+    border-radius: 20px;
+    font-size: 20px;
+    margin-top: 5PX;
+
+}
+
+.backButton:hover {
+    background-color: orange !important;
 }
 
 .historyTable {

@@ -378,7 +378,11 @@ const GeneralInfoOne = () => {
                 setIsDialogOpen(true);
               }}
             >
-              <FaPlus style={{ color: "orangered" }} /> Add
+              {" "}
+              <FaPlus style={{color:"#ce5d13"}}></FaPlus>
+               Add
+              
+             
             </button>
           </p>
           {renderTable("newspaper")}
@@ -395,7 +399,10 @@ const GeneralInfoOne = () => {
                 setIsDialogOpen(true);
               }}
             >
-              <FaPlus style={{ color: "orangered" }} /> Add
+              {" "}
+              <FaPlus style={{color:"#ce5d13"}}></FaPlus>
+              Add
+               
             </button>
           </p>
           {renderFilmTable()}
@@ -412,7 +419,10 @@ const GeneralInfoOne = () => {
                 setIsDialogOpen(true);
               }}
             >
-              <FaPlus style={{ color: "orangered" }} /> Add
+              {" "}
+               <FaPlus style={{color:"#ce5d13"}}></FaPlus>
+              Add
+              
             </button>
           </p>
           {renderTable("program")}
@@ -429,7 +439,10 @@ const GeneralInfoOne = () => {
                 setIsDialogOpen(true);
               }}
             >
-              <FaPlus style={{ color: "orangered" }} /> Add
+              {" "}
+               <FaPlus style={{color:"#ce5d13"}}></FaPlus>
+              Add 
+             
             </button>
           </p>
           {renderTable("service")}
@@ -446,7 +459,9 @@ const GeneralInfoOne = () => {
                 setIsDialogOpen(true);
               }}
             >
-              <FaPlus style={{ color: "orangered" }} /> Add
+              <FaPlus style={{color:"#ce5d13"}}></FaPlus>
+              Add
+               
             </button>
           </p>
           {renderExpertTable()}

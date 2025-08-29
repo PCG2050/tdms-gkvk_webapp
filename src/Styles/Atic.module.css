@@ -160,3 +160,29 @@
     color: rgba(0, 0, 0, 0.452);
     
 }
+
+.dropdown {
+    display: flex;
+    justify-content: center;
+    /* center horizontally */
+    width: 300px;
+    /*square width */
+    height: 250px;
+    /*square height*/
+    background-color: white;
+    border-radius: 10px;
+    /*optional: rounded corners*/
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /*optional: shadow */
+    margin: auto;
+    /*center if inside flex/parent*/
+}
+
+.dialogbtn {
+    border: 2px solid #d98400;
+    border-radius: 5px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: #FFC90E;
+    border-radius: 20px;
+}

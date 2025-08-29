@@ -5,6 +5,7 @@ import styles from "/src/Styles/Atic.module.css";
 
 import Fiu from "/src/Components/FIU/Fiu";
 import Other from "/src/Components/ATIC/Other";
+import EntriesDropDown from "../EntriesDropDown";
 
 const FiuMain = () => {
   const [activeBtn, setActiveBtn] = useState("fiu"); // default first btn active
@@ -14,7 +15,15 @@ const FiuMain = () => {
       case "fiu":
         return <Fiu />;
       case "other":
-        return <Other />;
+        return (
+          <div  className={styles.dropdown}>
+          <EntriesDropDown
+         
+          type="anyOtherActivities"
+          label="Any Other Activities"
+          name="otherActivities"/>
+          </div>
+        );
       default:
         return null;
     }

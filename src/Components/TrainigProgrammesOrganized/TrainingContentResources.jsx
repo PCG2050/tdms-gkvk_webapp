@@ -163,7 +163,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
           <div className={styles.formGroup1}>
 
             <div className={`${styles.formItem} ${styles.paddingDialog}`}>
-              <label style={{ paddingLeft: '5em' }}>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
+              <label style={{ paddingLeft: '5em', fontSize: "20px" }}>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
               <span style={{ height: '1px', width: '100%', backgroundColor: 'gray', marginBottom: '1em' }}></span>
               <label>
                 Type of Aid Developed:
@@ -217,8 +217,8 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
                 onChange={(val) => setAidForm({ ...aidForm, otherAid: val })} />
 
               {/* </div> */}
-              <label>
-                Purpose:
+              <label style={{marginTop: "1em"}}>
+                Purpose: </label>
                 <input
                   type="text"
                   value={aidForm.purpose}
@@ -227,10 +227,10 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
                   }
                   style={{ width: "100%", padding: "6px" }}
                 />
-              </label>
+              
 
               <div className={styles.formItemNumber} style={{ paddingLeft: '0' }}>
-                <label>Number:</label>
+                <label style={{marginTop: "1em"}}>Number:</label>
                 <NumberField
                   value={aidForm.number}
                   onChange={(val) => setAidForm({ ...aidForm, number: val })}

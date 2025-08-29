@@ -63,7 +63,7 @@ const Login = () => {
 
                             {/* Password */}
                             <Form.Group className={`mb-3 ${styles.formSubContainer}`} >
-                                <Form.Label className={styles.formLabel}>Password</Form.Label>
+                                <Form.Label className={styles.formItem}>Password</Form.Label>
                                 <div style={{ position: "relative", width: "100%" }}>
                                     <Form.Control
                                         type={showPassword ? "text" : "password"}

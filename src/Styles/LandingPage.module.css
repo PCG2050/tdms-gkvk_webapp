@@ -24,6 +24,16 @@
     width: 100%;
 }
 
+.dropdownLabel {
+    display: flex;
+    flex: 1;
+    background-color: #FFC90E;
+    width: 100%;
+   justify-content: center;
+   line-height: normal;
+   margin-bottom: 1.5em;
+}
+
 :global(.controllerSelect1__control) {
 
     border: 1px solid #ce5d13 !important;

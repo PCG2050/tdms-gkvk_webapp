@@ -135,13 +135,13 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
             <>
               <div className={styles.backContinueBtn}>
                 {currentStep > 1 &&
-                  <button type='button' className={styles.continueButton} onClick={handleBack}>
+                  <button type='button' className={styles.backButton} onClick={handleBack}>
 
                     Back
                   </button>
                 }
                 <button type='button' className={styles.continueButton} onClick={handleNext}>
-                  {currentStep === stepsConfig.length ? "Submit" : "Next"}
+                  {currentStep === stepsConfig.length ? "Submit" : "Save & Next"}
                 </button>
               </div>
 

@@ -5,6 +5,7 @@ import styles from "/src/Styles/Atic.module.css";
 
 import ProgramDetails from "/src/Components/DEU/ProgramDetails";
 import Other from "/src/Components/ATIC/Other";
+import EntriesDropDown from "../EntriesDropDown";
 
 const DeuMain = () => {
   const [activeBtn, setActiveBtn] = useState("program");
@@ -14,7 +15,15 @@ const DeuMain = () => {
       case "program":
         return <ProgramDetails />;
       case "other":
-        return <Other />;
+        return (
+          <div  className={styles.dropdown}>
+          <EntriesDropDown
+         
+          type="anyOtherActivities"
+          label="Any Other Activities"
+          name="otherActivities"/>
+          </div>
+        );
       default:
         return null;
     }
