@@ -5,6 +5,7 @@ import styles from "/src/Styles/Atic.module.css";
 
 import VisitorDetails from "/src/Components/ASM/VisitorDetails"
 import Other from "/src/Components/ATIC/Other";
+import EntriesDropDown from "../EntriesDropDown";
 
 const AsmMain = () => {
   const [activeBtn, setActiveBtn] = useState("visitor"); // default active
@@ -14,7 +15,15 @@ const AsmMain = () => {
       case "visitor":
         return <VisitorDetails />;
       case "other":
-        return <Other/>;
+        return (
+          <div  className={styles.dropdown}>
+          <EntriesDropDown
+         
+          type="anyOtherActivities"
+          label="Any Other Activities"
+          name="otherActivities"/>
+          </div>
+        );
       default:
         return null;
     }

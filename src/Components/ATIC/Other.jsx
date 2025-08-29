@@ -15,7 +15,7 @@ const handleSubmit = () => {
       onSubmit(formData);
     }
     alert("Form Successfully Submitted!!");
-    navigate('/atic')
+    navigate('/modifyAnyActivity')
 }
 
   return (

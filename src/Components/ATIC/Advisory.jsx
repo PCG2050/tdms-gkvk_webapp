@@ -68,15 +68,7 @@ const Advisory = () => {
             Advisory Services
             <button
               onClick={openAddDialog}
-              style={{
-                marginLeft: "20px",
-                padding: "5px 10px",
-                backgroundColor: "whitesmoke",
-                color: "black",
-                border: "2px solid orangered",
-                borderRadius: "4px",
-                cursor: "pointer",
-              }}
+             className={styles.dialogbtn}
             >
               <FaPlus style={{ color: "orangered" }} />
               Add

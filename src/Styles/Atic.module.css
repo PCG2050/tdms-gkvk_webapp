@@ -177,3 +177,12 @@
     margin: auto;
     /*center if inside flex/parent*/
 }
+
+.dialogbtn {
+    border: 2px solid #d98400;
+    border-radius: 5px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: #FFC90E;
+    border-radius: 20px;
+}
