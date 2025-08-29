@@ -45,16 +45,32 @@ const GeneralInfoFive = () => {
     setAddBtnActive(true);
   };
 
-  const handleSave = () => {
-    if (editIndex !== null) {
-      const updated = [...data];
-      updated[editIndex] = formData;
-      setData(updated);
-    } else {
-      setData([...data, formData]);
-    }
-    closeDialog();
+ const handleSave = () => {
+  const entryWithDate = {
+    ...formData,
+    submittedAt: new Date().toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true, // 👈 12-hour format with AM/PM
+    }),
   };
+
+  if (editIndex !== null) {
+    const updated = [...data];
+    updated[editIndex] = entryWithDate;
+    setData(updated);
+  } else {
+    setData([...data, entryWithDate]);
+  }
+
+  setDialogOpen(false);
+  setFormData(initialFormState());
+  setEditIndex(null);
+};
 
   const handleDelete = (index) => {
     setData((prev) => prev.filter((_, i) => i !== index));
@@ -160,6 +176,7 @@ const GeneralInfoFive = () => {
                     <th>Recommendation</th>
                     <th>Action Taken</th>
                     <th>Date</th>
+                     <th>Submitted Date</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -171,6 +188,7 @@ const GeneralInfoFive = () => {
                         <td>{item.recommendation}</td>
                         <td>{item.actionTaken}</td>
                         <td>{item.date}</td>
+                        <td>{item.submittedAt || "-"}</td>
                         <td>
                           <FaEdit
                             onClick={() => openEditDialog(index)}
@@ -190,7 +208,7 @@ const GeneralInfoFive = () => {
                   ) : (
                     <tr>
                       <td
-                        colSpan="5"
+                        colSpan="6"
                         style={{ textAlign: "center", color: "#999" }}
                       >
                         No records yet
@@ -236,15 +254,28 @@ const GeneralInfoFive = () => {
                   overflowY: "auto",
                   borderRadius: "10px",
                   boxShadow: "0 0 15px rgba(0,0,0,0.3)",
+                  display:"flex",
+                  flexDirection:"column",
+                  justifyContent:"center",
+                  alignItems:"center"
                 }}
               >
-                <h4>{editIndex !== null ? "Edit Entry" : "Add Entry"}</h4>
+                <h4
+                  style={{
+                    fontSize: "20px",
+                    fontWeight: "bold",
+                    marginBottom: "15px",
+                  }}
+                >
+                  {editIndex !== null ? "Edit Entry" : "Add Entry"}
+                </h4>
 
                 <div
                   style={{
                     display: "flex",
                     flexDirection: "column",
                     gap: "15px",
+                    width:"300px"
                   }}
                 >
                   <label style={{ fontWeight: "bold" }}>
@@ -258,13 +289,15 @@ const GeneralInfoFive = () => {
                         })
                       }
                       rows={3}
+                       placeholder="Enter recommendation here"
                       style={{
-                        width: "60%",
+                        width: "90%",
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "center",
                         alignItems: "center",
                         border: "2px solid orange",
+                         borderRadius:"5px"
                       }}
                     />
                   </label>
@@ -280,13 +313,15 @@ const GeneralInfoFive = () => {
                         })
                       }
                       rows={3}
+                       placeholder="Enter recommendation here"
                       style={{
-                        width: "60%",
+                        width: "90%",
                         display: "flex",
                         flexDirection: "column",
                         justifyContent: "center",
                         alignItems: "center",
                         border: "2px solid orange",
+                        borderRadius:"5px"
                       }}
                     />
                   </label>
@@ -301,7 +336,7 @@ const GeneralInfoFive = () => {
                       style={{
                         border: "1px solid #ce5d13",
                         borderRadius: "5px",
-                        width: "60%",
+                        width: "90%",
                         fontSize: "clamp(0.5rem, 10vw, 1rem)",
                         boxSizing: "border-box",
                         backgroundColor: "whitesmoke",

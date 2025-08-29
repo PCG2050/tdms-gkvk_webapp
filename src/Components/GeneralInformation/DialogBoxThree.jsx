@@ -15,19 +15,59 @@ const DialogBoxThree = ({
 }) => {
   const [formData, setFormData] = useState({});
 
-  useEffect(() => {
-    if (defaultData) {
-      setFormData(defaultData);
-    } else if (fields && fields.length > 0) {
-      const initialData = {};
-      fields.forEach((f) => {
-        initialData[f.name] = "";
+useEffect(() => {
+  if (defaultData) {
+    if (isTable3) {
+      setFormData({
+        ...defaultData,
+        male_scst: defaultData.participants?.male_scst || 0,
+        male_gen: defaultData.participants?.male_gen || 0,
+        female_scst: defaultData.participants?.female_scst || 0,
+        female_gen: defaultData.participants?.female_gen || 0,
+        ext_m: defaultData.ext?.m || 0,
+        ext_f: defaultData.ext?.f || 0,
       });
-      setFormData(initialData);
+    } else if (isTable4) {
+      setFormData({
+        ...defaultData,
+        male_scst: defaultData.participants?.male_scst || 0,
+        male_gen: defaultData.participants?.male_gen || 0,
+        female_scst: defaultData.participants?.female_scst || 0,
+        female_gen: defaultData.participants?.female_gen || 0,
+        ext_m: defaultData.extensionPersonnel?.m || 0,
+        ext_f: defaultData.extensionPersonnel?.f || 0,
+      });
+    } else if (isTable5) {
+      setFormData({
+        ...defaultData,
+        male_scst: defaultData.male_scst || 0,
+        male_gen: defaultData.male_gen || 0,
+        female_scst: defaultData.female_scst || 0,
+        female_gen: defaultData.female_gen || 0,
+      });
+    } else if (isTable6) {
+      setFormData({
+        ...defaultData,
+        male_scst: defaultData.male_scst || 0,
+        male_gen: defaultData.male_gen || 0,
+        female_scst: defaultData.female_scst || 0,
+        female_gen: defaultData.female_gen || 0,
+        daysStayed: defaultData.daysStayed || "",
+        purpose: defaultData.purpose || "",
+        amountGenerated: defaultData.amountGenerated || 0,
+      });
     } else {
-      setFormData({});
+      setFormData(defaultData);
     }
-  }, [defaultData, fields, isOpen]);
+  } else if (fields && fields.length > 0) {
+    const initialData = {};
+    fields.forEach((f) => (initialData[f.name] = ""));
+    setFormData(initialData);
+  } else {
+    setFormData({});
+  }
+}, [defaultData, fields, isOpen, isTable3, isTable4, isTable5, isTable6]);
+
 
   const handleSubmit = () => {
     let finalData = {};
@@ -374,7 +414,7 @@ const DialogBoxThree = ({
 
         {isTable6 && (
           <div className={styles.formGroup}>
-            <label className={styles.formLabel}>Village / Taluk</label>
+            <label className={styles.formLabel}>Date</label>
             <input
               className={styles.formInput}
               type="date"
@@ -435,12 +475,12 @@ const DialogBoxThree = ({
             <label className={styles.formLabel}>Village / Taluk</label>
             <input
               className={styles.formInput}
-              type="number"
-              value={formData.daysStayed || 0}
+              type="text"
+              value={formData.daysStayed || ""}
               onChange={(e) =>
                 setFormData({ ...formData, daysStayed: e.target.value })
               }
-              placeholder="No. of Days Stayed"
+              placeholder="Village/ Taluk"
             />
             <label className={styles.formLabel}>Purpose</label>
             <input
