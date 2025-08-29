@@ -87,7 +87,7 @@ const Other = () => {
         </div>
 
         {/* Show file name */}
-        {formData.photo && (
+        {/* {formData.photo && (
           <span
             style={{
               fontSize: "12px",
@@ -97,8 +97,8 @@ const Other = () => {
             }}
           >
             {formData.photo.name}
-          </span>
-        )}
+          </span> */}
+        {/* )} */}
       </div>
     </div>
   );
