@@ -15,11 +15,23 @@ const Sales = () => {
       customInput: "",
       unit: "",
       amount: 0,
+      submittedDate: "", // new field
     };
   }
 
   const saleOptions = ["Details of Input", "Planting Material", "Other"];
   const unitOptions = ["Nos", "Kg", "Quantity"];
+
+  const formatDateTime = () => {
+    return new Date().toLocaleString("en-US", {
+      hour: "numeric",
+      minute: "numeric",
+      hour12: true,
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
 
   const openAddDialog = () => {
     setFormData(initialFormState());
@@ -33,25 +45,34 @@ const Sales = () => {
     setDialogOpen(true);
   };
 
-  const handleSave = () => {
-    let finalData = { ...formData };
-    if (finalData.saleInput === "Other" && finalData.customInput.trim() !== "") {
-      finalData.saleInput = finalData.customInput; // replace with entered text
-    }
-    delete finalData.customInput;
+ const handleSave = () => {
+  let finalData = { ...formData };
 
-    if (editIndex !== null) {
-      const updated = [...data];
-      updated[editIndex] = finalData;
-      setData(updated);
-    } else {
-      setData([...data, finalData]);
-    }
+  // if "Other", replace saleInput for display but keep customInput
+  if (finalData.saleInput === "Other" && finalData.customInput.trim() !== "") {
+    finalData.displaySaleInput = finalData.customInput; // use this for table display
+  } else {
+    finalData.displaySaleInput = finalData.saleInput;
+  }
 
-    setDialogOpen(false);
-    setFormData(initialFormState());
-    setEditIndex(null);
-  };
+  // add submitted date only on new entry
+  if (editIndex === null) {
+    finalData.submittedDate = formatDateTime();
+    setData([...data, finalData]);
+  } else {
+    const updated = [...data];
+    updated[editIndex] = { 
+      ...finalData, 
+      submittedDate: data[editIndex].submittedDate 
+    }; // preserve old date
+    setData(updated);
+  }
+
+  setDialogOpen(false);
+  setFormData(initialFormState());
+  setEditIndex(null);
+};
+
 
   const handleDelete = (index) => {
     setData((prev) => prev.filter((_, i) => i !== index));
@@ -64,10 +85,7 @@ const Sales = () => {
           <div className={styles.addTables}>
             <p className={styles.titleaddbtn}>
               Sales Input / Planting Material
-              <button
-                onClick={openAddDialog}
-                 className={styles.dialogbtn}
-              >
+              <button onClick={openAddDialog} className={styles.dialogbtn}>
                 <FaPlus style={{ color: "orangered" }} />
                 Add
               </button>
@@ -81,6 +99,7 @@ const Sales = () => {
                     <th>Sale Input</th>
                     <th>Unit</th>
                     <th>Amount</th>
+                    <th>Submitted Date</th> {/* new column */}
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -89,9 +108,10 @@ const Sales = () => {
                     data.map((item, index) => (
                       <tr key={index}>
                         <td>{index + 1}</td>
-                        <td>{item.saleInput}</td>
+                        <td>{item.displaySaleInput}</td>
                         <td>{item.unit}</td>
                         <td>{item.amount}</td>
+                        <td>{item.submittedDate}</td> {/* display date */}
                         <td>
                           <FaEdit
                             onClick={() => openEditDialog(index)}
@@ -110,10 +130,7 @@ const Sales = () => {
                     ))
                   ) : (
                     <tr>
-                      <td
-                        colSpan={5}
-                        style={{ textAlign: "center", color: "#999" }}
-                      >
+                      <td colSpan={6} style={{ textAlign: "center", color: "#999" }}>
                         No records yet
                       </td>
                     </tr>
@@ -206,7 +223,7 @@ const Sales = () => {
                           marginTop: "10px",
                           border: "1px solid #ce5d13",
                           borderRadius: "5px",
-                          width: "100%",
+                          width: "60%",
                           padding: "8px",
                           backgroundColor: "whitesmoke",
                         }}
@@ -261,14 +278,14 @@ const Sales = () => {
                       Amount
                     </label>
                     <div className={styles.formItemNumber}>
-                                                    <div className={styles.formItem}>  
-                    <NumberField
-                      value={formData.amount}
-                      onChange={(val) =>
-                        setFormData({ ...formData, amount: val })
-                      }
-                    />
-                    </div>
+                      <div className={styles.formItem}>
+                        <NumberField
+                          value={formData.amount}
+                          onChange={(val) =>
+                            setFormData({ ...formData, amount: val })
+                          }
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -300,7 +317,7 @@ const Sales = () => {
                     >
                       Cancel
                     </button>
-                 <button
+                    <button
                       onClick={handleSave}
                       style={{
                         cursor: "pointer",

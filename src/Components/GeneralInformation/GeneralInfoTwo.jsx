@@ -23,6 +23,7 @@ const GeneralInfoTwo = () => {
 
   // ---------- GENERIC TABLE ----------
   const renderTable = (sectionKey) => (
+    <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -71,10 +72,12 @@ const GeneralInfoTwo = () => {
         )}
       </tbody>
     </table>
+    </div>
   );
 
   // ---------- OFT ----------
   const renderOFTTable = () => (
+     <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -140,10 +143,12 @@ const GeneralInfoTwo = () => {
         )}
       </tbody>
     </table>
+    </div>
   );
 
   // ---------- FLD ----------
   const renderFLDTable = () => (
+      <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -209,9 +214,10 @@ const GeneralInfoTwo = () => {
         )}
       </tbody>
     </table>
+    </div>
   );
   const renderGroupDiscussionTable = () => (
-    <>
+     <div className={styles.tableWrapper}>
       <table className={styles.table}>
         <thead>
           <tr>
@@ -288,7 +294,7 @@ const GeneralInfoTwo = () => {
           )}
         </tbody>
       </table>
-    </>
+    </div>
   );
 
   const renderSoilHealthCamp = () => (
@@ -544,7 +550,7 @@ const GeneralInfoTwo = () => {
 
   const fieldConfigs = {
     Table5: [
-      { name: "date", label: "Date", placeholder:"Enter Date" },
+      { name: "date", label: "Date", type:"Date" },
       { name: "eventname", label: "Name of Event", placeholder:"Enter name of event" },
       { name: "place", label: "Place", placeholder:"Enter place" },
       { name: "eventtitle", label: "Title of event/meeting", placeholder:"Enter Title of event/meeting" },
@@ -556,18 +562,18 @@ const GeneralInfoTwo = () => {
     ],
     Table7: [
       { name: "nameandaddress", label: "Name and Address", placeholder:"Enter name and address" },
-      { name: "phonenum", label: "Phone Number", placeholder:"Enter Phone no" },
+      { name: "phonenum", label: "Phone Number", placeholder:"Enter Phone no", type:"number" },
       { name: "ifsComponent", label: "Components of IFS", placeholder:"Enter Components of IFS" },
     ],
     Table8: [
       { name: "type", label: "Type", placeholder:"Enter type" },
       { name: "nameandaddress", label: "Name and Address", placeholder:"Enter name and address" },
-      { name: "phonenum", label: "Phone Number" , placeholder:"Enter phone no"},
+      { name: "phonenum", label: "Phone Number" , placeholder:"Enter phone no", type:"number"},
       { name: "innovation", label: "Details of Innovation/ITKs", placeholder:"Enter details of Innovation/ITKs" },
     ],
     Table9: [
       { name: "nameandaddress", label: "Name and Address", placeholder:"Enter name and address" },
-      { name: "phonenum", label: "Phone Number", placeholder:"Enter Phone no" },
+      { name: "phonenum", label: "Phone Number", placeholder:"Enter Phone no", type:"number" },
       { name: "cropsgrown", label: "Crops grown and produce sold as organic", placeholder:"Enter crops grown" },
     ],
   };

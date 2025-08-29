@@ -515,7 +515,7 @@ useEffect(() => {
               </div>
               <div style={{ flex: 1 }}>
                 <label className={styles.formLabel}>
-                  Soil Samples Collected
+                  No. of Soil Samples Collected
                 </label>
                 <input
                   className={styles.formInput}

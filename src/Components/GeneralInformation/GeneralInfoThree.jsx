@@ -74,7 +74,7 @@ const GeneralInfoThree = () => {
 
   //for table3
 const renderTableThree = () => (
-  <>
+   <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -133,13 +133,13 @@ const renderTableThree = () => (
         )}
       </tbody>
     </table>
-  </>
+  </div>
 );
 
 
   //for table4
 const renderTableFour = () => (
-  <>
+   <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -199,13 +199,13 @@ const renderTableFour = () => (
         )}
       </tbody>
     </table>
-  </>
+  </div>
 );
 
 
   //for table 5
 const renderTableFive = () => (
-  <>
+   <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -262,7 +262,7 @@ const renderTableFive = () => (
         )}
       </tbody>
     </table>
-  </>
+  </div>
 );
 
 

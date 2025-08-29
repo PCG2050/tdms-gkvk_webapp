@@ -8,7 +8,20 @@ const Fiu = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormState());
   const [editIndex, setEditIndex] = useState(null);
-  const [photo, setPhoto] = useState(null); // 👈 moved outside dialog
+  const [photo, setPhoto] = useState(null); // 
+
+  const formatDateTime = () => {
+  const now = new Date();
+  return now.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,   // ✅ ensures 12-hour format with AM/PM
+  });
+};
+
 
   function initialFormState() {
     return {
@@ -41,18 +54,26 @@ const Fiu = () => {
     setDialogOpen(true);
   };
 
-  const handleSave = () => {
-    if (editIndex !== null) {
-      const updated = [...data];
-      updated[editIndex] = formData;
-      setData(updated);
-    } else {
-      setData([...data, formData]);
-    }
-    setDialogOpen(false);
-    setFormData(initialFormState());
-    setEditIndex(null);
-  };
+const handleSave = () => {
+  if (editIndex !== null) {
+    const updated = [...data];
+    updated[editIndex] = {
+      ...formData,
+      submittedDate: data[editIndex].submittedDate, // keep old date
+    };
+    setData(updated);
+  } else {
+    const newEntry = {
+      ...formData,
+      submittedDate: formatDateTime(), // add new date
+    };
+    setData([...data, newEntry]);
+  }
+  setDialogOpen(false);
+  setFormData(initialFormState());
+  setEditIndex(null);
+};
+
 
   const handleDelete = (index) => {
     setData((prev) => prev.filter((_, i) => i !== index));
@@ -81,6 +102,7 @@ const Fiu = () => {
                     <th>Sl No</th>
                     <th>Activity</th>
                     <th>Number</th>
+                    <th>Submitted Date</th> 
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -91,6 +113,7 @@ const Fiu = () => {
                         <td>{index + 1}</td>
                         <td>{item.activity}</td>
                         <td>{item.number}</td>
+                        <td>{item.submittedDate}</td>
                         <td>
                           <FaEdit
                             onClick={() => openEditDialog(index)}
@@ -110,7 +133,7 @@ const Fiu = () => {
                   ) : (
                     <tr>
                       <td
-                        colSpan={4}
+                        colSpan={5}
                         style={{ textAlign: "center", color: "#999" }}
                       >
                         No records yet

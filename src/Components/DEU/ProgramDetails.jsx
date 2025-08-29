@@ -20,6 +20,7 @@ const ProgramDetails = () => {
       attendedFemale: 0,
       passedMale: 0,
       passedFemale: 0,
+      submittedDate: "", // ✅ Added
     };
   }
 
@@ -35,6 +36,18 @@ const ProgramDetails = () => {
     "Others",
   ];
 
+  // ✅ Helper to format date in 12hr format
+  const formatDateTime = () => {
+    return new Date().toLocaleString("en-US", {
+      hour: "numeric",
+      minute: "numeric",
+      hour12: true,
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
   const openAddDialog = () => {
     setFormData(initialFormState());
     setEditIndex(null);
@@ -48,22 +61,28 @@ const ProgramDetails = () => {
   };
 
   const handleSave = () => {
-    const entry = {
-      ...formData,
-      typeOfCourse:
-        formData.typeOfCourse === "Others" && formData.customCourse
-          ? formData.customCourse
-          : formData.typeOfCourse,
-    };
+    const entry = { ...formData };
+
+    // If not "Others", clear customCourse
+    if (entry.typeOfCourse !== "Others") {
+      entry.customCourse = "";
+    }
 
     if (editIndex !== null) {
+      // Update existing row, keep old submittedDate
       const updated = [...data];
-      updated[editIndex] = entry;
+      updated[editIndex] = {
+        ...entry,
+        submittedDate: data[editIndex].submittedDate,
+      };
       setData(updated);
     } else {
+      // New row → add submittedDate
+      entry.submittedDate = formatDateTime();
       setData([...data, entry]);
     }
 
+    // Reset dialog & form
     setDialogOpen(false);
     setFormData(initialFormState());
     setEditIndex(null);
@@ -80,10 +99,7 @@ const ProgramDetails = () => {
           <div className={styles.addTables}>
             <p className={styles.titleaddbtn}>
               Course Details
-              <button
-                onClick={openAddDialog}
-                 className={styles.dialogbtn}
-              >
+              <button onClick={openAddDialog} className={styles.dialogbtn}>
                 <FaPlus style={{ color: "orangered" }} /> Add
               </button>
             </p>
@@ -98,6 +114,7 @@ const ProgramDetails = () => {
                     <th colSpan={2}>No. of Candidates Admitted</th>
                     <th colSpan={2}>No. of Candidates Attended Exam</th>
                     <th colSpan={2}>No. of Candidates Passed</th>
+                    <th rowSpan={2}>Submitted Date</th> {/* ✅ New column */}
                     <th rowSpan={2}>Actions</th>
                   </tr>
                   <tr>
@@ -114,7 +131,11 @@ const ProgramDetails = () => {
                     data.map((item, index) => (
                       <tr key={index}>
                         <td>{index + 1}</td>
-                        <td>{item.typeOfCourse}</td>
+                        <td>
+                          {item.typeOfCourse === "Others"
+                            ? item.customCourse
+                            : item.typeOfCourse}
+                        </td>
                         <td>{item.title}</td>
                         <td>{item.admittedMale}</td>
                         <td>{item.admittedFemale}</td>
@@ -122,6 +143,7 @@ const ProgramDetails = () => {
                         <td>{item.attendedFemale}</td>
                         <td>{item.passedMale}</td>
                         <td>{item.passedFemale}</td>
+                        <td>{item.submittedDate}</td> {/* ✅ Show date */}
                         <td>
                           <FaEdit
                             onClick={() => openEditDialog(index)}
@@ -141,7 +163,7 @@ const ProgramDetails = () => {
                   ) : (
                     <tr>
                       <td
-                        colSpan={10}
+                        colSpan={11}
                         style={{ textAlign: "center", color: "#999" }}
                       >
                         No records yet
@@ -152,6 +174,7 @@ const ProgramDetails = () => {
               </table>
             </div>
 
+            {/* ✅ Dialog remains unchanged (form fields same as your version) */}
             {dialogOpen && (
               <div
                 style={{
@@ -180,19 +203,35 @@ const ProgramDetails = () => {
                     alignItems: "center",
                   }}
                 >
-                  <h4 style={{ fontSize: "20px", fontWeight: "bold", marginBottom: "15px" }}>
+                  <h4
+                    style={{
+                      fontSize: "20px",
+                      fontWeight: "bold",
+                      marginBottom: "15px",
+                    }}
+                  >
                     {editIndex !== null ? "Edit Entry" : "Add Entry"}
                   </h4>
 
+                  {/* ✅ Your form fields stay as-is */}
                   {/* Type of Course Dropdown */}
                   <div style={{ width: "100%", marginBottom: "15px" }}>
-                    <label style={{ fontWeight: "bold", marginBottom: "5px", display: "block" }}>
+                    <label
+                      style={{
+                        fontWeight: "bold",
+                        marginBottom: "5px",
+                        display: "block",
+                      }}
+                    >
                       Type of Course
                     </label>
                     <select
                       value={formData.typeOfCourse}
                       onChange={(e) =>
-                        setFormData({ ...formData, typeOfCourse: e.target.value })
+                        setFormData({
+                          ...formData,
+                          typeOfCourse: e.target.value,
+                        })
                       }
                       style={{
                         border: "1px solid #ce5d13",
@@ -214,15 +253,25 @@ const ProgramDetails = () => {
                   {/* Custom Course (Others) */}
                   {formData.typeOfCourse === "Others" && (
                     <div style={{ width: "100%", marginBottom: "15px" }}>
-                      <label style={{ fontWeight: "bold", marginBottom: "5px", display: "block" }}>
+                      <label
+                        style={{
+                          fontWeight: "bold",
+                          marginBottom: "5px",
+                          display: "block",
+                        }}
+                      >
                         Enter Course Name
                       </label>
                       <input
                         type="text"
                         value={formData.customCourse}
                         onChange={(e) =>
-                          setFormData({ ...formData, customCourse: e.target.value })
+                          setFormData({
+                            ...formData,
+                            customCourse: e.target.value,
+                          })
                         }
+                        placeholder="Enter other Course Name"
                         style={{
                           border: "1px solid #ce5d13",
                           borderRadius: "5px",
@@ -236,7 +285,13 @@ const ProgramDetails = () => {
 
                   {/* Title */}
                   <div style={{ width: "100%", marginBottom: "15px" }}>
-                    <label style={{ fontWeight: "bold", marginBottom: "5px", display: "block" }}>
+                    <label
+                      style={{
+                        fontWeight: "bold",
+                        marginBottom: "5px",
+                        display: "block",
+                      }}
+                    >
                       Title
                     </label>
                     <input
@@ -245,6 +300,7 @@ const ProgramDetails = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, title: e.target.value })
                       }
+                      placeholder="Enter title"
                       style={{
                         border: "1px solid #ce5d13",
                         borderRadius: "5px",
@@ -257,47 +313,80 @@ const ProgramDetails = () => {
 
                   {/* Number Fields */}
                   {[
-                    { male: "admittedMale", female: "admittedFemale", label: "No. of Candidates Admitted" },
-                    { male: "attendedMale", female: "attendedFemale", label: "No. of Candidates Attended Exam" },
-                    { male: "passedMale", female: "passedFemale", label: "No. of Candidates Passed" },
+                    {
+                      male: "admittedMale",
+                      female: "admittedFemale",
+                      label: "No. of Candidates Admitted",
+                    },
+                    {
+                      male: "attendedMale",
+                      female: "attendedFemale",
+                      label: "No. of Candidates Attended Exam",
+                    },
+                    {
+                      male: "passedMale",
+                      female: "passedFemale",
+                      label: "No. of Candidates Passed",
+                    },
                   ].map((field, idx) => (
-                    <div key={idx} style={{ width: "100%", marginBottom: "15px" }}>
-                      <label style={{ fontWeight: "bold", marginBottom: "5px", display: "block" }}>
+                    <div
+                      key={idx}
+                      style={{ width: "100%", marginBottom: "15px" }}
+                    >
+                      <label
+                        style={{
+                          fontWeight: "bold",
+                          marginBottom: "5px",
+                          display: "block",
+                        }}
+                      >
                         {field.label}
                       </label>
                       <div style={{ display: "flex", gap: "10px" }}>
                         <div>
                           <span>Male</span>
                           <div className={styles.formItemNumber}>
-                                                          <div className={styles.formItem}> 
-                          <NumberField
-                            value={formData[field.male]}
-                            onChange={(val) =>
-                              setFormData({ ...formData, [field.male]: val })
-                            }
-                          />
-                          </div>
+                            <div className={styles.formItem}>
+                              <NumberField
+                                value={formData[field.male]}
+                                onChange={(val) =>
+                                  setFormData({
+                                    ...formData,
+                                    [field.male]: val,
+                                  })
+                                }
+                              />
+                            </div>
                           </div>
                         </div>
                         <div>
                           <span>Female</span>
-                              <div className={styles.formItemNumber}>
-                                                          <div className={styles.formItem}> 
-                          <NumberField
-                            value={formData[field.female]}
-                            onChange={(val) =>
-                              setFormData({ ...formData, [field.female]: val })
-                            }
-                          />
+                          <div className={styles.formItemNumber}>
+                            <div className={styles.formItem}>
+                              <NumberField
+                                value={formData[field.female]}
+                                onChange={(val) =>
+                                  setFormData({
+                                    ...formData,
+                                    [field.female]: val,
+                                  })
+                                }
+                              />
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                    </div>
                   ))}
 
                   {/* Buttons */}
-                  <div style={{ display: "flex", justifyContent: "flex-end", width: "100%" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      width: "100%",
+                    }}
+                  >
                     <button
                       onClick={() => {
                         setDialogOpen(false);
@@ -315,7 +404,7 @@ const ProgramDetails = () => {
                     >
                       Cancel
                     </button>
-               <button
+                    <button
                       onClick={handleSave}
                       style={{
                         cursor: "pointer",

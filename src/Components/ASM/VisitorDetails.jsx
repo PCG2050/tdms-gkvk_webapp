@@ -33,13 +33,16 @@ const VisitorDetails = () => {
   };
 
   const handleSave = () => {
+    const submittedAt = new Date().toLocaleString("en-IN", { hour12: true });
+
     if (editIndex !== null) {
       const updated = [...data];
-      updated[editIndex] = formData;
+      updated[editIndex] = { ...formData, submittedAt };
       setData(updated);
     } else {
-      setData([...data, formData]);
+      setData([...data, { ...formData, submittedAt }]);
     }
+
     setDialogOpen(false);
     setFormData(initialFormState());
     setEditIndex(null);
@@ -56,10 +59,7 @@ const VisitorDetails = () => {
           <div className={styles.addTables}>
             <p className={styles.titleaddbtn}>
               Visitor Details
-              <button
-                onClick={openAddDialog}
-                className={styles.dialogbtn}
-              >
+              <button onClick={openAddDialog} className={styles.dialogbtn}>
                 <FaPlus style={{ color: "orangered" }} /> Add
               </button>
             </p>
@@ -74,6 +74,7 @@ const VisitorDetails = () => {
                     <th rowSpan="2">Start Date</th>
                     <th rowSpan="2">End Date</th>
                     <th colSpan="3">No. of Visitors</th>
+                    <th rowSpan="2">Submitted Date</th>
                     <th rowSpan="2">Actions</th>
                   </tr>
                   <tr>
@@ -93,6 +94,7 @@ const VisitorDetails = () => {
                         <td>{item.farmers}</td>
                         <td>{item.students}</td>
                         <td>{item.public}</td>
+                        <td>{item.submittedAt}</td>
                         <td>
                           <FaEdit
                             onClick={() => openEditDialog(index)}
@@ -112,7 +114,7 @@ const VisitorDetails = () => {
                   ) : (
                     <tr>
                       <td
-                        colSpan={8}
+                        colSpan={9}
                         style={{ textAlign: "center", color: "#999" }}
                       >
                         No records yet
@@ -162,15 +164,26 @@ const VisitorDetails = () => {
                     {editIndex !== null ? "Edit Entry" : "Add Entry"}
                   </h4>
 
-                  {/* Text fields */}
+                  {/* Text fields with placeholders */}
                   {[
                     {
                       name: "institute",
                       label: "Name of Institute",
                       type: "text",
+                      placeholder: "Enter institute name",
                     },
-                    { name: "startDate", label: "Start Date", type: "date" },
-                    { name: "endDate", label: "End Date", type: "date" },
+                    {
+                      name: "startDate",
+                      label: "Start Date",
+                      type: "date",
+                      placeholder: "Select start date",
+                    },
+                    {
+                      name: "endDate",
+                      label: "End Date",
+                      type: "date",
+                      placeholder: "Select end date",
+                    },
                   ].map((field) => (
                     <div
                       key={field.name}
@@ -189,6 +202,7 @@ const VisitorDetails = () => {
                       <input
                         type={field.type}
                         value={formData[field.name]}
+                        placeholder={field.placeholder}
                         onChange={(e) =>
                           setFormData({
                             ...formData,

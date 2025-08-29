@@ -78,6 +78,7 @@ const GeneralInfoOne = () => {
 
   // -------------------- GENERIC TABLE --------------------
   const renderTable = (sectionKey) => (
+    <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -126,10 +127,12 @@ const GeneralInfoOne = () => {
         )}
       </tbody>
     </table>
+    </div>
   );
 
   // -------------------- FILM TABLE --------------------
   const renderFilmTable = () => (
+      <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -199,10 +202,12 @@ const GeneralInfoOne = () => {
         )}
       </tbody>
     </table>
+    </div>
   );
 
   // -------------------- EXPERT TABLE --------------------
   const renderExpertTable = () => (
+    <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -261,6 +266,7 @@ const GeneralInfoOne = () => {
         )}
       </tbody>
     </table>
+    </div>
   );
 
   // -------------------- FIELD CONFIG --------------------

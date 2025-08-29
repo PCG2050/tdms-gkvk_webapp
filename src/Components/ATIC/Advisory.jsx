@@ -1,10 +1,10 @@
-import React from 'react'
-import  { useState } from "react";
+import React, { useState } from "react";
 import { FaEdit, FaTrash, FaPlus } from "react-icons/fa";
 import styles from "/src/Styles/Atic.module.css";
 import NumberField from "/src/Layouts/NumberField";
+
 const Advisory = () => {
-   const [data, setData] = useState([]);
+  const [data, setData] = useState([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormState());
   const [editIndex, setEditIndex] = useState(null);
@@ -14,6 +14,7 @@ const Advisory = () => {
       type: "",
       numbers: 0,
       beneficiaries: 0,
+      submittedDate: "",
     };
   }
 
@@ -42,13 +43,25 @@ const Advisory = () => {
     setDialogOpen(true);
   };
 
+  const formatDateTime = () => {
+    const now = new Date();
+    return now.toLocaleString("en-US", {
+      dateStyle: "short",
+      timeStyle: "short",
+      hour12: true,
+    });
+  };
+
   const handleSave = () => {
     if (editIndex !== null) {
       const updated = [...data];
-      updated[editIndex] = formData;
+      updated[editIndex] = { ...formData };
       setData(updated);
     } else {
-      setData([...data, formData]);
+      setData([
+        ...data,
+        { ...formData, submittedDate: formatDateTime() },
+      ]);
     }
     setDialogOpen(false);
     setFormData(initialFormState());
@@ -61,161 +74,113 @@ const Advisory = () => {
 
   return (
     <div className={styles.container}>
-   <div className={styles.borderFields}>
-      <div className={styles.tabContent}>
-        <div className={styles.addTables}>
-          <p className={styles.titleaddbtn}>
-            Advisory Services
-            <button
-              onClick={openAddDialog}
-             className={styles.dialogbtn}
-            >
-              <FaPlus style={{ color: "orangered" }} />
-              Add
-            </button>
-          </p>
+      <div className={styles.borderFields}>
+        <div className={styles.tabContent}>
+          <div className={styles.addTables}>
+            <p className={styles.titleaddbtn}>
+              Advisory Services
+              <button onClick={openAddDialog} className={styles.dialogbtn}>
+                <FaPlus style={{ color: "orangered" }} />
+                Add
+              </button>
+            </p>
 
-          <div className={styles.tableWrapper}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Sl No</th>
-                  <th>Type</th>
-                  <th>Numbers</th>
-                  <th>Number of Beneficiaries</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.length > 0 ? (
-                  data.map((item, index) => (
-                    <tr key={index}>
-                      <td>{index + 1}</td>
-                      <td>{item.type}</td>
-                      <td>{item.numbers}</td>
-                      <td>{item.beneficiaries}</td>
-                      <td>
-                        <FaEdit
-                          onClick={() => openEditDialog(index)}
-                          style={{
-                            color: "green",
-                            cursor: "pointer",
-                            marginRight: "10px",
-                          }}
-                        />
-                        <FaTrash
-                          onClick={() => handleDelete(index)}
-                          style={{ color: "red", cursor: "pointer" }}
-                        />
+            <div className={styles.tableWrapper}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Sl No</th>
+                    <th>Type</th>
+                    <th>Numbers</th>
+                    <th>Number of Beneficiaries</th>
+                    <th>Submitted Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.length > 0 ? (
+                    data.map((item, index) => (
+                      <tr key={index}>
+                        <td>{index + 1}</td>
+                        <td>{item.type}</td>
+                        <td>{item.numbers}</td>
+                        <td>{item.beneficiaries}</td>
+                        <td>{item.submittedDate}</td>
+                        <td>
+                          <FaEdit
+                            onClick={() => openEditDialog(index)}
+                            style={{
+                              color: "green",
+                              cursor: "pointer",
+                              marginRight: "10px",
+                            }}
+                          />
+                          <FaTrash
+                            onClick={() => handleDelete(index)}
+                            style={{ color: "red", cursor: "pointer" }}
+                          />
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td
+                        colSpan={6}
+                        style={{ textAlign: "center", color: "#999" }}
+                      >
+                        No records yet
                       </td>
                     </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td
-                      colSpan={5}
-                      style={{ textAlign: "center", color: "#999" }}
-                    >
-                      No records yet
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                  )}
+                </tbody>
+              </table>
+            </div>
 
-          {dialogOpen && (
-            <div
-              style={{
-                position: "fixed",
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                background: "rgba(0, 0, 0, 0.3)", // overlay
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                zIndex: 1000,
-              }}
-            >
+            {dialogOpen && (
               <div
                 style={{
-                  background: "white",
-                  padding: "20px",
-                  borderRadius: "8px",
-                  width: "500px",
-                  border: "1px solid #ccc",
+                  position: "fixed",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  background: "rgba(0, 0, 0, 0.3)",
                   display: "flex",
-                  flexDirection: "column",
                   justifyContent: "center",
                   alignItems: "center",
+                  zIndex: 1000,
                 }}
               >
-                <h4
-                  style={{
-                    fontSize: "20px",
-                    fontWeight: "bold",
-                    marginBottom: "15px",
-                  }}
-                >
-                  {editIndex !== null ? "Edit Entry" : "Add Entry"}
-                </h4>
-
-                {/* Dropdown field */}
                 <div
                   style={{
+                    background: "white",
+                    padding: "20px",
+                    borderRadius: "8px",
+                    width: "500px",
+                    border: "1px solid #ccc",
                     display: "flex",
                     flexDirection: "column",
-                    width: "100%",
-                    marginBottom: "15px",
+                    justifyContent: "center",
+                    alignItems: "center",
                   }}
                 >
-                  <label
+                  <h4
                     style={{
+                      fontSize: "20px",
                       fontWeight: "bold",
-                      marginBottom: "5px",
-                      textAlign: "left",
-                      fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                      marginBottom: "15px",
                     }}
                   >
-                    Type
-                  </label>
-                  <select
-                    value={formData.type}
-                    onChange={(e) =>
-                      setFormData({ ...formData, type: e.target.value })
-                    }
-                    style={{
-                      border: "1px solid #ce5d13",
-                      borderRadius: "5px",
-                      width: "100%",
-                      padding: "8px",
-                      backgroundColor: "whitesmoke",
-                      fontSize: "clamp(0.5rem, 2vw, 1rem)",
-                    }}
-                  >
-                    <option value="">-- Select Type --</option>
-                    {typeOptions.map((opt, i) => (
-                      <option key={i} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                    {editIndex !== null ? "Edit Entry" : "Add Entry"}
+                  </h4>
 
-                {/* Number inputs */}
-                {[
-                  { name: "numbers", label: "Numbers" },
-                  { name: "beneficiaries", label: "Number of Beneficiaries" },
-                ].map((field) => (
+                  {/* Dropdown field */}
                   <div
-                    key={field.name}
                     style={{
                       display: "flex",
                       flexDirection: "column",
-                      marginBottom: "15px",
                       width: "100%",
+                      marginBottom: "15px",
                     }}
                   >
                     <label
@@ -226,50 +191,96 @@ const Advisory = () => {
                         fontSize: "clamp(0.5rem, 2vw, 1rem)",
                       }}
                     >
-                      {field.label}
-                            </label>
-                     <div className={styles.formItemNumber}>
-                                <div className={styles.formItem}>  
-                    
-                        <NumberField
-                          value={formData[field.name]}
-                          onChange={(val) =>
-                            setFormData({ ...formData, [field.name]: val })
-                          }
-                        />
-                    </div>
-                    </div>
+                      Type
+                    </label>
+                    <select
+                      value={formData.type}
+                      onChange={(e) =>
+                        setFormData({ ...formData, type: e.target.value })
+                      }
+                      style={{
+                        border: "1px solid #ce5d13",
+                        borderRadius: "5px",
+                        width: "100%",
+                        padding: "8px",
+                        backgroundColor: "whitesmoke",
+                        fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                      }}
+                    >
+                      <option value="">-- Select Type --</option>
+                      {typeOptions.map((opt, i) => (
+                        <option key={i} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
                   </div>
-                ))}
 
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "flex-end",
-                    marginTop: "20px",
-                    width: "100%",
-                  }}
-                >
-                  <button
-                    onClick={() => {
-                      setDialogOpen(false);
-                      setEditIndex(null);
-                    }}
+                  {/* Number inputs */}
+                  {[
+                    { name: "numbers", label: "Numbers" },
+                    { name: "beneficiaries", label: "Number of Beneficiaries" },
+                  ].map((field) => (
+                    <div
+                      key={field.name}
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        marginBottom: "15px",
+                        width: "100%",
+                      }}
+                    >
+                      <label
+                        style={{
+                          fontWeight: "bold",
+                          marginBottom: "5px",
+                          textAlign: "left",
+                          fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                        }}
+                      >
+                        {field.label}
+                      </label>
+                      <div className={styles.formItemNumber}>
+                        <div className={styles.formItem}>
+                          <NumberField
+                            value={formData[field.name]}
+                            onChange={(val) =>
+                              setFormData({ ...formData, [field.name]: val })
+                            }
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                  <div
                     style={{
-                      marginRight: "10px",
-                      cursor: "pointer",
-                      height: "1.8rem",
-                      width: "80px",
-                      border: "2px solid #d98400",
-                      color: "white",
-                      backgroundColor: "orange",
-                      borderRadius: "20px",
-                      fontSize: "15px",
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      marginTop: "20px",
+                      width: "100%",
                     }}
                   >
-                    Cancel
-                  </button>
-            <button
+                    <button
+                      onClick={() => {
+                        setDialogOpen(false);
+                        setEditIndex(null);
+                      }}
+                      style={{
+                        marginRight: "10px",
+                        cursor: "pointer",
+                        height: "1.8rem",
+                        width: "80px",
+                        border: "2px solid #d98400",
+                        color: "white",
+                        backgroundColor: "orange",
+                        borderRadius: "20px",
+                        fontSize: "15px",
+                      }}
+                    >
+                      Cancel
+                    </button>
+                    <button
                       onClick={handleSave}
                       style={{
                         cursor: "pointer",
@@ -284,15 +295,15 @@ const Advisory = () => {
                     >
                       {editIndex !== null ? "Save" : "Add"}
                     </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
-    </div>
     </div>
   );
 };
 
-export default Advisory
+export default Advisory;
