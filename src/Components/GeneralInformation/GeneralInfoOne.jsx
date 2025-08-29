@@ -86,7 +86,7 @@ const GeneralInfoOne = () => {
             <th key={f.name}>{f.label}</th>
           ))}
           <th>Submitted Date</th>
-          <th>Edit & Delete</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
