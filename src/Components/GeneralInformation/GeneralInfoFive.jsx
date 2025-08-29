@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FaEdit, FaTrash, FaPlus  } from "react-icons/fa";
+import { FaEdit, FaTrash, FaPlus } from "react-icons/fa";
 import styles from "/src/Styles/GeneralInfo.module.css";
 
 const GeneralInfoFive = () => {
@@ -74,7 +74,7 @@ const GeneralInfoFive = () => {
 
   return (
     <div className={styles.borderFields}>
-         <div className={styles.tabContent}>
+      <div className={styles.tabContent}>
         {/* Existing text+image blocks */}
         <div className={styles.textareaalign}>
           <label className={styles.label}>
@@ -135,8 +135,10 @@ const GeneralInfoFive = () => {
             alignItems: "center",
           }}
         >
-          <p  className={styles.titleaddbtn}>
-            <span style={{fontSize:"24px", fontWeight:"bold"}}>Recommendations & Actions</span>
+          <p className={styles.titleaddbtn}>
+            <span style={{ fontSize: "24px", fontWeight: "bold" }}>
+              Recommendations & Actions
+            </span>
             <button
               onClick={openAddDialog}
               className={`${styles.addbtn} ${
@@ -144,13 +146,12 @@ const GeneralInfoFive = () => {
               }`}
               style={{ marginLeft: "20px" }}
             >
-              <FaPlus style={{color:"orangered"}}></FaPlus>
+              <FaPlus style={{ color: "orangered" }}></FaPlus>
               Add
-               
             </button>
           </p>
 
-          {(
+          {
             <div className={styles.tableWrapper}>
               <table className={styles.table}>
                 <thead>
@@ -199,7 +200,7 @@ const GeneralInfoFive = () => {
                 </tbody>
               </table>
             </div>
-          )}
+          }
 
           {/* Dialog Box with Backdrop */}
           {dialogOpen && (
@@ -353,7 +354,7 @@ const GeneralInfoFive = () => {
                       fontSize: "15px",
                     }}
                   >
-                    Save
+                    {editIndex !== null ? "Save" : "Add"}
                   </button>
                 </div>
               </div>

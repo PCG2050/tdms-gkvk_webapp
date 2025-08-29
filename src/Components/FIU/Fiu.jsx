@@ -307,7 +307,7 @@ const Fiu = () => {
                         fontSize: "15px",
                       }}
                     >
-                      Save
+                      {editIndex !== null ? "Save" : "Add"}
                     </button>
                   </div>
                 </div>

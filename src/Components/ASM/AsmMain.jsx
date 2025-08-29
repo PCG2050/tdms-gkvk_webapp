@@ -47,7 +47,7 @@ const AsmMain = () => {
             }`}
             onClick={() => setActiveBtn("other")}
           >
-            Other Activity
+            Any Other Activity
           </button>
         </div>
 

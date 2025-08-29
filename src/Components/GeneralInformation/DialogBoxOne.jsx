@@ -185,9 +185,8 @@ const DialogBoxOne = ({
                 <div>
                   <strong>Extension Personnel</strong>
                 </div>
-                       <div className={styles.counterflex}>
-                <div className={styles.formItem}>
-                 
+                <div className={styles.counterflex}>
+                  <div className={styles.formItem}>
                     <label>M</label>
                     <NumberField
                       value={formData.ext_m || 0}
@@ -244,92 +243,93 @@ const DialogBoxOne = ({
                 setFormData({ ...formData, purpose: e.target.value })
               }
             />
-             <div className={styles.formItemNumber}>
-            <div className={styles.counterflex}>
-              <div className={styles.formItem}>
-              <label>Farmers:</label>
-              <NumberField
-                value={formData.farmers || 0}
-                onChange={(val) => setFormData({ ...formData, farmers: val })}
-              />
-              </div>
+            <div className={styles.formItemNumber}>
+              <div className={styles.counterflex}>
+                <div className={styles.formItem}>
+                  <label>Farmers:</label>
+                  <NumberField
+                    value={formData.farmers || 0}
+                    onChange={(val) =>
+                      setFormData({ ...formData, farmers: val })
+                    }
+                  />
+                </div>
 
-              <div className={styles.formItem}>
-              <label>Officials:</label>
-              <NumberField
-                value={formData.officials || 0}
-                onChange={(val) => setFormData({ ...formData, officials: val })}
-              />
-              </div>
+                <div className={styles.formItem}>
+                  <label>Officials:</label>
+                  <NumberField
+                    value={formData.officials || 0}
+                    onChange={(val) =>
+                      setFormData({ ...formData, officials: val })
+                    }
+                  />
+                </div>
 
-              <div className={styles.formItem}>
-              <label>
-                Total: {(formData.farmers || 0) + (formData.officials || 0)}
-              </label>
+                <div className={styles.formItem}>
+                  <label>
+                    Total: {(formData.farmers || 0) + (formData.officials || 0)}
+                  </label>
+                </div>
               </div>
             </div>
-            </div>
-            </div>
-        
+          </div>
         )}
 
         {/* Other Sections */}
         {!isFilm &&
           isExpert !== "expert" &&
           fields.map((field) => (
-           <div className={styles.formGroup} key={field.name}>
-  <label className={styles.formLabel}>{field.label}</label>
+            <div className={styles.formGroup} key={field.name}>
+              <label className={styles.formLabel}>{field.label}</label>
 
-  {field.type === "radio" ? (
-    <div className={styles.radioGroup}>
-      {field.options.map((opt) => (
-        <label key={opt} className={styles.radioOption}>
-          <input
-            className={styles.formInput}
-            type="radio"
-            name={field.name}
-            value={opt}
-            checked={formData[field.name] === opt}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                [field.name]: e.target.value,
-              })
-            }
-          />
-          <span>{opt}</span>
-        </label>
-      ))}
-    </div>
-  ) : (
-    <input
-      type={field.type}
-      className={styles.formInput}
-      value={formData[field.name] || ""}
-      onChange={(e) =>
-        setFormData({ ...formData, [field.name]: e.target.value })
-      }
-      placeholder={field.placeholder || ""}
-      min={field.type === "number" ? 0 : undefined}
-    />
-  )}
-</div>
-
+              {field.type === "radio" ? (
+                <div className={styles.radioGroup}>
+                  {field.options.map((opt) => (
+                    <label key={opt} className={styles.radioOption}>
+                      <input
+                        className={styles.formInput}
+                        type="radio"
+                        name={field.name}
+                        value={opt}
+                        checked={formData[field.name] === opt}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            [field.name]: e.target.value,
+                          })
+                        }
+                      />
+                      <span>{opt}</span>
+                    </label>
+                  ))}
+                </div>
+              ) : (
+                <input
+                  type={field.type}
+                  className={styles.formInput}
+                  value={formData[field.name] || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, [field.name]: e.target.value })
+                  }
+                  placeholder={field.placeholder || ""}
+                  min={field.type === "number" ? 0 : undefined}
+                />
+              )}
+            </div>
           ))}
 
         {/* Action Buttons */}
         <div className={styles.backContinueBtn}>
-           <button
-            className={styles.continueButton}
-            onClick={onClose}
-            
-          >
+          <button className={styles.continueButton} onClick={onClose}>
             Cancel
           </button>
-          <button className={styles.continueButton} onClick={handleSubmit} style={{ marginLeft: "10px" }}>
-            Save
+          <button
+            className={styles.continueButton}
+            onClick={handleSubmit}
+            style={{ marginLeft: "10px" }}
+          >
+            {defaultData ? "Save" : "Add"}
           </button>
-         
         </div>
       </div>
     </div>

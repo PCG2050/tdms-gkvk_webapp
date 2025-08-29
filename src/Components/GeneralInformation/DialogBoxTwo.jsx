@@ -1011,7 +1011,7 @@ const DialogBoxTwo = ({
             onClick={handleSubmit}
             style={{ marginLeft: "10px" }}
           >
-            Save
+            {defaultData ? "Save" : "Add"}
           </button>
         </div>
       </div>
