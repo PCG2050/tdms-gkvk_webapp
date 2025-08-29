@@ -38,19 +38,35 @@ const GeneralInfoFour = () => {
     setDialogOpen(true);
   };
 
-  const handleSave = () => {
-    if (editIndex !== null) {
-      const updated = [...data];
-      updated[editIndex] = formData;
-      setData(updated);
-    } else {
-      setData([...data, formData]);
-    }
-
-    setDialogOpen(false);
-    setFormData(initialFormState());
-    setEditIndex(null);
+const handleSave = () => {
+  const entryWithDate = {
+    ...formData,
+    submittedAt: new Date().toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true, // 👈 12-hour format with AM/PM
+    }),
   };
+
+  if (editIndex !== null) {
+    const updated = [...data];
+    updated[editIndex] = entryWithDate;
+    setData(updated);
+  } else {
+    setData([...data, entryWithDate]);
+  }
+
+  setDialogOpen(false);
+  setFormData(initialFormState());
+  setEditIndex(null);
+};
+
+
+
 
   const handleDelete = (index) => {
     setData((prev) => prev.filter((_, i) => i !== index));
@@ -91,6 +107,7 @@ const GeneralInfoFour = () => {
                     <th rowSpan="2">Village & Taluk</th>
                     <th colSpan="4">No of Participants</th>
                     <th colSpan="2">Extn. Person</th>
+                    <th rowSpan="3">Submitted Date</th>
                     <th rowSpan="2">Actions</th>
                   </tr>
                   <tr>
@@ -117,6 +134,7 @@ const GeneralInfoFour = () => {
                         <td>{item.female_gen}</td>
                         <td>{item.ext_m}</td>
                         <td>{item.ext_f}</td>
+                        <td>{item.submittedAt || "-"}</td>
                         <td>
                           <FaEdit
                             onClick={() => openEditDialog(index)}
@@ -136,7 +154,7 @@ const GeneralInfoFour = () => {
                   ) : (
                     <tr>
                       <td
-                        colSpan={12}
+                        colSpan={13}
                         style={{ textAlign: "center", color: "#999" }}
                       >
                         No records yet
@@ -204,16 +222,19 @@ const GeneralInfoFour = () => {
                       name: "eventName",
                       label: "Name of the Event",
                       type: "text",
+                      placeholder:"Event Name"
                     },
                     {
                       name: "activities",
                       label: "Activities Carried Out",
                       type: "text",
+                      placeholder:"Enter Activities"
                     },
                     {
                       name: "village",
                       label: "Village & Taluk",
                       type: "text",
+                      placeholder:"Enter Village"
                     },
                   ].map((field) => (
                     <div
@@ -244,6 +265,7 @@ const GeneralInfoFour = () => {
                             [field.name]: e.target.value,
                           })
                         }
+                         placeholder={field.placeholder || ""}
                         style={{
                           border: "1px solid #ce5d13",
                           borderRadius: "5px",
@@ -254,6 +276,7 @@ const GeneralInfoFour = () => {
                           boxSizing: "border-box",
                         }}
                       />
+                      
                     </div>
                   ))}
 

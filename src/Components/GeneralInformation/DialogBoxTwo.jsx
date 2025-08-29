@@ -17,19 +17,28 @@ const DialogBoxTwo = ({
 }) => {
   const [formData, setFormData] = useState({});
 
-  useEffect(() => {
-    if (defaultData) {
-      setFormData(defaultData);
-    } else if (fields && fields.length > 0) {
-      const initialData = {};
-      fields.forEach((f) => {
-        initialData[f.name] = "";
-      });
-      setFormData(initialData);
-    } else {
-      setFormData({});
-    }
-  }, [defaultData, fields, isOpen]);
+useEffect(() => {
+  if (defaultData) {
+    setFormData({
+      ...defaultData,
+      male_scst: defaultData.participants?.male_scst || 0,
+      male_gen: defaultData.participants?.male_gen || 0,
+      female_scst: defaultData.participants?.female_scst || 0,
+      female_gen: defaultData.participants?.female_gen || 0,
+      ext_m: defaultData.ext?.m || 0,
+      ext_f: defaultData.ext?.f || 0,
+      farmers_scst: defaultData.farmers?.scst || 0,
+      farmers_gen: defaultData.farmers?.gen || 0,
+    });
+  } else if (fields && fields.length > 0) {
+    const initialData = {};
+    fields.forEach((f) => (initialData[f.name] = ""));
+    setFormData(initialData);
+  } else {
+    setFormData({});
+  }
+}, [defaultData, fields, isOpen]);
+
 
   const handleSubmit = () => {
     let finalData = {};

@@ -15,19 +15,35 @@ const DialogBoxOne = ({
   const [formData, setFormData] = useState({});
 
   // Pre-fill on edit
-  useEffect(() => {
-    if (defaultData) {
-      setFormData(defaultData);
-    } else if (fields) {
-      const initialData = {};
-      fields.forEach((f) => {
-        initialData[f.name] = "";
+useEffect(() => {
+  if (defaultData) {
+    if (isFilm) {
+      setFormData({
+        date: defaultData.date || "",
+        place: defaultData.place || "",
+        eventtype: defaultData.eventtype || "",
+        film: defaultData.film || "",
+        male_scst: defaultData.participants?.male_scst || 0,
+        male_gen: defaultData.participants?.male_gen || 0,
+        female_scst: defaultData.participants?.female_scst || 0,
+        female_gen: defaultData.participants?.female_gen || 0,
+        ext_m: defaultData.ext?.m || 0,
+        ext_f: defaultData.ext?.f || 0,
       });
-      setFormData(initialData);
     } else {
-      setFormData({});
+      setFormData(defaultData);
     }
-  }, [defaultData, fields]);
+  } else if (fields) {
+    const initialData = {};
+    fields.forEach((f) => {
+      initialData[f.name] = "";
+    });
+    setFormData(initialData);
+  } else {
+    setFormData({});
+  }
+}, [defaultData, fields, isFilm]);
+
 
   const handleSubmit = () => {
     let finalData;

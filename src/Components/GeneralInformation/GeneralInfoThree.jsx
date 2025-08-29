@@ -21,7 +21,7 @@ const GeneralInfoThree = () => {
 
   //normal table rendering
  const renderTable = (sectionKey, sectionTitle) => (
-  <>
+  <div className={styles.tableWrapper}>
     
     <table className={styles.table}>
       <thead>
@@ -30,6 +30,7 @@ const GeneralInfoThree = () => {
           {fieldConfigs[sectionKey].map((f) => (
             <th key={f.name}>{f.label}</th>
           ))}
+          <th>Submitted Date</th>
           <th>Edit & Delete</th>
         </tr>
       </thead>
@@ -41,6 +42,7 @@ const GeneralInfoThree = () => {
               {fieldConfigs[sectionKey].map((f) => (
                 <td key={f.name}>{item[f.name]}</td>
               ))}
+              <td>{item.submittedAt || "-"}</td>
               <td>
                 <FaEdit
                   style={{
@@ -59,14 +61,14 @@ const GeneralInfoThree = () => {
           ))
         ) : (
           <tr>
-            <td colSpan={fieldConfigs[sectionKey].length + 2} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={fieldConfigs[sectionKey].length + 3} style={{ textAlign: "center", color: "#999" }}>
               No records yet
             </td>
           </tr>
         )}
       </tbody>
     </table>
-  </>
+  </div>
 );
 
 
@@ -81,6 +83,7 @@ const renderTableThree = () => (
           <th rowSpan="2">Places Visited</th>
           <th colSpan="4">No of Participants</th>
           <th colSpan="2" rowSpan="2">Extn. Personnel</th>
+          <th rowSpan="2">Submitted Date</th>
           <th rowSpan="2">Actions</th>
         </tr>
         <tr>
@@ -104,6 +107,7 @@ const renderTableThree = () => (
               <td>{item.participants?.female_gen || 0}</td>
               <td>{item.ext?.m || 0}</td>
               <td>{item.ext?.f || 0}</td>
+               <td>{item.submittedAt || "-"}</td>
               <td>
                 <FaEdit
                   style={{
@@ -122,7 +126,7 @@ const renderTableThree = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={10} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={11} style={{ textAlign: "center", color: "#999" }}>
               No records yet
             </td>
           </tr>
@@ -145,6 +149,7 @@ const renderTableFour = () => (
           <th colSpan="2">No of Participants - Male</th>
           <th colSpan="2">No of Participants - Female</th>
           <th colSpan="2" rowSpan="2">Extension Personnel</th>
+          <th rowSpan="2">Submitted Date</th>
           <th rowSpan="2">Actions</th>
         </tr>
         <tr>
@@ -168,6 +173,7 @@ const renderTableFour = () => (
               <td>{item.participants?.female_gen || 0}</td>
               <td>{item.extensionPersonnel?.m || 0}</td>
               <td>{item.extensionPersonnel?.f || 0}</td>
+              <td>{item.submittedAt || "-"}</td>
               <td>
                 <FaEdit
                   style={{
@@ -186,7 +192,7 @@ const renderTableFour = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={10} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={11} style={{ textAlign: "center", color: "#999" }}>
               No records yet
             </td>
           </tr>
@@ -205,6 +211,7 @@ const renderTableFive = () => (
         <tr>
           <th colSpan="4">No of Farmers</th>
           <th rowSpan="2">Total</th>
+          <th rowSpan="2">Submitted Date</th>
           <th rowSpan="2">Actions</th>
         </tr>
         <tr>
@@ -229,6 +236,7 @@ const renderTableFive = () => (
                   (item.female_scst || 0) +
                   (item.female_gen || 0)}
               </td>
+              <td>{item.submittedAt || "-"}</td>
               <td>
                 <FaEdit
                   style={{
@@ -247,7 +255,7 @@ const renderTableFive = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={6} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={7} style={{ textAlign: "center", color: "#999" }}>
               No records yet
             </td>
           </tr>
@@ -260,7 +268,7 @@ const renderTableFive = () => (
 
   //for table6
  const renderTableSix = () => (
-  <>
+  <div className={styles.tableWrapper}>
     <table className={styles.table}>
       <thead>
         <tr>
@@ -271,6 +279,7 @@ const renderTableFive = () => (
           <th rowSpan="2">No. of Days Stayed</th>
           <th rowSpan="2">Purpose</th>
           <th rowSpan="2">Amount Generated (Rs.)</th>
+          <th rowSpan="2">Submitted Date</th>
           <th rowSpan="2">Actions</th>
         </tr>
         <tr>
@@ -299,6 +308,7 @@ const renderTableFive = () => (
               <td>{item.daysStayed || 0}</td>
               <td>{item.purpose || "-"}</td>
               <td>{item.amountGenerated || 0}</td>
+              <td>{item.submittedAt || "-"}</td>
               <td>
                 <FaEdit
                   style={{
@@ -317,14 +327,14 @@ const renderTableFive = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={10} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={11} style={{ textAlign: "center", color: "#999" }}>
               No records yet
             </td>
           </tr>
         )}
       </tbody>
     </table>
-  </>
+  </div>
 );
 
 
@@ -426,22 +436,25 @@ const renderTableFive = () => (
 
   const handleSaveData = (data) => {
     if (!activeSection) return;
+    const submittedAt = new Date().toLocaleString();
 
     setSavedData((prev) => {
       const updated = { ...prev };
-
       if (editIndex !== null) {
-        updated[activeSection][editIndex] = data; // edit
+        updated[activeSection][editIndex] = { ...data, submittedAt };
       } else {
-        updated[activeSection] = [...updated[activeSection], data]; // add
+        updated[activeSection] = [
+          ...updated[activeSection],
+          { ...data, submittedAt },
+        ];
       }
-
       return updated;
     });
 
     setEditIndex(null);
     setIsDialogOpen(false);
   };
+
 
   const handleEdit = (index,sectionKey) => {
     setEditIndex(index);
@@ -605,7 +618,11 @@ const renderTableFive = () => (
                   setEditIndex(null);
                 }}
                 onSave={handleSaveData}
-                title={editIndex !== null ? "Edit Entry" : "Add Entry"}
+                title={
+                  <span style={{ fontSize: "20px", fontWeight: "bold", color: "black" }}>
+                    {editIndex !== null ? "Edit Entry" : "Add Entry"}
+                  </span>
+                }
                 defaultData={
                   editIndex !== null
                     ? savedData[activeSection][editIndex]
