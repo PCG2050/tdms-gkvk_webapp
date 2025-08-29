@@ -33,7 +33,7 @@ const Other = () => {
 
         {/* Activity Name */}
         <div style={{ marginBottom: "20px" }}>
-          <label
+          {/* <label
             style={{
               display: "block",
               fontWeight: "bold",
@@ -42,7 +42,7 @@ const Other = () => {
             }}
           >
             Activity Name
-          </label>
+          </label> */}
           <textarea
             value={formData.activityName}
             maxLength={200}
@@ -58,6 +58,7 @@ const Other = () => {
               fontSize: "14px",
               resize: "vertical", // allow user to resize
             }}
+            placeholder="Enter Other Activities"
           />
           <div style={{ fontSize: "12px", color: "#666", marginTop: "5px" }}>
             {formData.activityName.length}/200 characters
