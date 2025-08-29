@@ -44,7 +44,9 @@ const LandingPage = () => {
             <div className={styles.subMain}>
                 <div className={styles.whiteBgContainer}>
                     <div className={styles.dropDownContainer}>
-                        <h3 className={styles.dropdownLabel}>Welcome{userDetails.username ? ` ${userDetails.username}` : " User"}!!</h3>
+                        <div className={styles.dropdownLabel} >
+                        <h2 >Welcome{userDetails.username ? ` ${userDetails.username}` : " User"}!!</h2>
+                       </div>
                         <Controller
                             name="mainDropDown"
                             control={control}

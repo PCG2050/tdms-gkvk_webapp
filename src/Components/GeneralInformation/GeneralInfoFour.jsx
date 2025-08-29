@@ -64,17 +64,9 @@ const GeneralInfoFour = () => {
             Celebration of Important Events / Days / Programs
             <button
               onClick={openAddDialog}
-              style={{
-                marginLeft: "20px",
-                padding: "5px 10px",
-                backgroundColor: addActive ? "orange" : "whitesmoke",
-                color: "black",
-                border: "2px solid orangered",
-                borderRadius: "4px",
-                cursor: "pointer",
-              }}
+              className={`${styles.addbtn}`}
             >
-              <FaPlus style={{ color: "orangered" }}></FaPlus>
+              <FaPlus style={{ color: "#ce5d13" }}></FaPlus>
               Add
             </button>
           </p>

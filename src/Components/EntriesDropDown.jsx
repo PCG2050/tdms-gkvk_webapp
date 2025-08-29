@@ -29,7 +29,7 @@ const EntriesDropDown = ({ type, label, name = "training" }) => {
 
                 <div className={styles.rightContainer}>
                 <div className={styles.subRightContainer}>
-                   {label && <h3 className={styles.dropdownLabel}>{label}</h3>}
+                   {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
                     <Controller
                         name={name}
                         control={control}

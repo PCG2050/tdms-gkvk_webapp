@@ -134,19 +134,20 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
           <div className={styles.formGroup1}>
 
             <div className={`${styles.formItem} ${styles.paddingDialog}`}>
-              <label>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
+              <label style={{ paddingLeft: '5em', fontSize: "20px" }}>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
+              <span style={{ height: '1px', width: '100%', backgroundColor: 'gray', marginBottom: '1em' }}></span>
 
               <label>
-                Date:
+                Date:</label>
                 <input
                   type="date"
                   value={extensionLiterature.extensionDate}
                   onChange={(e) => setExtensionLiterature({ ...extensionLiterature, extensionDate: e.target.value })}
                   style={{ width: "100%", padding: "6px" }}
                 />
-              </label>
-              <label>
-                Name of the Publication:
+              
+              <label style={{marginTop: "1em"}}>
+                Name of the Publication: </label>
                 <input
                   type="text"
                   value={extensionLiterature.extensionPubName}
@@ -155,15 +156,15 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                   }
                   style={{ width: "100%", padding: "6px" }}
                 />
-              </label>
+             
 
-              <label>Number sold / distributed:</label>
+              <label style={{marginTop: "1em"}}>Number sold / distributed:</label>
               <NumberField
                 value={extensionLiterature.numberSoldOrDistributed}
                 onChange={(val) => setExtensionLiterature({ ...extensionLiterature, numberSoldOrDistributed: val })}
               />
 
-              <label>Total Number of farmers:</label>
+              <label style={{marginTop: "1em"}}>Total Number of farmers:</label>
               <NumberField
                 value={extensionLiterature.totalNumberOfFarmers}
                 onChange={(val) => setExtensionLiterature({ ...extensionLiterature, totalNumberOfFarmers: val })}

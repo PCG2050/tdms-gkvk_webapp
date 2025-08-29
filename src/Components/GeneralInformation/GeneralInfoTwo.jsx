@@ -712,7 +712,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -731,7 +731,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -750,7 +750,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -769,7 +769,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -788,7 +788,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add   
               </button>
             </p>
@@ -806,7 +806,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -826,7 +826,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -848,7 +848,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                 
               </button>
@@ -867,7 +867,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                 
               </button>
@@ -886,7 +886,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                 
               </button>
@@ -908,7 +908,7 @@ const renderDemonstrationTable = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>

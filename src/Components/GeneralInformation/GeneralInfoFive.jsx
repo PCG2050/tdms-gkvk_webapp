@@ -146,7 +146,7 @@ const GeneralInfoFive = () => {
               }`}
               style={{ marginLeft: "20px" }}
             >
-              <FaPlus style={{ color: "orangered" }}></FaPlus>
+              <FaPlus style={{ color: "#ce5d13" }}></FaPlus>
               Add
             </button>
           </p>
@@ -264,7 +264,7 @@ const GeneralInfoFive = () => {
                         flexDirection: "column",
                         justifyContent: "center",
                         alignItems: "center",
-                        border: "2px solid orangered",
+                        border: "2px solid orange",
                       }}
                     />
                   </label>
@@ -286,7 +286,7 @@ const GeneralInfoFive = () => {
                         flexDirection: "column",
                         justifyContent: "center",
                         alignItems: "center",
-                        border: "2px solid orangered",
+                        border: "2px solid orange",
                       }}
                     />
                   </label>

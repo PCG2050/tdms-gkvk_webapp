@@ -252,13 +252,13 @@ select {
 
 .table th,
 .table td {
-    border: 1px solid #ccc;
+    border: 1px solid black;
     padding: 10px;
     text-align: left;
 }
 
 .table th {
-    background-color: #f2f2f2;
+    background-color: #fdcc19;
     font-weight: bold;
 }
 
@@ -316,11 +316,12 @@ select {
 }
 
 .formItem5Label .dialogbtn {
-    border: 1px solid #ce5d13;
+    border: 2px solid #d98400;
     border-radius: 5px;
     font-size: clamp(0.5rem, 10vw, 1rem);
     box-sizing: border-box;
-    background-color: whitesmoke;
+    background-color: #FFC90E;
+    border-radius: 20px;
 }
 
 .formItem5 textarea {

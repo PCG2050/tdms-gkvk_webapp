@@ -473,7 +473,7 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -492,7 +492,7 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                   <FaPlus style={{color:"orangered"}}></FaPlus>
+                   <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
               
               </button>
@@ -514,7 +514,7 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -533,7 +533,7 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                 
               </button>
@@ -552,7 +552,7 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                 <FaPlus style={{color:"orangered"}}></FaPlus>
+                 <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                 
               </button>
@@ -571,7 +571,7 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                <FaPlus style={{color:"orangered"}}></FaPlus>
+                <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
                  
               </button>
@@ -590,7 +590,7 @@ const renderTableFive = () => (
                 }}
               >
                 {" "}
-                  <FaPlus style={{color:"orangered"}}></FaPlus>
+                  <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                 Add
               
               </button>

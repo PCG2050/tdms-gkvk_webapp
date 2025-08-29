@@ -371,7 +371,7 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
-              <FaPlus style={{color:"orangered"}}></FaPlus>
+              <FaPlus style={{color:"#ce5d13"}}></FaPlus>
                Add
               
              
@@ -390,7 +390,7 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
-              <FaPlus style={{color:"orangered"}}></FaPlus>
+              <FaPlus style={{color:"#ce5d13"}}></FaPlus>
               Add
                
             </button>
@@ -408,7 +408,7 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
-               <FaPlus style={{color:"orangered"}}></FaPlus>
+               <FaPlus style={{color:"#ce5d13"}}></FaPlus>
               Add
               
             </button>
@@ -426,7 +426,7 @@ const renderFilmTable = () => (
               }}
             >
               {" "}
-               <FaPlus style={{color:"orangered"}}></FaPlus>
+               <FaPlus style={{color:"#ce5d13"}}></FaPlus>
               Add 
              
             </button>
@@ -443,7 +443,7 @@ const renderFilmTable = () => (
                 setIsDialogOpen(true);
               }}
             >
-              <FaPlus style={{color:"orangered"}}></FaPlus>
+              <FaPlus style={{color:"#ce5d13"}}></FaPlus>
               Add
                
             </button>

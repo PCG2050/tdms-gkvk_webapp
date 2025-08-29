@@ -45,11 +45,12 @@
 }
 
 .addbtn {
-    border: 2px solid orangered;
-    background: whitesmoke;
-    border-radius: 10px;
-    padding: 5px 10px;
-    cursor: pointer;
+   border: 2px solid #d98400;
+    border-radius: 5px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: #FFC90E;
+    
 }
 
 
@@ -197,7 +198,7 @@
 }
 
 .textarea {
-  border: 2px solid orangered;
+  border: 2px solid orange;
   border-radius: 8px;
   padding: 10px;
   width: 100%;
