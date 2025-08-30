@@ -15,7 +15,7 @@ const Login = () => {
         const hardCodedUser = {
             email: "abc@gmail.com",
             mobileNumber: "9876543210",
-            password: "123456"
+            password: "654321"
         };
 
         const input = data.email.trim();
