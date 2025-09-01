@@ -227,6 +227,7 @@ const Sales = () => {
                           padding: "8px",
                           backgroundColor: "whitesmoke",
                         }}
+                        className={`${styles.inputField}`}
                       />
                     )}
                   </div>

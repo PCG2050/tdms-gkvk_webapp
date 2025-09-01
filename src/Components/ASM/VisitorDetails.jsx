@@ -203,6 +203,7 @@ const VisitorDetails = () => {
                         type={field.type}
                         value={formData[field.name]}
                         placeholder={field.placeholder}
+                        className={`${styles.inputField}`}
                         onChange={(e) =>
                           setFormData({
                             ...formData,

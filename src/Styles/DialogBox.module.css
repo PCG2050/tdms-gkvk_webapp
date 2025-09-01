@@ -65,6 +65,7 @@
     margin-bottom: 5px;
     text-align: left;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
 }
 
 .formInput {
@@ -75,12 +76,17 @@
     box-sizing: border-box;
     background-color: whitesmoke;
     padding: 8px;  
+  
     
 }
 
+.formInput::placeholder{
+   color: rgb(81, 70, 180);
+}
 
+.formItem label{
 
-
+}
 .backContinueBtn {
   display: flex;
   justify-content: flex-end;
@@ -130,6 +136,7 @@
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color:rgb(30, 15, 165);
 }
 
 .counterflex{
@@ -153,4 +160,22 @@
   cursor: pointer;
   width:35%;
   padding:10px;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  color: rgb(81, 70, 180); /* changes text inside */
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5); /* optional: recolor the calendar icon */
 }

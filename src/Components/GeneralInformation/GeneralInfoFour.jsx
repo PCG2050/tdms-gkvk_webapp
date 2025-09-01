@@ -147,7 +147,7 @@ const handleSave = () => {
                     <tr>
                       <td
                         colSpan={13}
-                        style={{ textAlign: "center", color: "#999" }}
+                        style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}
                       >
                         No records yet
                       </td>
@@ -193,6 +193,7 @@ const handleSave = () => {
                     fontSize: "20px",
                     fontWeight: "bold",
                     marginBottom: "15px",
+                    color:"rgb(30, 15, 165)"
                   }}
                 >
                   {editIndex !== null ? "Edit Entry" : "Add Entry"}
@@ -205,6 +206,7 @@ const handleSave = () => {
                     gap: "15px",
                     width: "100%",
                     justifyContent: "center",
+                    color: "rgb(30, 15, 165)" 
                   }}
                 >
                   {/* Normal text/date inputs */}
@@ -214,7 +216,8 @@ const handleSave = () => {
                       name: "eventName",
                       label: "Name of the Event",
                       type: "text",
-                      placeholder:"Event Name"
+                      placeholder:"Event Name",
+                     
                     },
                     {
                       name: "activities",
@@ -258,6 +261,7 @@ const handleSave = () => {
                           })
                         }
                          placeholder={field.placeholder || ""}
+                           className={styles.inputField}
                         style={{
                           border: "1px solid #ce5d13",
                           borderRadius: "5px",

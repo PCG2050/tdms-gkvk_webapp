@@ -226,7 +226,7 @@ useEffect(() => {
 
             <div className={styles.formGroup1}>
               <div className={styles.formItemNumber}>
-                <strong>Male</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Male</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -248,7 +248,7 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <strong>Female</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Female</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -312,7 +312,7 @@ useEffect(() => {
 
             <div className={styles.formGroup1}>
               <div className={styles.formItemNumber}>
-                <strong>Male</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Male</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -334,7 +334,7 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <strong>Female</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Female</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -396,7 +396,7 @@ useEffect(() => {
 
             <div className={styles.formGroup1}>
               <div className={styles.formItemNumber}>
-                <strong>Male</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Male</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -418,7 +418,7 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <strong>Female</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Female</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -441,7 +441,7 @@ useEffect(() => {
                 </div>
 
                 <div>
-                  <strong>Extension Personnel</strong>
+                  <strong style={{color:"rgb(30, 15, 165)"}}>Extension Personnel</strong>
                 </div>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
@@ -628,7 +628,7 @@ useEffect(() => {
 
             <div className={styles.formGroup1}>
               <div className={styles.formItemNumber}>
-                <strong>Male</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Male</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -650,7 +650,7 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <strong>Female</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Female</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -672,7 +672,7 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <strong>Farmers</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Farmers</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -695,7 +695,7 @@ useEffect(() => {
                 </div>
 
                 <div>
-                  <strong>Extension Personnel</strong>
+                  <strong style={{color:"rgb(30, 15, 165)"}}>Extension Personnel</strong>
                 </div>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
@@ -780,7 +780,7 @@ useEffect(() => {
 
             <div className={styles.formGroup1}>
               <div className={styles.formItemNumber}>
-                <strong>Male</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Male</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -802,7 +802,7 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <strong>Female</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Female</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -826,7 +826,7 @@ useEffect(() => {
                 </div>
 
                 <div>
-                  <strong>Extension Personnel</strong>
+                  <strong style={{color:"rgb(30, 15, 165)"}}>Extension Personnel</strong>
                 </div>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
@@ -898,7 +898,7 @@ useEffect(() => {
             />
             <div className={styles.formGroup1}>
               <div className={styles.formItemNumber}>
-                <strong>Male</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Male</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -920,7 +920,7 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <strong>Female</strong>
+                <strong style={{color:"rgb(30, 15, 165)"}}>Female</strong>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
                     <label>SC/ST</label>
@@ -943,7 +943,7 @@ useEffect(() => {
                 </div>
 
                 <div>
-                  <strong>Extension Personnel</strong>
+                  <strong style={{color:"rgb(30, 15, 165)"}}>Extension Personnel</strong>
                 </div>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>

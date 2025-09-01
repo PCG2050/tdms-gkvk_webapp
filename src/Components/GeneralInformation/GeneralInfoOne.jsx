@@ -119,7 +119,7 @@ const GeneralInfoOne = () => {
           <tr>
             <td
               colSpan={fieldConfigs[sectionKey].length + 3}
-              style={{ textAlign: "center", color: "#999" }}
+              style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}
             >
               No records yet
             </td>
@@ -195,7 +195,7 @@ const GeneralInfoOne = () => {
           ))
         ) : (
           <tr>
-            <td colSpan={13} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={13} style={{ textAlign: "center",  color:" rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -259,7 +259,7 @@ const GeneralInfoOne = () => {
           })
         ) : (
           <tr>
-            <td colSpan={9} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={9} style={{ textAlign: "center",  color: "rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -510,7 +510,7 @@ const GeneralInfoOne = () => {
             }}
             onSave={handleSaveData}
             title={
-              <span style={{ fontSize: "20px", fontWeight: "bold", color: "black" }}>
+              <span style={{ fontSize: "20px", fontWeight: "bold", color: " rgb(30, 15, 165)" }}>
                 {editIndex !== null ? "Edit Entry" : "Add Entry"}
               </span>
             }

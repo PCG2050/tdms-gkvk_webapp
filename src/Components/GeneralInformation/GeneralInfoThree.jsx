@@ -61,7 +61,7 @@ const GeneralInfoThree = () => {
           ))
         ) : (
           <tr>
-            <td colSpan={fieldConfigs[sectionKey].length + 3} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={fieldConfigs[sectionKey].length + 3} style={{ textAlign: "center", color: " rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -126,7 +126,7 @@ const renderTableThree = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={11} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={11} style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -192,7 +192,7 @@ const renderTableFour = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={11} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={11} style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -255,7 +255,7 @@ const renderTableFive = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={7} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={7} style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -327,7 +327,7 @@ const renderTableFive = () => (
           ))
         ) : (
           <tr>
-            <td colSpan={11} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={11} style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -619,7 +619,7 @@ const renderTableFive = () => (
                 }}
                 onSave={handleSaveData}
                 title={
-                  <span style={{ fontSize: "20px", fontWeight: "bold", color: "black" }}>
+                  <span style={{ fontSize: "20px", fontWeight: "bold", color:"rgb(30, 15, 165)" }}>
                     {editIndex !== null ? "Edit Entry" : "Add Entry"}
                   </span>
                 }

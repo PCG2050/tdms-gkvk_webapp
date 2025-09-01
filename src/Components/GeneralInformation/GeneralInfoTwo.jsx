@@ -64,7 +64,7 @@ const GeneralInfoTwo = () => {
           <tr>
             <td
               colSpan={fieldConfigs[sectionKey].length + 3}
-              style={{ textAlign: "center", color: "#999" }}
+              style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}
             >
               No records yet
             </td>
@@ -136,7 +136,7 @@ const GeneralInfoTwo = () => {
           ))
         ) : (
           <tr>
-            <td colSpan={12} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={12} style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -207,7 +207,7 @@ const GeneralInfoTwo = () => {
           ))
         ) : (
           <tr>
-            <td colSpan={12} style={{ textAlign: "center", color: "#999" }}>
+            <td colSpan={12} style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}>
               No records yet
             </td>
           </tr>
@@ -286,7 +286,7 @@ const GeneralInfoTwo = () => {
             <tr>
               <td
                 colSpan={11} // 10 columns total in your header
-                style={{ textAlign: "center", color: "#999" }}
+                style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}
               >
                 No records yet
               </td>
@@ -384,7 +384,7 @@ const GeneralInfoTwo = () => {
             ))
           ) : (
             <tr>
-              <td colSpan="21" style={{ textAlign: "center" }}>
+              <td colSpan="21" style={{ textAlign: "center", color:"rgb(81, 70, 180)" }}>
                 No records yet
               </td>
             </tr>
@@ -462,7 +462,7 @@ const GeneralInfoTwo = () => {
             <tr>
               <td
                 colSpan={14} // total number of <th> in header
-                style={{ textAlign: "center", color: "#999" }}
+                style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}
               >
                 No records yet
               </td>
@@ -537,7 +537,7 @@ const GeneralInfoTwo = () => {
             ))
           ) : (
             <tr>
-              <td colSpan="13" style={{ textAlign: "center", color: "#999" }}>
+              <td colSpan="13" style={{ textAlign: "center", color: "rgb(81, 70, 180)" }}>
                 No records yet
               </td>
             </tr>
@@ -831,7 +831,7 @@ const GeneralInfoTwo = () => {
               alignItems: "center",
             }}
           >
-            <label style={{ fontSize: "24px", fontWeight: "bold" }}>
+            <label style={{ fontSize: "24px", fontWeight: "bold", color:" rgb(30, 15, 165)" }}>
               Other E-KVK activities conducted
             </label>
             <textarea
@@ -853,7 +853,7 @@ const GeneralInfoTwo = () => {
             }}
             onSave={handleSaveData}
             title={
-              <span style={{ fontSize: "20px", fontWeight: "bold", color: "black" }}>
+              <span style={{ fontSize: "20px", fontWeight: "bold", color:"rgb(30, 15, 165)" }}>
                 {editIndex !== null ? "Edit Entry" : "Add Entry"}
               </span>
             }

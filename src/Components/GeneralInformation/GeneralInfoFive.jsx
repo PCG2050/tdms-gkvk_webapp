@@ -209,7 +209,7 @@ const GeneralInfoFive = () => {
                     <tr>
                       <td
                         colSpan="6"
-                        style={{ textAlign: "center", color: "#999" }}
+                        style={{ textAlign: "center", color: " rgb(81, 70, 180)" }}
                       >
                         No records yet
                       </td>
@@ -265,6 +265,7 @@ const GeneralInfoFive = () => {
                     fontSize: "20px",
                     fontWeight: "bold",
                     marginBottom: "15px",
+                    color:" rgb(30, 15, 165)"
                   }}
                 >
                   {editIndex !== null ? "Edit Entry" : "Add Entry"}
@@ -278,7 +279,7 @@ const GeneralInfoFive = () => {
                     width:"300px"
                   }}
                 >
-                  <label style={{ fontWeight: "bold" }}>
+                  <label style={{ fontWeight: "bold", color:"rgb(30, 15, 165)" }}>
                     Recommendation:
                     <textarea
                       value={formData.recommendation}
@@ -290,6 +291,7 @@ const GeneralInfoFive = () => {
                       }
                       rows={3}
                        placeholder="Enter recommendation here"
+                       className={styles.textareaField} 
                       style={{
                         width: "90%",
                         display: "flex",
@@ -302,7 +304,7 @@ const GeneralInfoFive = () => {
                     />
                   </label>
 
-                  <label style={{ fontWeight: "bold" }}>
+                  <label style={{ fontWeight: "bold", color:"rgb(30, 15, 165)" }}>
                     Action Taken:
                     <textarea
                       value={formData.actionTaken}
@@ -314,6 +316,7 @@ const GeneralInfoFive = () => {
                       }
                       rows={3}
                        placeholder="Enter recommendation here"
+                        className={styles.textareaField} 
                       style={{
                         width: "90%",
                         display: "flex",
@@ -326,7 +329,7 @@ const GeneralInfoFive = () => {
                     />
                   </label>
                   <div className={styles.formItem}>
-                    <label style={{ fontWeight: "bold" }}>Date: </label>
+                    <label style={{ fontWeight: "bold", color:"rgb(30, 15, 165)" }}>Date: </label>
                     <input
                       type="date"
                       value={formData.date}

@@ -42,6 +42,7 @@
   display: flex;
   width:100%;
   justify-content: space-between;
+  color: rgb(30, 15, 165);
 }
 
 .addbtn {
@@ -89,6 +90,7 @@
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
 }
 .tabContent {
 
@@ -121,7 +123,7 @@
 }
 
 .formItemNumber input::placeholder {
-    color: rgba(0, 0, 0, 0.452);
+     color: rgb(81, 70, 180);
     
 }
 
@@ -193,8 +195,9 @@
 }
 
 .label {
-  font-size: 1.2rem;
-  font-weight: bold;
+    font-size:  clamp(0.5rem, 2vw, 1rem);
+    font-weight: 600 ;
+    color: rgb(30, 15, 165);
 }
 
 .textarea {
@@ -230,4 +233,42 @@
   width: 100%;
   overflow-x: auto; /* horizontal scroll */
   margin-bottom: 20px;
+}
+.textarea::placeholder{
+  color: rgb(81, 70, 180);
+}
+
+.fileInput::file-selector-button{
+   color: rgb(30, 15, 165);
+}
+
+.formInput::placeholder {
+  color: rgb(81, 70, 180);
+}
+
+.inputField::placeholder {
+  color: rgb(81, 70, 180);
+ 
+}
+
+.textareaField::placeholder {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  color: rgb(81, 70, 180); /* changes text inside */
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5); /* optional: recolor the calendar icon */
 }

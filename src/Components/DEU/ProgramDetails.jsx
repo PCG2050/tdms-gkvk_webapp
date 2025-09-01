@@ -271,6 +271,7 @@ const ProgramDetails = () => {
                             customCourse: e.target.value,
                           })
                         }
+                              className={`${styles.inputField}`}
                         placeholder="Enter other Course Name"
                         style={{
                           border: "1px solid #ce5d13",

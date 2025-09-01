@@ -149,7 +149,7 @@ useEffect(() => {
             <div className={styles.formGroup1}>
               <div className={styles.formItemNumber}>
                 <div>
-                  <strong>Male</strong>
+                  <strong style={{color:"rgb(30, 15, 165)"}}>Male</strong>
                 </div>
 
                 <div className={styles.counterflex}>
@@ -175,7 +175,7 @@ useEffect(() => {
                 </div>
 
                 <div>
-                  <strong>Female</strong>
+                  <strong style={{color:"rgb(30, 15, 165)"}}>Female</strong>
                 </div>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>
@@ -199,7 +199,7 @@ useEffect(() => {
                 </div>
 
                 <div>
-                  <strong>Extension Personnel</strong>
+                  <strong style={{color:"rgb(30, 15, 165)"}}>Extension Personnel</strong>
                 </div>
                 <div className={styles.counterflex}>
                   <div className={styles.formItem}>

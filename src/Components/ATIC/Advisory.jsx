@@ -197,6 +197,7 @@ const Advisory = () => {
                       value={formData.type}
                       onChange={(e) =>
                         setFormData({ ...formData, type: e.target.value })
+                     
                       }
                       style={{
                         border: "1px solid #ce5d13",
