@@ -38,8 +38,8 @@ const handleSubmit = () => {
               fontSize: "clamp(1.2rem, 2.5vw, 1.5rem)",
               fontWeight: "bold",
               marginBottom: "20px",
-              color: "black",
               textAlign: "center",
+              color: "rgb(30, 15, 165)"
             }}
           >
             Other Activity
@@ -74,7 +74,7 @@ const handleSubmit = () => {
               }}
               placeholder="Enter Other Activities"
             />
-            <div style={{ fontSize: "12px", color: "#666", marginTop: "5px" }}>
+            <div style={{ fontSize: "12px", color: "rgb(81, 70, 180)", marginTop: "5px" }}>
               {formData.activityName.length}/200 characters
             </div>
           </div>
@@ -87,6 +87,7 @@ const handleSubmit = () => {
                 fontWeight: "bold",
                 marginBottom: "8px",
                 fontSize: "clamp(0.9rem, 2vw, 1rem)",
+                color: "rgb(30, 15, 165)"
               }}
             >
               Photo Upload

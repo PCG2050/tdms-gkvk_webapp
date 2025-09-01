@@ -55,6 +55,7 @@ const Login = () => {
 
                                         className={styles.formInput}
                                         placeholder="Enter Email or Mobile Number"
+                                        
                                         {...register("email", { required: true })}
                                     />
                                 </div>
@@ -63,7 +64,7 @@ const Login = () => {
 
                             {/* Password */}
                             <Form.Group className={`mb-3 ${styles.formSubContainer}`} >
-                                <Form.Label className={styles.formItem}>Password</Form.Label>
+                                <Form.Label className={`mt-5 ${styles.formItem} ${styles.formLabel}`}>Password</Form.Label>
                                 <div style={{ position: "relative", width: "100%" }}>
                                     <Form.Control
                                         type={showPassword ? "text" : "password"}
@@ -78,7 +79,8 @@ const Login = () => {
                                             right: "10px",
                                             top: "50%",
                                             transform: "translateY(-50%)",
-                                            cursor: "pointer"
+                                            cursor: "pointer",
+                                            color: "rgb(81, 70, 180)"
                                         }}
                                     >
                                         {showPassword ? <BsEyeSlash /> : <BsEye />}

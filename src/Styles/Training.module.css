@@ -32,6 +32,7 @@
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
 }
 
 .formItem input,
@@ -47,7 +48,9 @@ select {
 }
 
 .formItem input::placeholder {
-    color: rgba(0, 0, 0, 0.452);
+    color: rgb(81, 70, 180) !important;
+    font-size: 14px;
+
 }
 
 .formSubItem {
@@ -98,6 +101,8 @@ select {
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
+
 }
 
 .formItemNumber input::placeholder {
@@ -152,6 +157,10 @@ select {
     background-color: whitesmoke !important;
 }
 
+:global(.controllerSelect2__placeholder) {
+     color: rgb(81, 70, 180) !important;
+}
+
 :global(.controllerSelect2__menu) {
     background-color: whitesmoke !important;
     width: 40% !important;
@@ -193,6 +202,8 @@ select {
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
+
 }
 
 .formItem1 input {
@@ -207,7 +218,31 @@ select {
 }
 
 .formItem1 input::placeholder {
-    color: rgba(0, 0, 0, 0.452);
+    color: rgb(81, 70, 180) !important;
+
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  color: rgb(81, 70, 180); /* changes text inside */
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5); /* optional: recolor the calendar icon */
+}
+
+
+input[type="file"]::file-selector-button {
+    color: rgb(30, 15, 165);
 }
 
 .formGroup3 {
@@ -220,7 +255,10 @@ select {
     margin: 5px;
     text-align: start;
 }
+.formGroup3 label {
+    color: rgb(30, 15, 165);
 
+}
 .colorRadio {
     accent-color: #ce5d13;
 }
@@ -296,6 +334,8 @@ select {
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
+
 }
 
 .formItem5Label {
@@ -313,6 +353,7 @@ select {
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
 }
 
 .formItem5Label .dialogbtn {
@@ -335,7 +376,8 @@ select {
 }
 
 .formItem5 textarea::placeholder {
-    color: rgba(0, 0, 0, 0.452);
+   color: rgb(81, 70, 180) ;
+
 }
 
 .backContinueBtn {

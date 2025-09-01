@@ -171,6 +171,7 @@ const Sales = () => {
                       fontSize: "20px",
                       fontWeight: "bold",
                       marginBottom: "15px",
+                      color: "rgb(30, 15, 165)"
                     }}
                   >
                     {editIndex !== null ? "Edit Entry" : "Add Entry"}
@@ -184,6 +185,7 @@ const Sales = () => {
                         marginBottom: "5px",
                         display: "block",
                         fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                        color: "rgb(30, 15, 165)"
                       }}
                     >
                       Sale Input
@@ -240,6 +242,7 @@ const Sales = () => {
                         marginBottom: "5px",
                         display: "block",
                         fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                        color: "rgb(30, 15, 165)"
                       }}
                     >
                       Unit
@@ -274,6 +277,7 @@ const Sales = () => {
                         marginBottom: "5px",
                         display: "block",
                         fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                        color: "rgb(30, 15, 165)"
                       }}
                     >
                       Amount
