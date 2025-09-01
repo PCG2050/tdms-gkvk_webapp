@@ -54,6 +54,7 @@ input::-webkit-credentials-auto-fill-button {
     margin-bottom: 5px;
     text-align: start;
     font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgba(10, 44, 238, 0.89);
 }
 
 .formInput {
@@ -67,10 +68,11 @@ input::-webkit-credentials-auto-fill-button {
     box-sizing: border-box;
     background-color: whitesmoke;
     margin-bottom: 5px;
+    
 }
 
-.formInput input::placeholder {
-    color: rgba(0, 0, 0, 0.452);
+.formInput::placeholder {
+  color: rgb(81, 70, 180) !important;
 
 }
 
@@ -85,6 +87,7 @@ input::-webkit-credentials-auto-fill-button {
 .formLabel {
     font-size: 'clamp(0.5rem, 2vw, 1rem)' !important;
     font-weight: 600 !important;
+    color: rgb(30, 15, 165);
 }
 
 

@@ -158,6 +158,7 @@ const handleSave = () => {
                   fontWeight: "bold",
                   marginBottom: "5px",
                   fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                  color : "rgb(30, 15, 165)"
                 }}
               >
                 Photo Upload

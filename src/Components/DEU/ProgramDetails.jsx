@@ -208,6 +208,7 @@ const ProgramDetails = () => {
                       fontSize: "20px",
                       fontWeight: "bold",
                       marginBottom: "15px",
+                      color: "rgb(30, 15, 165)"
                     }}
                   >
                     {editIndex !== null ? "Edit Entry" : "Add Entry"}
@@ -221,6 +222,7 @@ const ProgramDetails = () => {
                         fontWeight: "bold",
                         marginBottom: "5px",
                         display: "block",
+                        color: "rgb(30, 15, 165)"
                       }}
                     >
                       Type of Course
@@ -258,6 +260,7 @@ const ProgramDetails = () => {
                           fontWeight: "bold",
                           marginBottom: "5px",
                           display: "block",
+                          color: "rgb(30, 15, 165)"
                         }}
                       >
                         Enter Course Name
@@ -290,6 +293,7 @@ const ProgramDetails = () => {
                         fontWeight: "bold",
                         marginBottom: "5px",
                         display: "block",
+                        color: "rgb(30, 15, 165)"
                       }}
                     >
                       Title
@@ -338,13 +342,14 @@ const ProgramDetails = () => {
                           fontWeight: "bold",
                           marginBottom: "5px",
                           display: "block",
+                          color: "rgb(30, 15, 165)"
                         }}
                       >
                         {field.label}
                       </label>
                       <div style={{ display: "flex", gap: "10px" }}>
                         <div>
-                          <span>Male</span>
+                          <span style={{color: "rgb(30, 15, 165)"}}>Male</span>
                           <div className={styles.formItemNumber}>
                             <div className={styles.formItem}>
                               <NumberField
@@ -360,7 +365,7 @@ const ProgramDetails = () => {
                           </div>
                         </div>
                         <div>
-                          <span>Female</span>
+                          <span style={{color: "rgb(30, 15, 165)"}}>Female</span>
                           <div className={styles.formItemNumber}>
                             <div className={styles.formItem}>
                               <NumberField

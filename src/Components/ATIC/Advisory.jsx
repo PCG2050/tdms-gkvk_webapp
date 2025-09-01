@@ -169,6 +169,8 @@ const Advisory = () => {
                       fontSize: "20px",
                       fontWeight: "bold",
                       marginBottom: "15px",
+                      color: " rgb(30, 15, 165)"
+
                     }}
                   >
                     {editIndex !== null ? "Edit Entry" : "Add Entry"}
@@ -189,6 +191,8 @@ const Advisory = () => {
                         marginBottom: "5px",
                         textAlign: "left",
                         fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                         color: "rgb(30, 15, 165)"
+
                       }}
                     >
                       Type
@@ -207,7 +211,7 @@ const Advisory = () => {
                         fontSize: "clamp(0.5rem, 2vw, 1rem)",
                       }}
                     >
-                      <option value="">-- Select Type --</option>
+                      <option value="" style={{color: "rgb(81, 70, 180)"}}>-- Select Type --</option>
                       {typeOptions.map((opt, i) => (
                         <option key={i} value={opt}>
                           {opt}
@@ -236,6 +240,7 @@ const Advisory = () => {
                           marginBottom: "5px",
                           textAlign: "left",
                           fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                          color: "rgb(30, 15, 165)"
                         }}
                       >
                         {field.label}

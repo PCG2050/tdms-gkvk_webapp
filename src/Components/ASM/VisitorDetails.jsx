@@ -195,7 +195,7 @@ const VisitorDetails = () => {
                       }}
                     >
                       <label
-                        style={{ fontWeight: "bold", marginBottom: "5px" }}
+                        style={{ fontWeight: "bold", marginBottom: "5px", color: "rgb(30, 15, 165)" }}
                       >
                         {field.label}
                       </label>
@@ -235,7 +235,7 @@ const VisitorDetails = () => {
                       }}
                     >
                       <label
-                        style={{ fontWeight: "bold", marginBottom: "5px" }}
+                        style={{ fontWeight: "bold", marginBottom: "5px", color: "rgb(30, 15, 165)" }}
                       >
                         {field.label}
                       </label>
