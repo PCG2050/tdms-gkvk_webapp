@@ -13,6 +13,7 @@ import { Component } from "react";
 import Publications from "../Components/ResearchPublications/Publications";
 import ExtensionLiterature from "../Components/ResearchPublications/ExtensionLiterature";
 import AnyOtherActivity from "../Components/OtherActivities/AnyOtherActivity";
+import Report from "../Components/TrainigProgrammesOrganized/Report";
 
 const TRAINING_STEPS = [
   {
@@ -31,6 +32,10 @@ const TRAINING_STEPS = [
     name: "Advisory Services",
     Component: AdvisoryServices,
   },
+  {
+    name: "Reports",
+    Component: Report,
+  }
 ];
 
 const GENERAL_INFO = [

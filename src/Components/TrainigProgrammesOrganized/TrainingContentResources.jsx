@@ -9,42 +9,83 @@ import { FaPlus } from "react-icons/fa";
 
 const TrainingContentResources = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogType, setDialogType] = useState(null);
   const [editIndex, setEditIndex] = useState(null);
-  const [aidForm, setAidForm] = useState({ type: "", purpose: "", number: "" });
+  const [aidForm, setAidForm] = useState(
+    {
+      type: "", purpose: "", number: "",
+      Date: "", topicTitle: ""
+    });
   const { control, register, watch } = useForm();
+  const checkResourcePerson = watch("resourcePerson", true);
+
+  const openAddTopicDialog = () => {
+    setAidForm({ date: "", topicTitle: "" });
+    setEditIndex(null);
+    setDialogType("topic");
+    setDialogOpen(true);
+  }
 
   // Open Add Dialog
-  const openAddDialog = () => {
+  const openAddAidDialog = () => {
     setAidForm({ type: "", purpose: "", number: "" });
     setEditIndex(null);
+    setDialogType("aid");
     setDialogOpen(true);
   };
 
   // Open Edit Dialog
-  const openEditDialog = (index) => {
-    setAidForm(formData.aids?.[index] || { type: "", purpose: "", number: "" });
+  const openEditDialog = (index, type) => {
+
+    if (type === "topic") {
+      setAidForm(formData.topics?.[index] || { date: "", topicTitle: "" });
+      setDialogType("topic");
+
+    } else {
+      setAidForm(formData.aids?.[index] || { type: "", purpose: "", number: "" });
+      setDialogType("aid");
+    }
+
     setEditIndex(index);
     setDialogOpen(true);
   };
 
   // Save entry
   const handleSave = () => {
-    const updated = [...(formData.aids || [])];
-    if (editIndex !== null) {
-      updated[editIndex] = aidForm;
-    } else {
-      updated.push(aidForm);
+    if (dialogType === "topic") {
+      const updated = [...(formData.topics || [])];
+      if (editIndex !== null) {
+        updated[editIndex] = aidForm;
+      } else {
+        updated.push(aidForm);
+      }
+      setFormData({ ...formData, topics: updated });
+
+    } else if (dialogType === "aid") {
+      const updated = [...(formData.aids || [])];
+      if (editIndex !== null) {
+        updated[editIndex] = aidForm;
+      } else {
+        updated.push(aidForm);
+      }
+      setFormData({ ...formData, aids: updated });
+
     }
-    setFormData({ ...formData, aids: updated });
+
     setDialogOpen(false);
     setEditIndex(null);
-    setAidForm({ type: "", purpose: "", number: "" });
+    setAidForm({});
   };
 
   // Delete entry
-  const handleDelete = (index) => {
-    const updated = formData.aids.filter((_, i) => i !== index);
-    setFormData({ ...formData, aids: updated });
+  const handleDelete = (index, type) => {
+    if (type === "topic") {
+      const updated = formData.topics.filter((_, i) => i !== index);
+      setFormData({ ...formData, topics: updated });
+    } else {
+      const updated = formData.aids.filter((_, i) => i !== index);
+      setFormData({ ...formData, aids: updated });
+    }
   };
 
   const AidDevelopedOptions = [
@@ -57,32 +98,337 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
   ];
 
+  const ResourceTypeOptions = [
+    { value: "Internal", label: "Internal" },
+    { value: "External", label: "External" },
+  ];
+
+  const ResponsibilityOptions = [
+    { value: "Other", label: "Other" },
+  ];
+
+  const handleFileChange = (e, key) => {
+    const file = e.target.files[0];
+    if (file) {
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("File size should be less than 5MB.");
+        e.target.value = ""; // reset input
+        return;
+      }
+
+      setFormData((prev) => ({
+        ...prev,
+        [key]: file,
+      }));
+    }
+  };
+
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
+        <div className={`${styles.borderFields} ${styles.tabContent}`} >
+          <div className={` ${styles.formGroup3}`} >
+            <label htmlFor='resourcePerson' > Resource Person
+            </label>
+          </div>
+
+          <div className={`${styles.formGroup1}`} >
+            <div className={styles.formItem}>
+              <label>Name:</label>
+              <input
+                type="text"
+                placeholder="Enter Name"
+                value={formData?.resourceName || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, resourceName: e.target.value })
+                }
+
+              />
+
+            </div>
+
+            <div className={styles.formItem}>
+              <label>Designation:</label>
+              <input
+                type="text"
+                placeholder="Enter Designation"
+                value={formData?.resourceDesignation || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, resourceDesignation: e.target.value })
+                }
+
+              />
+
+            </div>
+
+
+
+            <div className={styles.formItem}>
+              <label>Resource Type:</label>
+              <Controller
+                name="resourceType"
+                control={control}
+                // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={ResourceTypeOptions}
+                    value={
+                      ResourceTypeOptions.find(
+                        (opt) => opt.value === formData.resourceType
+                      ) || null
+                    }
+                    onChange={(opt) =>
+                      setFormData({ ...formData, resourceType: opt.value })
+                    }
+
+                    placeholder="-- Select --"
+                    classNamePrefix="controllerSelect"
+                    className={styles.controllerSelect}
+                    isSearchable={true}
+                    styles={{
+                      control: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? "transparent" : "black",
+                        boxShadow: "none"
+
+                      }),
+                      option: (base) => ({
+                        ...base,
+                        backgroundColor: undefined,
+                        color: undefined,
+                      }),
+                      input: (base) => ({
+                        ...base,
+                        border: "none",
+                        boxShadow: "none",
+                      }),
+                      indicatorSeparator: () => ({
+                        display: "none",
+                      }),
+
+                      placeholder: (base) => ({
+                        ...base,
+                        color: "gray",
+                      }),
+                    }}
+                  />
+                )}
+              />
+            </div>
+
+            <div className={styles.formItem}>
+              <label>Responsibilty:</label>
+              <Controller
+                name="responsibility"
+                control={control}
+                // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={ResponsibilityOptions}
+                    value={
+                      ResponsibilityOptions.find(
+                        (opt) => opt.value === formData.responsibility
+                      ) || null
+                    }
+                    onChange={(opt) =>
+                      setFormData({ ...formData, responsibility: opt.value })
+                    }
+
+                    placeholder="-- Select --"
+                    classNamePrefix="controllerSelect"
+                    className={styles.controllerSelect}
+                    isSearchable={true}
+                    styles={{
+                      control: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? "transparent" : "black",
+                        boxShadow: "none"
+
+                      }),
+                      option: (base) => ({
+                        ...base,
+                        backgroundColor: undefined,
+                        color: undefined,
+                      }),
+                      input: (base) => ({
+                        ...base,
+                        border: "none",
+                        boxShadow: "none",
+                      }),
+
+                      placeholder: (base) => ({
+                        ...base,
+                        color: "gray",
+                      }),
+                    }}
+                  />
+                )}
+              />
+            </div>
+
+            <div className={styles.formItem}>
+              <label>Institution / Department:</label>
+              <input
+                type="text"
+                placeholder="Enter Institution / Department"
+                value={formData?.resourceDepartment || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, resourceDepartment: e.target.value })
+                }
+
+              />
+
+            </div>
+          </div>
+
+
+
+        </div>
+
+
+        <div className={`${styles.borderFields} ${styles.tabContent}`} >
+          <div className={` ${styles.formGroup3}`} >
+            <label htmlFor='proposal' > Proposal
+            </label>
+          </div>
+
+          <div className={`${styles.formGroup1}`} >
+            <div className={styles.formItem}>
+              <label>Date:</label>
+              <input
+                type="date"
+                value={formData?.proposalDate || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, proposalDate: e.target.value })
+                }
+
+              />
+
+            </div>
+
+            <div className={styles.formItem}>
+              <label>Upload Photo:</label>
+              <input
+                type="file"
+                accept="image/jpeg, image/jpg, image/png"
+                onChange={(e) =>handleFileChange(e, "proposalPhoto")}
+              />
+              {formData.proposalPhoto && (
+                <p>
+                  Selected file: <strong>{formData.proposalPhoto.name}</strong>
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className={`${styles.borderFields} ${styles.tabContent}`} >
+          <div className={` ${styles.formGroup3}`} >
+            <label htmlFor='sanctionLetter' > University Sanction Letter
+            </label>
+          </div>
+
+          <div className={`${styles.formGroup1}`} >
+            <div className={styles.formItem}>
+              <label>Date:</label>
+              <input
+                type="date"
+                value={formData?.sanctionDate || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, sanctionDate: e.target.value })
+                }
+
+              />
+
+            </div>
+
+            <div className={styles.formItem}>
+              <label>Upload Photo:</label>
+              <input
+                type="file"
+                accept="image/jpeg, image/jpg, image/png"
+                onChange={(e) => handleFileChange(e, "sanctionPhoto")}
+              />
+              {formData.sanctionPhoto && (
+                <p>
+                  Selected file: <strong>{formData.sanctionPhoto.name}</strong>
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+
         <div className={styles.formGroup5}>
-          <div className={styles.formItem5}>
-            <label>Topics Covered in a class:</label>
-            <textarea
-              value={formData?.coveredTopics || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, coveredTopics: e.target.value })
-              }
-              placeholder="Enter Name of Covered topics"
-              style={{ width: "100%", minHeight: "60px" }}
-            />
+          <div className={styles.formItem5Label}>
+            <label >Topics covered in class</label>
+
+            <button className={styles.dialogbtn}
+              onClick={openAddTopicDialog}
+
+            >
+              <FaPlus className={styles.plusIcon} />
+              Add
+
+            </button>
+          </div>
+
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Sl No</th>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {formData.topics && formData.topics.length > 0 ? (
+                  formData.topics.map((item, index) => (
+                    <tr key={index}>
+                      <td>{index + 1}</td>
+                      <td>{item.date}</td>
+                      <td>{item.topicTitle}</td>
+                      <td>
+                        <FaEdit
+                          onClick={() => openEditDialog(index, "topic")}
+                          style={{
+                            color: "#28a745",
+                            cursor: "pointer",
+                            marginRight: "10px",
+                          }}
+                        />
+                        <FaTrash
+                          onClick={() => handleDelete(index, "topic")}
+                          style={{ color: "red", cursor: "pointer" }}
+                        />
+                      </td>
+                    </tr>
+                  ))
+                ) : (<tr>
+                  <td colSpan="6" style={{ textAlign: "center", padding: "10px", color: "rgb(81, 70, 180)" }}>
+                    No data added yet
+                  </td>
+                </tr>
+                )}
+              </tbody>
+            </table>
           </div>
 
           <div className={styles.formItem5Label}>
             <label >Teaching Aids Developed</label>
 
             <button className={styles.dialogbtn}
-              onClick={openAddDialog}
+              onClick={openAddAidDialog}
 
             >
-             <FaPlus className={styles.plusIcon}/>
+              <FaPlus className={styles.plusIcon} />
               Add
-               
+
             </button>
           </div>
 
@@ -115,7 +461,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
                       <td>{item.number}</td>
                       <td>
                         <FaEdit
-                          onClick={() => openEditDialog(index)}
+                          onClick={() => openEditDialog(index, "aid")}
                           style={{
                             color: "#28a745",
                             cursor: "pointer",
@@ -123,7 +469,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
                           }}
                         />
                         <FaTrash
-                          onClick={() => handleDelete(index)}
+                          onClick={() => handleDelete(index, "aid")}
                           style={{ color: "red", cursor: "pointer" }}
                         />
                       </td>
@@ -140,6 +486,8 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
           </div>
 
         </div>
+
+
       </div>
 
 
@@ -163,79 +511,108 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
           <div className={styles.formGroup1}>
 
             <div className={`${styles.formItem} ${styles.paddingDialog}`}>
-              <label style={{ paddingLeft: '5em', fontSize: "20px" }}>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
+              <label style={{ paddingLeft: '5em', fontSize: "20px" }}>
+                {editIndex !== null ?
+                  dialogType === "topic" ? "Edit Topic" : "Edit Aid"
+                  : dialogType === "topic" ? "Add Topic" : "Add Aid"}</label>
               <span style={{ height: '1px', width: '100%', backgroundColor: 'gray', marginBottom: '1em' }}></span>
-              <label>
-                Type of Aid Developed:
 
-              </label>
 
-              <Controller
-                name="aidDevelop"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    {...field}
-                    options={AidDevelopedOptions}
-                    value={AidDevelopedOptions.find(opt => opt.value === aidForm.aidDevelop) || null}
-                    onChange={(opt) =>
-                      setAidForm({ ...aidForm, aidDevelop: opt.value })
-                    }
-                    placeholder="-- Select --"
-                    classNamePrefix="controllerSelect"
-                    className={styles.controllerSelect}
-                    isSearchable={true}
-                    styles={{
-                      control: (base, state) => ({
-                        ...base,
-                        borderColor: state.isFocused ? "transparent" : "black",
-                        boxShadow: "none"
-                      }),
-                      option: (base) => ({
-                        ...base,
-                        backgroundColor: undefined,
-                        color: undefined,
-                      }),
-                      placeholder: (base) => ({
-                        ...base,
-                        color: "gray",
-                      }),
-                    }}
+              {dialogType === "topic" ? (
+                <>
+                  <label>Date:</label>
+                  <input
+                    type="date"
+                    value={aidForm.date}
+                    onChange={(e) => setAidForm({ ...aidForm, date: e.target.value })}
                   />
-                )}
-              />
+
+                  <label>Topic Title:</label>
+                  <input
+                    type="text"
+                    value={aidForm.topicTitle}
+                    onChange={(e) => setAidForm({ ...aidForm, topicTitle: e.target.value })}
+                  />
+
+                </>
+              ) : (
+                <>
+
+
+                  <label>
+                    Type of Aid Developed:
+
+                  </label>
+
+                  <Controller
+                    name="aidDevelop"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={AidDevelopedOptions}
+                        value={AidDevelopedOptions.find(opt => opt.value === aidForm.aidDevelop) || null}
+                        onChange={(opt) =>
+                          setAidForm({ ...aidForm, aidDevelop: opt.value })
+                        }
+                        placeholder="-- Select --"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused ? "transparent" : "black",
+                            boxShadow: "none"
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
 
 
 
-              <OtherTextField
-                watchValue={aidForm.aidDevelop}
-                expectedValue="Other"
-                register={register}
-                name="otherAid"
-                label="Other Type of Aid"
-                value={aidForm?.otherAid || ""}
-                onChange={(val) => setAidForm({ ...aidForm, otherAid: val })} />
+                  <OtherTextField
+                    watchValue={aidForm.aidDevelop}
+                    expectedValue="Other"
+                    register={register}
+                    name="otherAid"
+                    label="Other Type of Aid"
+                    value={aidForm?.otherAid || ""}
+                    onChange={(val) => setAidForm({ ...aidForm, otherAid: val })} />
 
-              {/* </div> */}
-              <label style={{marginTop: "1em"}}>
-                Purpose: </label>
-                <input
-                  type="text"
-                  value={aidForm.purpose}
-                  onChange={(e) =>
-                    setAidForm({ ...aidForm, purpose: e.target.value })
-                  }
-                  style={{ width: "100%", padding: "6px" }}
-                />
-              
+                  {/* </div> */}
+                  <label style={{ marginTop: "1em" }}>
+                    Purpose: </label>
+                  <input
+                    type="text"
+                    value={aidForm.purpose}
+                    onChange={(e) =>
+                      setAidForm({ ...aidForm, purpose: e.target.value })
+                    }
+                    style={{ width: "100%", padding: "6px" }}
+                  />
 
-              <div className={styles.formItemNumber} style={{ paddingLeft: '0' }}>
-                <label style={{marginTop: "1em"}}>Number:</label>
-                <NumberField
-                  value={aidForm.number}
-                  onChange={(val) => setAidForm({ ...aidForm, number: val })}
-                />
-              </div>
+
+                  <div className={styles.formItemNumber} style={{ paddingLeft: '0' }}>
+                    <label style={{ marginTop: "1em" }}>Number:</label>
+                    <NumberField
+                      value={aidForm.number}
+                      onChange={(val) => setAidForm({ ...aidForm, number: val })}
+                    />
+                  </div>
+                </>
+              )}
+
             </div>
 
 
@@ -252,8 +629,8 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
               Cancel
             </button>
             <button className={styles.continueButton} onClick={handleSave}>
-              {editIndex !==null ? "Save" : "Add"}
-              </button>
+              {editIndex !== null ? "Save" : "Add"}
+            </button>
           </div>
         </div>
       )}
