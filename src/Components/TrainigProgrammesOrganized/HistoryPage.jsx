@@ -22,7 +22,7 @@ const HistoryPage = ({ data = [], onEdit, onDelete }) => {
             <tbody>
               {data.length === 0 && (
                 <tr>
-                  <td colSpan="5" align="center">
+                  <td colSpan="5" align="center" style={{color: "rgb(81, 70, 180)"}}>
                     No Data added
                   </td>
                 </tr>

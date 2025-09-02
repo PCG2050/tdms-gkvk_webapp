@@ -101,7 +101,7 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                     </tr>
                   ))
                 ) : (<tr>
-                  <td colSpan="6" style={{ textAlign: "center", padding: "10px" }}>
+                  <td colSpan="6" style={{ textAlign: "center", padding: "10px", color: "rgb(81, 70, 180)" }}>
                     No data added yet
                   </td>
                 </tr>

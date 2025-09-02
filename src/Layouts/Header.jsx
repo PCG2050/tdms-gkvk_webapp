@@ -103,7 +103,7 @@ const Header = ({ style = {} }) => {
                 ) : (
                   <FontAwesomeIcon
                     icon={faCircleUser}
-                    style={{ color: "white", height: "40px", width: "40px", cursor: "pointer" }}
+                    style={{ color: "white", height: "40px", width: "40px", cursor: "pointer",  }}
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                   />
                 )}
@@ -111,16 +111,16 @@ const Header = ({ style = {} }) => {
                 {/* Dropdown Menu */}
                 {dropdownOpen && (
                   <div className={styles.dropdownMenu}>
-                    <p onClick={() => openDialog(true)}>Edit User</p>
+                    <p onClick={() => openDialog(true)} style={{color: "rgb(30, 15, 165)"}}>Edit User</p>
                     <p
                       onClick={() => {
                         setDropdownOpen(false);
                         navigate('/');
                         setUserDetails({ username: "", phone: "", email: "", image: null });
                       }}
-                      style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}
+                      style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer", color: "rgb(30, 15, 165)"  }}
                     >
-                      <FontAwesomeIcon icon={faSignOutAlt} /> Sign Out
+                      <FontAwesomeIcon icon={faSignOutAlt} style={{color: "rgb(30, 15, 165)"}} /> Sign Out
                     </p>
                   </div>
                 )}
