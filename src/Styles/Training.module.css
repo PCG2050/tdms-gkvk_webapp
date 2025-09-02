@@ -75,6 +75,19 @@ select {
 .formSubItem input::placeholder {
     color: rgba(0, 0, 0, 0.452);
 }
+.participantInputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+  gap: 1rem; /* spacing between boxes */
+  margin-top: 1rem;
+  text-align: start;
+}
+
+.formItemNumber {
+  display: flex;
+  flex-direction: column;
+}
+
 
 .formItemNumber {
     display: flex;
@@ -127,19 +140,19 @@ select {
 }
 
 :global(.controllerSelect__option) {
-    background-color: transparent;
-    color: black;
+    background-color: transparent!important;
+    color: black!important;
     cursor: pointer;
 }
 
 :global(.controllerSelect__option--is-focused) {
-    background-color: rgba(189, 188, 188, 0.654);
-    color: black;
+    background-color: rgba(189, 188, 188, 0.654)!important;
+    color: black!important;
 }
 
 :global(.controllerSelect__option--is-selected) {
-    background-color: gray;
-    color: black;
+    background-color: rgba(189, 188, 188, 0.654);
+    color: black!important;
 }
 
 :global(.controllerSelect__option:active) {
@@ -178,8 +191,8 @@ select {
 }
 
 :global(.controllerSelect2__option--is-selected) {
-    background-color: gray;
-    color: black;
+    background-color: gray!important;
+    color: black!important;
 }
 
 :global(.controllerSelect2__option:active) {
@@ -273,7 +286,7 @@ input[type="file"]::file-selector-button {
 }
 
 .tableWrapper {
-    width: 100%;
+    width: 95%;
     overflow-x: auto;
     /* horizontal scroll for wide tables */
     margin-bottom: 2em;
@@ -342,7 +355,7 @@ input[type="file"]::file-selector-button {
     display: flex;
     flex-direction: row;
     gap: 5px;
-    width: 100%;
+    width: 95%;
     margin-top: 10px;
     justify-content: space-between;
 
@@ -410,4 +423,29 @@ input[type="file"]::file-selector-button {
     cursor: pointer;
     margin-right: 10px;
     font-size: 20px;
+}
+/*Dialog box*/
+.dialogOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.dialogBox {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 600px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 93vh;
 }
