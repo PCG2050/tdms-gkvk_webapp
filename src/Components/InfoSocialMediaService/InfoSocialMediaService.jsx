@@ -1,0 +1,473 @@
+import { useForm, Controller, useWatch } from "react-hook-form";
+import Select from "react-select";
+import { useState } from "react";
+import styles from "/src/styles/InfoSocialMediaService.module.css";
+import Header from "/src/Layouts/Header";
+import NumberField from "/src/Layouts/NumberField";
+
+const InfoSocialMediaService = () => {
+  const { control } = useForm();
+  const [formData, setFormData] = useState({});
+
+  // Dropdown Options
+  const CategoryOptions = [
+    { value: "NewsPaper", label: "NewsPaper" },
+    { value: "FilmShows", label: "FilmShows" },
+    { value: "Videos", label: "Videos" },
+    { value: "TV", label: "TV" },
+    { value: "Radio", label: "Radio" },
+    { value: "PressVisit", label: "Press Visit" },
+    { value: "PressRelease", label: "Press Release" },
+    { value: "PressMeet", label: "Press Meet" },
+    { value: "PressCoverage", label: "Press Coverage" },
+    { value: "AppDeveloped", label: "App Developed" },
+    { value: "WebsiteDeveloped", label: "Website Developed" },
+    { value: "LinksDeveloped", label: "Links Developed" },
+    { value: "portalDeveloped", label: "Portal Developed" },
+    { value: "Facebook", label: "Facebook" },
+    { value: "Twitter", label: "Twitter" },
+    { value: "Consultancy", label: "Consultancy" },
+    { value: "WhatsApp", label: "WhatsApp" },
+    { value: "SMS", label: "SMS" },
+  ];
+
+  const RelatedToOptions = [
+    { value: "OFT", label: "OFT" },
+    { value: "FLD", label: "FLD" },
+    { value: "Training", label: "Training" },
+    { value: "Project", label: "Project" },
+    { value: "FFS", label: "FFS" },
+    { value: "ExtensionActivity", label: "Extension Activity" },
+  ];
+
+  const ExtensionActivityOptions = [
+    { value: "CCINM", label: "CCINM" },
+    { value: "Diploma courses", label: "Diploma courses" },
+    { value: "Certificate Courses", label: "Certificate Courses" },
+    { value: "Summer Special courses", label: "Summer Special courses" },
+    { value: "PGDMA", label: "PGDMA" },
+    { value: "Orientation Programmes", label: "Orientation Programmes" },
+    { value: "Collaborative Programs", label: "Collaborative Programs" },
+    { value: "Short term course", label: "Short term course" },
+  ];
+
+  const ModeAndOutreachOptions = [
+    { value: "FacetoFaceNumber", label: "Face to Face - Number" },
+    { value: "OverPhoneNumber", label: "Over Phone - Number" },
+    { value: "IndividualNumber", label: "Individual - Number" },
+    {
+      value: "total",
+      label: "Group and total members / subscribers - No. & No.",
+    },
+  ];
+
+  const ParticularsOptions = [
+    { value: "Farmers", label: "Farmers" },
+    { value: "RuralYouths", label: "Rural Youths" },
+    { value: "ExtensionPersonnel", label: "Extension Personnel" },
+    { value: "Youths", label: "Youths" },
+  ];
+
+  // Watching dropdown selections
+  const selectedRelatedTo = useWatch({ control, name: "relatedTo" });
+  const selectedMode = useWatch({ control, name: "modeAndOutreach" });
+
+  return (
+    <>
+      <Header />
+      <div className={styles.subMain}>
+        <div className={styles.whiteBackground}>
+          <div className={styles.borderFields}>
+            <div className={styles.tabContent}>
+              {/* Row 1 - Category */}
+              <div className={styles.formGroup1}>
+                <div className={styles.formItem}>
+                  <label>Category:</label>
+                  <Controller
+                    name="category"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={CategoryOptions}
+                        onChange={(opt) => field.onChange(opt.value)}
+                        value={
+                          CategoryOptions.find(
+                            (opt) => opt.value === field.value
+                          ) || null
+                        }
+                        placeholder="-- Select --"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                      />
+                    )}
+                  />
+                </div>
+              </div>
+
+              {/* Conditional Rows depending on RelatedTo */}
+              {selectedRelatedTo === "ExtensionActivity" ? (
+                <>
+                  {/* Row 2 - Title, RelatedTo, ExtensionActivity, Location */}
+                  <div className={styles.formGroup1}>
+                    <div className={styles.formItem}>
+                      <label>Title:</label>
+                      <input type="text" placeholder="Enter Title" />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Related to:</label>
+                      <Controller
+                        name="relatedTo"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            options={RelatedToOptions}
+                            onChange={(opt) => field.onChange(opt.value)}
+                            value={
+                              RelatedToOptions.find(
+                                (opt) => opt.value === field.value
+                              ) || null
+                            }
+                            placeholder="-- Select --"
+                            classNamePrefix="controllerSelect"
+                            className={styles.controllerSelect}
+                            isSearchable={true}
+                          />
+                        )}
+                      />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Extension Activity:</label>
+                      <Controller
+                        name="extensionActivity"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            options={ExtensionActivityOptions}
+                            onChange={(opt) => field.onChange(opt.value)}
+                            value={
+                              ExtensionActivityOptions.find(
+                                (opt) => opt.value === field.value
+                              ) || null
+                            }
+                            placeholder="-- Select --"
+                            classNamePrefix="controllerSelect"
+                            className={styles.controllerSelect}
+                            isSearchable={true}
+                          />
+                        )}
+                      />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Location:</label>
+                      <input type="text" placeholder="Enter Location" />
+                    </div>
+                  </div>
+
+                  {/* Row 3 - Date, Particulars, Mode */}
+                  <div className={styles.formGroup1}>
+                    <div className={styles.formItem}>
+                      <label>Date:</label>
+                      <input type="date" />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Particulars:</label>
+                      <Controller
+                        name="particular"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            options={ParticularsOptions}
+                            onChange={(opt) => field.onChange(opt.value)}
+                            value={
+                              ParticularsOptions.find(
+                                (opt) => opt.value === field.value
+                              ) || null
+                            }
+                            placeholder="-- Select --"
+                            classNamePrefix="controllerSelect"
+                            className={styles.controllerSelect}
+                            isSearchable={true}
+                          />
+                        )}
+                      />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Mode and Outreach:</label>
+                      <Controller
+                        name="modeAndOutreach"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            options={ModeAndOutreachOptions}
+                            onChange={(opt) => field.onChange(opt.value)}
+                            value={
+                              ModeAndOutreachOptions.find(
+                                (opt) => opt.value === field.value
+                              ) || null
+                            }
+                            placeholder="-- Select --"
+                            classNamePrefix="controllerSelect"
+                            className={styles.controllerSelect}
+                            isSearchable={true}
+                          />
+                        )}
+                      />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* Row 2 - Title, RelatedTo, Location, Date */}
+                  <div className={styles.formGroup1}>
+                    <div className={styles.formItem}>
+                      <label>Title:</label>
+                      <input type="text" placeholder="Enter Title" />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Related to:</label>
+                      <Controller
+                        name="relatedTo"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            options={RelatedToOptions}
+                            onChange={(opt) => field.onChange(opt.value)}
+                            value={
+                              RelatedToOptions.find(
+                                (opt) => opt.value === field.value
+                              ) || null
+                            }
+                            placeholder="-- Select --"
+                            classNamePrefix="controllerSelect"
+                            className={styles.controllerSelect}
+                            isSearchable={true}
+                          />
+                        )}
+                      />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Location:</label>
+                      <input type="text" placeholder="Enter Location" />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Date:</label>
+                      <input type="date" />
+                    </div>
+                  </div>
+
+                  {/* Row 3 - Particulars, Mode */}
+                  <div className={styles.formGroup1}>
+                    <div className={styles.formItem}>
+                      <label>Particulars:</label>
+                      <Controller
+                        name="particular"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            options={ParticularsOptions}
+                            onChange={(opt) => field.onChange(opt.value)}
+                            value={
+                              ParticularsOptions.find(
+                                (opt) => opt.value === field.value
+                              ) || null
+                            }
+                            placeholder="-- Select --"
+                            classNamePrefix="controllerSelect"
+                            className={styles.controllerSelect}
+                            isSearchable={true}
+                          />
+                        )}
+                      />
+                    </div>
+
+                    <div className={styles.formItem}>
+                      <label>Mode and Outreach:</label>
+                      <Controller
+                        name="modeAndOutreach"
+                        control={control}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            options={ModeAndOutreachOptions}
+                            onChange={(opt) => field.onChange(opt.value)}
+                            value={
+                              ModeAndOutreachOptions.find(
+                                (opt) => opt.value === field.value
+                              ) || null
+                            }
+                            placeholder="-- Select --"
+                            classNamePrefix="controllerSelect"
+                            className={styles.controllerSelect}
+                            isSearchable={true}
+                          />
+                        )}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* ---- Dynamic Mode & Outreach fields ---- */}
+              {/* Keep your existing logic for dynamic NumberField sections here */}
+              {/* ---- Dynamic Mode & Outreach fields (in 4 grid) ---- */}
+              {selectedMode === "FacetoFaceNumber" && (
+                <div className={styles.formGroup1}>
+                  <div className={styles.formItemNumber}>
+                    <label>Farmers</label>
+                    <NumberField
+                      value={formData.farmers || 0}
+                      onChange={(val) =>
+                        setFormData({ ...formData, farmers: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                  <div className={styles.formItemNumber}>
+                    <label>Officials</label>
+                    <NumberField
+                      value={formData.officials || 0}
+                      onChange={(val) =>
+                        setFormData({ ...formData, officials: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                  <div className={styles.formItemNumber}>
+                    <label>Total</label>
+                    <NumberField
+                      value={
+                        (formData.farmers || 0) + (formData.officials || 0)
+                      }
+                      readOnly
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {selectedMode === "OverPhoneNumber" && (
+                <div className={styles.formGroup1}>
+                  <div className={styles.formItemNumber}>
+                    <label>No. of Phone Calls</label>
+                    <NumberField
+                      value={formData.phoneCalls || 0}
+                      onChange={(val) =>
+                        setFormData({ ...formData, phoneCalls: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {selectedMode === "IndividualNumber" && (
+                <div className={styles.formGroup1}>
+                  <div className={styles.formItem}>
+                    <label>Phone Number</label>
+                    <input
+                      type="text"
+                      placeholder="Enter Phone Number"
+                      value={formData.phone || ""}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+              )}
+
+              {selectedMode === "total" && (
+                <div className={styles.formGroup1}>
+                  {[
+                    "No of Phone Calls",
+                    "Male SC/ST",
+                    "Female SC/ST",
+                    "No of Facebook Posts",
+                    "No of SMS sent to registered farmers",
+                    "No of WhatsApp Groups",
+                    "No of WhatsApp Messages",
+                    "No of Answered WhatsApp Queries",
+                    "No of Face to Face Discussions",
+                    "No of Group Discussions",
+                    "No of Emails sent",
+                    "No of News Paper Coverage",
+                    "No of Beneficiaries",
+                    "Press Visit",
+                    "Press Meet",
+                    "Press Release",
+                    "Press Coverage",
+                    "App Developed",
+                    "Website Developed",
+                    "Links Developed",
+                    "Portal Developed",
+                    "No of Tweets",
+                  ].map((label, idx) => (
+                    <div key={idx} className={styles.formItemNumber}>
+                      <label>{label}</label>
+                      <NumberField
+                        value={formData[label] || 0}
+                        onChange={(val) =>
+                          setFormData({ ...formData, [label]: val })
+                        }
+                        min={0}
+                        step={1}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Last Row - Publisher, WebLinks, File (unchanged) */}
+              <div className={styles.borderFields}>
+                <div className={styles.tabContent}>
+                  <div className={styles.formGroup1}>
+                    <div className={styles.formItem}>
+                      <label>Publisher:</label>
+                      <input type="text" placeholder=" Enter Publisher" />
+                    </div>
+                    <div className={styles.formItem}>
+                      <label>WebLinks:</label>
+                      <input type="text" placeholder=" Enter WebLinks" />
+                    </div>
+                    <div className={styles.formItem}>
+                      <label>Published Document:</label>
+                      <input type="file" placeholder=" Choose file" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.backContinueBtn}>
+                <button type="button" className={styles.backButton}>
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default InfoSocialMediaService;
