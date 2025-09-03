@@ -23,7 +23,7 @@ const MainLayouts = () => {
 
 
   const labels = {
-    training: "Training Programmes Organized",
+    training: "Programs Organized / Participated",
     generalInfo: "General Information",
     otherActivities: "Any other activities",
     researchPublication: "Research Publications",

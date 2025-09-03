@@ -16,6 +16,14 @@
 
 }
 
+.numberInput input:focus {
+   outline: #ce4813;
+  
+    box-shadow: 0 0 0 2px rgba(240, 152, 38, 0.884);
+}
+
+
+
  
 
 .numberInput button {
