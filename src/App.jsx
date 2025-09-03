@@ -14,6 +14,7 @@ import AsmMain from "./Components/ASM/AsmMain.jsx";
 import DeuMain from "./Components/DEU/DeuMain.jsx";
 import Login from "./Components/Login.jsx";
 import Other from "./Components/ATIC/Other.jsx";
+import InfoSocialMediaService  from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -83,9 +84,10 @@ function App() {
       <UserProvider>
         <DropDownProvider>
           <Routes>
+            <Route path='/' element={<InfoSocialMediaService />} />
             <Route path="/mainLayout" element={<MainLayouts />} />
             <Route path="/fhgfh" element={<EntriesDropDown />} />
-            <Route path='/' element={<Login />} />
+            <Route path='/abc' element={<Login />} />
             <Route path='/land' element={<LandingPage />} />
 
             <Route path="/deu" element={<DeuMain />} />
