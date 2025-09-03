@@ -81,7 +81,7 @@ const Header = ({ style = {} }) => {
                 <FontAwesomeIcon
                   icon={faHome}
                   style={{ color: "white", height: "40px", width: "40px" }}
-                  onClick={() => navigate("/land")}
+                  onClick={() => navigate("/mainLayout")}
                 />
               </h3>
             )}

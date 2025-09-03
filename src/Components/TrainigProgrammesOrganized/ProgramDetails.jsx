@@ -16,6 +16,19 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   // console.log("Selected Institute from navigation:", selectedInstitute);
 
 
+  const calculateDuration = (start, end) => {
+    if(!start || !end) return "";
+
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+
+    if(isNaN(startDate) || isNaN(endDate) || endDate < startDate) return "";
+
+    const diffTime = Math.abs(endDate - startDate);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return `${diffDays} day(s)`;
+  }
+
   const TrainingModeOptions = [
     { value: "Online", label: "Online" },
     { value: "Offline", label: "Offline" },
@@ -71,8 +84,37 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Other", label: "Other" },
   ];
 
-  const courseOptions = [
-    { value: "CCINM ", label: "CCINM " },
+  const categoryOptions = [
+    { value: "Projects", label: "Projects " },
+    { value: "Testing Trial", label: "Testing Trial " },
+    { value: "CCINM", label: "CCINM " },
+    { value: "Conference", label: "Conference " },
+    { value: "seminars", label: "seminars " },
+    { value: "symposia", label: "symposia " },
+    { value: "workshops", label: "workshops " },
+    { value: "On Farm Testing", label: "On Farm Testing " },
+    { value: "Demonstration", label: "Demonstration " },
+    { value: "training programmes", label: "training programmes " },
+    { value: "winter school", label: "winter school " },
+    { value: "summer school", label: "summer school " },
+    { value: "FFS", label: "FFS " },
+    { value: "Awareness Programme", label: "Awareness Programme " },
+    { value: "Walkathon", label: "Walkathon " },
+    { value: "Brainstorming session", label: "Brainstorming session " },
+    { value: "Conclave", label: "Conclave " },
+    { value: "Congress", label: "Congress " },
+    { value: "Campaign", label: "Campaign " },
+    { value: "meeting", label: "meeting " },
+    { value: "Exhibition", label: "Exhibition " },
+    { value: "Mela's", label: "Mela's " },
+    { value: "Field days", label: "Field days " },
+    { value: "Annual Group Meeting", label: "Annual Group Meeting " },
+    { value: "Group discussion", label: "Group discussion " },
+    { value: "Visits", label: "Visits " },
+    { value: "Educational tour", label: "Educational tour " },
+    { value: "Special days", label: "Special days " },
+    { value: "Important events", label: "Important events " },
+    { value: "Camps", label: "Camps " },
     { value: "Diploma courses", label: "Diploma courses" },
     { value: "Certificate Courses", label: "Certificate Courses" },
     { value: "Summer Special courses", label: "Summer Special courses" },
@@ -115,6 +157,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "State", label: "State" },
     { value: "National", label: "National" },
     { value: "InterNational", label: "InterNational" },
+    { value: "Other", label: "Others" },
 
   ];
 
@@ -147,14 +190,14 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               render={({ field }) => (
                 <Select
                   {...field}
-                  options={courseOptions}
+                  options={categoryOptions}
                   value={
-                    courseOptions.find(
-                      (opt) => opt.value === formData.course
+                    categoryOptions.find(
+                      (opt) => opt.value === formData.category
                     ) || null
                   }
                   onChange={(opt) =>
-                    setFormData({ ...formData, course: opt.value })
+                    setFormData({ ...formData, category: opt.value })
                   }
                   placeholder="-- Select --"
                   classNamePrefix="controllerSelect"
@@ -182,7 +225,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               )}
             />
           </div>
-          {formData.course === "Collaborative Programs" && (
+          {formData.category === "Collaborative Programs" && (
             <>
               <div className={styles.formSubItem}>
                 <label>Collaborative Programs Option:</label>
@@ -241,7 +284,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           )}
 
           <OtherTextField
-            watchValue={formData.course}
+            watchValue={formData.category}
             expectedValue="Other"
             register={register}
             name="otherTypeOfCourse"
@@ -265,21 +308,21 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           </div>
 
           <div className={styles.formItem}>
-            <label>Title of the Training:</label>
+            <label>Title :</label>
             <input
               type="text"
               value={formData?.title || ""}
               onChange={(e) =>
                 setFormData({ ...formData, title: e.target.value })
               }
-              placeholder="Enter Title of the Training"
+              placeholder="Enter Title"
 
             />
 
           </div>
 
           <div className={styles.formItem}>
-            <label>Mode of Training:</label>
+            <label>Mode:</label>
             <Controller
               name="modeOfTraining"
               control={control}
@@ -321,17 +364,6 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 />
               )}
             />
-
-            {/* 
-            <OtherTextField
-              watchValue={formData.modeOfTraining}
-              expectedValue="Other"
-              register={register}
-              name="otherMode"
-              label="Other Training Mode"
-              value={formData?.otherMode || ""}
-              onChange={(val) => setFormData({ ...formData, otherMode: val })}
-              className={styles.formItem1} /> */}
 
           </div>
 
@@ -516,6 +548,18 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           </div>
 
           <div className={styles.formItem}>
+            <label>Duration:</label>
+            <input
+              type="text"
+              readOnly
+              value={calculateDuration(formData?.startDate, formData?.endDate)} 
+              onChange={(e) =>
+                setFormData({ ...formData, duration: e.target.value })
+              }
+            />
+          </div>
+
+          <div className={styles.formItem}>
             <label>Region:</label>
             <Controller
               name="region"
@@ -561,6 +605,16 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             />
 
           </div>
+
+          <OtherTextField
+            watchValue={formData.region}
+            expectedValue="Other"
+            register={register}
+            name="otherRegion"
+            label="Other Region"
+            value={formData?.otherRegion || ""}
+            onChange={(val) => setFormData({ ...formData, otherRegion: val })}
+            className={styles.formItem1} />
 
 
           <div className={styles.formItem}>
@@ -629,7 +683,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             register={register}
             name="otherSourceOfFund"
             label="Other Source of Fund"
-            value={formData?.otherThematicArea || ""}
+            value={formData?.otherSourceOfFund || ""}
             onChange={(val) => setFormData({ ...formData, otherSourceOfFund: val })}
             className={styles.formItem1} />
 
@@ -716,6 +770,19 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             />
 
           </div>
+          
+          <div className={styles.formItemNumber}>
+
+            <label>Area (HA):</label>
+
+            <NumberField
+              value={formData?.area || 0}
+              onChange={(val) => setFormData({ ...formData, area: val })}
+              min={0}
+              step={1} />
+
+          </div>
+
         </div>
 
 
@@ -864,6 +931,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
           </div>
         )}
+
+
+        {formData.course}
 
       </div>
 

@@ -14,6 +14,7 @@ import Publications from "../Components/ResearchPublications/Publications";
 import ExtensionLiterature from "../Components/ResearchPublications/ExtensionLiterature";
 import AnyOtherActivity from "../Components/OtherActivities/AnyOtherActivity";
 import Report from "../Components/TrainigProgrammesOrganized/Report";
+import { useLocation } from "react-router-dom";
 
 const TRAINING_STEPS = [
   {
@@ -25,7 +26,7 @@ const TRAINING_STEPS = [
     Component: ParticipantDemographics,
   },
   {
-    name: "Training Content And Resources",
+    name: "Program Content And Resources",
     Component: TrainingContentResources,
   },
   {
@@ -82,13 +83,11 @@ const OTHER_ACTIVITY = [
 ]
 
 const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
-  console.log({
-    ProgramDetails,
-    ParticipantDemographics,
-    TrainingContentResources,
-    AdvisoryServices,
-  });
 
+  const location = useLocation();
+  console.log("Location state:", location.state); 
+  const { label } = location.state || {label: ""};
+console.log("Extracted label:", label);
   if (type == "training") {
     return (
       <StepperComponent
@@ -96,17 +95,19 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
         onSubmit={onSubmit}
         editData={editData}
         redirectPath={redirectPath}
+        label={label}
       />
     );
   }
 
   if (type == "generalInfo") {
-    return ( 
+    return (
       <StepperComponent
         stepsConfig={GENERAL_INFO}
         onSubmit={onSubmit}
         editData={editData}
-         redirectPath={redirectPath}
+        redirectPath={redirectPath}
+        label={label}
       />
     );
   }
@@ -120,6 +121,7 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
         onSubmit={onSubmit}
         editData={editData}
         redirectPath={redirectPath}
+        label={label}
       />
     );
 
@@ -132,6 +134,7 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
         onSubmit={onSubmit}
         editData={editData}
         redirectPath={redirectPath}
+        label={label}
       />
     );
 

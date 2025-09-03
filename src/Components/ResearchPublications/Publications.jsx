@@ -21,6 +21,20 @@ const Publications = ({ formData = {}, setFormData }) => {
         { value: "Book", label: "Book" },
         { value: "Book Chapter", label: "Book Chapter" },
         { value: "Research Articles", label: "Research Articles" },
+        { value: "Short note", label: "Short note" },
+        { value: "Review Paper", label: "Review Paper" },
+        { value: "Short Communication", label: "Short Communication" },
+        { value: "Review article", label: "Review article" },
+        { value: "Poster", label: "Poster" },
+        { value: "Broucher", label: "Broucher" },
+        { value: "special article", label: "special article" },
+        { value: "bulletin", label: "bulletin" },
+        { value: "Handouts", label: "Handouts" },
+        { value: "News Letter", label: "News Letter" },
+        { value: "Booklet", label: "Booklet" },
+        { value: "succes stories", label: "succes stories" },
+        { value: "coordinated to TV and radio programme", label: "coordinated to TV and radio programme" },
+
         { value: "Not Applicable", label: "Not Applicable" },
         { value: "Other", label: "Other" },
 
@@ -31,15 +45,16 @@ const Publications = ({ formData = {}, setFormData }) => {
         { value: "Periodical", label: "Periodical" },
         { value: "Journals", label: "Journals" },
         { value: "Papers", label: "Papers" },
+        { value: "Online", label: "Online" },
+        { value: "Hardcopy", label: "Hardcopy" },
         { value: "Not Applicable", label: "Not Applicable" },
         { value: "Other", label: "Other" },
     ];
 
-    const TypesOfOptions = [
-        { value: "Date", label: "Date" },
-        { value: "Vol No", label: "Vol No" },
-        { value: "Page", label: "Page" },
-        { value: "Not Applicable", label: "Not Applicable" },
+    const regionOptions = [
+        { value: "State", label: "State" },
+        { value: "National", label: "National" },
+        { value: "InterNational", label: "InterNational" },
         { value: "Other", label: "Other" },
     ];
     return (
@@ -90,17 +105,16 @@ const Publications = ({ formData = {}, setFormData }) => {
                             )}
                         />
 
-
-                        <OtherTextField
-                            watchValue={formData.typeOfPublication}
-                            expectedValue="Other"
-                            register={register}
-                            name="otherPublication"
-                            label="Other Type of Publication"
-                            value={formData?.otherPublication || ""}
-                            onChange={(val) => setFormData({ ...formData, otherPublication: val })} />
-
                     </div>
+                    <OtherTextField
+                        watchValue={formData.typeOfPublication}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherPublication"
+                        label="Other Type of Publication"
+                        value={formData?.otherPublication || ""}
+                        onChange={(val) => setFormData({ ...formData, otherPublication: val })}
+                        className={styles.formItem1} />
 
                     <div className={styles.formItem}>
                         <label>Title of Publication:</label>
@@ -175,33 +189,35 @@ const Publications = ({ formData = {}, setFormData }) => {
                         />
 
 
-                        <OtherTextField
-                            watchValue={formData.modeOfPublication}
-                            expectedValue="Other"
-                            register={register}
-                            name="otherModeOfPublication"
-                            label="Other Mode of Publication"
-                            value={formData?.otherModeOfPublication || ""}
-                            onChange={(val) => setFormData({ ...formData, otherModeOfPublication: val })} />
 
                     </div>
+                    <OtherTextField
+                        watchValue={formData.modeOfPublication}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherModeOfPublication"
+                        label="Other Mode of Publication"
+                        value={formData?.otherModeOfPublication || ""}
+                        onChange={(val) => setFormData({ ...formData, otherModeOfPublication: val })}
+                        className={styles.formItem1} />
+
 
                     <div className={styles.formItem}>
-                        <label>Options:</label>
+                        <label>Region:</label>
                         <Controller
-                            name="typeOfOptions"
+                            name="region"
                             control={control}
                             render={({ field }) => (
                                 <Select
                                     {...field}
-                                    options={TypesOfOptions}
+                                    options={regionOptions}
                                     value={
-                                        TypesOfOptions.find(
-                                            (opt) => opt.value === formData.typeOfOptions
+                                        regionOptions.find(
+                                            (opt) => opt.value === formData.region
                                         ) || null
                                     }
                                     onChange={(opt) =>
-                                        setFormData({ ...formData, typeOfOptions: opt.value })
+                                        setFormData({ ...formData, region: opt.value })
                                     }
                                     placeholder="-- Select --"
                                     classNamePrefix="controllerSelect"
@@ -229,18 +245,93 @@ const Publications = ({ formData = {}, setFormData }) => {
                             )}
                         />
 
-
-                        <OtherTextField
-                            watchValue={formData.typeOfOptions}
-                            expectedValue="Other"
-                            register={register}
-                            name="otherOptions"
-                            label="Other Type of Options"
-                            value={formData?.otherOptions || ""}
-                            onChange={(val) => setFormData({ ...formData, otherOptions: val })} />
-
                     </div>
 
+                    <OtherTextField
+                        watchValue={formData.region}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherRegion"
+                        label="Other Region"
+                        value={formData?.otherRegion || ""}
+                        onChange={(val) => setFormData({ ...formData, otherRegion: val })}
+                        className={styles.formItem1} />
+
+                </div>
+
+                <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                    <div className={` ${styles.formGroup3}`} >
+                        <label htmlFor='sourceOfInfo' > Source of Information
+                        </label>
+                    </div>
+
+                    <div className={`${styles.formGroup1}`} >
+                        <div className={styles.formItem}>
+                            <label>Date:</label>
+                            <input
+                                type="date"
+                                value={formData?.proposalDate || ""}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, proposalDate: e.target.value })
+                                }
+
+                            />
+
+                        </div>
+                        <div className={styles.formItem}>
+                            <label>Source :</label>
+                            <Controller
+                                name="typeOfPublication"
+                                control={control}
+                                render={({ field }) => (
+                                    <Select
+                                        {...field}
+                                        options={PublicationTypes}
+                                        value={
+                                            PublicationTypes.find(
+                                                (opt) => opt.value === formData.typeOfPublication
+                                            ) || null
+                                        }
+                                        onChange={(opt) =>
+                                            setFormData({ ...formData, typeOfPublication: opt.value })
+                                        }
+                                        placeholder="-- Select --"
+                                        classNamePrefix="controllerSelect"
+                                        className={styles.controllerSelect}
+                                        isSearchable={true}
+                                        styles={{
+                                            control: (base, state) => ({
+                                                ...base,
+                                                borderColor: state.isFocused ? "transparent" : "black",
+                                                boxShadow: "none"
+
+                                            }),
+                                            option: (base) => ({
+                                                ...base,
+                                                backgroundColor: undefined,
+                                                color: undefined,
+                                            }),
+
+                                            placeholder: (base) => ({
+                                                ...base,
+                                                color: "gray",
+                                            }),
+                                        }}
+                                    />
+                                )}
+                            />
+
+                        </div>
+                        <OtherTextField
+                            watchValue={formData.typeOfPublication}
+                            expectedValue="Other"
+                            register={register}
+                            name="otherPublication"
+                            label="Other Type of Publication"
+                            value={formData?.otherPublication || ""}
+                            onChange={(val) => setFormData({ ...formData, otherPublication: val })}
+                            className={styles.formItem1} />
+                    </div>
                 </div>
 
             </div>

@@ -1,59 +1,46 @@
 import React, { useState } from 'react'
-import { useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate, Link, createPath } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import { useDropdownOptions } from './DropDownContext';
 import styles from "../Styles/EntriesDropDown.module.css"
+import Header from '../Layouts/Header';
 
-const EntriesDropDown = ({ type, label, name = "training" }) => {
+const EntriesDropDown = () => {
     const navigate = useNavigate();
     const { control } = useForm();
+    const location = useLocation();
 
-    const { trainingEntries1, generalInfo1, otherActivities1, researchPublication1, anyOtherActivities1 } = useDropdownOptions();
-
-    const options = () => {
-        if (type === "training") {
-            return trainingEntries1;
-        }  else if(type === "generalInfo") {
-            return generalInfo1;
-        } else if (type === "otherActivities") { //layout button
-            return otherActivities1;
-        } else if(type === "researchPublication") {
-            return researchPublication1;
-        } else if(type === "anyOtherActivities") {
-            return anyOtherActivities1;
-        }
-        return [];
+    const { type, label, createPath, historyPath } = location.state || {
+        type: "training",
+        label: "Programs Organized / Participated",
+        createPath: "/createTraining",
+        historyPath: "/trainingHistory"
     }
 
     return (
         <>
+            <Header/>
 
-                <div className={styles.rightContainer}>
-                <div className={styles.subRightContainer}>
-                   {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
-                    <Controller
-                        name={name}
-                        control={control}
-                        render={({ field }) => (
-                            <Select
-                                {...field}
-                                options={options()}
-                                placeholder="--Select-- "
-                                classNamePrefix="controllerSelect"
-                                isSearchable
-                                onChange={(selected) => {
-                                    field.onChange(selected);
-                                    if (selected?.url) {
-                                        navigate(selected.url);
-                                    }
-                                }}
-
-                            />
-
-                        )}
-                    />
-                </div>
+            <div className={styles.btn1}>
+                {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
+               
+                
+                    <div className={styles.row1}>
+                        <button
+                            className={styles.navbtn}
+                            onClick={() => navigate(createPath, { state: { label } })}
+                        >
+                            Create New Entries
+                        </button>
+                        <button
+                            className={styles.navbtn}
+                            onClick={() => navigate(historyPath, { state: { label } })}
+                        >
+                            History
+                        </button>
+                    </div>
+                
             </div>
         </>
     )

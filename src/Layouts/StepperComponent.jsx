@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import styles from '/src/Styles/Stepper.module.css'
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '../Layouts/Header'
-const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }) => {
+const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, label }) => {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isComplete, setIsComplete] = useState(false);
@@ -30,7 +30,13 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
 
 
   useEffect(() => {
-    if (editData) {
+    if (!editData) {
+      setFormData({}); // reset form for new entry
+      setCurrentStep(1);
+      setIsComplete(false);
+      setHasSubmitted(false);
+    }
+    else {
       setFormData(editData);
       setCurrentStep(1);
       setIsComplete(false);
@@ -64,8 +70,8 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
             setIsComplete(false);
             setCurrentStep(1);
             setHasSubmitted(false);
-            
-            navigate("/mainLayout", { state: { active: redirectPath }});
+
+            navigate("/mainLayout", { state: { active: redirectPath } });
           }, 0);
         }
         return prevStep;
@@ -91,63 +97,77 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath }
 
   return (
     <>
-      <Header />
-      <div className={styles.subMain}>
-        <div className={styles.whiteBgContainer}>
-          <div className={styles.stepper}>
-            {stepsConfig.map((step, index) => {
-              return (
-                <div key={step.name}
-                  ref={(el) => (stepRef.current[index] = el)}
-                  className={`${styles.step} ${currentStep > index + 1 || isComplete ? styles.complete : ""
-                    } ${currentStep === index + 1 ? styles.active : ""}`}>
+      <div className={styles.mainStepper}>
+        <Header />
+        <div className={styles.stepperLabel}>
+          <div className={styles.stepperLabel1}>
+            {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
+          </div>
+        </div>
+        <div className={styles.subMain}>
+          <div className={styles.whiteBgContainer}>
+            <div className={styles.stepper}>
+              {stepsConfig.map((step, index) => {
+                let stepName = step.name;
 
-                  <div className={styles.stepNumber}>{
-                    currentStep > index + 1 || isComplete ? (<span>&#10003;</span>
-                    ) : (
-                      index + 1
-                    )}</div>
-                  <div className={styles.stepName}>{step.name}</div>
+                if (step.name === "Program Details" && (formData?.category === "Projects" || formData?.category === "Testing Trial")) {
+                  stepName = "Project";
+                }
+
+                return (
+                  <div key={step.name}
+                    ref={(el) => (stepRef.current[index] = el)}
+                    className={`${styles.step} ${currentStep > index + 1 || isComplete ? styles.complete : ""
+                      } ${currentStep === index + 1 ? styles.active : ""}`}>
+
+                    <div className={styles.stepNumber}>{
+                      currentStep > index + 1 || isComplete ? (<span>&#10003;</span>
+                      ) : (
+                        index + 1
+                      )}</div>
+                    <div className={styles.stepName}>{stepName}</div>
+                  </div>
+                )
+              })
+              }
+              {stepsConfig.length > 1 && (
+                <div className={styles.progressBar}
+                  style={{
+                    width: `calc(100% - ${margins.marginLeft + margins.marginRight}px)`,
+                    marginLeft: margins.marginLeft,
+                    marginRight: margins.marginRight,
+                  }}>
+                  <div className={styles.progress} style={{ width: `${calculateProgressBarWidth()}%` }}>
+
+                  </div>
+
                 </div>
-              )
-            })
-            }
-            {stepsConfig.length > 1 && (
-              <div className={styles.progressBar}
-                style={{
-                  width: `calc(100% - ${margins.marginLeft + margins.marginRight}px)`,
-                  marginLeft: margins.marginLeft,
-                  marginRight: margins.marginRight,
-                }}>
-                <div className={styles.progress} style={{ width: `${calculateProgressBarWidth()}%` }}>
+              )}
+            </div>
 
+
+            <ActiveComponent formData={formData} setFormData={setFormData}
+            />
+
+            {!isComplete && (
+              <>
+                <div className={styles.backContinueBtn}>
+                  {currentStep > 1 &&
+                    <button type='button' className={styles.backButton} onClick={handleBack}>
+
+                      Back
+                    </button>
+                  }
+                  <button type='button' className={styles.continueButton} onClick={handleNext}>
+                    {currentStep === stepsConfig.length ? "Submit" : "Save & Next"}
+                  </button>
                 </div>
 
-              </div>
+              </>
             )}
           </div>
-
-
-          <ActiveComponent formData={formData} setFormData={setFormData}
-          />
-
-          {!isComplete && (
-            <>
-              <div className={styles.backContinueBtn}>
-                {currentStep > 1 &&
-                  <button type='button' className={styles.backButton} onClick={handleBack}>
-
-                    Back
-                  </button>
-                }
-                <button type='button' className={styles.continueButton} onClick={handleNext}>
-                  {currentStep === stepsConfig.length ? "Submit" : "Save & Next"}
-                </button>
-              </div>
-
-            </>
-          )}
         </div>
+
       </div>
     </>
   )

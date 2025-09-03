@@ -1,28 +1,29 @@
 :global(.controllerSelect__control) {
-    
-    border: 1px solid #ce5d13 !important;
-    border-radius: 5px !important;
-    width: 100% !important;
-    min-width: 150px;
-    max-width: 320px !important;
-    font-size: clamp(0.5rem, 10vw, 1rem) !important;
-    box-sizing: border-box !important;
-    background-color: whitesmoke !important;
+
+  border: 1px solid #ce5d13 !important;
+  border-radius: 5px !important;
+  width: 100% !important;
+  min-width: 150px;
+  max-width: 320px !important;
+  font-size: clamp(0.5rem, 10vw, 1rem) !important;
+  box-sizing: border-box !important;
+  background-color: whitesmoke !important;
 }
 
 :global(.controllerSelect__placeholder) {
-   color: rgb(81, 70, 180) !important;
+  color: rgb(81, 70, 180) !important;
 
 
 }
 
 :global(.controllerSelect__control--is-focused) {
   border-color: #ce4813 !important;
-   box-shadow: 0 0 0 2px rgba(240, 152, 38, 0.884) !important;
+  box-shadow: 0 0 0 2px rgba(240, 152, 38, 0.884) !important;
 
 }
+
 :global(.controllerSelect__menu) {
-    background-color: whitesmoke !important;
+  background-color: whitesmoke !important;
 }
 
 :global(.controllerSelect__option) {
@@ -40,8 +41,9 @@
   background-color: gray;
   color: black;
 }
+
 :global(.controllerSelect__option:active) {
-    background-color: rgba(128, 128, 128, 0.683) !important;
+  background-color: rgba(128, 128, 128, 0.683) !important;
 }
 
 
@@ -50,13 +52,53 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  width:300px;
+  width: 300px;
 }
 
 .dropdownLabel {
-  font-size: 20px;
+  font-size: clamp(1rem, 2.5vw, 2rem);
   font-weight: 600;
   margin-bottom: 8px;
- color: rgb(30, 15, 165);
- /* text-align: center; */
+  color: rgb(30, 15, 165);
+  text-align: center;
+}
+
+
+.btn1 {
+  margin-top: 5%;
+
+  justify-content: center;
+
+}
+
+.row1,
+.row2,
+.row3 {
+  display: flex;
+  padding: 20px;
+  gap: 60px;
+  justify-content: center;
+  margin-top: 0px;
+  flex-wrap: wrap;
+}
+
+.navbtn {
+  width: 15%;
+  background: linear-gradient(40deg, rgb(247, 238, 141), rgb(255, 187, 0), rgb(255, 145, 0));
+  height: 15vh;
+  border: 5px solid transparent;
+  margin: 10px;
+  font-size: clamp(1rem, 1.5vw, 2rem);
+  font-weight: 600;
+  border-image: linear-gradient(40deg, rgb(251, 87, 28), rgb(212, 212, 3)) 1;
+  transition: border-image 500ms linear;
+  text-decoration: none;
+  color: black;
+  text-align: center;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 0 0 5px rgb(251, 87, 28);
 }

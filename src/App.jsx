@@ -84,7 +84,7 @@ function App() {
         <DropDownProvider>
           <Routes>
             <Route path="/mainLayout" element={<MainLayouts />} />
-            <Route path="/fhgfh" element={<EntriesDropDown />} />
+            <Route path="/entry" element={<EntriesDropDown />} />
             <Route path='/' element={<Login />} />
             <Route path='/land' element={<LandingPage />} />
 

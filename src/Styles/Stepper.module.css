@@ -1,3 +1,8 @@
+.mainStepper {
+  width: 100%;
+  min-height: 100vh;
+}
+
 .subMain {
   width: 100%;
   display: flex;
@@ -7,10 +12,10 @@
 
 .whiteBgContainer {
   background-color: white;
-  width: 60%;
+  width: 80%;
   max-height: 70vh;
   padding: 20px;
-  margin: 5em 0;
+  margin:  0;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
   overflow-y: auto;
@@ -75,45 +80,46 @@
 }
 
 .continueButton {
-    display: block;
-    margin: auto;
-    cursor: pointer;
-    height: 2.5rem;
-    width: 200px;
-    border: 2px solid #d98400;
-    color: black;
-    background-color: #FFC90E;
-    border-radius: 20px;
-    font-size: 20px;
-    margin-top: 5PX;
+  display: block;
+  margin: auto;
+  cursor: pointer;
+  height: 2.5rem;
+  width: 200px;
+  border: 2px solid #d98400;
+  color: black;
+  background-color: #FFC90E;
+  border-radius: 20px;
+  font-size: 20px;
+  margin-top: 1em;
 
 }
 
 .continueButton:hover {
-    background-color: orange !important;
+  background-color: orange !important;
 }
+
 .backContinueBtn {
-    display: flex;
+  display: flex;
 
 }
- 
+
 .backButton {
-   display: block;
-    margin: auto;
-    cursor: pointer;
-    height: 2.5rem;
-    width: 100px;
-    border: 2px solid #d98400;
-    color: black;
-    background-color: #FFC90E;
-    border-radius: 20px;
-    font-size: 20px;
-    margin-top: 5PX;
+  display: block;
+  margin: auto;
+  cursor: pointer;
+  height: 2.5rem;
+  width: 100px;
+  border: 2px solid #d98400;
+  color: black;
+  background-color: #FFC90E;
+  border-radius: 20px;
+  font-size: 20px;
+  margin-top: 1em;
 
 }
 
 .backButton:hover {
-    background-color: orange !important;
+  background-color: orange !important;
 }
 
 .historyTable {
@@ -126,7 +132,7 @@
   border: 1px solid black;
   padding: 8px;
   text-align: center;
-  
+
 }
 
 .historyTable th {
@@ -147,7 +153,8 @@
 }
 
 .editButton {
-  background-color: #28a745; /* Green */
+  background-color: #28a745;
+  /* Green */
 }
 
 .editButton:hover {
@@ -155,18 +162,39 @@
 }
 
 .deleteButton {
-  background-color: #dc3545; /* Red */
+  background-color: #dc3545;
+  /* Red */
 }
 
 .deleteButton:hover {
   background-color: #c82333;
 }
 
+.stepperLabel {
+  display: flex;
+  justify-content: center;
+  margin-top: 1%;
+  /* width: 100%; */
+}
 
+.stepperLabel1 {
+  text-align: center;
+  /* background-color: #FFC90E;
+  border: 1px solid #d98400;
+  border-radius: 2em;
+  width: 50%; */
+  
+}
 
-
-
-
-
-
-
+.dropdownLabel {
+  font-size: clamp(1rem, 1.5vw, 2rem);
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: rgb(30, 15, 165);
+  background: linear-gradient(40deg, rgb(247, 238, 141), rgb(255, 187, 0));
+  border: 1px solid #d98400;
+  border-radius: 2em;
+  padding: 0 1em;
+  /* width: 50%; */
+  text-align: center;
+}
