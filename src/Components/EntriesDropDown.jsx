@@ -29,7 +29,7 @@ const EntriesDropDown = () => {
                     <div className={styles.row1}>
                         <button
                             className={styles.navbtn}
-                            onClick={() => navigate(createPath, { state: { label } })}
+                             onClick={() => navigate(createPath, { state: { label, resetEdit: true } })}
                         >
                             Create New Entries
                         </button>

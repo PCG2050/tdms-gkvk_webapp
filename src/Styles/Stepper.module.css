@@ -9,6 +9,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
 }
 
 .whiteBgContainer {
@@ -207,4 +208,66 @@
   padding: 0 1em;
   /* width: 50%; */
   text-align: center;
+}
+
+.formGroup1 {
+    display: flex;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 15px;
+    justify-content:flex-start;
+    align-items: flex-start;
+    margin-top:20px;
+
+}
+
+
+.formItem label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
+}
+
+.formItem {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.formItem label{
+    font-size:18px;
+}
+
+
+.formItem input {
+    padding: clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 320px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: whitesmoke;
+}
+
+.formItem input::placeholder {
+    color: rgb(81, 70, 180) !important;
+    font-size: 14px;
+
+}
+
+.addbtn {
+   border: 2px solid #d98400;
+    border-radius: 5px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: #FFC90E;
+    margin-top:30px;
+    padding:9px;
+}
+
+.addbtn:hover{
+  background-color: orange;
 }

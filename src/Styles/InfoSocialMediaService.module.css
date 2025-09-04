@@ -22,6 +22,8 @@
     /* overflow-y: auto;
     overflow-x: auto; */
     padding: 10px;
+    margin-top:15px!important;
+   
 
 }
 
@@ -220,4 +222,43 @@
 
 .backButton:hover {
     background-color: orange !important;
+}
+
+.formItem1 {
+    display: flex;
+    flex-direction: column;
+    width: 100%!important;
+}
+
+.formItem1 label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
+
+}
+
+.formItem1 input {
+    padding: clamp(0.1rem, 1.3vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 5px;
+    width: 100%!important;
+    max-width: 400px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: whitesmoke;
+}
+
+.formItem1 input::placeholder {
+    color: rgb(81, 70, 180) !important;
+    font-size: 14px;
+
+}
+
+.collaborationRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 1rem; /* space between fields */
+  margin-top: 1rem;
 }

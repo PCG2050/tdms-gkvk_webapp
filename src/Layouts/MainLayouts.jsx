@@ -41,10 +41,11 @@ const MainLayouts = () => {
 
     {
       label: "IPR",
-      type: "researchPublication",
-      createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      // type: "iprtype",
+      createPath: "/ipr",
+      historyPath: "/iprHistory"
     },
+
     {
       label: "Nomination and Rewards",
       type: "researchPublication",
@@ -54,9 +55,9 @@ const MainLayouts = () => {
 
     {
       label: "Information / Social Media Service",
-      type: "researchPublication",
-      createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      // type: "researchPublication",
+      createPath: "/createInfoSocialMedia",
+      historyPath: "/infoSocialMediaHistory"
     },
 
     {
