@@ -48,9 +48,9 @@ const MainLayouts = () => {
 
     {
       label: "Nomination and Rewards",
-      type: "researchPublication",
-      createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      type: "nominationtype",
+      createPath: "/nomination",
+      historyPath: "/nominationHistory"
     },
 
     {

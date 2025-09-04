@@ -3,14 +3,14 @@ import Header from "/src/Layouts/Header";
 import backgroundimg from "/src/assets/Background2.png";
 import styles from "/src/Styles/Atic.module.css";
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import Advisory from '/src/Components/ATIC/Advisory'
 import Sales from '/src/Components/ATIC/Sales'
 import Other from '/src/Components/ATIC/Other'
 import EntriesDropDown from "../EntriesDropDown";
 const AticMain = () => {
     const [activeBtn, setActiveBtn] = useState("advisory");
-
+    const navigate = useNavigate();
       const renderContent = () => {
     switch (activeBtn) {
       case "advisory":
@@ -18,15 +18,7 @@ const AticMain = () => {
       case "sales":
         return <Sales/>;
       case "other":
-        return (
-          <div  className={styles.dropdown}>
-          <EntriesDropDown
-         
-          type="anyOtherActivities"
-          label="Any Other Activities"
-          name="otherActivities"/>
-          </div>
-        );
+        return navigate("/createAnyActivity");
       default:
         return null;
     }

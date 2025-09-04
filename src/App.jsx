@@ -16,6 +16,7 @@ import Login from "./Components/Login.jsx";
 import Other from "./Components/ATIC/Other.jsx";
 import InfoSocialMediaService from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
 import Ipr from "./Components/IPR/Ipr.jsx"
+import NominationAndRewards from "./Components/NominationAndRewards/NominationAndRewards.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -36,7 +37,8 @@ function App() {
     generalInfo: [],
     anyOtherActivities: [],
     infoSocialMedia: [],
-    ipr:[],
+    ipr: [],
+    nomination: [],
   });
 
   const handleAddOrUpdate = (type, data) => {
@@ -179,7 +181,7 @@ function App() {
                 />
               }
             /> */}
-            
+
             {/* Information/ Social Media Service */}
             <Route
               path="/createInfoSocialMedia"
@@ -238,7 +240,34 @@ function App() {
             />
 
 
+            {/* Nomination */}
 
+            <Route
+              path="/nomination"
+              element={
+                <NominationAndRewards
+                  formData={
+                    editData?.type === "nominationtype" ? editData.item : {}
+                  }
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("nominationtype", data)
+                  }
+                />
+              }
+            />
+
+            <Route
+              path="/nominationHistory"
+              element={
+                <HistoryPage
+                  data={records.nomination || []}
+                  onEdit={(id) =>
+                    handleEdit("nominationtype", id, "/nomination")
+                  }
+                  onDelete={(id) => handleDelete("nominationtype", id)}
+                />
+              }
+            />
 
 
             <Route
