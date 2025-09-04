@@ -18,80 +18,180 @@ const Report = ({ formData = {}, setFormData }) => {
     { value: "8", label: "8" },
     { value: "9", label: "9" },
     { value: "10", label: "10" },
-  ]
+  ];
+
+  const handleFileChange = (e, key) => {
+    const file = e.target.files[0];
+    if (file) {
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("File size should be less than 5MB.");
+        e.target.value = ""; // reset input
+        return;
+      }
+
+      setFormData((prev) => ({
+        ...prev,
+        [key]: file,
+      }));
+    }
+  };
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
-        <div className={` ${styles.formGroup1}`} >
+        <div className={`${styles.borderFields} ${styles.tabContent}`} >
+          <div className={` ${styles.formGroup3}`} >
+            <label htmlFor='progressReport' > Progress Report
+            </label>
+          </div>
+          <div className={` ${styles.formGroup1}`} >
 
-          <div className={styles.formItem}>
-            <label>Reporting Year:</label>
-            <Controller
-              name="reportingYear"
-              control={control}
-              // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-              render={({ field }) => (
-                <Select
-                  {...field}
-                  options={ReportingYeareOptions}
-                  value={
-                    ReportingYeareOptions.find(
-                      (opt) => opt.value === formData.reportingYear
-                    ) || null
-                  }
-                  onChange={(opt) =>
-                    setFormData({ ...formData, reportingYear: opt.value })
-                  }
+            <div className={styles.formItem}>
+              <label>Reporting Year:</label>
+              <Controller
+                name="reportingYear"
+                control={control}
+                // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={ReportingYeareOptions}
+                    value={
+                      ReportingYeareOptions.find(
+                        (opt) => opt.value === formData.reportingYear
+                      ) || null
+                    }
+                    onChange={(opt) =>
+                      setFormData({ ...formData, reportingYear: opt.value })
+                    }
 
-                  placeholder="-- Select --"
-                  classNamePrefix="controllerSelect"
-                  className={styles.controllerSelect}
-                  isSearchable={true}
-                  styles={{
-                    control: (base, state) => ({
-                      ...base,
-                      borderColor: state.isFocused ? "transparent" : "black",
-                      boxShadow: "none"
+                    placeholder="-- Select --"
+                    classNamePrefix="controllerSelect"
+                    className={styles.controllerSelect}
+                    isSearchable={true}
+                    styles={{
+                      control: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? "transparent" : "black",
+                        boxShadow: "none"
 
-                    }),
-                    option: (base) => ({
-                      ...base,
-                      backgroundColor: undefined,
-                      color: undefined,
-                    }),
-                    input: (base) => ({
-                      ...base,
-                      border: "none",
-                      boxShadow: "none",
-                    }),
-                    indicatorSeparator: () => ({
-                      display: "none",
-                    }),
+                      }),
+                      option: (base) => ({
+                        ...base,
+                        backgroundColor: undefined,
+                        color: undefined,
+                      }),
+                      input: (base) => ({
+                        ...base,
+                        border: "none",
+                        boxShadow: "none",
+                      }),
+                      indicatorSeparator: () => ({
+                        display: "none",
+                      }),
 
-                    placeholder: (base) => ({
-                      ...base,
-                      color: "gray",
-                    }),
-                  }}
-                />
+                      placeholder: (base) => ({
+                        ...base,
+                        color: "gray",
+                      }),
+                    }}
+                  />
+                )}
+              />
+            </div>
+
+            <div className={styles.formItem}>
+              <label>Date:</label>
+              <input
+                type="date"
+                value={formData?.reportDate || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, reportDate: e.target.value })
+                }
+
+              />
+
+            </div>
+
+            <div className={styles.formItem}>
+              <label>Upload Photo:</label>
+              <input
+                type="file"
+                accept="image/jpeg, image/jpg, image/png"
+                onChange={(e) => handleFileChange(e, "fundReleaseSanctionLetter")}
+              />
+              {formData.fundReleaseSanctionLetter && (
+                <p>
+                  Selected file: <strong>{formData.fundReleaseSanctionLetter.name}</strong>
+                </p>
               )}
-            />
+            </div>
           </div>
-
-          <div className={styles.formItem}>
-            <label>Date:</label>
-            <input
-              type="date"
-              value={formData?.reportDate || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, reportDate: e.target.value })
-              }
-
-            />
-
-          </div>
-
         </div>
+
+        {(formData.category === "Projects" || formData.category === "Testing Trial") && (
+          <>
+            <div className={`${styles.borderFields} ${styles.tabContent}`} >
+              <div className={` ${styles.formGroup3}`} >
+                <label htmlFor='progressReport' > Project Completion Report
+                </label>
+              </div>
+              <div className={` ${styles.formGroup1}`} >
+
+                <div className={styles.formItem}>
+                  <label>Date:</label>
+                  <input
+                    type="date"
+                    value={formData?.projectCompletionDate || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, projectCompletionDate: e.target.value })
+                    }
+
+                  />
+
+                </div>
+
+                <div className={styles.formItem}>
+                  <label>Upload Photo:</label>
+                  <input
+                    type="file"
+                    accept="image/jpeg, image/jpg, image/png"
+                    onChange={(e) => handleFileChange(e, "projectCompletionLetter")}
+                  />
+                  {formData.projectCompletionLetter && (
+                    <p>
+                      Selected file: <strong>{formData.projectCompletionLetter.name}</strong>
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className={` ${styles.formGroup3}`} style={{marginTop: "1em"}}>
+              <label htmlFor='significantOutcome' > Significant Outcome
+              </label>
+            </div>
+            <div className={` ${styles.formGroup1}`} >
+
+              <div className={styles.formItem}>
+                <textarea value={formData.outcome} 
+                  style={{height:"200px", width:"100%"}}
+                  onChange={(e) => {
+                    const text = e.target.value;
+                    const words = text.trim().split(/\s+/);
+                    if (words.length <= 500) {
+                      setFormData({
+                        ...formData,
+                        outcome: text,
+                      });
+                    }}
+                  } placeholder='Enter up to 500 words'></textarea>
+
+              </div>
+            </div>
+
+          </>
+        )}
       </div>
 
     </>
