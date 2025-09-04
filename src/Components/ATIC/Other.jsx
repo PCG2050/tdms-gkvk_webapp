@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Header from "../../Layouts/Header";
 import styles from '/src/Styles/Stepper.module.css'
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 const Other = ({ onSubmit, editData, type, redirectPath }) => {
   const [formData, setFormData] = useState({
     activityName: editData?.activityName || "",
@@ -10,17 +10,26 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
 
   const navigate = useNavigate();
 
-const handleSubmit = () => {
-    if(onSubmit) {
+  const handleSubmit = () => {
+    if (onSubmit) {
       onSubmit(formData);
     }
     alert("Form Successfully Submitted!!");
     navigate('/modifyAnyActivity')
-}
+  };
+
+  const location = useLocation();
+  console.log("Location state:", location.state);
+  const { label } = location.state || { label: "" };
 
   return (
     <>
       <Header />
+      <div className={styles.stepperLabel}>
+        <div className={styles.stepperLabel1}>
+          {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
+        </div>
+      </div>
       <div
         style={{
           padding: "30px",
@@ -33,7 +42,7 @@ const handleSubmit = () => {
         }}
       >
         <div style={{ border: "2px solid black", padding: "20px", borderRadius: "5px" }}>
-          <p
+          {/* <p
             style={{
               fontSize: "clamp(1.2rem, 2.5vw, 1.5rem)",
               fontWeight: "bold",
@@ -43,20 +52,11 @@ const handleSubmit = () => {
             }}
           >
             Other Activity
-          </p>
+          </p> */}
 
           {/* Activity Name */}
           <div style={{ marginBottom: "20px" }}>
-            {/* <label
-            style={{
-              display: "block",
-              fontWeight: "bold",
-              marginBottom: "8px",
-              fontSize: "clamp(0.9rem, 2vw, 1rem)",
-            }}
-          >
-            Activity Name
-          </label> */}
+
             <textarea
               value={formData.activityName}
               maxLength={200}
@@ -101,19 +101,6 @@ const handleSubmit = () => {
             />
           </div>
 
-          {/* Show file name */}
-          {/* {formData.photo && (
-          <span
-            style={{
-              fontSize: "12px",
-              display: "block",
-              color: "#555",
-              marginTop: "5px",
-            }}
-          >
-            {formData.photo.name}
-          </span> */}
-          {/* )} */}
         </div>
 
         <button type='button' className={styles.backButton} onClick={handleSubmit} >

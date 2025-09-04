@@ -68,7 +68,7 @@ const LandingPage = () => {
                             )}
                         />
 
-                        <button onClick={handleNextDropDown} className={styles.continueButton}>Next</button>
+                        <button type='button' onClick={handleNextDropDown} className={styles.continueButton}>Next</button>
                     </div>
                 </div>
             </div>

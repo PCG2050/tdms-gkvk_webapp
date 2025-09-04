@@ -3,6 +3,7 @@ import styles from '/src/Styles/Training.module.css'
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from '../../Layouts/OtherTextField'
+import NumberField from '../../Layouts/NumberField';
 
 
 const Publications = ({ formData = {}, setFormData }) => {
@@ -57,13 +58,30 @@ const Publications = ({ formData = {}, setFormData }) => {
         { value: "InterNational", label: "InterNational" },
         { value: "Other", label: "Other" },
     ];
+
+    const handleFileChange = (e, key) => {
+        const file = e.target.files[0];
+        if (file) {
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("File size should be less than 5MB.");
+                e.target.value = ""; // reset input
+                return;
+            }
+
+            setFormData((prev) => ({
+                ...prev,
+                [key]: file,
+            }));
+        }
+    };
     return (
         <>
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
                 <div className={`${styles.formGroup1}`} >
 
                     <div className={styles.formItem}>
-                        <label>Type of Publications:</label>
+                        <label>Type :</label>
                         <Controller
                             name="typeOfPublication"
                             control={control}
@@ -117,7 +135,7 @@ const Publications = ({ formData = {}, setFormData }) => {
                         className={styles.formItem1} />
 
                     <div className={styles.formItem}>
-                        <label>Title of Publication:</label>
+                        <label>Title:</label>
                         <input
                             type="text"
                             placeholder="Enter Title of Publication"
@@ -146,7 +164,7 @@ const Publications = ({ formData = {}, setFormData }) => {
                     </div>
 
                     <div className={styles.formItem}>
-                        <label>Mode of Publication:</label>
+                        <label>Mode:</label>
                         <Controller
                             name="modeOfPublication"
                             control={control}
@@ -265,8 +283,8 @@ const Publications = ({ formData = {}, setFormData }) => {
                         </label>
                     </div>
 
-                    <div className={`${styles.formGroup1}`} >
-                        <div className={styles.formItem}>
+                    <div className={`${styles.formGroup2}`} >
+                        <div className={styles.formItem2}>
                             <label>Date:</label>
                             <input
                                 type="date"
@@ -278,7 +296,7 @@ const Publications = ({ formData = {}, setFormData }) => {
                             />
 
                         </div>
-                        <div className={styles.formItem}>
+                        <div className={styles.formItem2}>
                             <label>Source :</label>
                             <Controller
                                 name="typeOfPublication"
@@ -322,6 +340,20 @@ const Publications = ({ formData = {}, setFormData }) => {
                             />
 
                         </div>
+
+                        <div className={styles.formItem2}>
+                            <label>Title of thesis / Project/ Paper/ Others:</label>
+                            <input
+                                type="text"
+                                placeholder="Enter Title of thesis / Project/ Paper/ Others:"
+                                value={formData?.titleOfThesis || ""}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, titleOfThesis: e.target.value })
+                                }
+
+                            />
+
+                        </div>
                         <OtherTextField
                             watchValue={formData.typeOfPublication}
                             expectedValue="Other"
@@ -333,6 +365,83 @@ const Publications = ({ formData = {}, setFormData }) => {
                             className={styles.formItem1} />
                     </div>
                 </div>
+
+                <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                    <div className={` ${styles.formGroup3}`} >
+                        <label htmlFor='fundingAgency' > Funding Agency
+                        </label>
+                    </div>
+
+                    <div className={`${styles.formGroup1}`} >
+                        <div className={styles.formItemNumber}>
+
+                            <label>Funds(Rs):</label>
+
+                            <NumberField
+                                value={formData?.FundAgencyAmount || 0}
+                                onChange={(val) => setFormData({ ...formData, FundAgencyAmount: val })}
+                                min={0}
+                                step={1}
+                            />
+
+                        </div>
+
+                        <div className={styles.formItem}>
+                            <label>Sponsor Details:</label>
+                            <input
+                                type="text"
+                                value={formData?.sponsorDetails || ""}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, sponsorDetails: e.target.value })
+                                }
+                                placeholder="Enter Sponsor Details"
+                            />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                    <div className={` ${styles.formGroup3}`} >
+                        <label htmlFor='permissionLetter' > University Permission Letter
+                        </label>
+                    </div>
+
+                    <div className={`${styles.formGroup1}`} >
+                        <div className={styles.formItem}>
+                            <label>Date:</label>
+                            <input
+                                type="date"
+                                value={formData?.permissionDate || ""}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, permissionDate: e.target.value })
+                                }
+
+                            />
+
+                        </div>
+
+                        <div className={styles.formItem}>
+                            <label>Upload Photo:</label>
+                            <input
+                                type="file"
+                                accept="image/jpeg, image/jpg, image/png"
+                                onChange={(e) => handleFileChange(e, "permissionLetter")}
+                            />
+                            {formData.permissionLetter && (
+                                <p>
+                                    Selected file: <strong>{formData.permissionLetter.name}</strong>
+                                </p>
+                            )}
+                        </div>
+                    </div>
+
+                </div>
+
+
+
 
             </div>
 

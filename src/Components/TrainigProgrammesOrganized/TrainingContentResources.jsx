@@ -6,6 +6,8 @@ import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from '../../Layouts/OtherTextField'
 import { FaPlus } from "react-icons/fa";
+import { FaTimes } from "react-icons/fa";
+import UploadPhoto from "../../Layouts/UploadPhoto";
 
 const TrainingContentResources = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -17,6 +19,13 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
       Date: "", topicTitle: ""
     });
   const { control, register, watch } = useForm();
+
+  const [fileData, setFileData] = useState({
+    programProposalPhoto: [],
+    universitySanctionPhoto: [],
+
+  });
+
   const checkResourcePerson = watch("resourcePerson", true);
 
   const openAddTopicDialog = () => {
@@ -107,21 +116,40 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
     { value: "Other", label: "Other" },
   ];
 
+
+  const multiFileFields = ["programProposalPhoto", "universitySanctionPhoto"];
   const handleFileChange = (e, key) => {
-    const file = e.target.files[0];
-    if (file) {
+    const files = Array.from(e.target.files);
 
+    const validFiles = files.filter((file) => {
       if (file.size > 5 * 1024 * 1024) {
-        alert("File size should be less than 5MB.");
-        e.target.value = ""; // reset input
-        return;
+        alert(`${file.name} is larger than 5MB and will be skipped.`);
+        return false;
       }
+      return true;
+    });
 
-      setFormData((prev) => ({
+    setFormData((prev) => {
+      if (multiFileFields.includes(key)) {
+        return {
+          ...prev,
+          [key]: [...(prev[key] || []), ...validFiles],
+        };
+      }
+      return {
         ...prev,
-        [key]: file,
-      }));
-    }
+        [key]: validFiles[0] || null,
+      };
+    });
+
+
+  };
+
+  const handleRemoveFile = (key, index) => {
+    setFormData((prev) => ({
+      ...prev,
+      [key]: prev[key].filter((_, i) => i !== index),
+    }));
   };
 
   return (
@@ -309,19 +337,14 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
             </div>
 
-            <div className={styles.formItem}>
-              <label>Upload Photo:</label>
-              <input
-                type="file"
-                accept="image/jpeg, image/jpg, image/png"
-                onChange={(e) =>handleFileChange(e, "proposalPhoto")}
-              />
-              {formData.proposalPhoto && (
-                <p>
-                  Selected file: <strong>{formData.proposalPhoto.name}</strong>
-                </p>
-              )}
-            </div>
+            <UploadPhoto
+              fieldKey="programProposalPhoto"
+              label="Upload Photo:"
+              formData={fileData}
+              setFormData={setFileData}
+            />
+
+
           </div>
         </div>
 
@@ -345,26 +368,20 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
             </div>
 
-            <div className={styles.formItem}>
-              <label>Upload Photo:</label>
-              <input
-                type="file"
-                accept="image/jpeg, image/jpg, image/png"
-                onChange={(e) => handleFileChange(e, "sanctionPhoto")}
-              />
-              {formData.sanctionPhoto && (
-                <p>
-                  Selected file: <strong>{formData.sanctionPhoto.name}</strong>
-                </p>
-              )}
-            </div>
+            <UploadPhoto
+              fieldKey="universitySanctionPhoto"
+              label="Upload Photo:"
+              formData={fileData}
+              setFormData={setFileData}
+            />
+
           </div>
         </div>
 
 
         <div className={styles.formGroup5}>
           <div className={styles.formItem5Label}>
-            <label >Topics covered in class</label>
+            <label >Topics Covered in Class</label>
 
             <button className={styles.dialogbtn}
               onClick={openAddTopicDialog}

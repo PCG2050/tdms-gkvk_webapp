@@ -105,7 +105,8 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
           </div>
         </div>
         <div className={styles.subMain}>
-          <div className={styles.whiteBgContainer}>
+          
+            <div className={styles.fixedStepper}>
             <div className={styles.stepper}>
               {stepsConfig.map((step, index) => {
                 let stepName = step.name;
@@ -144,7 +145,8 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
                 </div>
               )}
             </div>
-
+            </div>
+              <div className={styles.whiteBgContainer}>
 
             <ActiveComponent formData={formData} setFormData={setFormData}
             />

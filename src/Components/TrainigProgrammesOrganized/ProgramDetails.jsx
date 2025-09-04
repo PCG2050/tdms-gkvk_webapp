@@ -5,6 +5,8 @@ import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from '../../Layouts/OtherTextField'
 import NumberField from '../../Layouts/NumberField';
+import { FaTimes } from "react-icons/fa";
+import UploadPhoto from '../../Layouts/UploadPhoto';
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
 
@@ -15,7 +17,14 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     localStorage.getItem("selectedInstitute") || location.state?.selectedInstitute;
   // console.log("Selected Institute from navigation:", selectedInstitute);
 
-
+  const [fileData, setFileData] = useState({
+    fundReleaseSanctionLetter: [],
+    uniImplLetter: [],
+    fundSanctionPhoto: [],
+    projectSanctionPhoto: [],
+    projectProposalPhoto: [],
+  });
+  
   const calculateDuration = (start, end) => {
     if (!start || !end) return "";
 
@@ -185,25 +194,41 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "8", label: "8" },
     { value: "9", label: "9" },
     { value: "10", label: "10" },
-  ]
+  ];
 
-  const handleFileChange = (e, key) => {
-    const file = e.target.files[0];
-    if (file) {
+  const projectSubCategoryOptions = [
+    { value: "GOI", label: "GOI" },
+    { value: "GOK", label: "GOK" },
+    { value: "Collaborative", label: "Collaborative" },
+    { value: "RKVY", label: "RKVY" },
+    { value: "ICAR", label: "ICAR" },
+    { value: "ICAR-Adhoc", label: "ICAR-Adhoc" },
+    { value: "ICAR-Emeritus", label: "ICAR-Emeritus" },
+    { value: "AICRP", label: "AICRP" },
+    { value: "AICRP - voluntary center", label: "AICRP - voluntary center" },
+    { value: "University", label: "University" },
+    { value: "Other", label: "Others" },
+  ];
 
-      if (file.size > 5 * 1024 * 1024) {
-        alert("File size should be less than 5MB.");
-        e.target.value = ""; // reset input
-        return;
-      }
-
-      setFormData((prev) => ({
-        ...prev,
-        [key]: file,
-      }));
-    }
-  };
-
+  const testingSubCategoryOptions = [
+    { value: "Variety", label: "Variety" },
+    { value: "Hybrid", label: "Hybrid" },
+    { value: "Soil", label: "Soil" },
+    { value: "Water", label: "Water" },
+    { value: "Soil and water", label: "Soil and water" },
+    { value: "Biofuel", label: "Biofuel" },
+    { value: "Pesticide", label: "Pesticide" },
+    { value: "Herbicide", label: "Herbicide" },
+    { value: "Fungicide", label: "Fungicide" },
+    { value: "Insecticide", label: "Insecticide" },
+    { value: "Seed germination", label: "Seed germination" },
+    { value: "Seed pathogen", label: "Seed pathogen" },
+    { value: "Aracicide", label: "Aracicide" },
+    { value: "Biofertilizer", label: "Biofertilizer" },
+    { value: "Equipments", label: "Equipments" },
+    { value: "Fertilizer", label: "Fertilizer" },
+    { value: "Other", label: "Others" },
+  ];
 
   return (
     <>
@@ -323,6 +348,125 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             onChange={(val) => setFormData({ ...formData, otherTypeOfCourse: val })}
             className={styles.formItem1} />
 
+
+          {formData.category === "Projects" && (
+            <>
+              <div className={styles.formItem}>
+                <label>Sub Category:</label>
+                <Controller
+                  name="subCategory"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={projectSubCategoryOptions}
+                      value={
+                        projectSubCategoryOptions.find(
+                          (opt) => opt.value === formData.projectSubCategory
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, projectSubCategory: opt.value })
+                      }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused ? "transparent" : "black",
+                          boxShadow: "none"
+
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
+
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
+            </>
+          )}
+          {formData.category === "Projects" && (
+
+            <OtherTextField
+              watchValue={formData.projectSubCategory}
+              expectedValue="Other"
+              register={register}
+              name="otherProjectSubCategory"
+              label="Other Sub Category"
+              value={formData?.otherProjectSubCategory || ""}
+              onChange={(val) => setFormData({ ...formData, otherProjectSubCategory: val })}
+              className={styles.formItem1} />
+
+          )}
+          {formData.category === "Testing Trial" && (
+            <>
+              <div className={styles.formItem}>
+                <label>Sub Category:</label>
+                <Controller
+                  name="testingSubCategory"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={testingSubCategoryOptions}
+                      value={
+                        testingSubCategoryOptions.find(
+                          (opt) => opt.value === formData.testingSubCategory
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, testingSubCategory: opt.value })
+                      }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused ? "transparent" : "black",
+                          boxShadow: "none"
+
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
+
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
+            </>
+          )}
+          {formData.category === "Testing Trial" && (
+            <OtherTextField
+              watchValue={formData.testingSubCategory}
+              expectedValue="Other"
+              register={register}
+              name="otherTestingSubCategory"
+              label="Other Sub Category"
+              value={formData?.otherTestingSubCategory || ""}
+              onChange={(val) => setFormData({ ...formData, otherTestingSubCategory: val })}
+              className={styles.formItem1} />
+          )}
 
           <div className={styles.formItem}>
             <label>Name of Sponsored org:</label>
@@ -790,7 +934,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
           <div className={styles.formItemNumber}>
 
-            <label>Total outlay(Rs):</label>
+            <label>Total Outlay(Rs):</label>
 
             <NumberField
               value={formData?.totalOutlay || 0}
@@ -985,19 +1129,12 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                 </div>
 
-                <div className={styles.formItem}>
-                  <label>Upload Photo:</label>
-                  <input
-                    type="file"
-                    accept="image/jpeg, image/jpg, image/png"
-                    onChange={(e) => handleFileChange(e, "projectProposalPhoto")}
-                  />
-                  {formData.projectProposalPhoto && (
-                    <p>
-                      Selected file: <strong>{formData.projectProposalPhoto.name}</strong>
-                    </p>
-                  )}
-                </div>
+                <UploadPhoto
+                  fieldKey="projectProposalPhoto"
+                  label="Upload Photo:"
+                  formData={fileData}
+                  setFormData={setFileData}
+                />
               </div>
             </div>
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
@@ -1020,19 +1157,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                 </div>
 
-                <div className={styles.formItem}>
-                  <label>Upload Photo:</label>
-                  <input
-                    type="file"
-                    accept="image/jpeg, image/jpg, image/png"
-                    onChange={(e) => handleFileChange(e, "projectSanctionPhoto")}
-                  />
-                  {formData.projectSanctionPhoto && (
-                    <p>
-                      Selected file: <strong>{formData.projectSanctionPhoto.name}</strong>
-                    </p>
-                  )}
-                </div>
+
+                <UploadPhoto
+                  fieldKey="projectSanctionPhoto"
+                  label="Upload Photo:"
+                  formData={fileData}
+                  setFormData={setFileData}
+                />
               </div>
             </div>
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
@@ -1055,19 +1186,12 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                 </div>
 
-                <div className={styles.formItem}>
-                  <label>Upload Photo:</label>
-                  <input
-                    type="file"
-                    accept="image/jpeg, image/jpg, image/png"
-                    onChange={(e) => handleFileChange(e, "fundSanctionPhoto")}
-                  />
-                  {formData.fundSanctionPhoto && (
-                    <p>
-                      Selected file: <strong>{formData.fundSanctionPhoto.name}</strong>
-                    </p>
-                  )}
-                </div>
+                <UploadPhoto
+                  fieldKey="fundSanctionPhoto"
+                  label="Upload Photo:"
+                  formData={fileData}
+                  setFormData={setFileData}
+                />
               </div>
             </div>
 
@@ -1090,20 +1214,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   />
 
                 </div>
-
-                <div className={styles.formItem}>
-                  <label>Upload Photo:</label>
-                  <input
-                    type="file"
-                    accept="image/jpeg, image/jpg, image/png"
-                    onChange={(e) => handleFileChange(e, "uniImplLetter")}
-                  />
-                  {formData.uniImplLetter && (
-                    <p>
-                      Selected file: <strong>{formData.uniImplLetter.name}</strong>
-                    </p>
-                  )}
-                </div>
+                
+                <UploadPhoto
+                  fieldKey="uniImplLetter"
+                  label="Upload Photo:"
+                  formData={fileData}
+                  setFormData={setFileData}
+                />
               </div>
             </div>
 
@@ -1183,20 +1300,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   />
 
                 </div>
+                <UploadPhoto
+                  fieldKey="fundReleaseSanctionLetter"
+                  label="Upload Photo:"
+                  formData={fileData}
+                  setFormData={setFileData}
+                />
 
-                <div className={styles.formItem}>
-                  <label>Upload Photo:</label>
-                  <input
-                    type="file"
-                    accept="image/jpeg, image/jpg, image/png"
-                    onChange={(e) => handleFileChange(e, "fundReleaseSanctionLetter")}
-                  />
-                  {formData.fundReleaseSanctionLetter && (
-                    <p>
-                      Selected file: <strong>{formData.fundReleaseSanctionLetter.name}</strong>
-                    </p>
-                  )}
-                </div>
               </div>
             </div>
 

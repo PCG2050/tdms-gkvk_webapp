@@ -1,11 +1,18 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styles from "/src/styles/Training.module.css";
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
+import UploadPhoto from "../../Layouts/UploadPhoto";
 
 const Report = ({ formData = {}, setFormData }) => {
 
   const { control } = useForm();
+
+  const [fileData, setFileData] = useState({
+    projectCompletionLetter: [],
+    progressReport: [],
+
+  });
 
   const ReportingYeareOptions = [
     { value: "1", label: "1" },
@@ -113,19 +120,12 @@ const Report = ({ formData = {}, setFormData }) => {
 
             </div>
 
-            <div className={styles.formItem}>
-              <label>Upload Photo:</label>
-              <input
-                type="file"
-                accept="image/jpeg, image/jpg, image/png"
-                onChange={(e) => handleFileChange(e, "fundReleaseSanctionLetter")}
-              />
-              {formData.fundReleaseSanctionLetter && (
-                <p>
-                  Selected file: <strong>{formData.fundReleaseSanctionLetter.name}</strong>
-                </p>
-              )}
-            </div>
+            <UploadPhoto
+              fieldKey="progressReport"
+              label="Upload Photo:"
+              formData={fileData}
+              setFormData={setFileData}
+            />
           </div>
         </div>
 
@@ -151,31 +151,73 @@ const Report = ({ formData = {}, setFormData }) => {
 
                 </div>
 
-                <div className={styles.formItem}>
-                  <label>Upload Photo:</label>
-                  <input
-                    type="file"
-                    accept="image/jpeg, image/jpg, image/png"
-                    onChange={(e) => handleFileChange(e, "projectCompletionLetter")}
-                  />
-                  {formData.projectCompletionLetter && (
-                    <p>
-                      Selected file: <strong>{formData.projectCompletionLetter.name}</strong>
-                    </p>
-                  )}
-                </div>
+                <UploadPhoto
+                  fieldKey="projectCompletionLetter"
+                  label="Upload Photo:"
+                  formData={fileData}
+                  setFormData={setFileData}
+                />
+
               </div>
             </div>
 
-            <div className={` ${styles.formGroup3}`} style={{marginTop: "1em"}}>
+            <div className={`${styles.borderFields} ${styles.tabContent}`} >
+              <div className={` ${styles.formGroup3}`} >
+                <label htmlFor='specialReport' > Special Reports Prepared
+                </label>
+              </div>
+              <div className={` ${styles.formGroup1}`} >
+
+                <div className={styles.formItem}>
+                  <label>Type of report prepared:</label>
+                  <input
+                    type="text"
+                    placeholder='Enter type of report'
+                    value={formData?.typeOfReport || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, typeOfReport: e.target.value })
+                    }
+
+                  />
+
+                </div>
+    
+
+                <div className={styles.formItem3}>
+                  <label>Purpose:</label>
+                  <textarea value={formData.spclReport}
+                    style={{ height:"40px", width: "100%" }}
+                    onChange={(e) => {
+                      const text = e.target.value;
+                      const words = text.trim().split(/\s+/);
+                      if (words.length <= 200) {
+                        setFormData({
+                          ...formData,
+                          spclReport: text,
+                        });
+                      }
+                    }
+                    } placeholder='Enter up to 200 words'></textarea>
+
+
+                </div>
+
+
+
+              </div>
+            </div>
+
+
+
+            <div className={` ${styles.formGroup3}`} style={{ marginTop: "1em" }}>
               <label htmlFor='significantOutcome' > Significant Outcome
               </label>
             </div>
-            <div className={` ${styles.formGroup1}`} >
+            <div className={` ${styles.formGroup2}`} >
 
-              <div className={styles.formItem}>
-                <textarea value={formData.outcome} 
-                  style={{height:"200px", width:"100%"}}
+              <div className={styles.formItem3}>
+                <textarea value={formData.outcome}
+                  style={{ height: "150px", width: "100%" }}
                   onChange={(e) => {
                     const text = e.target.value;
                     const words = text.trim().split(/\s+/);
@@ -184,7 +226,8 @@ const Report = ({ formData = {}, setFormData }) => {
                         ...formData,
                         outcome: text,
                       });
-                    }}
+                    }
+                  }
                   } placeholder='Enter up to 500 words'></textarea>
 
               </div>

@@ -68,9 +68,9 @@ const MainLayouts = () => {
 
     {
       label: "Other Activities",
-      type: "researchPublication",
-      createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      // type: "researchPublication",
+      createPath: "/createAnyActivity",
+      historyPath: "/modifyAnyActivity"
     },
 
     {
@@ -92,7 +92,7 @@ const MainLayouts = () => {
       <Header />
 
       <button
-        onClick={() => navigate("/")}
+        onClick={() => navigate("/land")}
         className= {styles.landingBack}
       >
         <FaArrowLeft /> Back
@@ -117,33 +117,6 @@ const MainLayouts = () => {
           </div>
 
 
-          {/* <div className={styles.row1}>
-            <Link to="/entry" className={styles.navbtn}
-              state={{
-                type: "training",
-                label: "Programs Organized / Participated",
-                createPath: "/createTraining",
-                historyPath: "/trainingHistory"
-              }} >Programmes Organized / Participated</Link>
-            <Link to="/entry" className={styles.navbtn}
-            state={{
-              type: "publication",
-              createpath: "/createResearch",
-              historyPath: "/modifyResearch"
-            }}>Publication</Link>
-            <Link to="/entry" className={styles.navbtn}>IPR</Link>
-
-          </div>
-          <div className={styles.row2}>
-            <Link to="/entry" className={styles.navbtn}>Nomination and Rewards</Link>
-            <Link to="/entry" className={styles.navbtn}>Information / Social Media</Link>
-            <Link to="/entry" className={styles.navbtn}>Service</Link>
-          </div>
-          <div className={styles.row3}>
-            <Link to="/entry" className={styles.navbtn}>Other Activities</Link>
-            <Link to="/entry" className={styles.navbtn}>Overall Success Stories</Link>
-
-          </div> */}
         </div>
 
 
