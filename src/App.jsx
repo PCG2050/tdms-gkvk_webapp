@@ -1,6 +1,6 @@
 import "./App.css";
-import { Routes, Route, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
 import MainLayouts from "./Layouts/MainLayouts.jsx";
 import EntriesDropDown from "./Components/EntriesDropDown.jsx";
 import { DropDownProvider } from "./Components/DropDownContext.jsx";
@@ -14,11 +14,20 @@ import AsmMain from "./Components/ASM/AsmMain.jsx";
 import DeuMain from "./Components/DEU/DeuMain.jsx";
 import Login from "./Components/Login.jsx";
 import Other from "./Components/ATIC/Other.jsx";
-import InfoSocialMediaService  from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
+import InfoSocialMediaService from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
+import Ipr from "./Components/IPR/Ipr.jsx"
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [editData, setEditData] = useState(null);
+  useEffect(() => {
+    if (location.state?.resetEdit) {
+      setEditData(null); // ✅ clear stale edit data
+    }
+  }, [location.state]);
 
   const [records, setRecords] = useState({
     training: [],
@@ -26,9 +35,9 @@ function App() {
     otherActivities: [],
     generalInfo: [],
     anyOtherActivities: [],
+    infoSocialMedia: [],
+    ipr:[],
   });
-
-  const [editData, setEditData] = useState(null);
 
   const handleAddOrUpdate = (type, data) => {
     setRecords((prev) => {
@@ -84,12 +93,15 @@ function App() {
       <UserProvider>
         <DropDownProvider>
           <Routes>
-            <Route path='/infoSocialMedia' element={<InfoSocialMediaService />} />
+            {/* <Route
+              path="/infoSocialMedia"
+              element={<InfoSocialMediaService />}
+            /> */}
             <Route path="/mainLayout" element={<MainLayouts />} />
             <Route path="/entry" element={<EntriesDropDown />} />
-            <Route path='/' element={<Login />} />
-            
-            <Route path='/land' element={<LandingPage />} />
+            <Route path="/" element={<Login />} />
+
+            <Route path="/land" element={<LandingPage />} />
 
             <Route path="/deu" element={<DeuMain />} />
             <Route path="/atic" element={<AticMain />} />
@@ -154,7 +166,7 @@ function App() {
             />
 
             {/* General Info */}
-            <Route
+            {/* <Route
               path="/createGeneral"
               element={
                 <StepFieldsMap
@@ -164,6 +176,92 @@ function App() {
                   }
                   type="generalInfo"
                   redirectPath="generalInfo"
+                />
+              }
+            /> */}
+            
+            {/* Information/ Social Media Service */}
+            <Route
+              path="/createInfoSocialMedia"
+              element={
+                <InfoSocialMediaService
+                  formData={
+                    editData?.type === "infoSocialMedia" ? editData.item : {}
+                  }
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("infoSocialMedia", data)
+                  }
+                />
+              }
+            />
+
+            <Route
+              path="/infoSocialMediaHistory"
+              element={
+                <HistoryPage
+                  data={records.infoSocialMedia || []}
+                  onEdit={(id) =>
+                    handleEdit("infoSocialMedia", id, "/createInfoSocialMedia")
+                  }
+                  onDelete={(id) => handleDelete("infoSocialMedia", id)}
+                />
+              }
+            />
+
+
+            {/* IPR */}
+            <Route
+              path="/ipr"
+              element={
+                <Ipr
+                  formData={
+                    editData?.type === "iprtype" ? editData.item : {}
+                  }
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("iprtype", data)
+                  }
+                />
+              }
+            />
+
+            <Route
+              path="/iprHistory"
+              element={
+                <HistoryPage
+                  data={records.ipr || []}
+                  onEdit={(id) =>
+                    handleEdit("iprtype", id, "/ipr")
+                  }
+                  onDelete={(id) => handleDelete("iprtype", id)}
+                />
+              }
+            />
+
+
+
+
+
+            <Route
+              path="/createTraining"
+              element={
+                <StepFieldsMap
+                  onSubmit={(data) => handleAddOrUpdate("training", data)}
+                  editData={
+                    editData?.type === "training" ? editData.item : null
+                  }
+                  type="training"
+                  redirectPath="training"
+                />
+              }
+            />
+            <Route
+              path="/trainingHistory"
+              element={
+                <HistoryPage
+                  data={records.training}
+                  onEdit={(id) => handleEdit("training", id, "/createTraining")}
+                  onDelete={(id) => handleDelete("training", id)}
+                  redirectPath="training"
                 />
               }
             />
@@ -197,18 +295,25 @@ function App() {
                 />
               }
             />
-            <Route path="/createAnyActivity"
-              element={<Other onSubmit={(data) =>
-                handleAddOrUpdate("anyOtherActivities", data)
+            <Route
+              path="/createAnyActivity"
+              element={
+                <Other
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("anyOtherActivities", data)
+                  }
+                  editData={
+                    editData?.type === "anyOtherActivities"
+                      ? editData.item
+                      : null
+                  }
+                  type="anyOtherActivities"
+                  redirectPath="anyOtherActivities"
+                />
               }
-                editData={
-                  editData?.type === "anyOtherActivities" ? editData.item : null
-                }
-                type="anyOtherActivities"
-                redirectPath="anyOtherActivities" />} />
+            />
 
-
-               <Route
+            <Route
               path="/modifyAnyActivity"
               element={
                 <HistoryPage
@@ -220,10 +325,8 @@ function App() {
                   redirectPath="anyOtherActivities"
                 />
               }
-            />  
+            />
           </Routes>
-
-
         </DropDownProvider>
       </UserProvider>
     </>
