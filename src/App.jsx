@@ -1,3 +1,5 @@
+
+
 import "./App.css";
 import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -215,10 +217,10 @@ function App() {
               element={
                 <Ipr
                   formData={
-                    editData?.type === "iprtype" ? editData.item : {}
+                    editData?.type === "ipr" ? editData.item : {}
                   }
                   onSubmit={(data) =>
-                    handleAddOrUpdate("iprtype", data)
+                    handleAddOrUpdate("ipr", data)
                   }
                 />
               }
@@ -230,9 +232,9 @@ function App() {
                 <HistoryPage
                   data={records.ipr || []}
                   onEdit={(id) =>
-                    handleEdit("iprtype", id, "/ipr")
+                    handleEdit("ipr", id, "/ipr")
                   }
-                  onDelete={(id) => handleDelete("iprtype", id)}
+                  onDelete={(id) => handleDelete("ipr", id)}
                 />
               }
             />
@@ -334,3 +336,5 @@ function App() {
 }
 
 export default App;
+
+
