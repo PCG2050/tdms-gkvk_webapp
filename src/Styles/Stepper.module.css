@@ -181,6 +181,11 @@
   background-color: #c82333;
 }
 
+.viewButton {
+  background-color: gray;
+  /* Green */
+}
+
 .stepperLabel {
   display: flex;
   justify-content: center;

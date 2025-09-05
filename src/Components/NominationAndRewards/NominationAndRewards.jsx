@@ -46,7 +46,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
             onSubmit(formData);
         }
         alert("Form Successfully Submitted!!");
-        navigate('/nominationHistory', { state: { resetEdit: true } }); // clear editData after save
+        navigate('/mainLayout', { state: { resetEdit: true } }); // clear editData after save
     };
 
 
@@ -76,7 +76,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                         onChange={(e) =>
                                             setFormData({ ...formData, fsoDate: e.target.value })
                                         }
-
+                                       
                                     />
 
                                 </div>
@@ -248,6 +248,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         </div>
 
                         <div className={styles1.backContinueBtn}>
+                            
                             <button
                                 type="submit"
                                 className={styles1.backButton}

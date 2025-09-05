@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import styles from "/src/Styles/Stepper.module.css";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { FaEdit, FaTrash, FaEye } from "react-icons/fa";
 import Header from "../../Layouts/Header";
 
-const HistoryPage = ({ data = [], onEdit, onDelete }) => {
+const HistoryPage = ({ data = [], onEdit, onDelete, onView }) => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [filteredData, setFilteredData] = useState(data);
@@ -110,6 +110,12 @@ const HistoryPage = ({ data = [], onEdit, onDelete }) => {
                   <td>{t.status}</td>
                   <td>{t.date}</td>
                   <td>
+                    <button
+                      className={`${styles.actionButton} ${styles.viewButton}`}
+                      onClick={() => onView && onView(t.id)}
+                    >
+                      <FaEye /> View
+                    </button>
                     <button
                       className={`${styles.actionButton} ${styles.editButton}`}
                       onClick={() => onEdit(t.id)}
