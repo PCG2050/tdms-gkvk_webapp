@@ -18,6 +18,7 @@ import Login from "./Components/Login.jsx";
 import Other from "./Components/ATIC/Other.jsx";
 import InfoSocialMediaService from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
 import Ipr from "./Components/IPR/Ipr.jsx"
+import Service from "./Components/Service/Service.jsx"
 import NominationAndRewards from "./Components/NominationAndRewards/NominationAndRewards.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
@@ -251,6 +252,21 @@ function App() {
 
             {/* Nomination */}
 
+           {/*  Service */}
+            <Route
+              path="/createService"
+              element={
+                <Service
+                  formData={
+                    editData?.type === "serviceType" ? editData.item : {}
+                  }
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("serviceType", data)
+                  }
+                     
+              />
+              }
+            />
             <Route
               path="/nomination"
               element={
@@ -283,8 +299,21 @@ function App() {
                   // onView={(id) => handleView("nomination", id, "/nomination")}
                 />
               }
-            />
+              />
+           
 
+            <Route
+              path="/modifyService"
+              element={
+                <HistoryPage
+                  data={records.infoSocialMedia || []}
+                  onEdit={(id) =>
+                    handleEdit("serviceType", id, "/createService")
+                  }
+                  onDelete={(id) => handleDelete("serviceType", id)}
+                />
+              }
+            />
 
             <Route
               path="/createTraining"

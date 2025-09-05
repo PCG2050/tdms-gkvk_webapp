@@ -61,9 +61,9 @@ const MainLayouts = () => {
 
     {
       label: "Service",
-      type: "researchPublication",
-      createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      type: "serviceType",
+      createPath: "/createService",
+      historyPath: "/modifyService"
     },
 
     {
