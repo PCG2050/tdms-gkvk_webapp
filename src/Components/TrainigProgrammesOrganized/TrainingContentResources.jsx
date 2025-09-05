@@ -20,11 +20,11 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
     });
   const { control, register, watch } = useForm();
 
-  const [fileData, setFileData] = useState({
-    programProposalPhoto: [],
-    universitySanctionPhoto: [],
+  // const [fileData, setFileData] = useState({
+  //   programProposalPhoto: [],
+  //   universitySanctionPhoto: [],
 
-  });
+  // });
 
   const checkResourcePerson = watch("resourcePerson", true);
 
@@ -340,8 +340,8 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
             <UploadPhoto
               fieldKey="programProposalPhoto"
               label="Upload Photo:"
-              formData={fileData}
-              setFormData={setFileData}
+              formData={formData}
+              setFormData={setFormData}
             />
 
 
@@ -371,8 +371,8 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
             <UploadPhoto
               fieldKey="universitySanctionPhoto"
               label="Upload Photo:"
-              formData={fileData}
-              setFormData={setFileData}
+              formData={formData}
+              setFormData={setFormData}
             />
 
           </div>

@@ -19,6 +19,7 @@ import Other from "./Components/ATIC/Other.jsx";
 import InfoSocialMediaService from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
 import Ipr from "./Components/IPR/Ipr.jsx"
 import Service from "./Components/Service/Service.jsx"
+import NominationAndRewards from "./Components/NominationAndRewards/NominationAndRewards.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -39,7 +40,8 @@ function App() {
     generalInfo: [],
     anyOtherActivities: [],
     infoSocialMedia: [],
-    ipr:[],
+    ipr: [],
+    nomination: [],
   });
 
   const handleAddOrUpdate = (type, data) => {
@@ -182,7 +184,7 @@ function App() {
                 />
               }
             /> */}
-            
+
             {/* Information/ Social Media Service */}
             <Route
               path="/createInfoSocialMedia"
@@ -241,6 +243,7 @@ function App() {
             />
 
 
+            {/* Nomination */}
 
            {/*  Service */}
             <Route
@@ -253,9 +256,38 @@ function App() {
                   onSubmit={(data) =>
                     handleAddOrUpdate("serviceType", data)
                   }
+                     
+              />
+              }
+            />
+            <Route
+              path="/nomination"
+              element={
+                <NominationAndRewards
+                  formData={
+                    editData?.type === "nomination" ? editData.item : {}
+                  }
+                  onSubmit={(data) =>
+                    handleAddOrUpdate("nomination", data)
+                  }
+                  key={editData?.item?.id || "new"}
                 />
               }
             />
+
+            <Route
+              path="/nominationHistory"
+              element={
+                <HistoryPage
+                  data={records.nomination || []}
+                  onEdit={(id) =>
+                    handleEdit("nomination", id, "/nomination")
+                  }
+                  onDelete={(id) => handleDelete("nomination", id)}
+                />
+              }
+              />
+           
 
             <Route
               path="/modifyService"

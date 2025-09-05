@@ -17,13 +17,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     localStorage.getItem("selectedInstitute") || location.state?.selectedInstitute;
   // console.log("Selected Institute from navigation:", selectedInstitute);
 
-  const [fileData, setFileData] = useState({
-    fundReleaseSanctionLetter: [],
-    uniImplLetter: [],
-    fundSanctionPhoto: [],
-    projectSanctionPhoto: [],
-    projectProposalPhoto: [],
-  });
+  // const [fileData, setFileData] = useState({
+  //   fundReleaseSanctionLetter: [],
+  //   uniImplLetter: [],
+  //   fundSanctionPhoto: [],
+  //   projectSanctionPhoto: [],
+  //   projectProposalPhoto: [],
+  // });
   
   const calculateDuration = (start, end) => {
     if (!start || !end) return "";
@@ -1132,8 +1132,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="projectProposalPhoto"
                   label="Upload Photo:"
-                  formData={fileData}
-                  setFormData={setFileData}
+                  formData={formData}
+                  setFormData={setFormData}
                 />
               </div>
             </div>
@@ -1161,8 +1161,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="projectSanctionPhoto"
                   label="Upload Photo:"
-                  formData={fileData}
-                  setFormData={setFileData}
+                  formData={formData}
+                  setFormData={setFormData}
                 />
               </div>
             </div>
@@ -1189,8 +1189,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="fundSanctionPhoto"
                   label="Upload Photo:"
-                  formData={fileData}
-                  setFormData={setFileData}
+                  formData={formData}
+                  setFormData={setFormData}
                 />
               </div>
             </div>
@@ -1218,8 +1218,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="uniImplLetter"
                   label="Upload Photo:"
-                  formData={fileData}
-                  setFormData={setFileData}
+                  formData={formData}
+                  setFormData={setFormData}
                 />
               </div>
             </div>
@@ -1303,8 +1303,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="fundReleaseSanctionLetter"
                   label="Upload Photo:"
-                  formData={fileData}
-                  setFormData={setFileData}
+                  formData={formData}
+                  setFormData={setFormData}
                 />
 
               </div>
