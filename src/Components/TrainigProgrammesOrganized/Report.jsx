@@ -123,7 +123,66 @@ const Report = ({ formData = {}, setFormData }) => {
           </div>
         </div>
 
-        {(formData.category === "Projects" || formData.category === "Testing Trial") && (
+        {(formData.prgrmType === "Organized") && (
+          <>
+
+            <div className={`${styles.borderFields} ${styles.tabContent}`} >
+              <div className={` ${styles.formGroup3}`} >
+                <label htmlFor='geoTagged' > Geotagged Photos
+                </label>
+              </div>
+
+
+              <div className={`${styles.formGroup1}`} >
+
+                <UploadPhoto
+                  fieldKey="geoTaggedPhoto"
+                  label="Upload Photo:"
+                  formData={formData}
+                  setFormData={setFormData}
+                />
+              </div>
+            </div>
+          </>
+        )}
+
+        {(formData.prgrmType === "Testing Trial") && (
+          <>
+            <div className={`${styles.borderFields} ${styles.tabContent}`} >
+              <div className={` ${styles.formGroup3}`} >
+                <label htmlFor='testingReport' > Completion Report
+                </label>
+              </div>
+              <div className={` ${styles.formGroup1}`} >
+
+                <div className={styles.formItem}>
+                  <label>Date:</label>
+                  <input
+                    type="date"
+                    value={formData?.testingCompletionDate || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, testingCompletionDate: e.target.value })
+                    }
+
+                  />
+
+                </div>
+
+                <UploadPhoto
+                  fieldKey="testingCompletionLetter"
+                  label="Upload Photo:"
+                  formData={formData}
+                  setFormData={setFormData}
+                />
+
+              </div>
+            </div>
+          </>
+        )}
+
+
+
+        {(formData.prgrmType === "Projects") && (
           <>
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
               <div className={` ${styles.formGroup3}`} >
@@ -154,6 +213,12 @@ const Report = ({ formData = {}, setFormData }) => {
 
               </div>
             </div>
+          </>
+        )}
+
+        {(formData.prgrmType === "Projects" || formData.prgrmType === "Testing Trial") && (
+          <>
+
 
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
               <div className={` ${styles.formGroup3}`} >
@@ -175,12 +240,12 @@ const Report = ({ formData = {}, setFormData }) => {
                   />
 
                 </div>
-    
+
 
                 <div className={styles.formItem3}>
                   <label>Purpose:</label>
                   <textarea value={formData.spclReport}
-                    style={{ height:"40px", width: "100%" }}
+                    style={{ height: "40px", width: "100%" }}
                     onChange={(e) => {
                       const text = e.target.value;
                       const words = text.trim().split(/\s+/);
@@ -202,7 +267,11 @@ const Report = ({ formData = {}, setFormData }) => {
             </div>
 
 
+          </>
+        )}
 
+        {(formData.prgrmType === "Projects" || formData.prgrmType === "Testing Trial" || formData.prgrmType === "Organized" ) && (
+          <>
             <div className={` ${styles.formGroup3}`} style={{ marginTop: "1em" }}>
               <label htmlFor='significantOutcome' > Significant Outcome
               </label>
@@ -226,7 +295,6 @@ const Report = ({ formData = {}, setFormData }) => {
 
               </div>
             </div>
-
           </>
         )}
       </div>
