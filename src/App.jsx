@@ -247,11 +247,12 @@ function App() {
               element={
                 <NominationAndRewards
                   formData={
-                    editData?.type === "nominationtype" ? editData.item : {}
+                    editData?.type === "nomination" ? editData.item : {}
                   }
                   onSubmit={(data) =>
-                    handleAddOrUpdate("nominationtype", data)
+                    handleAddOrUpdate("nomination", data)
                   }
+                  key={editData?.item?.id || "new"}
                 />
               }
             />
@@ -262,9 +263,9 @@ function App() {
                 <HistoryPage
                   data={records.nomination || []}
                   onEdit={(id) =>
-                    handleEdit("nominationtype", id, "/nomination")
+                    handleEdit("nomination", id, "/nomination")
                   }
-                  onDelete={(id) => handleDelete("nominationtype", id)}
+                  onDelete={(id) => handleDelete("nomination", id)}
                 />
               }
             />

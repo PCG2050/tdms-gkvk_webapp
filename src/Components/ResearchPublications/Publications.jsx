@@ -1,14 +1,16 @@
-import React from 'react'
+import React, {useState} from 'react'
 import styles from '/src/Styles/Training.module.css'
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from '../../Layouts/OtherTextField'
 import NumberField from '../../Layouts/NumberField';
+import UploadPhoto from '../../Layouts/UploadPhoto';
 
 
 const Publications = ({ formData = {}, setFormData }) => {
 
     const { control, register, watch } = useForm();
+
 
     const PublicationTypes = [
         { value: "Popular Articles", label: "Popular Articles" },
@@ -132,7 +134,7 @@ const Publications = ({ formData = {}, setFormData }) => {
                         label="Other Type of Publication"
                         value={formData?.otherPublication || ""}
                         onChange={(val) => setFormData({ ...formData, otherPublication: val })}
-                        className={styles.formItem1} />
+                        className={styles.formItem} />
 
                     <div className={styles.formItem}>
                         <label>Title:</label>
@@ -217,7 +219,7 @@ const Publications = ({ formData = {}, setFormData }) => {
                         label="Other Mode of Publication"
                         value={formData?.otherModeOfPublication || ""}
                         onChange={(val) => setFormData({ ...formData, otherModeOfPublication: val })}
-                        className={styles.formItem1} />
+                        className={styles.formItem} />
 
 
                     <div className={styles.formItem}>
@@ -273,177 +275,174 @@ const Publications = ({ formData = {}, setFormData }) => {
                         label="Other Region"
                         value={formData?.otherRegion || ""}
                         onChange={(val) => setFormData({ ...formData, otherRegion: val })}
-                        className={styles.formItem1} />
+
+                        className={styles.formItem} />
 
                 </div>
+            </div>
 
-                <div className={`${styles.borderFields} ${styles.tabContent}`} >
-                    <div className={` ${styles.formGroup3}`} >
-                        <label htmlFor='sourceOfInfo' > Source of Information
-                        </label>
-                    </div>
-
-                    <div className={`${styles.formGroup2}`} >
-                        <div className={styles.formItem2}>
-                            <label>Date:</label>
-                            <input
-                                type="date"
-                                value={formData?.proposalDate || ""}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, proposalDate: e.target.value })
-                                }
-
-                            />
-
-                        </div>
-                        <div className={styles.formItem2}>
-                            <label>Source :</label>
-                            <Controller
-                                name="typeOfPublication"
-                                control={control}
-                                render={({ field }) => (
-                                    <Select
-                                        {...field}
-                                        options={PublicationTypes}
-                                        value={
-                                            PublicationTypes.find(
-                                                (opt) => opt.value === formData.typeOfPublication
-                                            ) || null
-                                        }
-                                        onChange={(opt) =>
-                                            setFormData({ ...formData, typeOfPublication: opt.value })
-                                        }
-                                        placeholder="-- Select --"
-                                        classNamePrefix="controllerSelect"
-                                        className={styles.controllerSelect}
-                                        isSearchable={true}
-                                        styles={{
-                                            control: (base, state) => ({
-                                                ...base,
-                                                borderColor: state.isFocused ? "transparent" : "black",
-                                                boxShadow: "none"
-
-                                            }),
-                                            option: (base) => ({
-                                                ...base,
-                                                backgroundColor: undefined,
-                                                color: undefined,
-                                            }),
-
-                                            placeholder: (base) => ({
-                                                ...base,
-                                                color: "gray",
-                                            }),
-                                        }}
-                                    />
-                                )}
-                            />
-
-                        </div>
-
-                        <div className={styles.formItem2}>
-                            <label>Title of thesis / Project/ Paper/ Others:</label>
-                            <input
-                                type="text"
-                                placeholder="Enter Title of thesis / Project/ Paper/ Others:"
-                                value={formData?.titleOfThesis || ""}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, titleOfThesis: e.target.value })
-                                }
-
-                            />
-
-                        </div>
-                        <OtherTextField
-                            watchValue={formData.typeOfPublication}
-                            expectedValue="Other"
-                            register={register}
-                            name="otherPublication"
-                            label="Other Type of Publication"
-                            value={formData?.otherPublication || ""}
-                            onChange={(val) => setFormData({ ...formData, otherPublication: val })}
-                            className={styles.formItem1} />
-                    </div>
+            <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                <div className={` ${styles.formGroup3}`} >
+                    <label htmlFor='sourceOfInfo' > Source of Information
+                    </label>
                 </div>
 
-                <div className={`${styles.borderFields} ${styles.tabContent}`} >
-                    <div className={` ${styles.formGroup3}`} >
-                        <label htmlFor='fundingAgency' > Funding Agency
-                        </label>
-                    </div>
+                <div className={`${styles.formGroup2}`} >
+                    <div className={styles.formItem2}>
+                        <label>Date:</label>
+                        <input
+                            type="date"
+                            value={formData?.proposalDate || ""}
+                            onChange={(e) =>
+                                setFormData({ ...formData, proposalDate: e.target.value })
+                            }
 
-                    <div className={`${styles.formGroup1}`} >
-                        <div className={styles.formItemNumber}>
-
-                            <label>Funds(Rs):</label>
-
-                            <NumberField
-                                value={formData?.FundAgencyAmount || 0}
-                                onChange={(val) => setFormData({ ...formData, FundAgencyAmount: val })}
-                                min={0}
-                                step={1}
-                            />
-
-                        </div>
-
-                        <div className={styles.formItem}>
-                            <label>Sponsor Details:</label>
-                            <input
-                                type="text"
-                                value={formData?.sponsorDetails || ""}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, sponsorDetails: e.target.value })
-                                }
-                                placeholder="Enter Sponsor Details"
-                            />
-
-                        </div>
+                        />
 
                     </div>
+                    <div className={styles.formItem2}>
+                        <label>Source :</label>
+                        <Controller
+                            name="typeOfPublication"
+                            control={control}
+                            render={({ field }) => (
+                                <Select
+                                    {...field}
+                                    options={PublicationTypes}
+                                    value={
+                                        PublicationTypes.find(
+                                            (opt) => opt.value === formData.typeOfPublication
+                                        ) || null
+                                    }
+                                    onChange={(opt) =>
+                                        setFormData({ ...formData, typeOfPublication: opt.value })
+                                    }
+                                    placeholder="-- Select --"
+                                    classNamePrefix="controllerSelect"
+                                    className={styles.controllerSelect}
+                                    isSearchable={true}
+                                    styles={{
+                                        control: (base, state) => ({
+                                            ...base,
+                                            borderColor: state.isFocused ? "transparent" : "black",
+                                            boxShadow: "none"
 
-                </div>
+                                        }),
+                                        option: (base) => ({
+                                            ...base,
+                                            backgroundColor: undefined,
+                                            color: undefined,
+                                        }),
 
-                <div className={`${styles.borderFields} ${styles.tabContent}`} >
-                    <div className={` ${styles.formGroup3}`} >
-                        <label htmlFor='permissionLetter' > University Permission Letter
-                        </label>
-                    </div>
-
-                    <div className={`${styles.formGroup1}`} >
-                        <div className={styles.formItem}>
-                            <label>Date:</label>
-                            <input
-                                type="date"
-                                value={formData?.permissionDate || ""}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, permissionDate: e.target.value })
-                                }
-
-                            />
-
-                        </div>
-
-                        <div className={styles.formItem}>
-                            <label>Upload Photo:</label>
-                            <input
-                                type="file"
-                                accept="image/jpeg, image/jpg, image/png"
-                                onChange={(e) => handleFileChange(e, "permissionLetter")}
-                            />
-                            {formData.permissionLetter && (
-                                <p>
-                                    Selected file: <strong>{formData.permissionLetter.name}</strong>
-                                </p>
+                                        placeholder: (base) => ({
+                                            ...base,
+                                            color: "gray",
+                                        }),
+                                    }}
+                                />
                             )}
-                        </div>
+                        />
+
+                    </div>
+                    <OtherTextField
+                        watchValue={formData.typeOfPublication}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherPublication"
+                        label="Other Type of Publication"
+                        value={formData?.otherPublication || ""}
+                        onChange={(val) => setFormData({ ...formData, otherPublication: val })}
+                        className={styles.formItem} />
+
+                    <div className={styles.formItem2}>
+                        <label>Title of thesis / Project/ Paper/ Others:</label>
+                        <input
+                            type="text"
+                            placeholder="Enter Title of thesis / Project/ Paper/ Others:"
+                            value={formData?.titleOfThesis || ""}
+                            onChange={(e) =>
+                                setFormData({ ...formData, titleOfThesis: e.target.value })
+                            }
+
+                        />
+
                     </div>
 
                 </div>
+            </div>
 
+            <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                <div className={` ${styles.formGroup3}`} >
+                    <label htmlFor='fundingAgency' > Funding Agency
+                    </label>
+                </div>
 
+                <div className={`${styles.formGroup1}`} >
+                    <div className={styles.formItemNumber}>
 
+                        <label>Funds(Rs):</label>
+
+                        <NumberField
+                            value={formData?.FundAgencyAmount || 0}
+                            onChange={(val) => setFormData({ ...formData, FundAgencyAmount: val })}
+                            min={0}
+                            step={1}
+                        />
+
+                    </div>
+
+                    <div className={styles.formItem}>
+                        <label>Sponsor Details:</label>
+                        <input
+                            type="text"
+                            value={formData?.sponsorDetails || ""}
+                            onChange={(e) =>
+                                setFormData({ ...formData, sponsorDetails: e.target.value })
+                            }
+                            placeholder="Enter Sponsor Details"
+                        />
+
+                    </div>
+
+                </div>
 
             </div>
+
+            <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                <div className={` ${styles.formGroup3}`} >
+                    <label htmlFor='permissionLetter' > University Permission Letter
+                    </label>
+                </div>
+
+                <div className={`${styles.formGroup1}`} >
+                    <div className={styles.formItem}>
+                        <label>Date:</label>
+                        <input
+                            type="date"
+                            value={formData?.permissionDate || ""}
+                            onChange={(e) =>
+                                setFormData({ ...formData, permissionDate: e.target.value })
+                            }
+
+                        />
+
+                    </div>
+
+                    <UploadPhoto
+                        fieldKey="uniPermissionLtr"
+                        label="Upload Photo:"
+                        formData={formData}
+                        setFormData={setFormData}
+                    />
+
+                </div>
+
+            </div>
+
+
+
+
+
 
 
 

@@ -8,12 +8,6 @@ const Report = ({ formData = {}, setFormData }) => {
 
   const { control } = useForm();
 
-  const [fileData, setFileData] = useState({
-    projectCompletionLetter: [],
-    progressReport: [],
-
-  });
-
   const ReportingYeareOptions = [
     { value: "1", label: "1" },
     { value: "2", label: "2" },
@@ -123,8 +117,8 @@ const Report = ({ formData = {}, setFormData }) => {
             <UploadPhoto
               fieldKey="progressReport"
               label="Upload Photo:"
-              formData={fileData}
-              setFormData={setFileData}
+              formData={formData}
+              setFormData={setFormData}
             />
           </div>
         </div>
@@ -154,8 +148,8 @@ const Report = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="projectCompletionLetter"
                   label="Upload Photo:"
-                  formData={fileData}
-                  setFormData={setFileData}
+                  formData={formData}
+                  setFormData={setFormData}
                 />
 
               </div>

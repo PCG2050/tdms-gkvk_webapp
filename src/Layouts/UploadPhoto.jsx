@@ -11,6 +11,12 @@ const UploadPhoto = ({ fieldKey, label, formData, setFormData }) => {
             ...prev,
             [key]: [...(prev[key] || []), ...files]
         }));
+
+        if (fileInputRefs.current[key]) {
+            const dt = new DataTransfer();
+            updatedFiles.forEach(file => dt.items.add(file));
+            fileInputRefs.current[key].files = dt.files;
+        }
     };
 
     const handleRemoveFile = (key, index) => {
@@ -22,8 +28,10 @@ const UploadPhoto = ({ fieldKey, label, formData, setFormData }) => {
             [key]: updatedFiles
         }));
 
-        if (updatedFiles.length === 0 && fileInputRefs.current[key]) {
-            fileInputRefs.current[key].value = "";
+        if (fileInputRefs.current[key]) {
+            const dt = new DataTransfer();
+            updatedFiles.forEach(file => dt.items.add(file));
+            fileInputRefs.current[key].files = dt.files;
         }
 
     };

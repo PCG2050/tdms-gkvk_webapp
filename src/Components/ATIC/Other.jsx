@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "../../Layouts/Header";
 import styles from '/src/Styles/Stepper.module.css'
 import { useNavigate, useLocation } from "react-router-dom";
+import UploadPhoto from "../../Layouts/UploadPhoto";
 const Other = ({ onSubmit, editData, type, redirectPath }) => {
   const [formData, setFormData] = useState({
     activityName: editData?.activityName || "",
@@ -15,7 +16,7 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
       onSubmit(formData);
     }
     alert("Form Successfully Submitted!!");
-    navigate('/modifyAnyActivity')
+    navigate('/mainLayout')
   };
 
   const location = useLocation();
@@ -80,26 +81,13 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
           </div>
 
           {/* Photo Upload */}
-          <div style={{ marginBottom: "15px" }}>
-            <label
-              style={{
-                display: "block",
-                fontWeight: "bold",
-                marginBottom: "8px",
-                fontSize: "clamp(0.9rem, 2vw, 1rem)",
-                color: "rgb(30, 15, 165)"
-              }}
-            >
-              Photo Upload
-            </label>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) =>
-                setFormData({ ...formData, photo: e.target.files[0] })
-              }
-            />
-          </div>
+          <UploadPhoto
+            fieldKey="fundReleaseSanctionLetter"
+            label="Upload Photo:"
+            formData={formData}
+            setFormData={setFormData}
+          />
+
 
         </div>
 
