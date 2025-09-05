@@ -5,10 +5,34 @@ import { useState, useEffect } from "react";
 import styles from "/src/styles/InfoSocialMediaService.module.css";
 import Header from "/src/Layouts/Header";
 import OtherTextField from "../../Layouts/OtherTextField";
+import { useNavigate } from "react-router-dom";
 
 const Ipr = ({ formData: initialData = {}, onSubmit }) => {
   const [formData, setFormData] = useState(initialData);
   const { control } = useForm();
+
+    useEffect(() => {
+      if (initialData && Object.keys(initialData).length > 0) {
+        setFormData(initialData);
+      } else {
+        setFormData({}); // clear for new form
+      }
+    }, [initialData]);
+  
+    const navigate = useNavigate();
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      if (typeof onSubmit === "function") {
+        onSubmit({
+          ...formData,
+          status: "Pending",
+          date: new Date().toLocaleString(),
+        });
+        alert("Submitted successfully");
+        setFormData({}); // ✅ clear fields
+        navigate("/mainLayout", { state: { active: "ipr" } });
+      }
+    };
   // Watching dropdown selections
   const selectedRegion = useWatch({ control, name: "region" });
   const selectedCategory = useWatch({ control, name: "category" });
@@ -84,7 +108,7 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
-      <form>
+      <form onSubmit={handleSubmit}>
         <div className={styles.subMain}>
           <div className={styles.whiteBackground}>
             <div className={styles.borderFields}>
@@ -405,11 +429,11 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                     <label>Title:</label>
                     <input
                       type="text"
-                      value={formData.titlename || ""}
+                      value={formData.title || ""}
                       onChange={(e) =>
                         setFormData({
                           ...formData,
-                          titlename: e.target.value,
+                          title: e.target.value,
                         })
                       }
                       placeholder="Enter Title"
@@ -596,7 +620,7 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                           />
                         </div>
                         <OtherTextField
-                          watchValue={formData.collaborationType}
+                          watchValue={formData.grantType}
                           expectedValue="Others"
                           name="otherGrantType"
                           label="Other Grant Type"
@@ -700,11 +724,11 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                           expectedValue="Others"
                           name="otherSouceInfoOneType"
                           label="Other Source Info Type"
-                          value={formData?.souceInfoOneType || ""}
+                          value={formData?.otherSourceInfoOneType || ""}
                           onChange={(val) =>
                             setFormData({
                               ...formData,
-                              souceInfoOneType: val,
+                              otherSourceInfoOneType: val,
                             })
                           }
                           className={styles.formItem1}
@@ -765,11 +789,11 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                           expectedValue="Others"
                           name="otherSouceInfoTwoType"
                           label="Other Source Info Type"
-                          value={formData?.souceInfoTwoType || ""}
+                          value={formData?.otherSourceInfoTwoType || ""}
                           onChange={(val) =>
                             setFormData({
                               ...formData,
-                              souceInfoTwoType: val,
+                              otherSourceInfoTwoType: val,
                             })
                           }
                           className={styles.formItem1}
@@ -856,7 +880,9 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                       </div>
                       
                       </div>
-                
+                              <button type="submit" className={styles.backButton}>Submit</button>
+
+
               </div>
             </div>
           </div>

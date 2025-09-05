@@ -1,4 +1,3 @@
-
 import backgroundimg from '/src/assets/Background2.png'
 
 import styles from '/src/Styles/MainLayouts.module.css'
@@ -41,7 +40,7 @@ const MainLayouts = () => {
 
     {
       label: "IPR",
-      // type: "iprtype",
+      type: "ipr",
       createPath: "/ipr",
       historyPath: "/iprHistory"
     },
