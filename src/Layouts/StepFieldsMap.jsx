@@ -14,6 +14,7 @@ import Publications from "../Components/ResearchPublications/Publications";
 import ExtensionLiterature from "../Components/ResearchPublications/ExtensionLiterature";
 import AnyOtherActivity from "../Components/OtherActivities/AnyOtherActivity";
 import Report from "../Components/TrainigProgrammesOrganized/Report";
+import Recommendation from "../Components/TrainigProgrammesOrganized/Recommendation";
 import { useLocation } from "react-router-dom";
 
 const TRAINING_STEPS = [
@@ -36,6 +37,11 @@ const TRAINING_STEPS = [
   {
     name: "Reports",
     Component: Report,
+  },
+
+  {
+    name: "Recommendation",
+    Component: Recommendation,
   }
 ];
 
@@ -85,9 +91,9 @@ const OTHER_ACTIVITY = [
 const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
 
   const location = useLocation();
-  console.log("Location state:", location.state); 
-  const { label } = location.state || {label: ""};
-console.log("Extracted label:", label);
+  console.log("Location state:", location.state);
+  const { label } = location.state || { label: "" };
+  console.log("Extracted label:", label);
   if (type == "training") {
     return (
       <StepperComponent

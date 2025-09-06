@@ -7,6 +7,7 @@ import OtherTextField from '../../Layouts/OtherTextField'
 import NumberField from '../../Layouts/NumberField';
 import { FaTimes } from "react-icons/fa";
 import UploadPhoto from '../../Layouts/UploadPhoto';
+import DecimalNumber from '../../Layouts/DecimalNumber';
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
 
@@ -61,26 +62,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const ThematicAreaOptions = [
-    { value: "Entrepreneurship Development", label: "Entrepreneurship Development" },
-    { value: "Farm Implements", label: "Farm Implements" },
-    { value: "Fisheries", label: "Fisheries" },
-    { value: "Fruits", label: "Fruits" },
-    { value: "Flower", label: "Flower" },
     { value: "Farmer Field School", label: "Farmer Field School" },
-    { value: "Livestock Production and Management", label: "Livestock Production and Management" },
-    { value: "Medicinal and Aromatic Plants", label: "Medicinal and Aromatic Plants" },
-    { value: "Natural Resource Management", label: "Natural Resource Management" },
-    { value: "Nutrition Security", label: "Nutrition Security" },
-    { value: "Ornamental Plants", label: "Ornamental Plants" },
-    { value: "Plant Protection", label: "Plant Protection" },
-    { value: "Plantation Crops", label: "Plantation Crops" },
-    { value: "Problematic Soil Management", label: "Problematic Soil Management" },
-    { value: "Processing ar Value Addition", label: "Processing ar Value Addition" },
-    { value: "Production of Inputs at Site", label: "Production of Inputs at Site" },
-    { value: "Soil Health & Fertility Management", label: "Soil Health & Fertility Management" },
-    { value: "Species", label: "Species" },
-    { value: "Tuber Crops", label: "Tuber Crops" },
-    { value: "Vegetable Crops & Women Empowerment", label: "Vegetable Crops & Women EmpowermentAGY" },
     { value: "FLD", label: "FLD" },
     { value: "Result demonstration", label: "Result demonstration" },
     { value: "Method demonstration", label: "Method demonstration" },
@@ -119,6 +101,49 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Other", label: "Other" },
   ];
 
+  const ThemeOptions = [
+    { value: "Agricultural Extension", label: "Agricultural Extension" },
+    { value: "Agroforestry", label: "Agroforestry" },
+    { value: "Capacity Building and Group Dynamics", label: "Capacity Building and Group Dynamics" },
+    { value: "Crop Diversification", label: "Crop Diversification" },
+    { value: "Crop Production", label: "Crop Production" },
+    { value: "Entrepreneurship Development", label: "Entrepreneurship Development" },
+    { value: "Farm Implements", label: "Farm Implements" },
+    { value: "Fisheries", label: "Fisheries" },
+    { value: "Fruits", label: "Fruits" },
+    { value: "Flower", label: "Flower" },
+    { value: "Livestock Production and Management", label: "Livestock Production and Management" },
+    { value: "Medicinal and Aromatic Plants", label: "Medicinal and Aromatic Plants" },
+    { value: "Natural Resource Management", label: "Natural Resource Management" },
+    { value: "Nutrition Security", label: "Nutrition Security" },
+    { value: "Ornamental Plants", label: "Ornamental Plants" },
+    { value: "Plant Protection", label: "Plant Protection" },
+    { value: "Plantation Crops", label: "Plantation Crops" },
+    { value: "Problematic Soil Management", label: "Problematic Soil Management" },
+    { value: "Processing and Value Addition", label: "Processing and Value Addition" },
+    { value: "Production of Inputs at Site", label: "Production of Inputs at Site" },
+    { value: "Soil Health & Fertility Management", label: "Soil Health & Fertility Management" },
+    { value: "Species", label: "Species" },
+    { value: "Tuber Crops", label: "Tuber Crops" },
+    { value: "Vegetable Crops & Women Empowerment", label: "Vegetable Crops & Women Empowerment" },
+    { value: "Other", label: "Other" },
+  ];
+
+  const EventOptions = [
+    { value: "International women's day", label: "International women's day" },
+    { value: "World water day", label: "World water day" },
+    { value: "Environmental day", label: "Environmental day" },
+    { value: "Breast feeding week", label: "Breast feeding week" },
+    { value: "National nutrition week", label: "National nutrition week" },
+    { value: "World food day", label: "World food day" },
+    { value: "Parthenium awareness week", label: "Parthenium awareness week" },
+    { value: "Women in agril day", label: "Women in agril day" },
+    { value: "Kisan day", label: "Kisan day" },
+    { value: "Soil Health Day", label: "Soil Health Day" },
+    { value: "Swatchhata abhiyana", label: "Swatchhata abhiyana" },
+    { value: "Other", label: "Other" },
+  ];
+
   const collaborativeOptions = [
     { value: "Health Department", label: "Health Department" },
     { value: "KMF", label: "KMF" },
@@ -139,8 +164,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Other", label: "Other" },
   ];
   const categoryOptions = [
-    // { value: "Projects", label: "Projects " },
-    // { value: "Testing Trial", label: "Testing Trial " },
+
     { value: "CCINM", label: "CCINM " },
     { value: "Conference", label: "Conference " },
     { value: "seminars", label: "seminars " },
@@ -166,8 +190,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Group discussion", label: "Group discussion " },
     { value: "Visits", label: "Visits " },
     { value: "Educational tour", label: "Educational tour " },
-    { value: "Special days", label: "Special days " },
-    { value: "Important events", label: "Important events " },
+    { value: "Important events/ days/ programs", label: "Important events/ days/ programs " },
     { value: "Camps", label: "Camps " },
     { value: "Diploma courses", label: "Diploma courses" },
     { value: "Certificate Courses", label: "Certificate Courses" },
@@ -176,6 +199,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Orientation Programmes", label: "Orientation Programmes" },
     { value: "Collaborative Programs", label: "Collaborative Programs" },
     { value: "Short term course", label: "Short term course" },
+    { value: "Extension Work", label: "Extension Work" },
     { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
 
@@ -261,6 +285,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "AICRP", label: "AICRP" },
     { value: "AICRP - voluntary center", label: "AICRP - voluntary center" },
     { value: "University", label: "University" },
+    { value: "Extension Work", label: "Extension Work" },
     { value: "Other", label: "Others" },
   ];
 
@@ -269,7 +294,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Hybrid", label: "Hybrid" },
     { value: "Soil", label: "Soil" },
     { value: "Water", label: "Water" },
-    { value: "Soil and water", label: "Soil and water" },
+    // { value: "Soil and water", label: "Soil and water" },
+    { value: "Plant", label: "Plant" },
+    { value: "Compost", label: "Compost" },
     { value: "Biofuel", label: "Biofuel" },
     { value: "Pesticide", label: "Pesticide" },
     { value: "Herbicide", label: "Herbicide" },
@@ -281,6 +308,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Biofertilizer", label: "Biofertilizer" },
     { value: "Equipments", label: "Equipments" },
     { value: "Fertilizer", label: "Fertilizer" },
+    { value: "Form Trials Conducted", label: "Form Trials Conducted" },
+    { value: "Extension Work", label: "Extension Work" },
     { value: "Other", label: "Others" },
   ];
 
@@ -319,53 +348,53 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
 
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
+        <div className={`${styles.formGroup1}`}>
+          <div className={styles.formItem}>
+            <label>Program Type:</label>
+            <Controller
+              name="prgrmType"
+              control={control}
+              // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  options={ProgramTypeOptions}
+                  value={
+                    ProgramTypeOptions.find(
+                      (opt) => opt.value === formData.prgrmType
+                    ) || null
+                  }
+                  onChange={(opt) =>
+                    setFormData({ ...formData, prgrmType: opt.value })
+                  }
+                  placeholder="-- Select --"
+                  classNamePrefix="controllerSelect"
+                  className={styles.controllerSelect}
+                  isSearchable={true}
+                  styles={{
+                    control: (base, state) => ({
+                      ...base,
+                      borderColor: state.isFocused ? "transparent" : "black",
+                      boxShadow: "none"
 
-        <div className={styles.formItem}>
-          <label>Program Type:</label>
-          <Controller
-            name="prgrmType"
-            control={control}
-            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-            render={({ field }) => (
-              <Select
-                {...field}
-                options={ProgramTypeOptions}
-                value={
-                  ProgramTypeOptions.find(
-                    (opt) => opt.value === formData.prgrmType
-                  ) || null
-                }
-                onChange={(opt) =>
-                  setFormData({ ...formData, prgrmType: opt.value })
-                }
-                placeholder="-- Select --"
-                classNamePrefix="controllerSelect2"
-                className={styles.controllerSelect2}
-                isSearchable={true}
-                styles={{
-                  control: (base, state) => ({
-                    ...base,
-                    borderColor: state.isFocused ? "transparent" : "black",
-                    boxShadow: "none"
+                    }),
+                    option: (base) => ({
+                      ...base,
+                      backgroundColor: undefined,
+                      color: undefined,
+                    }),
 
-                  }),
-                  option: (base) => ({
-                    ...base,
-                    backgroundColor: undefined,
-                    color: undefined,
-                  }),
+                    placeholder: (base) => ({
+                      ...base,
+                      color: "gray",
+                    }),
+                  }}
+                />
+              )}
+            />
 
-                  placeholder: (base) => ({
-                    ...base,
-                    color: "gray",
-                  }),
-                }}
-              />
-            )}
-          />
-
+          </div>
         </div>
-
         {(formData.prgrmType === "Organized" || formData.prgrmType === "Participated" ||
           formData.prgrmType === "Projects" || formData.prgrmType === "Testing Trial"
         ) && (
@@ -429,7 +458,71 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                   </>
                 )}
-                {formData.category === "Collaborative Programs" && (
+
+                {(formData.prgrmType === "Participated" || formData.prgrmType === "Organized") &&
+                  (formData.category === "Important events/ days/ programs") && (
+                    <>
+                      <div className={styles.formItem}>
+                        <label>Name of The Event :</label>
+                        <Controller
+                          name="nameOfTheEvent"
+                          control={control}
+                          // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                          render={({ field }) => (
+                            <Select
+                              {...field}
+                              options={EventOptions}
+                              value={
+                                EventOptions.find(
+                                  (opt) => opt.value === formData.nameOfTheEvent
+                                ) || null
+                              }
+                              onChange={(opt) =>
+                                setFormData({ ...formData, nameOfTheEvent: opt.value })
+                              }
+
+                              placeholder="-- Select --"
+                              classNamePrefix="controllerSelect"
+                              className={styles.controllerSelect}
+                              isSearchable={true}
+                              styles={{
+                                control: (base, state) => ({
+                                  ...base,
+                                  borderColor: state.isFocused ? "transparent" : "black",
+                                  boxShadow: "none"
+
+                                }),
+                                option: (base) => ({
+                                  ...base,
+                                  backgroundColor: undefined,
+                                  color: undefined,
+                                }),
+
+                                placeholder: (base) => ({
+                                  ...base,
+                                  color: "gray",
+                                }),
+                              }}
+                            />
+                          )}
+                        />
+                      </div>
+
+                      <OtherTextField
+                        watchValue={formData.nameOfTheEvent}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherNameOfTheEvent"
+                        label="Other  Event"
+                        value={formData?.otherTheme || ""}
+                        onChange={(val) => setFormData({ ...formData, otherNameOfTheEvent: val })}
+                        className={styles.formItem} />
+                    </>
+
+                  )}
+
+                {(formData.prgrmType === "Participated" || formData.prgrmType === "Organized") &&
+                (formData.category === "Collaborative Programs") && (
                   <>
                     <div className={styles.formSubItem}>
                       <label>Collaborative Programs Option:</label>
@@ -582,6 +675,77 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       />
                     </div>
                   </>
+                )}
+
+                {(formData.prgrmType === "Testing Trial" && formData.testingSubCategory === "Soil" ||
+                  formData.testingSubCategory === "Water" || formData.testingSubCategory === "Plant" ||
+                  formData.testingSubCategory === "Compost"
+                ) && (
+                    <>
+                      <div className={styles.formItemNumber}>
+
+                        <label>Health Card Distributed:</label>
+
+                        <NumberField
+                          value={formData?.cardDistributed || 0}
+                          onChange={(val) => setFormData({ ...formData, cardDistributed: val })}
+                          min={0}
+                          step={1}
+                        />
+
+                      </div>
+                      <div className={styles.formItemNumber}>
+
+                        <label>Sample Collected:</label>
+
+                        <NumberField
+                          value={formData?.trialSampleCollected || 0}
+                          onChange={(val) => setFormData({ ...formData, trialSampleCollected: val })}
+                          min={0}
+                          step={1}
+                        />
+
+                      </div>
+                      <div className={styles.formItemNumber}>
+
+                        <label>Sample Analyzed:</label>
+
+                        <NumberField
+                          value={formData?.trialSampleAnalyzed || 0}
+                          onChange={(val) => setFormData({ ...formData, trialSampleAnalyzed: val })}
+                          min={0}
+                          step={1}
+                        />
+
+                      </div>
+                      <div className={styles.formItemNumber}>
+
+                        <label>Amount Realized(Rs):</label>
+
+                        <NumberField
+                          value={formData?.amtRealized || 0}
+                          onChange={(val) => setFormData({ ...formData, amtRealized: val })}
+                          min={0}
+                          step={1}
+                        />
+
+                      </div>
+                    </>
+                  )}
+
+                {(formData.prgrmType === "Testing Trial" && formData.testingSubCategory === "Form Trials Conducted") && (
+                  <div className={styles.formItem}>
+                    <label>Stage of The Crop:</label>
+                    <input
+                      type="text"
+                      value={formData?.stageOfTheCrop || ""}
+                      onChange={(e) =>
+                        setFormData({ ...formData, stageOfTheCrop: e.target.value })
+                      }
+                      placeholder="Enter Stage of The Crop"
+                    />
+
+                  </div>
                 )}
 
 
@@ -787,282 +951,375 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   onChange={(val) => setFormData({ ...formData, otherType: val })}
                   className={styles.formItem1} />
 
-                {(formData.prgrmType === "Participated" || formData.prgrmType === "Organized") && (
-                  <>
-                    <div className={styles.formItem}>
-                      <label>Thematic Area / Theme:</label>
-                      <Controller
-                        name="thematicArea"
-                        control={control}
-                        // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                        render={({ field }) => (
-                          <Select
-                            {...field}
-                            options={ThematicAreaOptions}
-                            value={
-                              ThematicAreaOptions.find(
-                                (opt) => opt.value === formData.thematicArea1
-                              ) || null
-                            }
-                            onChange={(opt) =>
-                              setFormData({ ...formData, thematicArea1: opt.value })
-                            }
+                {(formData.prgrmType === "Participated" || formData.prgrmType === "Organized") &&
+                  (formData.category !== "Important events/ days/ programs") && (
+                    <>
 
-                            placeholder="-- Select --"
-                            classNamePrefix="controllerSelect"
-                            className={styles.controllerSelect}
-                            isSearchable={true}
-                            styles={{
-                              control: (base, state) => ({
-                                ...base,
-                                borderColor: state.isFocused ? "transparent" : "black",
-                                boxShadow: "none"
+                      <div className={styles.formItem}>
+                        <label>Thematic Area :</label>
+                        <Controller
+                          name="theme"
+                          control={control}
+                          // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                          render={({ field }) => (
+                            <Select
+                              {...field}
+                              options={ThemeOptions}
+                              value={
+                                ThemeOptions.find(
+                                  (opt) => opt.value === formData.theme
+                                ) || null
+                              }
+                              onChange={(opt) =>
+                                setFormData({ ...formData, theme: opt.value })
+                              }
 
-                              }),
-                              option: (base) => ({
-                                ...base,
-                                backgroundColor: undefined,
-                                color: undefined,
-                              }),
+                              placeholder="-- Select --"
+                              classNamePrefix="controllerSelect"
+                              className={styles.controllerSelect}
+                              isSearchable={true}
+                              styles={{
+                                control: (base, state) => ({
+                                  ...base,
+                                  borderColor: state.isFocused ? "transparent" : "black",
+                                  boxShadow: "none"
 
-                              placeholder: (base) => ({
-                                ...base,
-                                color: "gray",
-                              }),
-                            }}
-                          />
-                        )}
-                      />
-                    </div>
+                                }),
+                                option: (base) => ({
+                                  ...base,
+                                  backgroundColor: undefined,
+                                  color: undefined,
+                                }),
 
-                    <OtherTextField
-                      watchValue={formData.thematicArea1}
-                      expectedValue="Other"
-                      register={register}
-                      name="otherThematicArea"
-                      label="Other Thematic Area"
-                      value={formData?.otherThematicArea || ""}
-                      onChange={(val) => setFormData({ ...formData, otherThematicArea: val })}
-                      className={styles.formItem1} />
+                                placeholder: (base) => ({
+                                  ...base,
+                                  color: "gray",
+                                }),
+                              }}
+                            />
+                          )}
+                        />
+                      </div>
 
-                    {(formData.thematicArea1 === "Collaborative: STRY") && (
-                      <>
-                        <div className={styles.formItem}>
-                          <label>Collaborator:</label>
-                          <Controller
-                            name="collaborative"
-                            control={control}
-                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={collaborativeOptions}
-                                value={
-                                  collaborativeOptions.find(
-                                    (opt) => opt.value === formData.collaborative
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({ ...formData, collaborative: opt.value })
-                                }
+                      <OtherTextField
+                        watchValue={formData.theme}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherTheme"
+                        label="Other Thematic Area"
+                        value={formData?.otherTheme || ""}
+                        onChange={(val) => setFormData({ ...formData, otherTheme: val })}
+                        className={styles.formItem} />
 
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                                isSearchable={true}
-                                styles={{
-                                  control: (base, state) => ({
-                                    ...base,
-                                    borderColor: state.isFocused ? "transparent" : "black",
-                                    boxShadow: "none"
+                      <div className={styles.formItem}>
 
-                                  }),
-                                  option: (base) => ({
-                                    ...base,
-                                    backgroundColor: undefined,
-                                    color: undefined,
-                                  }),
+                        <label> Theme:</label>
+                        <Controller
+                          name="thematicArea"
+                          control={control}
+                          // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                          render={({ field }) => (
+                            <Select
+                              {...field}
+                              options={ThematicAreaOptions}
+                              value={
+                                ThematicAreaOptions.find(
+                                  (opt) => opt.value === formData.thematicArea1
+                                ) || null
+                              }
+                              onChange={(opt) =>
+                                setFormData({ ...formData, thematicArea1: opt.value })
+                              }
 
-                                  placeholder: (base) => ({
-                                    ...base,
-                                    color: "gray",
-                                  }),
-                                }}
-                              />
-                            )}
-                          />
-                        </div>
+                              placeholder="-- Select --"
+                              classNamePrefix="controllerSelect"
+                              className={styles.controllerSelect}
+                              isSearchable={true}
+                              styles={{
+                                control: (base, state) => ({
+                                  ...base,
+                                  borderColor: state.isFocused ? "transparent" : "black",
+                                  boxShadow: "none"
 
-                        <OtherTextField
-                          watchValue={formData.collaborative}
-                          expectedValue="Other"
-                          register={register}
-                          name="otherCollaborative"
-                          label="Other Collaborators"
-                          value={formData?.otherCollaborative || ""}
-                          onChange={(val) => setFormData({ ...formData, otherCollaborative: val })}
-                          className={styles.formItem} />
-                      </>
-                    )}
+                                }),
+                                option: (base) => ({
+                                  ...base,
+                                  backgroundColor: undefined,
+                                  color: undefined,
+                                }),
 
-                    {(formData.thematicArea1 === "Animal Health") && (
-                      <>
-                        <div className={styles.formItemNumber}>
+                                placeholder: (base) => ({
+                                  ...base,
+                                  color: "gray",
+                                }),
+                              }}
+                            />
+                          )}
+                        />
+                      </div>
 
-                          <label>No of Animals Treated:</label>
+                      <OtherTextField
+                        watchValue={formData.thematicArea1}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherThematicArea"
+                        label="Other Theme"
+                        value={formData?.otherThematicArea || ""}
+                        onChange={(val) => setFormData({ ...formData, otherThematicArea: val })}
+                        className={styles.formItem} />
 
-                          <NumberField
-                            value={formData?.noOfAnimal || 0}
-                            onChange={(val) => setFormData({ ...formData, noOfAnimal: val })}
-                            min={0}
-                            step={1}
-                          />
+                      {(formData.thematicArea1 === "Collaborative: STRY") && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Collaborator:</label>
+                            <Controller
+                              name="collaborative"
+                              control={control}
+                              // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={collaborativeOptions}
+                                  value={
+                                    collaborativeOptions.find(
+                                      (opt) => opt.value === formData.collaborative
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({ ...formData, collaborative: opt.value })
+                                  }
 
-                        </div>
-                      </>
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                  isSearchable={true}
+                                  styles={{
+                                    control: (base, state) => ({
+                                      ...base,
+                                      borderColor: state.isFocused ? "transparent" : "black",
+                                      boxShadow: "none"
 
-                    )}
+                                    }),
+                                    option: (base) => ({
+                                      ...base,
+                                      backgroundColor: undefined,
+                                      color: undefined,
+                                    }),
 
-                     {(formData.thematicArea1 === "Human health") && (
-                      <>
-                        <div className={styles.formItemNumber}>
+                                    placeholder: (base) => ({
+                                      ...base,
+                                      color: "gray",
+                                    }),
+                                  }}
+                                />
+                              )}
+                            />
+                          </div>
 
-                          <label>No of Humans Treated:</label>
+                          <OtherTextField
+                            watchValue={formData.collaborative}
+                            expectedValue="Other"
+                            register={register}
+                            name="otherCollaborative"
+                            label="Other Collaborators"
+                            value={formData?.otherCollaborative || ""}
+                            onChange={(val) => setFormData({ ...formData, otherCollaborative: val })}
+                            className={styles.formItem} />
+                        </>
+                      )}
 
-                          <NumberField
-                            value={formData?.noOfHuman || 0}
-                            onChange={(val) => setFormData({ ...formData, noOfHuman: val })}
-                            min={0}
-                            step={1}
-                          />
+                      {(formData.thematicArea1 === "Animal Health") && (
+                        <>
+                          <div className={styles.formItemNumber}>
 
-                        </div>
-                      </>
+                            <label>No of Animals Treated:</label>
 
-                    )}
+                            <NumberField
+                              value={formData?.noOfAnimal || 0}
+                              onChange={(val) => setFormData({ ...formData, noOfAnimal: val })}
+                              min={0}
+                              step={1}
+                            />
+
+                          </div>
+                        </>
+
+                      )}
+
+                      {(formData.thematicArea1 === "Human health") && (
+                        <>
+                          <div className={styles.formItemNumber}>
+
+                            <label>No of Humans Treated:</label>
+
+                            <NumberField
+                              value={formData?.noOfHuman || 0}
+                              onChange={(val) => setFormData({ ...formData, noOfHuman: val })}
+                              min={0}
+                              step={1}
+                            />
+
+                          </div>
+                        </>
+
+                      )}
+
+                      {(formData.thematicArea1 === "Soil health") && (
+                        <>
+                          <div className={styles.formItemNumber}>
+
+                            <label>Sample Collected:</label>
+
+                            <NumberField
+                              value={formData?.sampleCollected || 0}
+                              onChange={(val) => setFormData({ ...formData, sampleCollected: val })}
+                              min={0}
+                              step={1}
+                            />
+
+                          </div>
+
+                          <div className={styles.formItemNumber}>
+
+                            <label>Sample Analyzed:</label>
+
+                            <NumberField
+                              value={formData?.sampleAnalyzed || 0}
+                              onChange={(val) => setFormData({ ...formData, sampleAnalyzed: val })}
+                              min={0}
+                              step={1}
+                            />
+
+                          </div>
+                        </>
+
+                      )}
 
                       {(formData.thematicArea1 === "Method demonstration") && (
-                      <>
-                        <div className={styles.formItem}>
-                          <label>Target Farmers:</label>
-                          <Controller
-                            name="targetFarmers"
-                            control={control}
-                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={targetFarmersOptions}
-                                value={
-                                  targetFarmersOptions.find(
-                                    (opt) => opt.value === formData.targetFarmers
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({ ...formData, targetFarmers: opt.value })
-                                }
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Target Farmers:</label>
+                            <Controller
+                              name="targetFarmers"
+                              control={control}
+                              // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={targetFarmersOptions}
+                                  value={
+                                    targetFarmersOptions.find(
+                                      (opt) => opt.value === formData.targetFarmers
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({ ...formData, targetFarmers: opt.value })
+                                  }
 
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                                isSearchable={true}
-                                styles={{
-                                  control: (base, state) => ({
-                                    ...base,
-                                    borderColor: state.isFocused ? "transparent" : "black",
-                                    boxShadow: "none"
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                  isSearchable={true}
+                                  styles={{
+                                    control: (base, state) => ({
+                                      ...base,
+                                      borderColor: state.isFocused ? "transparent" : "black",
+                                      boxShadow: "none"
 
-                                  }),
-                                  option: (base) => ({
-                                    ...base,
-                                    backgroundColor: undefined,
-                                    color: undefined,
-                                  }),
+                                    }),
+                                    option: (base) => ({
+                                      ...base,
+                                      backgroundColor: undefined,
+                                      color: undefined,
+                                    }),
 
-                                  placeholder: (base) => ({
-                                    ...base,
-                                    color: "gray",
-                                  }),
-                                }}
-                              />
-                            )}
-                          />
-                        </div>
+                                    placeholder: (base) => ({
+                                      ...base,
+                                      color: "gray",
+                                    }),
+                                  }}
+                                />
+                              )}
+                            />
+                          </div>
 
-                        <OtherTextField
-                          watchValue={formData.targetFarmers}
-                          expectedValue="Other"
-                          register={register}
-                          name="otherTargetFarmers"
-                          label="Other Target Farmers"
-                          value={formData?.otherTargetFarmers || ""}
-                          onChange={(val) => setFormData({ ...formData, otherTargetFarmers: val })}
-                          className={styles.formItem} />
-                      </>
-                    )}
+                          <OtherTextField
+                            watchValue={formData.targetFarmers}
+                            expectedValue="Other"
+                            register={register}
+                            name="otherTargetFarmers"
+                            label="Other Target Farmers"
+                            value={formData?.otherTargetFarmers || ""}
+                            onChange={(val) => setFormData({ ...formData, otherTargetFarmers: val })}
+                            className={styles.formItem} />
+                        </>
+                      )}
 
-                    {(formData.thematicArea1 === "Field Days Organized") && (
-                      <>
-                        <div className={styles.formItem}>
-                          <label>Select Options:</label>
-                          <Controller
-                            name="fieldDays"
-                            control={control}
-                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={fieldDaysOptions}
-                                value={
-                                  fieldDaysOptions.find(
-                                    (opt) => opt.value === formData.fieldDays
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({ ...formData, fieldDays: opt.value })
-                                }
+                      {(formData.thematicArea1 === "Field Days Organized") && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Select Options:</label>
+                            <Controller
+                              name="fieldDays"
+                              control={control}
+                              // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={fieldDaysOptions}
+                                  value={
+                                    fieldDaysOptions.find(
+                                      (opt) => opt.value === formData.fieldDays
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({ ...formData, fieldDays: opt.value })
+                                  }
 
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                                isSearchable={true}
-                                styles={{
-                                  control: (base, state) => ({
-                                    ...base,
-                                    borderColor: state.isFocused ? "transparent" : "black",
-                                    boxShadow: "none"
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                  isSearchable={true}
+                                  styles={{
+                                    control: (base, state) => ({
+                                      ...base,
+                                      borderColor: state.isFocused ? "transparent" : "black",
+                                      boxShadow: "none"
 
-                                  }),
-                                  option: (base) => ({
-                                    ...base,
-                                    backgroundColor: undefined,
-                                    color: undefined,
-                                  }),
+                                    }),
+                                    option: (base) => ({
+                                      ...base,
+                                      backgroundColor: undefined,
+                                      color: undefined,
+                                    }),
 
-                                  placeholder: (base) => ({
-                                    ...base,
-                                    color: "gray",
-                                  }),
-                                }}
-                              />
-                            )}
-                          />
-                        </div>
+                                    placeholder: (base) => ({
+                                      ...base,
+                                      color: "gray",
+                                    }),
+                                  }}
+                                />
+                              )}
+                            />
+                          </div>
 
-                        <OtherTextField
-                          watchValue={formData.fieldDays}
-                          expectedValue="Other"
-                          register={register}
-                          name="otherFieldDays"
-                          label="Other Field Days Organized"
-                          value={formData?.otherFieldDays || ""}
-                          onChange={(val) => setFormData({ ...formData, otherFieldDays: val })}
-                          className={styles.formItem} />
-                      </>
-                    )}
+                          <OtherTextField
+                            watchValue={formData.fieldDays}
+                            expectedValue="Other"
+                            register={register}
+                            name="otherFieldDays"
+                            label="Other Field Days Organized"
+                            value={formData?.otherFieldDays || ""}
+                            onChange={(val) => setFormData({ ...formData, otherFieldDays: val })}
+                            className={styles.formItem} />
+                        </>
+                      )}
 
-                  </>
-                )}
+                    </>
+                  )}
+
+
+
                 <div className={styles.formItem}>
                   <label>Start Date:</label>
                   <input
@@ -1168,6 +1425,19 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   />
 
                 </div>
+
+                <div className={styles.formItem}>
+                  <label>Activity Carried Out:</label>
+                  <input
+                    type="text"
+                    value={formData?.activity || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, activity: e.target.value })
+                    }
+                    placeholder="Enter Activity Carried Out"
+                  />
+
+                </div>
                 {(formData.prgrmType) === "Organized" && (
                   <>
                     <div className={styles.formItem}>
@@ -1257,6 +1527,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                 {(formData.prgrmType === "Participated") && (
                   <>
+
                     <div className={styles.formItem}>
                       <label>Source of Funds:</label>
                       <Controller
@@ -1430,6 +1701,23 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       />
                     </div>
 
+                    {(formData.piData === "PI") && (
+                      <div className={styles.formItem}>
+                        <label>PI Address:</label>
+                        <input
+                          type="text"
+                          value={formData?.piAddress || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, piAddress: e.target.value })
+                          }
+                          placeholder="Enter PI Address"
+                        />
+
+                      </div>
+                    )}
+
+
+
                   </>
                 )}
 
@@ -1458,19 +1746,80 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                 </div>
 
+
                 <div className={styles.formItemNumber}>
-
-                  <label>Area (HA):</label>
-
-                  <NumberField
+                  <label>Area(HA):</label>
+                  <DecimalNumber
                     value={formData?.area || 0}
                     onChange={(val) => setFormData({ ...formData, area: val })}
                     min={0}
-                    step={1} />
+                    step={1}
+                  />
 
                 </div>
 
+
+
               </div>
+              {(formData.prgrmType === "Organized" || formData.prgrmType === "Participated" &&
+                formData.category === "On Farm Testing") && (
+                  <>
+
+                    <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                      <div className={` ${styles.formGroup3}`} >
+                        <label htmlFor='result' > Result
+                        </label>
+                      </div>
+                      <div className={styles.formGroup1}>
+                        {/* <div className={styles.formItem}>
+                        <label>Yield:</label>
+                        </div> */}
+                        <div className={styles.formItemNumber}>
+
+
+                          <label>T1(Yield):</label>
+                          <DecimalNumber
+                            value={formData?.T1 || 0}
+                            onChange={(val) => setFormData({ ...formData, T1: val })}
+                            min={0}
+                            step={1}
+                          />
+                        </div>
+
+                        <div className={styles.formItemNumber}>
+                          <label>T2(Yield):</label>
+                          <DecimalNumber
+                            value={formData?.T2 || 0}
+                            onChange={(val) => setFormData({ ...formData, T2: val })}
+                            min={0}
+                            step={1}
+                          />
+
+                        </div>
+                        <div className={styles.formItem}>
+                          <label>Increment / Decrement:</label>
+                          <input
+                            type="text"
+                            readOnly
+                            value={
+                              formData?.T2
+                                ? formData.T1 > formData.T2
+                                  ? `Increment: ${Math.abs((formData.T1 - formData.T2) / formData.T2 * 100).toFixed(2)} %`
+                                  : formData.T1 < formData.T2
+                                    ? `Decrement: ${Math.abs((formData.T1 - formData.T2) / formData.T2 * 100).toFixed(2)} %`
+                                    : "No Change: 0%"
+                                : ""
+                            }
+                          />
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </>
+
+                )}
+
 
               <div className={`${styles.borderFields} ${styles.tabContent}`} >
                 <div className={` ${styles.formGroup3}`} >
@@ -1556,71 +1905,71 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               </label>
             </div>
 
+            <div className={`${styles.formGroup2}`} >
+              <div className={styles.formItem}>
+                <label>Participate As:</label>
+                <Controller
+                  name="participate"
+                  control={control}
+                  // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={participateOptions}
+                      value={
+                        participateOptions.find(
+                          (opt) => opt.value === formData.participate
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, participate: opt.value })
+                      }
 
-            <div className={styles.formItem}>
-              <label>Participate As:</label>
-              <Controller
-                name="participate"
-                control={control}
-                // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                render={({ field }) => (
-                  <Select
-                    {...field}
-                    options={participateOptions}
-                    value={
-                      participateOptions.find(
-                        (opt) => opt.value === formData.participate
-                      ) || null
-                    }
-                    onChange={(opt) =>
-                      setFormData({ ...formData, participate: opt.value })
-                    }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused ? "transparent" : "black",
+                          boxShadow: "none"
 
-                    placeholder="-- Select --"
-                    classNamePrefix="controllerSelect"
-                    className={styles.controllerSelect}
-                    isSearchable={true}
-                    styles={{
-                      control: (base, state) => ({
-                        ...base,
-                        borderColor: state.isFocused ? "transparent" : "black",
-                        boxShadow: "none"
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
 
-                      }),
-                      option: (base) => ({
-                        ...base,
-                        backgroundColor: undefined,
-                        color: undefined,
-                      }),
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
+              <OtherTextField
+                watchValue={formData.participate}
+                expectedValue="Other"
+                register={register}
+                name="otherSourceOfInformation"
+                label="Other Source of Information"
+                value={formData?.otherSourceOfInformation || ""}
+                onChange={(val) => setFormData({ ...formData, otherSourceOfInformation: val })}
+                className={styles.formItem1} />
 
-                      placeholder: (base) => ({
-                        ...base,
-                        color: "gray",
-                      }),
-                    }}
-                  />
-                )}
+
+              <UploadPhoto
+                fieldKey="uniPermissionPhoto"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
               />
             </div>
-            <OtherTextField
-              watchValue={formData.participate}
-              expectedValue="Other"
-              register={register}
-              name="otherSourceOfInformation"
-              label="Other Source of Information"
-              value={formData?.otherSourceOfInformation || ""}
-              onChange={(val) => setFormData({ ...formData, otherSourceOfInformation: val })}
-              className={styles.formItem1} />
-
-
-            <UploadPhoto
-              fieldKey="uniPermissionPhoto"
-              label="Upload Photo:"
-              formData={formData}
-              setFormData={setFormData}
-            />
           </div>
-
 
 
           <div className={`${styles.borderFields} ${styles.tabContent}`} >

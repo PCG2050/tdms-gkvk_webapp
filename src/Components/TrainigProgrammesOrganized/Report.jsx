@@ -121,6 +121,7 @@ const Report = ({ formData = {}, setFormData }) => {
               setFormData={setFormData}
             />
           </div>
+          
         </div>
 
         {(formData.prgrmType === "Organized") && (
@@ -270,7 +271,7 @@ const Report = ({ formData = {}, setFormData }) => {
           </>
         )}
 
-        {(formData.prgrmType === "Projects" || formData.prgrmType === "Testing Trial" || formData.prgrmType === "Organized" ) && (
+        {(formData.prgrmType === "Projects" || formData.prgrmType === "Testing Trial" || formData.prgrmType === "Organized") && (
           <>
             <div className={` ${styles.formGroup3}`} style={{ marginTop: "1em" }}>
               <label htmlFor='significantOutcome' > Significant Outcome
