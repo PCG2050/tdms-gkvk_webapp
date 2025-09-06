@@ -1,7 +1,7 @@
 import React from 'react'
 
 const TextField = ({ value, onChange, placeholder, label, className = "",
-    style = {}
+    style = {},
 }) => {
     return (
         <>

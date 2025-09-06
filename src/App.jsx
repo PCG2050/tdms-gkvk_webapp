@@ -27,6 +27,7 @@ function App() {
   const location = useLocation();
 
   const [editData, setEditData] = useState(null);
+  const [viewData, setViewData] = useState(null);
   useEffect(() => {
     if (location.state?.resetEdit) {
       setEditData(null); // ✅ clear stale edit data
@@ -92,6 +93,12 @@ function App() {
       [type]: prev[type].filter((r) => r.id !== id),
     }));
   };
+
+  const handleView = (type, id, redirectPath) => {
+    const item = records[type].find((r) => r.id === id);
+    setViewData({ type, item});
+    navigate(redirectPath);
+  }
 
   return (
     <>
@@ -278,12 +285,17 @@ function App() {
               element={
                 <NominationAndRewards
                   formData={
-                    editData?.type === "nomination" ? editData.item : {}
+                    editData?.type === "nomination" ? editData.item :
+                    // viewData?.type === "nomination" 
+                    // ? viewData.item
+                     {}
                   }
                   onSubmit={(data) =>
                     handleAddOrUpdate("nomination", data)
                   }
+                  // readOnly={!!viewData && viewData.type === "nomination"}
                   key={editData?.item?.id || "new"}
+                  //  key={editData?.item?.id || viewData?.item?.id  || "new"}
                 />
               }
             />
@@ -297,6 +309,7 @@ function App() {
                     handleEdit("nomination", id, "/nomination")
                   }
                   onDelete={(id) => handleDelete("nomination", id)}
+                  // onView={(id) => handleView("nomination", id, "/nomination")}
                 />
               }
               />

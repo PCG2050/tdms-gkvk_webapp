@@ -113,6 +113,12 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
   ];
 
   const ResponsibilityOptions = [
+     { value: "Organizer", label: "Organizer" },
+     { value: "Committee Member", label: "Committee Member" },
+     { value: "Associate Leader", label: "Associate Leader" },
+     { value: "Resource Person", label: "Resource Person" },
+     { value: "Chairman", label: "Chairman" },
+     { value: "Co-Chairman", label: "Co-Chairman" },
     { value: "Other", label: "Other" },
   ];
 

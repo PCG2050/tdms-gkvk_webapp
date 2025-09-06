@@ -46,8 +46,14 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
             onSubmit(formData);
         }
         alert("Form Successfully Submitted!!");
-        navigate('/nominationHistory', { state: { resetEdit: true } }); // clear editData after save
+        navigate('/mainLayout', { state: { resetEdit: true } }); // clear editData after save
     };
+
+    const NominationTypeOptions = [
+        { value: "Nomination", label: "Nomination"},
+        { value: "Awards", label: "Awards"},
+
+    ]
 
 
     return (
@@ -62,6 +68,54 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                 <div className={styles1.subMain}>
                     <div className={styles1.whiteBgContainer}>
                         <div className={`${styles.borderFields} ${styles.tabContent}`} >
+
+                            <div className={`${styles.formGroup1}`}>
+                                <div className={styles.formItem}>
+                                    <label>Type:</label>
+                                    <Controller
+                                        name="nominationType"
+                                        control={control}
+                                        // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                                        render={({ field }) => (
+                                            <Select
+                                                {...field}
+                                                options={NominationTypeOptions}
+                                                value={
+                                                    NominationTypeOptions.find(
+                                                        (opt) => opt.value === formData.nominationType
+                                                    ) || null
+                                                }
+                                                onChange={(opt) =>
+                                                    setFormData({ ...formData, nominationType: opt.value })
+                                                }
+                                                placeholder="-- Select --"
+                                                classNamePrefix="controllerSelect"
+                                                className={styles.controllerSelect}
+                                                isSearchable={true}
+                                                styles={{
+                                                    control: (base, state) => ({
+                                                        ...base,
+                                                        borderColor: state.isFocused ? "transparent" : "black",
+                                                        boxShadow: "none"
+
+                                                    }),
+                                                    option: (base) => ({
+                                                        ...base,
+                                                        backgroundColor: undefined,
+                                                        color: undefined,
+                                                    }),
+
+                                                    placeholder: (base) => ({
+                                                        ...base,
+                                                        color: "gray",
+                                                    }),
+                                                }}
+                                            />
+                                        )}
+                                    />
+
+                                </div>
+                            </div>
 
                             <div className={` ${styles.formGroup3}`} >
                                 <label htmlFor='FSO' > Film Show Organized
@@ -248,6 +302,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         </div>
 
                         <div className={styles1.backContinueBtn}>
+
                             <button
                                 type="submit"
                                 className={styles1.backButton}
