@@ -74,6 +74,24 @@ const Publications = ({ formData = {}, setFormData }) => {
     { value: "Ten", label: "10" },
   ];
 
+  const SourceInfoOptions = [
+    { value: "Project", label: "Project" },
+    { value: "StudentResearchWork", label: "Student ResearchWork" },
+    { value: "ExtensionWork", label: "Extension Work" },
+    { value: "Others", label: "Others" },
+  ];
+
+  const ExtensionWorkOptions = [
+    { value: "CCINM", label: "CCINM" },
+    { value: "Diploma courses", label: "Diploma courses" },
+    { value: "Certificate Courses", label: "Certificate Courses" },
+    { value: "Summer Special courses", label: "Summer Special courses" },
+    { value: "PGDMA", label: "PGDMA" },
+    { value: "Orientation Programmes", label: "Orientation Programmes" },
+    { value: "Collaborative Programs", label: "Collaborative Programs" },
+    { value: "Short term course", label: "Short term course" },
+  ];
+
   const handleFileChange = (e, key) => {
     const file = e.target.files[0];
     if (file) {
@@ -469,27 +487,38 @@ const Publications = ({ formData = {}, setFormData }) => {
       </div>
 
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
-        <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="sourceOfInfo"> Source of Information</label>
-        </div>
+        <label
+          style={{
+            color: "rgb(30, 15, 165)",
+            fontSize: "18px",
+            fontWeight: "bold",
+            paddingLeft: "1em",
+          }}
+          htmlFor="sourceOfInfo"
+        >
+          Source of Information
+        </label>
 
         <div className={`${styles.formGroup2}`}>
           <div className={styles.formItem2}>
             <label>Source :</label>
             <Controller
-              name="typeOfPublication"
+              name="typeOfSource"
               control={control}
               render={({ field }) => (
                 <Select
                   {...field}
-                  options={PublicationTypes}
+                  options={SourceInfoOptions}
                   value={
-                    PublicationTypes.find(
-                      (opt) => opt.value === formData.typeOfPublication
+                    SourceInfoOptions.find(
+                      (opt) => opt.value === formData.typeOfSource
                     ) || null
                   }
                   onChange={(opt) =>
-                    setFormData({ ...formData, typeOfPublication: opt.value })
+                    setFormData({
+                      ...formData,
+                      typeOfSource: opt?.value || "",
+                    })
                   }
                   placeholder="-- Select --"
                   classNamePrefix="controllerSelect"
@@ -516,35 +545,70 @@ const Publications = ({ formData = {}, setFormData }) => {
             />
           </div>
 
-          {/* Show Title field only when some option is selected */}
-          {formData.typeOfPublication && (
+          {/* Show Title field whenever something is selected */}
+          {formData.typeOfSource && (
             <div className={styles.formItem2}>
-              <label>Title of thesis / Project/ Paper/ Others:</label>
+              <label>Title of thesis / Project / Paper / Others:</label>
               <input
                 type="text"
-                placeholder="Enter Title of thesis / Project/ Paper/ Others"
+                placeholder="Enter Title of thesis / Project / Paper / Others"
                 value={formData?.titleOfThesis || ""}
                 onChange={(e) =>
-                  setFormData({ ...formData, titleOfThesis: e.target.value })
+                  setFormData({
+                    ...formData,
+                    titleOfThesis: e.target.value,
+                  })
                 }
               />
             </div>
           )}
 
           {/* Show OtherTextField only when "Other" is selected */}
-          {formData.typeOfPublication === "Other" && (
+          {formData.typeOfSource === "Others" && (
             <OtherTextField
-              watchValue={formData.typeOfPublication}
-              expectedValue="Other"
-              register={register}
-              name="otherPublication"
-              label="Other Type of Publication"
-              value={formData?.otherPublication || ""}
+              watchValue={formData.typeOfSource}
+              expectedValue="Others"
+              name="otherSouceInfo"
+              label="Enter Other Source"
+              value={formData?.otherSouceInfo || ""}
               onChange={(val) =>
-                setFormData({ ...formData, otherPublication: val })
+                setFormData({ ...formData, otherSouceInfo: val })
               }
-              className={styles.formItem}
+              className={styles.formItem1}
             />
+          )}
+
+          {/* if we choose extension activity */}
+          {formData.typeOfSource === "ExtensionWork" && (
+            <div className={styles.formItem}>
+              <label>Extension Work:</label>
+              <Controller
+                name="extensionWork"
+                control={control}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={ExtensionWorkOptions}
+                    onChange={(opt) => {
+                      field.onChange(opt.value); // update react-hook-form value
+                      setFormData({
+                        ...formData,
+                        extensionWork: opt.value, // keep in your formData state
+                      });
+                    }}
+                    value={
+                      ExtensionWorkOptions.find(
+                        (opt) => opt.value === field.value
+                      ) || null
+                    }
+                    placeholder="-- Select --"
+                    classNamePrefix="controllerSelect"
+                    className={styles.controllerSelect}
+                    isSearchable={true}
+                  />
+                )}
+              />
+            </div>
           )}
         </div>
       </div>

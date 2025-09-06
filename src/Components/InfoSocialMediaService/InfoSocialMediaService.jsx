@@ -9,31 +9,33 @@ import UploadPhoto from "../../Layouts/UploadPhoto";
 
 const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   const [formData, setFormData] = useState(initialData);
+
   useEffect(() => {
     if (initialData && Object.keys(initialData).length > 0) {
       setFormData(initialData);
     } else {
-      setFormData({}); // clear for new form
+      setFormData({});
     }
   }, [initialData]);
 
   const navigate = useNavigate();
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (typeof onSubmit === "function") {
       onSubmit({
         ...formData,
         status: "Pending",
-        date: new Date().toLocaleString(),
+        eventDate: formData.date || "", // keep user-selected date
+        submittedAt: new Date().toLocaleString(),
       });
       alert("Submitted successfully");
-      setFormData({}); // ✅ clear fields
+      setFormData({});
       navigate("/mainLayout", { state: { active: "infoSocialMedia" } });
     }
   };
 
   const { control } = useForm();
-  // const [formData, setFormData] = useState({});
 
   // Dropdown Options
   const CategoryOptions = [
@@ -139,13 +141,12 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                 </div>
 
                 {/* Conditional Rows depending on RelatedTo */}
-                {selectedRelatedTo === "ExtensionActivity" ? (
+                {formData.relatedTo === "ExtensionActivity" ? (
                   <>
                     {/* Row 2 - Title, RelatedTo, ExtensionActivity, Location */}
                     <div className={styles.formGroup1}>
                       <div className={styles.formItem}>
                         <label>Title:</label>
-                        {/* Title input (works for both cases) */}
                         <input
                           type="text"
                           value={formData.titlename || ""}
@@ -168,12 +169,16 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             <Select
                               {...field}
                               options={RelatedToOptions}
-                              onChange={(e) =>
-                                handleChange("name", e.target.value)
-                              }
+                              onChange={(opt) => {
+                                field.onChange(opt.value);
+                                setFormData({
+                                  ...formData,
+                                  relatedTo: opt.value,
+                                });
+                              }}
                               value={
                                 RelatedToOptions.find(
-                                  (opt) => opt.value === field.value
+                                  (opt) => opt.value === formData.relatedTo
                                 ) || null
                               }
                               placeholder="-- Select --"
@@ -194,12 +199,17 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             <Select
                               {...field}
                               options={ExtensionActivityOptions}
-                              onChange={(e) =>
-                                handleChange("name", e.target.value)
-                              }
+                              onChange={(opt) => {
+                                field.onChange(opt.value);
+                                setFormData({
+                                  ...formData,
+                                  extensionActivity: opt.value,
+                                });
+                              }}
                               value={
                                 ExtensionActivityOptions.find(
-                                  (opt) => opt.value === field.value
+                                  (opt) =>
+                                    opt.value === formData.extensionActivity
                                 ) || null
                               }
                               placeholder="-- Select --"
@@ -213,7 +223,17 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
 
                       <div className={styles.formItem}>
                         <label>Location:</label>
-                        <input type="text" placeholder="Enter Location" />
+                        <input
+                          type="text"
+                          placeholder="Enter Location"
+                          value={formData.location || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              location: e.target.value,
+                            })
+                          }
+                        />
                       </div>
                     </div>
 
@@ -221,7 +241,13 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                     <div className={styles.formGroup1}>
                       <div className={styles.formItem}>
                         <label>Date:</label>
-                        <input type="date" />
+                        <input
+                          type="date"
+                          value={formData.date || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, date: e.target.value })
+                          }
+                        />
                       </div>
 
                       <div className={styles.formItem}>
@@ -233,10 +259,16 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             <Select
                               {...field}
                               options={ParticularsOptions}
-                              onChange={(opt) => field.onChange(opt.value)}
+                              onChange={(opt) => {
+                                field.onChange(opt.value);
+                                setFormData({
+                                  ...formData,
+                                  particular: opt.value,
+                                });
+                              }}
                               value={
                                 ParticularsOptions.find(
-                                  (opt) => opt.value === field.value
+                                  (opt) => opt.value === formData.particular
                                 ) || null
                               }
                               placeholder="-- Select --"
@@ -257,10 +289,17 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             <Select
                               {...field}
                               options={ModeAndOutreachOptions}
-                              onChange={(opt) => field.onChange(opt.value)}
+                              onChange={(opt) => {
+                                field.onChange(opt.value);
+                                setFormData({
+                                  ...formData,
+                                  modeAndOutreach: opt.value,
+                                });
+                              }}
                               value={
                                 ModeAndOutreachOptions.find(
-                                  (opt) => opt.value === field.value
+                                  (opt) =>
+                                    opt.value === formData.modeAndOutreach
                                 ) || null
                               }
                               placeholder="-- Select --"
@@ -279,7 +318,6 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                     <div className={styles.formGroup1}>
                       <div className={styles.formItem}>
                         <label>Title:</label>
-                        {/* Title input (works for both cases) */}
                         <input
                           type="text"
                           value={formData.title || ""}
@@ -302,10 +340,16 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             <Select
                               {...field}
                               options={RelatedToOptions}
-                              onChange={(opt) => field.onChange(opt.value)}
+                              onChange={(opt) => {
+                                field.onChange(opt.value);
+                                setFormData({
+                                  ...formData,
+                                  relatedTo: opt.value,
+                                });
+                              }}
                               value={
                                 RelatedToOptions.find(
-                                  (opt) => opt.value === field.value
+                                  (opt) => opt.value === formData.relatedTo
                                 ) || null
                               }
                               placeholder="-- Select --"
@@ -319,12 +363,28 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
 
                       <div className={styles.formItem}>
                         <label>Location:</label>
-                        <input type="text" placeholder="Enter Location" />
+                        <input
+                          type="text"
+                          placeholder="Enter Location"
+                          value={formData.location || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              location: e.target.value,
+                            })
+                          }
+                        />
                       </div>
 
                       <div className={styles.formItem}>
                         <label>Date:</label>
-                        <input type="date" />
+                        <input
+                          type="date"
+                          value={formData.date || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, date: e.target.value })
+                          }
+                        />
                       </div>
                     </div>
 
@@ -339,10 +399,16 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             <Select
                               {...field}
                               options={ParticularsOptions}
-                              onChange={(opt) => field.onChange(opt.value)}
+                              onChange={(opt) => {
+                                field.onChange(opt.value);
+                                setFormData({
+                                  ...formData,
+                                  particular: opt.value,
+                                });
+                              }}
                               value={
                                 ParticularsOptions.find(
-                                  (opt) => opt.value === field.value
+                                  (opt) => opt.value === formData.particular
                                 ) || null
                               }
                               placeholder="-- Select --"
@@ -363,10 +429,17 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             <Select
                               {...field}
                               options={ModeAndOutreachOptions}
-                              onChange={(opt) => field.onChange(opt.value)}
+                              onChange={(opt) => {
+                                field.onChange(opt.value);
+                                setFormData({
+                                  ...formData,
+                                  modeAndOutreach: opt.value,
+                                });
+                              }}
                               value={
                                 ModeAndOutreachOptions.find(
-                                  (opt) => opt.value === field.value
+                                  (opt) =>
+                                    opt.value === formData.modeAndOutreach
                                 ) || null
                               }
                               placeholder="-- Select --"
@@ -382,9 +455,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                 )}
 
                 {/* ---- Dynamic Mode & Outreach fields ---- */}
-                {/* Keep your existing logic for dynamic NumberField sections here */}
-                {/* ---- Dynamic Mode & Outreach fields (in 4 grid) ---- */}
-                {selectedMode === "FacetoFaceNumber" && (
+                {formData.modeAndOutreach === "FacetoFaceNumber" && (
                   <div className={styles.formGroup1}>
                     <div className={styles.formItemNumber}>
                       <label>Farmers</label>
@@ -422,7 +493,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                 )}
 
-                {selectedMode === "OverPhoneNumber" && (
+                {formData.modeAndOutreach === "OverPhoneNumber" && (
                   <div className={styles.formGroup1}>
                     <div className={styles.formItemNumber}>
                       <label>No. of Phone Calls</label>
@@ -438,7 +509,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                 )}
 
-                {selectedMode === "IndividualNumber" && (
+                {formData.modeAndOutreach === "IndividualNumber" && (
                   <div className={styles.formGroup1}>
                     <div className={styles.formItem}>
                       <label>Phone Number</label>
@@ -454,7 +525,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                 )}
 
-                {selectedMode === "total" && (
+                {formData.modeAndOutreach === "total" && (
                   <div className={styles.formGroup1}>
                     {[
                       "No of Phone Calls",
@@ -495,17 +566,37 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                 )}
 
-                {/* Last Row - Publisher, WebLinks, File (unchanged) */}
+                {/* Last Row - Publisher, WebLinks, File */}
                 <div className={styles.borderFields}>
                   <div className={styles.tabContent}>
                     <div className={styles.formGroup1}>
                       <div className={styles.formItem}>
                         <label>Publisher:</label>
-                        <input type="text" placeholder=" Enter Publisher" />
+                        <input
+                          type="text"
+                          placeholder=" Enter Publisher"
+                          value={formData.publisher || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              publisher: e.target.value,
+                            })
+                          }
+                        />
                       </div>
                       <div className={styles.formItem}>
                         <label>WebLinks:</label>
-                        <input type="text" placeholder=" Enter WebLinks" />
+                        <input
+                          type="text"
+                          placeholder=" Enter WebLinks"
+                          value={formData.weblinks || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              weblinks: e.target.value,
+                            })
+                          }
+                        />
                       </div>
                       <UploadPhoto
                         fieldKey="publisheddoc"
@@ -519,11 +610,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                 </div>
 
                 <div className={styles.backContinueBtn}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={handleSubmit}
-                  >
+                  <button type="submit" className={styles.backButton}>
                     Submit
                   </button>
                 </div>

@@ -260,6 +260,19 @@ function App() {
               />
               }
             />
+             <Route
+              path="/modifyService"
+              element={
+                <HistoryPage
+                  data={records.serviceType || []}
+                  onEdit={(id) =>
+                    handleEdit("serviceType", id, "/createService")
+                  }
+                  onDelete={(id) => handleDelete("serviceType", id)}
+                />
+              }
+            />
+
             <Route
               path="/nomination"
               element={

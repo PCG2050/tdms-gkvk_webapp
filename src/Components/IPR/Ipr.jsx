@@ -129,14 +129,19 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
   const handleFromDate = (e) => {
     const val = e.target.value;
     setFromDate(val);
-    setDuration(calculateDuration(val, toDate));
+    const calculated = calculateDuration(val, toDate);
+    setDuration(calculated);
+    setFormData({ ...formData, fromDate: val, duration: calculated });
   };
 
   const handleToDate = (e) => {
     const val = e.target.value;
     setToDate(val);
-    setDuration(calculateDuration(fromDate, val));
+    const calculated = calculateDuration(fromDate, val);
+    setDuration(calculated);
+    setFormData({ ...formData, toDate: val, duration: calculated });
   };
+
   return (
     <>
       <Header />
@@ -760,17 +765,35 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                         <label>To Date</label>
                         <input
                           type="date"
-                          value={toDate}
-                          onChange={handleToDate}
+                            value={formData.toDate || ""}
+                          onChange={(e) => {
+                            setFormData({
+                              ...formData,
+                              toDate: e.target.value,
+                            });
+                            handleToDate(e);
+                          }}
                         />
                       </div>
                       <div className={styles.formItem}>
                         <label>Duration (months)</label>
-                        <input type="number" value={duration} readOnly />
+                        <input
+                          type="number"
+                          value={formData.duration || duration}
+                          readOnly
+                        />
                       </div>
                       <div className={styles.formItem}>
                         <label>WebLinks:</label>
-                        <input type="text" placeholder=" Enter WebLinks" />
+                        <input type="text" 
+                        value={formData.grantweblinks || ""}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          grantweblinks: e.target.value,
+                        })
+                      }
+                        placeholder=" Enter WebLinks" />
                       </div>
 
                       <UploadPhoto
@@ -794,7 +817,6 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                     }}
                     htmlFor="sourceOfInfo"
                   >
-                    {" "}
                     Source of Information
                   </label>
 
@@ -816,7 +838,7 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                             onChange={(opt) =>
                               setFormData({
                                 ...formData,
-                                typeOfSource: opt.value,
+                                typeOfSource: opt?.value || "",
                               })
                             }
                             placeholder="-- Select --"
@@ -846,13 +868,15 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                       />
                     </div>
 
-                    {/* Show Title field only when some option is selected */}
+                    {/* Show Title field whenever something is selected */}
                     {formData.typeOfSource && (
                       <div className={styles.formItem2}>
-                        <label>Title of thesis / Project/ Paper/ Others:</label>
+                        <label>
+                          Title of thesis / Project / Paper / Others:
+                        </label>
                         <input
                           type="text"
-                          placeholder="Enter Title of thesis / Project/ Paper/ Others"
+                          placeholder="Enter Title of thesis / Project / Paper / Others"
                           value={formData?.titleOfThesis || ""}
                           onChange={(e) =>
                             setFormData({
@@ -865,18 +889,17 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                     )}
 
                     {/* Show OtherTextField only when "Other" is selected */}
-                    {formData.typeOfPublication === "Other" && (
+                    {formData.typeOfSource === "Others" && (
                       <OtherTextField
-                        watchValue={formData.typeOfPublication}
-                        expectedValue="Other"
-                        register={register}
-                        name="otherPublication"
-                        label="Other Type of Publication"
-                        value={formData?.otherPublication || ""}
+                        watchValue={formData.typeOfSource}
+                        expectedValue="Others"
+                        name="otherSouceInfo"
+                        label="Enter Other Source"
+                        value={formData?.otherSouceInfo || ""}
                         onChange={(val) =>
-                          setFormData({ ...formData, otherPublication: val })
+                          setFormData({ ...formData, otherSouceInfo: val })
                         }
-                        className={styles.formItem}
+                        className={styles.formItem1}
                       />
                     )}
                   </div>
@@ -950,12 +973,28 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                         <label>Funding Agency:</label>
                         <input
                           type="text"
+                          value={formData.fundingAgency || ""}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          fundingAgency: e.target.value,
+                        })
+                      }
                           placeholder=" Enter Funding Agency"
+
                         />
                       </div>
                       <div className={styles.formItem}>
                         <label>Funds/Grants:</label>
-                        <input type="text" placeholder=" Enter Funds/Grants" />
+                        <input type="text"
+                         value={formData.fundsgrants || ""}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          fundsgrants: e.target.value,
+                        })
+                      }
+                        placeholder=" Enter Funds/Grants" />
                       </div>
                     </div>
                     <div className={styles.formGroupTextarea}>

@@ -53,8 +53,8 @@ const MainLayouts = () => {
     },
 
     {
-      label: "Information / Social Media Service",
-      // type: "researchPublication",
+      label: "Consultancy/Social Media Service",
+      type: "infoSocialMedia",
       createPath: "/createInfoSocialMedia",
       historyPath: "/infoSocialMediaHistory"
     },
