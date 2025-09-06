@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import styles from '/src/Styles/Stepper.module.css'
 import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '../Layouts/Header'
+import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, label }) => {
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -16,8 +17,10 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState(editData || {});
+  const [showScrollButtons, setShowScrollButtons] = useState(false);
 
   const stepRef = useRef([]);
+  const whiteBoxRef = useRef(null);
 
   useEffect(() => {
     if (stepRef.current[0] && stepRef.current[stepsConfig.length - 1]) {
@@ -49,7 +52,24 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
       alert("Form Successfully Submitted");
       setShouldSubmit(false);
     }
-  }, [shouldSubmit, onSubmit, formData])
+  }, [shouldSubmit, onSubmit, formData]);
+
+  useEffect(() => {
+    
+    const checkScroll = () => {
+      if (whiteBoxRef.current) {
+        const { scrollHeight, clientHeight } = whiteBoxRef.current;
+        setShowScrollButtons(scrollHeight > clientHeight);
+      }
+    };
+
+    checkScroll(); // run once
+    window.addEventListener("resize", checkScroll); // re-check on resize
+
+    return () => {
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [currentStep, formData]);
 
 
   if (!stepsConfig.length) {
@@ -94,6 +114,21 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
   const calculateProgressBarWidth = () => {
     return ((currentStep - 1) / (stepsConfig.length - 1)) * 100;
   }
+
+  const scrollToTop = () => {
+    if (whiteBoxRef.current) {
+      whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const scrollToBottom = () => {
+    if (whiteBoxRef.current) {
+      whiteBoxRef.current.scrollTo({
+        top: whiteBoxRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <>
@@ -146,10 +181,11 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
               )}
             </div>
           </div>
-          <div className={styles.whiteBgContainer}>
-
+          <div className={styles.whiteBgContainer} ref={whiteBoxRef}>
+            
             <ActiveComponent formData={formData} setFormData={setFormData}
             />
+           
 
             {!isComplete && (
               <>
@@ -167,7 +203,20 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
 
               </>
             )}
+
+            
           </div>
+
+           {showScrollButtons && (
+            <div className={styles.scrollButtons}>
+              <button onClick={scrollToTop}>
+                <FaArrowUp />
+              </button>
+              <button onClick={scrollToBottom}>
+                <FaArrowDown />
+              </button>
+            </div>
+          )}
         </div>
 
       </div>

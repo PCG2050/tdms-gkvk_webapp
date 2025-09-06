@@ -1,16 +1,20 @@
 import React from "react";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import Select from "react-select";
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import styles from "/src/styles/InfoSocialMediaService.module.css";
 import Header from "/src/Layouts/Header";
 import OtherTextField from "../../Layouts/OtherTextField";
 import { useNavigate } from "react-router-dom";
 import UploadPhoto from "../../Layouts/UploadPhoto";
+import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 
 const Ipr = ({ formData: initialData = {}, onSubmit }) => {
   const [formData, setFormData] = useState(initialData);
   const { control } = useForm();
+
+  const [showScrollButtons, setShowScrollButtons] = useState(false);
+  const whiteBoxRef = useRef(null);
 
   useEffect(() => {
     if (initialData && Object.keys(initialData).length > 0) {
@@ -19,6 +23,24 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
       setFormData({}); // clear for new form
     }
   }, [initialData]);
+
+  useEffect(() => {
+
+    const checkScroll = () => {
+      if (whiteBoxRef.current) {
+        const { scrollHeight, clientHeight } = whiteBoxRef.current;
+        setShowScrollButtons(scrollHeight > clientHeight);
+      }
+    };
+
+    checkScroll(); // run once
+    window.addEventListener("resize", checkScroll); // re-check on resize
+
+    return () => {
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [formData]);
+
 
   const navigate = useNavigate();
   const handleSubmit = (e) => {
@@ -142,12 +164,27 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
     setFormData({ ...formData, toDate: val, duration: calculated });
   };
 
+  const scrollToTop = () => {
+    if (whiteBoxRef.current) {
+      whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const scrollToBottom = () => {
+    if (whiteBoxRef.current) {
+      whiteBoxRef.current.scrollTo({
+        top: whiteBoxRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <>
       <Header />
       <form onSubmit={handleSubmit}>
         <div className={styles.subMain}>
-          <div className={styles.whiteBackground}>
+          <div className={styles.whiteBackground} ref={whiteBoxRef}>
             <div className={styles.borderFields}>
               <div className={styles.tabContent}>
                 <div className={styles.formGroup1}>
@@ -765,7 +802,7 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                         <label>To Date</label>
                         <input
                           type="date"
-                            value={formData.toDate || ""}
+                          value={formData.toDate || ""}
                           onChange={(e) => {
                             setFormData({
                               ...formData,
@@ -785,15 +822,15 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                       </div>
                       <div className={styles.formItem}>
                         <label>WebLinks:</label>
-                        <input type="text" 
-                        value={formData.grantweblinks || ""}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          grantweblinks: e.target.value,
-                        })
-                      }
-                        placeholder=" Enter WebLinks" />
+                        <input type="text"
+                          value={formData.grantweblinks || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              grantweblinks: e.target.value,
+                            })
+                          }
+                          placeholder=" Enter WebLinks" />
                       </div>
 
                       <UploadPhoto
@@ -974,12 +1011,12 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                         <input
                           type="text"
                           value={formData.fundingAgency || ""}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          fundingAgency: e.target.value,
-                        })
-                      }
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              fundingAgency: e.target.value,
+                            })
+                          }
                           placeholder=" Enter Funding Agency"
 
                         />
@@ -987,14 +1024,14 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
                       <div className={styles.formItem}>
                         <label>Funds/Grants:</label>
                         <input type="text"
-                         value={formData.fundsgrants || ""}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          fundsgrants: e.target.value,
-                        })
-                      }
-                        placeholder=" Enter Funds/Grants" />
+                          value={formData.fundsgrants || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              fundsgrants: e.target.value,
+                            })
+                          }
+                          placeholder=" Enter Funds/Grants" />
                       </div>
                     </div>
                     <div className={styles.formGroupTextarea}>
@@ -1033,6 +1070,17 @@ const Ipr = ({ formData: initialData = {}, onSubmit }) => {
           </div>
         </div>
       </form>
+
+      {showScrollButtons && (
+        <div className={styles.scrollButtons}>
+          <button onClick={scrollToTop}>
+            <FaArrowUp />
+          </button>
+          <button onClick={scrollToBottom}>
+            <FaArrowDown />
+          </button>
+        </div>
+      )}
     </>
   );
 };

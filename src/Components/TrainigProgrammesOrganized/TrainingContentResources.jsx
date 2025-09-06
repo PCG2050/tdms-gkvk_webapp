@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import styles from "/src/styles/Training.module.css";
 import NumberField from '../../Layouts/NumberField';
@@ -8,6 +8,7 @@ import OtherTextField from '../../Layouts/OtherTextField'
 import { FaPlus } from "react-icons/fa";
 import { FaTimes } from "react-icons/fa";
 import UploadPhoto from "../../Layouts/UploadPhoto";
+import PageScroll from "../../Layouts/PageScroll";
 
 const TrainingContentResources = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -20,11 +21,8 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
     });
   const { control, register, watch } = useForm();
 
-  // const [fileData, setFileData] = useState({
-  //   programProposalPhoto: [],
-  //   universitySanctionPhoto: [],
-
-  // });
+  const previousSectionRef = useRef(null);
+  const nextSectionRef = useRef(null);
 
   const checkResourcePerson = watch("resourcePerson", true);
 
@@ -113,12 +111,12 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
   ];
 
   const ResponsibilityOptions = [
-     { value: "Organizer", label: "Organizer" },
-     { value: "Committee Member", label: "Committee Member" },
-     { value: "Associate Leader", label: "Associate Leader" },
-     { value: "Resource Person", label: "Resource Person" },
-     { value: "Chairman", label: "Chairman" },
-     { value: "Co-Chairman", label: "Co-Chairman" },
+    { value: "Organizer", label: "Organizer" },
+    { value: "Committee Member", label: "Committee Member" },
+    { value: "Associate Leader", label: "Associate Leader" },
+    { value: "Resource Person", label: "Resource Person" },
+    { value: "Chairman", label: "Chairman" },
+    { value: "Co-Chairman", label: "Co-Chairman" },
     { value: "Other", label: "Other" },
   ];
 
@@ -151,16 +149,11 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
   };
 
-  const handleRemoveFile = (key, index) => {
-    setFormData((prev) => ({
-      ...prev,
-      [key]: prev[key].filter((_, i) => i !== index),
-    }));
-  };
+
 
   return (
     <>
-      <div className={`${styles.borderFields} ${styles.tabContent}`}>
+      <>
         <div className={`${styles.borderFields} ${styles.tabContent}`} >
           <div className={` ${styles.formGroup3}`} >
             <label htmlFor='resourcePerson' > Resource Person
@@ -323,6 +316,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
         </div>
 
 
+
         <div className={`${styles.borderFields} ${styles.tabContent}`} >
           <div className={` ${styles.formGroup3}`} >
             <label htmlFor='proposal' > Proposal
@@ -383,7 +377,6 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
           </div>
         </div>
-
 
         <div className={styles.formGroup5}>
           <div className={styles.formItem5Label}>
@@ -511,7 +504,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
         </div>
 
 
-      </div>
+      </>
 
 
       {/* Dialog Box */}

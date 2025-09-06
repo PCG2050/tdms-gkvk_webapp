@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Header from "/src/Layouts/Header";
 import styles from "/src/styles/InfoSocialMediaService.module.css";
 import OtherTextField from "../../Layouts/OtherTextField";
@@ -7,6 +7,7 @@ import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import NumberField from "/src/Layouts/NumberField";
 import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
+import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 
 const Service = ({ formData: initialData = {}, onSubmit }) => {
   const [formData, setFormData] = useState(initialData);
@@ -17,15 +18,35 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   const [savedData, setSavedData] = useState({ table6: [] });
   const [activeSection, setActiveSection] = useState(null);
 
+  const [showScrollButtons, setShowScrollButtons] = useState(false);
+  const whiteBoxRef = useRef(null);
+
   useEffect(() => {
     if (initialData && Object.keys(initialData).length > 0) {
       setFormData(initialData);
-      setSavedData({ table6: initialData.extensions || [] }); // 🔹 restore hostel rows
+      setSavedData({ table6: initialData.extensions || [] }); 
     } else {
       setFormData({});
       setSavedData({ table6: [] });
     }
   }, [initialData]);
+
+  useEffect(() => {
+
+    const checkScroll = () => {
+      if (whiteBoxRef.current) {
+        const { scrollHeight, clientHeight } = whiteBoxRef.current;
+        setShowScrollButtons(scrollHeight > clientHeight);
+      }
+    };
+
+    checkScroll(); // run once
+    window.addEventListener("resize", checkScroll); // re-check on resize
+
+    return () => {
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [formData]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -179,6 +200,22 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     submittedAt: new Date().toLocaleDateString(),
   });
 
+
+  const scrollToTop = () => {
+    if (whiteBoxRef.current) {
+      whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const scrollToBottom = () => {
+    if (whiteBoxRef.current) {
+      whiteBoxRef.current.scrollTo({
+        top: whiteBoxRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <>
       <Header />
@@ -242,11 +279,10 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             No of farmers stayed in hostel during the month
                             <button
                               type="button"
-                              className={`${styles.addbtn} ${
-                                activeSection === "table6"
-                                  ? styles.activeBtn
-                                  : ""
-                              }`}
+                              className={`${styles.addbtn} ${activeSection === "table6"
+                                ? styles.activeBtn
+                                : ""
+                                }`}
                               onClick={() => {
                                 setActiveSection("table6");
                                 setDialogOpen(true);
@@ -906,6 +942,17 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           </div>
         </div>
       </form>
+
+      {showScrollButtons && (
+        <div className={styles.scrollButtons}>
+          <button onClick={scrollToTop}>
+            <FaArrowUp />
+          </button>
+          <button onClick={scrollToBottom}>
+            <FaArrowDown />
+          </button>
+        </div>
+      )}
     </>
   );
 };
