@@ -40,6 +40,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Analysis", label: "Patents" },
     { value: "FarmProduce", label: "Designs" },
     { value: "TechnologyProductProduce", label: "Technology Product/Produce" },
+    { value: "Accomodation", label: "Accomodation(Hostel)" },
     { value: "Others", label: "Others" },
   ];
 

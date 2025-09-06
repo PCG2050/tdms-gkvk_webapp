@@ -5,6 +5,7 @@ import styles from "/src/styles/InfoSocialMediaService.module.css";
 import Header from "/src/Layouts/Header";
 import NumberField from "/src/Layouts/NumberField";
 import { useNavigate } from "react-router-dom";
+import UploadPhoto from "../../Layouts/UploadPhoto";
 
 const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   const [formData, setFormData] = useState(initialData);
@@ -506,10 +507,13 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                         <label>WebLinks:</label>
                         <input type="text" placeholder=" Enter WebLinks" />
                       </div>
-                      <div className={styles.formItem}>
-                        <label>Published Document:</label>
-                        <input type="file" placeholder=" Choose file" />
-                      </div>
+                      <UploadPhoto
+                        fieldKey="publisheddoc"
+                        label="Published Document:"
+                        formData={formData}
+                        setFormData={setFormData}
+                        className={` ${styles.formItem}`}
+                      />
                     </div>
                   </div>
                 </div>

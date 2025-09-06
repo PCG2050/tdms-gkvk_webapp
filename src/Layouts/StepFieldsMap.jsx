@@ -15,6 +15,7 @@ import ExtensionLiterature from "../Components/ResearchPublications/ExtensionLit
 import AnyOtherActivity from "../Components/OtherActivities/AnyOtherActivity";
 import Report from "../Components/TrainigProgrammesOrganized/Report";
 import { useLocation } from "react-router-dom";
+import Publisher from "../Components/ResearchPublications/Publisher"
 
 const TRAINING_STEPS = [
   {
@@ -66,6 +67,10 @@ const RESEARCH_PUBLICATION = [
   {
     name: "Publications",
     Component: Publications,
+  },
+  {
+    name: "Publisher Details",
+    Component: Publisher,
   },
   {
     name: "Extension Literature",
