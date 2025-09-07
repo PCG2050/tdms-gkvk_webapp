@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../../Layouts/Header";
 import styles1 from "/src/Styles/Stepper.module.css";
 import styles from "/src/styles/Training.module.css";
@@ -8,8 +8,6 @@ import Select from "react-select";
 import OtherTextField from "../../Layouts/OtherTextField";
 import UploadPhoto from "../../Layouts/UploadPhoto";
 import TextField from "../../layouts/TextField"
-import { FaArrowUp, FaArrowDown } from "react-icons/fa";
-
 const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   const { control } = useForm();
   const [formData, setFormData] = useState({
@@ -32,10 +30,6 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
     froCropsGrown: "",
   });
 
-  const [showScrollButtons, setShowScrollButtons] = useState(false);
-  const whiteBoxRef = useRef(null);
-
-
   const navigate = useNavigate();
   const location = useLocation();
   const { label } = location.state || { label: "" };
@@ -53,25 +47,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
       onSubmit(formData);
     }
     alert("Form Successfully Submitted!!");
-    navigate("/mainLayout", { state: { resetEdit: true } });
+    navigate("/mainLayout", { state: { resetEdit: true } }); // clear editData after save
   };
-
-
-  const scrollToTop = () => {
-    if (whiteBoxRef.current) {
-      whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
-  const scrollToBottom = () => {
-    if (whiteBoxRef.current) {
-      whiteBoxRef.current.scrollTo({
-        top: whiteBoxRef.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
-  };
-
 
   const NominationTypeOptions = [
     { value: "Nomination", label: "Nomination" },
@@ -180,15 +157,15 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
-
-      <div className={styles1.stepperLabel}>
-        <div className={styles1.stepperLabel1}>
-          {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}
-        </div>
-      </div>
       <form onSubmit={handleSubmit}>
+        <div className={styles1.stepperLabel}>
+          <div className={styles1.stepperLabel1}>
+            {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}
+          </div>
+        </div>
+
         <div className={styles1.subMain}>
-          <div className={styles1.whiteBgContainer} ref={whiteBoxRef}>
+          <div className={styles1.whiteBgContainer}>
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={styles.formGroup1}>
                 <div className={styles.formItem}>
@@ -289,184 +266,187 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         )}
                       />
                     </div>
-                  </div>
-
-                  {formData.nominationCategory === "FarmersRecogniesd" && (
-                    <>
-                      <div
-                        className={`${styles.borderFields} ${styles.tabContent}`}
-                      >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR">
-                            {" "}
-                            IFS Farmer recognized
-                          </label>
                         </div>
-                        <div className={`${styles.formGroup1}`}>
 
+                    {formData.nominationCategory === "FarmersRecogniesd" && (
+                      <>
+<div
+                          className={`${styles.borderFields} ${styles.tabContent}`}
+                        >
+                          <div className={` ${styles.formGroup3}`}>
+                            <label htmlFor="FIR">
+                              {" "}
+                              IFS Farmer recognized
+                            </label>
+                          </div>
+                          <div className={`${styles.formGroup1}`}>
+                        
 
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.firSecNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                firSecNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              pattern="[0-9]{10}"
-                              placeholder="Enter Phone Number"
-                              value={formData?.firSecPhoneNumber || ""}
-                              onChange={(e) =>
+                            <TextField
+                              label="Name and Address"
+                              value={formData?.firSecNameAndAddress || ""}
+                              placeholder="Enter Name and Address"
+                              onChange={(val) =>
                                 setFormData({
                                   ...formData,
-                                  firSecPhoneNumber: e.target.value,
+                                  firSecNameAndAddress: val,
                                 })
                               }
+                              className={styles.formItem}
                             />
-                          </div>
+                            <div className={styles.formItem}>
+                              <label>Enter Phone Number:</label>
+                              <input
+                                type="tel"
+                                pattern="[0-9]{10}"
+                                placeholder="Enter Phone Number"
+                                value={formData?.firSecPhoneNumber || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    firSecPhoneNumber: e.target.value,
+                                  })
+                                }
+                              />
+                            </div>
 
-                          <TextField
-                            label="Components of IFS"
-                            value={formData?.componentsOfIFS || ""}
-                            placeholder="Enter Components of IFS"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                componentsOfIFS: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                        </div>
-                      </div>
-
-
-
-
-                      <div
-                        className={`${styles.borderFields} ${styles.tabContent}`}
-                      >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR">
-                            {" "}
-                            Farmer Innovation / ITK Identified / Recognized
-                          </label>
-                        </div>
-                        <div className={`${styles.formGroup1}`}>
-                          <TextField
-                            label="Type"
-                            value={formData?.firType || ""}
-                            placeholder="Enter Type"
-                            onChange={(val) =>
-                              setFormData({ ...formData, firType: val })
-                            }
-                            className={styles.formItem}
-                          />
-
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.firNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                firNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              pattern="[0-9]{10}"
-                              placeholder="Enter Phone Number"
-                              value={formData?.firPhoneNumber || ""}
-                              onChange={(e) =>
+                            <TextField
+                              label="Components of IFS"
+                              value={formData?.componentsOfIFS || ""}
+                              placeholder="Enter Components of IFS"
+                              onChange={(val) =>
                                 setFormData({
                                   ...formData,
-                                  firPhoneNumber: e.target.value,
+                                  componentsOfIFS: val,
                                 })
                               }
+                              className={styles.formItem}
                             />
                           </div>
-
-                          <TextField
-                            label="Details of Innovation / ITK's"
-                            value={formData?.firDetailsOfInnovation || ""}
-                            placeholder="Enter Details of Innovation / ITK's"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                firDetailsOfInnovation: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
                         </div>
-                      </div>
 
-                      <div
-                        className={`${styles.borderFields} ${styles.tabContent}`}
-                      >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FRO">
-                            {" "}
-                            Farmer Recognized for Organic Farming
-                          </label>
-                        </div>
-                        <div className={`${styles.formGroup2}`}>
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.froNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                froNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
 
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              placeholder="Enter Phone Number"
-                              pattern="[0-9]{10}"
-                              value={formData?.froPhoneNumber || ""}
-                              onChange={(e) =>
+
+
+                        <div
+                          className={`${styles.borderFields} ${styles.tabContent}`}
+                        >
+                          <div className={` ${styles.formGroup3}`}>
+                            <label htmlFor="FIR">
+                              {" "}
+                              Farmer Innovation / ITK Identified / Recognized
+                            </label>
+                          </div>
+                          <div className={`${styles.formGroup1}`}>
+                            <TextField
+                              label="Type"
+                              value={formData?.firType || ""}
+                              placeholder="Enter Type"
+                              onChange={(val) =>
+                                setFormData({ ...formData, firType: val })
+                              }
+                              className={styles.formItem}
+                            />
+
+                            <TextField
+                              label="Name and Address"
+                              value={formData?.firNameAndAddress || ""}
+                              placeholder="Enter Name and Address"
+                              onChange={(val) =>
                                 setFormData({
                                   ...formData,
-                                  froPhoneNumber: e.target.value,
+                                  firNameAndAddress: val,
                                 })
                               }
+                              className={styles.formItem}
+                            />
+                            <div className={styles.formItem}>
+                              <label>Enter Phone Number:</label>
+                              <input
+                                type="tel"
+                                pattern="[0-9]{10}"
+                                placeholder="Enter Phone Number"
+                                value={formData?.firPhoneNumber || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    firPhoneNumber: e.target.value,
+                                  })
+                                }
+                              />
+                            </div>
+
+                            <TextField
+                              label="Details of Innovation / ITK's"
+                              value={formData?.firDetailsOfInnovation || ""}
+                              placeholder="Enter Details of Innovation / ITK's"
+                              onChange={(val) =>
+                                setFormData({
+                                  ...formData,
+                                  firDetailsOfInnovation: val,
+                                })
+                              }
+                              className={styles.formItem}
                             />
                           </div>
-                          <TextField
-                            label="Crops Grown and Produce Sold as Organic"
-                            value={formData?.froCropsGrown || ""}
-                            placeholder="Enter Crops Grown"
-                            onChange={(val) =>
-                              setFormData({ ...formData, froCropsGrown: val })
-                            }
-                            className={styles.formItem3}
-                          />
                         </div>
-                      </div>
-                    </>
-                  )}
 
-                  <div className={styles.formGroup1}>
+                        <div
+                          className={`${styles.borderFields} ${styles.tabContent}`}
+                        >
+                          <div className={` ${styles.formGroup3}`}>
+                            <label htmlFor="FRO">
+                              {" "}
+                              Farmer Recognized for Organic Farming
+                            </label>
+                          </div>
+                          <div className={`${styles.formGroup2}`}>
+                            <TextField
+                              label="Name and Address"
+                              value={formData?.froNameAndAddress || ""}
+                              placeholder="Enter Name and Address"
+                              onChange={(val) =>
+                                setFormData({
+                                  ...formData,
+                                  froNameAndAddress: val,
+                                })
+                              }
+                              className={styles.formItem}
+                            />
+
+                            <div className={styles.formItem}>
+                              <label>Enter Phone Number:</label>
+                              <input
+                                type="tel"
+                                placeholder="Enter Phone Number"
+                                pattern="[0-9]{10}"
+                                value={formData?.froPhoneNumber || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    froPhoneNumber: e.target.value,
+                                  })
+                                }
+                              />
+                            </div>
+                            <TextField
+                              label="Crops Grown and Produce Sold as Organic"
+                              value={formData?.froCropsGrown || ""}
+                              placeholder="Enter Crops Grown"
+                              onChange={(val) =>
+                                setFormData({ ...formData, froCropsGrown: val })
+                              }
+                              className={styles.formItem3}
+                            />
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+{(formData.nominationCategory === "Scientific" ||
+  formData.nominationCategory === "NonScientific") && (
+  <>
+   <div className={styles.formGroup1}>
                     <div className={styles.formItem}>
                       <label>Region:</label>
                       <Controller
@@ -756,6 +736,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                 </>
               )}
+              </>
+              )}
 
               {formData.nominationType === "Awards" && (
                 <>
@@ -885,7 +867,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       watchValue={formData.contribution}
                       expectedValue="Others"
                       name="contributionOther"
-                      label="Other Region"
+                      label="Other Contribution"
                       value={formData?.contributionOther || ""}
                       onChange={(val) =>
                         setFormData({ ...formData, contributionOther: val })
@@ -1228,17 +1210,6 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
           </div>
         </div>
       </form>
-
-      {showScrollButtons && (
-        <div className={styles1.scrollButtons} >
-          <button onClick={scrollToTop}>
-            <FaArrowUp />
-          </button>
-          <button onClick={scrollToBottom}>
-            <FaArrowDown />
-          </button>
-        </div>
-      )}
     </>
   );
 };

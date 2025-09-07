@@ -83,23 +83,64 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Soil", label: "Soil" },
     { value: "Water", label: "Water" },
     { value: "Compost", label: "Compost" },
+    { value: "Plant", label: "Plant" },
     { value: "PlantAndNutrient", label: "Plant And Nutrient" },
     { value: "PlantingMaterial", label: "Planting Material" },
     { value: "Seeds", label: "Seeds" },
     { value: "SeedKit", label: "SeedKit" },
     { value: "Seedlings", label: "Seedlings" },
     { value: "Samplings", label: "Samplings" },
-    { value: "BioAgents", label: "BioAgents" },
     { value: "BioFertilizer", label: "Bio Fertilizer" },
     { value: "MicroNutrient", label: "Micro Nutrient" },
-    { value: "LiveStock", label: "Patents" },
-    { value: "Equipments", label: "Equipments" },
-    { value: "VermiCompost", label: "VermiCompost" },
-    { value: "EarthWarm", label: "EarthWarm" },
-    { value: "Azolla", label: "Azolla" },
-    { value: "BakeryProducts", label: "Bakery Products" },
+
+    { value: "FodderSlips", label: "Fodder Slips/Cutting(Nos./Kg)" },
+    { value: "FodderSeeds", label: "Fodder Seeds(Kgs)" },
+    { value: "Earthworm", label: "Earthworm(Kgs)" },
+    { value: "Azolla", label: "Azolla(Kg)" },
+    { value: "VermiCompost", label: "Vermi Compost(Kg)" },
+   
+
+    { value: "BioAgents", label: "BioAgents" },
+    { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture(Kg)" },
+    { value: "LiveStock", label: "Live Stock(Nos.)" },
+    { value: "Equipment", label: "Equipment(Nos.)" },
     { value: "ValueAddedProducts", label: "Value Added Products" },
-    { value: "Others", label: "Others" },
+    { value: "OtherAgarabhathi", label: "Any Other:Agarabathi" },
+    { value: "BakeryProducts", label: "Bakery Products" },
+    {
+      value: "Millets",
+      label: "Millets processed at KVK milltes processing unit",
+    },
+    { value: "FarmProduce", label: "Farm produce(kg/No.)" },
+    { value: "Anyother", label: "Any Others" },
+     { value: "Others", label: "Others" },
+  ];
+  const BioAgentsOptions = [
+    { value: "Pseudomanas", label: "Pseudomanas (Kgs.)" },
+    { value: "Trichoderma", label: "Trichoderma (Kgs.)" },
+    { value: "AMCliquid", label: "AMC liquid (ltrs.)" },
+    { value: "AMCpowder", label: "AMC powder (Kgs.)" },
+    { value: "WasteDiscomposer", label: "Waste Discomposer (Nos.)" },
+    { value: "Paecilomyces", label: "Paecilomyces (ltrs)" },
+    { value: "Azospirillum", label: "Azospirillum (Kgs.)" },
+    { value: "Metarhizium", label: "Metarhizium (ltrs)" },
+    { value: "Rhizobium", label: "Rhizobium (Kgs.)" },
+    { value: "Verticillium", label: "Verticillium (ltrs.)" },
+    { value: "NeemSoap", label: "Neem Soap (kgs)" },
+    { value: "MCLiquid", label: "MC Liquid (Spray) (ltr)" },
+    { value: "MCSolid", label: "MC Solid (kgs)" },
+    { value: "Sagarikabucket", label: "Sagarika bucket (10 kgs) (Nos.)" },
+    { value: "PSB", label: "PSB (Kgs.)" },
+    { value: "WasteDecomposer", label: "Waste decomposer" },
+    { value: "MTSolid", label: "MT Solid" },
+    { value: "Compostculture", label: "Compost culture (Kgs.)" },
+    { value: "PMSolid", label: "PM Solid" },
+    { value: "BVsoild", label: "BV soild" },
+    {
+      value: "Potassiumsoliblizing ",
+      label: "KSB (kg) Potassium soliblizing ",
+    },
+    { value: "Bacteria", label: "Bacteria" },
   ];
 
   const FundOrGrantOptions = [
@@ -123,6 +164,151 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Officer", label: "Officer" },
     { value: "Administrator", label: "Dist.Administrator" },
     { value: "PeopleRepresentative", label: "People Representative" },
+  ];
+
+  const MicroNutrientsOptions = [
+    { value: "VegetableSpecial", label: "Vegetable Special" },
+    { value: "BananaSpecial", label: "Banana Special" },
+    { value: "GingerSpecial", label: "Ginger Special" },
+    { value: "MangoSpecial", label: "Mango Special" },
+    { value: "TurmericBooster", label: "Turmeric Booster" },
+    { value: "microbialConsortia", label: "microbial consortia" },
+    { value: "RoseMixture", label: "Rose mixture" },
+    { value: "Gingerrich", label: "Ginger rich" },
+    { value: "Sagarika", label: "Sagarika (1/2 ltr)" },
+    { value: "PepperSpecial", label: "Pepper Special" },
+    { value: "ArecaSpecial", label: "Areca Special" },
+    { value: "Lemonspecial", label: "Lemon special" },
+    { value: "Neemspecial", label: "Neem special" },
+  ];
+
+  const LiveStockOptions = [
+    { value: "Milk", label: "Milk (ltrs)" },
+    { value: "quaijgabirds", label: "quaijga birds" },
+    { value: "Chicks", label: "Chicks" },
+    { value: "Pigpiglets", label: "Pig/piglets" },
+    { value: "Tilapiafish", label: "Tilapia fish" },
+    { value: "Sheep", label: "Sheep" },
+    { value: "Goat", label: "Goat" },
+    { value: "Egg", label: "Egg" },
+    { value: "Ginifoul", label: "Ginifoul" },
+    { value: "Rabbit", label: "Rabbit" },
+    { value: "Cow", label: "Cow" },
+  ];
+
+  const EquipmentsOptions = [
+    { value: "Mangoharvester", label: "Mango harvester" },
+    { value: "Cycleweeder", label: "Cycle weeder" },
+    { value: "Tendercoconutopener", label: "Tender coconut opener" },
+  ];
+
+  const ValueAddedProductsOptions = [
+    { value: "Honey", label: "Honey (kg)" },
+    { value: "Ragimalt", label: "Ragi malt" },
+    { value: "Carrot", label: "Carrot" },
+    { value: "Gramaveeta", label: "Gramaveeta (Nos.)" },
+    { value: "Bananafruit", label: "Banana fruit (kg)" },
+    { value: "RasaBalekandu", label: "Rasa Bale kandu(Nos.)" },
+    { value: "Coffeepowder", label: "Coffee powder(kg)" },
+    { value: "Samemilling", label: "Same milling" },
+    { value: "KorandaPickle", label: "Koranda Pickle" },
+    { value: "VegetableKIT", label: "Vegetable KIT" },
+    { value: "Ragibasedproducts", label: "Ragi based products (Kgs)" },
+    {
+      value: "Nutririchflaxseedladoos",
+      label: "Nutri rich flax seed ladoos (Kgs)",
+    },
+    { value: "Milletbasedproducts", label: "Millet based products (Kgs)" },
+    { value: "Tastypalakbites", label: "Tasty palak bites" },
+  ];
+
+  const otherAgarabhathiOptions = [
+    { value: "Mulberryleaves", label: "Mulberry leaves (Kgs)" },
+    { value: "Nallikayicandy", label: "Nallikayi candy (g)" },
+    { value: "Honeybox", label: "Honey box (No)" },
+    { value: "coconutsafetybelt", label: "coconut safety belt (No)" },
+    { value: "coconutclimbermachine", label: "coconut climber machine" },
+    { value: "Cocoons", label: "Cocoons(Kgs)" },
+  ];
+
+  const BakeryProductsOptions = [
+    { value: "Bread", label: "Bread (Nos)" },
+    { value: "Bun", label: "Bun (Nos)" },
+    { value: "Biscuits/Rich Biscuits", label: "Biscuits/Rich Biscuits (Kgs)" },
+    { value: "CakesRichcupcakes", label: "Cakes/Rich cupcakes (Nos)" },
+    { value: "CakesRichcakes", label: "Cakes/Rich cakes (Kgs)" },
+    { value: "Specialproducts", label: "Special products (Nos)" },
+  ];
+
+  const MilletsProductsOptions = [
+    { value: "Korale", label: "Korale(kg.)" },
+    { value: "Haraka", label: "Haraka (kg.)" },
+    { value: "Saame", label: "Saame (kg.)" },
+    { value: "Navane", label: "Navane (kg.)" },
+    { value: "Ragi", label: "Ragi (Kg.)" },
+    { value: "Odhalu", label: "Odhalu (Kg.)" },
+    { value: "Baragu", label: "Baragu (Kg.)" },
+  ];
+
+  const FarmProduceOptions = [
+    { value: "Paddy", label: "Paddy" },
+    { value: "Potatosaplings", label: "Potato saplings (Nos.)" },
+    { value: "Rawbanana", label: "Raw banana" },
+    { value: "Custardapple", label: "Custard apple" },
+    { value: "borax", label: "borax" },
+    { value: "Tendorcoconut", label: "Tendor coconut" },
+    { value: "Sapota", label: "Sapota" },
+    { value: "Coconut", label: "Coconut" },
+    { value: "Jackfruit", label: "Jack fruit (kgs)" },
+    { value: "Greenleave", label: "Green leave vegatables (Bundles)" },
+    { value: "Guavafruits", label: "Guava fruits" },
+    { value: "Mangofruits", label: "Mango fruits" },
+    { value: "Mashroom", label: "Mashroom (Kgs)" },
+    { value: "leafvegetable", label: "leaf vegetable" },
+    { value: "Amla", label: "Amla" },
+    { value: "Hogpalms", label: "Hog palms (Amate)(Kgs)" },
+    { value: "Starfruit", label: "Star fruit (Kgs)" },
+    { value: "Jamoonfruit", label: "Jamoon fruit (Kgs)" },
+    { value: "Drumstick", label: "Drumstick (Kgs)" },
+    { value: "Papayafruit", label: "Papaya fruit (kg)" },
+    { value: "BaleKnadu", label: "Bale Knadu (Nos.)" },
+    { value: "Beetroot", label: "Beetroot" },
+    { value: "Radish", label: "Radish" },
+    { value: "Turmeric", label: "Turmeric (Kgs.)" },
+    { value: "Nimbicuttigs", label: "Nimbi cuttigs (Nos.)" },
+    { value: "SilkCocoon", label: "Silk Cocoon" },
+    { value: "Ragibulk", label: "Ragi bulk (kg)" },
+    { value: "Reshmegudu", label: "Reshme gudu (kg)" },
+    { value: "Maize", label: "Maize (kg)" },
+    { value: "Cashewnut", label: "Cashew nut (Kg)" },
+    { value: "Erejala", label: "Erejala (ltr)" },
+    { value: "Cardamom", label: "Cardamom suckers-Nellani green gold (Nos)" },
+    { value: "DragonFruit", label: "Dragon Fruit" },
+    { value: "Lavancha", label: "Lavancha" },
+  ];
+
+  const AnyOtherOptions = [
+    { value: "Flowers", label: "Flowers(Kgs)" },
+    { value: "Pongamiacake", label: "Pongamia cake" },
+    { value: "Tomato", label: "Tomato" },
+    { value: "Brinjal", label: "Brinjal" },
+    { value: "coconutnuts", label: "coconut nuts" },
+    { value: "Turmericrhizomes", label: "Turmeric rhizomes" },
+    { value: "cauliflower", label: "cauliflower" },
+    { value: "Brocoli", label: "Brocoli" },
+    { value: "SiridhanyaHealthMix", label: "Siridhanya Health Mix (Kg)" },
+    {
+      value: "Krishibelegalasudharithabesaya ",
+      label: "Krishi belegala sudharitha besaya ",
+    },
+    { value: "paddhthigalu", label: "paddhthigalu" },
+    { value: "Jackfuritbyrachandra", label: "Jack furit byrachandra" },
+    { value: "JackfuritVietnam", label: "Jack furit Vietnam" },
+    { value: "Rajmudihappala", label: "Rajmudi happala" },
+    { value: "Rajmudirice", label: "Rajmudi rice" },
+    { value: "Sweetcorn", label: "Sweet corn (Nos.)" },
+    { value: "GreenChilli", label: "Green Chilli (Kgs)" },
+    { value: "Ragistraw", label: "Ragi straw (kgs)" },
   ];
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -584,6 +770,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             />
                           </div>
 
+                          
+
                           <div className={styles.backContinueBtn}>
                             <button
                               className={styles.continueButton}
@@ -658,6 +846,314 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                         }
                         className={styles.formItem1}
                       />
+
+                      {formData.theme == "BioAgents" && (
+                        <div className={styles.formItem}>
+                          <label>BioAgents:</label>
+                          <Controller
+                            name="bioAgents"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={BioAgentsOptions}
+                                value={
+                                  BioAgentsOptions.find(
+                                    (opt) => opt.value === formData.bioAgents
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    bioAgents: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "MicroNutrientMixtureKg" && (
+                        <div className={styles.formItem}>
+                          <label>MicroNutrient Mixture(Kgs):</label>
+                          <Controller
+                            name="micronutrientKg"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={MicroNutrientsOptions}
+                                value={
+                                  MicroNutrientsOptions.find(
+                                    (opt) =>
+                                      opt.value === formData.micronutrientKg
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    micronutrientKg: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "LiveStock" && (
+                        <div className={styles.formItem}>
+                          <label>Live Stock(Nos.):</label>
+                          <Controller
+                            name="livestock"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={LiveStockOptions}
+                                value={
+                                  LiveStockOptions.find(
+                                    (opt) => opt.value === formData.livestock
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    livestock: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "Equipment" && (
+                        <div className={styles.formItem}>
+                          <label>Equipments (Nos.):</label>
+                          <Controller
+                            name="Equipment"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={EquipmentsOptions}
+                                value={
+                                  EquipmentsOptions.find(
+                                    (opt) => opt.value === formData.Equipment
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    Equipment: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "ValueAddedProducts" && (
+                        <div className={styles.formItem}>
+                          <label>Value added Products:</label>
+                          <Controller
+                            name="ValueAddedProducts"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={ValueAddedProductsOptions}
+                                value={
+                                  ValueAddedProductsOptions.find(
+                                    (opt) =>
+                                      opt.value === formData.ValueAddedProducts
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    ValueAddedProducts: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "OtherAgarabhathi" && (
+                        <div className={styles.formItem}>
+                          <label>Any Others: Agarabathi:</label>
+                          <Controller
+                            name="otherAgarabhathiProduts"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={otherAgarabhathiOptions}
+                                value={
+                                  otherAgarabhathiOptions.find(
+                                    (opt) =>
+                                      opt.value ===
+                                      formData.otherAgarabhathiProduts
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    otherAgarabhathiProduts: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "BakeryProducts" && (
+                        <div className={styles.formItem}>
+                          <label>Bakery products:</label>
+                          <Controller
+                            name="BakeryProductss"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={BakeryProductsOptions}
+                                value={
+                                  BakeryProductsOptions.find(
+                                    (opt) =>
+                                      opt.value === formData.BakeryProductss
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    BakeryProductss: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "Millets" && (
+                        <div className={styles.formItem}>
+                          <label>Millets:</label>
+                          <Controller
+                            name="MilletsProducts"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={MilletsProductsOptions}
+                                value={
+                                  MilletsProductsOptions.find(
+                                    (opt) =>
+                                      opt.value === formData.MilletsProducts
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    MilletsProducts: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "FarmProduce" && (
+                        <div className={styles.formItem}>
+                          <label>Farm produce:</label>
+                          <Controller
+                            name="FarmProduceProducts"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={FarmProduceOptions}
+                                value={
+                                  FarmProduceOptions.find(
+                                    (opt) =>
+                                      opt.value === formData.FarmProduceProducts
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    FarmProduceProducts: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
+
+                      {formData.theme == "Anyother" && (
+                        <div className={styles.formItem}>
+                          <label>Any Others:</label>
+                          <Controller
+                            name="AnyOtherProducts"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={AnyOtherOptions}
+                                value={
+                                  AnyOtherOptions.find(
+                                    (opt) =>
+                                      opt.value === formData.AnyOtherProducts
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    AnyOtherProducts: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+                      )}
 
                       <div className={styles.formItem}>
                         <label>Source of Fund/Grants:</label>
@@ -745,20 +1241,19 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                         />
                       </div>
 
-                      <div className={styles.formItem}>
-                        <label>Funds Generated:</label>
-                        <input
-                          type="number"
-                          value={formData.fundsGenerated || ""}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              fundsGenerated: e.target.value,
-                            })
-                          }
-                          placeholder=" Enter Funds"
-                        />
-                      </div>
+                       <div className={styles.formItem}>
+                                  <label>Founds Generated</label>
+                                  <NumberField
+                                    value={hostelEntry.fundsgenerated || 0}
+                                    onChange={(val) =>
+                                      setHostelEntry({
+                                        ...hostelEntry,
+                                        fundsgenerated: val,
+                                      })
+                                    }
+                                    className={styles.numberInput}
+                                  />
+                                </div>
                     </div>
 
                     {/* Visitors Section */}

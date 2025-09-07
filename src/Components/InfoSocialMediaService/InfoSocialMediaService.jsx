@@ -581,7 +581,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                     <div className={styles.formItem}>
                       <label>Phone Number</label>
                       <input
-                        type="text"
+                        type="number"
                         placeholder="Enter Phone Number"
                         value={formData.phone || ""}
                         onChange={(e) =>

@@ -1,6 +1,6 @@
-import backgroundimg from '/src/assets/Background2.png'
+import backgroundimg from "/src/assets/Background2.png";
 
-import styles from '/src/Styles/MainLayouts.module.css'
+import styles from "/src/Styles/MainLayouts.module.css";
 import { useState, useEffect } from "react";
 import Header from '/src/Layouts/Header.jsx'
 import EntriesDropDown from '../Components/EntriesDropDown';
@@ -9,9 +9,32 @@ import { Link } from 'react-router-dom';
 import { FaArrowLeft, FaBookOpen, FaFileAlt, FaLightbulb, FaLock, FaCogs } from "react-icons/fa";
 import { FaUser, FaNewspaper, FaMedal, FaShareAlt, FaPuzzlePiece, FaStar } from "react-icons/fa";
 import { icon } from '@fortawesome/fontawesome-svg-core';
+import { motion } from "framer-motion";
 
 
 const MainLayouts = () => {
+  const animations = {
+    leftToRight: {
+       hidden: { x: "-100vw", opacity: 0 },
+      visible: { x: 0, opacity: 1 },
+    },
+    rightToLeft: {
+     hidden: { x: "100vw", opacity: 0 },
+      visible: { x: 0, opacity: 1 },
+    },
+    topToBottom: {
+       hidden: { y: "-100vh", opacity: 0 },
+      visible: { y: 0, opacity: 1 },
+    },
+    bottomToTop: {
+          hidden: { y: "100vh", opacity: 0 },
+      visible: { y: 0, opacity: 1 },
+    },
+    zoomIn: {
+      hidden: { scale: 0, opacity: 0 }, 
+      visible: { scale: 1, opacity: 1 },
+    },
+  };
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -24,14 +47,14 @@ const MainLayouts = () => {
     }
   }, [location.state]);
 
-
   const navButtons = [
     {
       label: "Programs Organized / Participated",
       type: "training",
       createPath: "/createTraining",
       historyPath: "/trainingHistory",
-      icon: <FaUser className={styles.myIcon} />
+      icon: <FaUser className={styles.myIcon} />,
+      animation: "leftToRight",
     },
 
     {
@@ -41,8 +64,9 @@ const MainLayouts = () => {
       historyPath: "/modifyResearch",
       // icon: <FaNewspaper className={styles.myIcon}/>
       // icon: <FaBookOpen className={styles.myIcon}/>
-      icon: <FaFileAlt className={styles.myIcon}/>
+      icon: <FaFileAlt className={styles.myIcon}/>,
 
+      animation: "topToBottom",
     },
 
     {
@@ -50,7 +74,8 @@ const MainLayouts = () => {
       type: "ipr",
       createPath: "/ipr",
       historyPath: "/iprHistory",
-      icon: <FaLock className={styles.myIcon}/>
+      icon: <FaLock className={styles.myIcon}/>,
+      animation: "rightToLeft",
     },
 
     {
@@ -58,7 +83,8 @@ const MainLayouts = () => {
       type: "nominationtype",
       createPath: "/nomination",
       historyPath: "/nominationHistory",
-      icon: <FaMedal className={styles.myIcon}/>
+      icon: <FaMedal className={styles.myIcon}/>,
+      animation: "leftToRight",
     },
 
     {
@@ -66,7 +92,8 @@ const MainLayouts = () => {
       type: "infoSocialMedia",
       createPath: "/createInfoSocialMedia",
       historyPath: "/infoSocialMediaHistory",
-      icon: <FaShareAlt className={styles.myIcon}/>
+      icon: <FaShareAlt className={styles.myIcon}/>,
+      animation: "zoomIn",
     },
 
     {
@@ -74,7 +101,8 @@ const MainLayouts = () => {
       type: "serviceType",
       createPath: "/createService",
       historyPath: "/modifyService",
-      icon: <FaCogs className={styles.myIcon}/>
+      icon: <FaCogs className={styles.myIcon}/>,
+      animation: "rightToLeft",
     },
 
     {
@@ -82,7 +110,8 @@ const MainLayouts = () => {
       // type: "researchPublication",
       createPath: "/createAnyActivity",
       historyPath: "/modifyAnyActivity",
-      icon: <FaPuzzlePiece className={styles.myIcon}/>
+      icon: <FaPuzzlePiece className={styles.myIcon}/>,
+      animation: "leftToRight",
     },
 
     {
@@ -90,9 +119,9 @@ const MainLayouts = () => {
       type: "researchPublication",
       createPath: "/createResearch",
       historyPath: "/modifyResearch",
-      icon: <FaStar className={styles.myIcon}/>
+      icon: <FaStar className={styles.myIcon}/>,
+      animation: "bottomToTop",
     },
-
   ];
   return (
     <div
@@ -104,10 +133,7 @@ const MainLayouts = () => {
     >
       <Header />
 
-      <button
-        onClick={() => navigate("/land")}
-        className={styles.landingBack}
-      >
+      <button onClick={() => navigate("/land")} className={styles.landingBack}>
         <FaArrowLeft /> Back
       </button>
 
@@ -115,30 +141,33 @@ const MainLayouts = () => {
         <div className={styles.btn1}>
           <div className={styles.row1}>
             {navButtons.map((btn, idx) => (
-              <Link
+              <motion.div
                 key={idx}
-                to="/entry"
-                state={{
-                  type: btn.type,
-                  label: btn.label,
-                  createPath: btn.createPath,
-                  historyPath: btn.historyPath
-                }}
-                className={styles.navbtn}>
-                <div className= {styles.iconLabel}>
+                initial="hidden"
+                animate="visible"
+                transition={{ duration: 1.8, ease: "easeOut" }}
+                variants={animations[btn.animation]}
+              >
+                <Link
+                  to="/entry"
+                  state={{
+                    type: btn.type,
+                    label: btn.label,
+                    createPath: btn.createPath,
+                    historyPath: btn.historyPath,
+                  }}
+                  className={styles.navbtn}
+                >
+                   <div className= {styles.iconLabel}>
                   {btn.icon} {btn.label}
                 </div>
-              </Link>
-
+                </Link>
+              </motion.div>
             ))}
           </div>
-
-
         </div>
-
-
       </div>
-    </div >
+    </div>
   );
 };
 

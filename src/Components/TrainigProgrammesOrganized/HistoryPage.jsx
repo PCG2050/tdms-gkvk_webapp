@@ -52,6 +52,11 @@ const HistoryPage = ({ data = [], onEdit, onDelete, onView }) => {
     setFilteredData(filtered);
   };
 
+  const handleView = (id) => {
+    const record = data.find((item) => item.id === id);
+    navigate("/nomination", { state: { formData: record, viewMode: true } });
+  };
+
   return (
     <>
       <Header />
@@ -110,12 +115,13 @@ const HistoryPage = ({ data = [], onEdit, onDelete, onView }) => {
                   <td>{t.status}</td>
                   <td>{t.date}</td>
                   <td>
-                    <button
+                    {/* <button
                       className={`${styles.actionButton} ${styles.viewButton}`}
-                      onClick={() => onView && onView(t.id)}
+                      onClick={() => handleView(t.id)}
                     >
                       <FaEye /> View
-                    </button>
+                    </button> */}
+
                     <button
                       className={`${styles.actionButton} ${styles.editButton}`}
                       onClick={() => onEdit(t.id)}
