@@ -776,7 +776,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 <label>No. of days stayed in Hostel</label>
 
                                 <NumberField
-                                  value={hostelEntry.daysStayed || ""}
+                                  value={hostelEntry.daysStayed || 0}
                                   onChange={(val) =>
                                     setHostelEntry({
                                       ...hostelEntry,
