@@ -2276,181 +2276,283 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               <label htmlFor="proposal"> Proposal</label>
             </div>
 
-            </div>
-          </>
-
-        )
-      }
-
-      {
-        (formData.prgrmType === "Projects") && (
-          <>
-            <div className={`${styles.borderFields} ${styles.tabContent}`} >
-              <div className={` ${styles.formGroup3}`} >
-                <label htmlFor='projectSanction' >Project Sanction Letter
-                </label>
-              </div>
-
-              <div className={`${styles.formGroup1}`} >
-                <div className={styles.formItem}>
-                  <label>Date:</label>
-                  <input
-                    type="date"
-                    value={formData?.projectSanctionDate || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, projectSanctionDate: e.target.value })
-                    }
-
-                  />
-
-                </div>
-
-
-                <UploadPhoto
-                  fieldKey="projectSanctionPhoto"
-                  label="Upload Photo:"
-                  formData={formData}
-                  setFormData={setFormData}
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.projectProposalDate || ""}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      projectProposalDate: e.target.value,
+                    })
+                  }
                 />
               </div>
+
+              <UploadPhoto
+                fieldKey="projectProposalPhoto"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
             </div>
-          </>
+          </div>
+        </>
+      )}
 
-        )
-      }
+      {formData.prgrmType === "Organized" && (
+        <>
+          <div className={`${styles.borderFields} ${styles.tabContent}`}>
+            <div className={` ${styles.formGroup3}`}>
+              <label htmlFor="uniSanctionLetter">
+                {" "}
+                University Sanction Letter
+              </label>
+            </div>
 
-
-
-      {
-        (formData.prgrmType === "Projects" || formData.prgrmType === "Testing Trial") && (
-          <>
-
-
-            <div className={`${styles.borderFields} ${styles.tabContent}`} >
-              <div className={` ${styles.formGroup3}`} >
-                <label htmlFor='universityImpl' > University Implementation Letter
-                </label>
-              </div>
-
-              <div className={`${styles.formGroup1}`} >
-                <div className={styles.formItem}>
-                  <label>Date:</label>
-                  <input
-                    type="date"
-                    value={formData?.uniImplDate || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, uniImplDate: e.target.value })
-                    }
-
-                  />
-
-                </div>
-
-                <UploadPhoto
-                  fieldKey="uniImplLetter"
-                  label="Upload Photo:"
-                  formData={formData}
-                  setFormData={setFormData}
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.uniSanctionDate || ""}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      uniSanctionDate: e.target.value,
+                    })
+                  }
                 />
               </div>
+
+              <UploadPhoto
+                fieldKey="uniSanctionPhoto"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
+            </div>
+          </div>
+        </>
+      )}
+
+      {formData.prgrmType === "Testing Trial" && (
+        <>
+          <div className={`${styles.borderFields} ${styles.tabContent}`}>
+            <div className={` ${styles.formGroup3}`}>
+              <label htmlFor="testingSpecification">
+                Trial Specification Sent
+              </label>
             </div>
 
-            <div className={`${styles.borderFields} ${styles.tabContent}`} >
-              <div className={` ${styles.formGroup3}`} >
-                <label htmlFor='yearlyRelease' > Yearly Release
-                </label>
-              </div>
-              <div className={`${styles.formGroup1}`} >
-                <div className={styles.formItem}>
-                  <label>Fund Release:</label>
-                  <Controller
-                    name="fundRelease"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        {...field}
-                        options={fundReleaseOptions}
-                        value={
-                          fundReleaseOptions.find(
-                            (opt) => opt.value === formData.fundRelease
-                          ) || null
-                        }
-                        onChange={(opt) =>
-                          setFormData({ ...formData, fundRelease: opt.value })
-                        }
-                        placeholder="-- Select --"
-                        classNamePrefix="controllerSelect"
-                        className={styles.controllerSelect}
-                        isSearchable={true}
-                        styles={{
-                          control: (base, state) => ({
-                            ...base,
-                            borderColor: state.isFocused ? "transparent" : "black",
-                            boxShadow: "none"
-
-                          }),
-                          option: (base) => ({
-                            ...base,
-                            backgroundColor: undefined,
-                            color: undefined,
-                          }),
-
-                          placeholder: (base) => ({
-                            ...base,
-                            color: "gray",
-                          }),
-                        }}
-                      />
-                    )}
-                  />
-                </div>
-                <div className={styles.formItemNumber}>
-
-                  <label>Amount(Rs):</label>
-
-                  <NumberField
-                    value={formData?.FundAmount || 0}
-                    onChange={(val) => setFormData({ ...formData, FundAmount: val })}
-                    min={0}
-                    step={1}
-                  />
-
-                </div>
-
-
-
-                <div className={styles.formItem}>
-                  <label>Date:</label>
-                  <input
-                    type="date"
-                    value={formData?.fundReleaseDate || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, fundReleaseDate: e.target.value })
-                    }
-
-                  />
-
-                </div>
-                <UploadPhoto
-                  fieldKey="fundReleaseSanctionLetter"
-                  label="Upload Photo:"
-                  formData={formData}
-                  setFormData={setFormData}
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.testingSpecificationDate || ""}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      testingSpecificationDate: e.target.value,
+                    })
+                  }
                 />
-
-
-
               </div>
 
+              <UploadPhoto
+                fieldKey="testingSpecificationPhoto"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
+            </div>
+          </div>
+          <div className={`${styles.borderFields} ${styles.tabContent}`}>
+            <div className={` ${styles.formGroup3}`}>
+              <label htmlFor="testingSanction">Testing Sanction Letter</label>
             </div>
 
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.testingSanctionDate || ""}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      testingSanctionDate: e.target.value,
+                    })
+                  }
+                />
+              </div>
 
-          </>
+              <UploadPhoto
+                fieldKey="testingSanctionPhoto"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
+            </div>
+          </div>
+        </>
+      )}
 
-        )
-      }
+      {formData.prgrmType === "Projects" && (
+        <>
+          <div className={`${styles.borderFields} ${styles.tabContent}`}>
+            <div className={` ${styles.formGroup3}`}>
+              <label htmlFor="projectSanction">Project Sanction Letter</label>
+            </div>
 
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.projectSanctionDate || ""}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      projectSanctionDate: e.target.value,
+                    })
+                  }
+                />
+              </div>
 
+              <UploadPhoto
+                fieldKey="projectSanctionPhoto"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
+            </div>
+          </div>
+        </>
+      )}
+
+      {(formData.prgrmType === "Projects" ||
+        formData.prgrmType === "Testing Trial") && (
+        <>
+          <div className={`${styles.borderFields} ${styles.tabContent}`}>
+            <div className={` ${styles.formGroup3}`}>
+              <label htmlFor="universityImpl">
+                {" "}
+                University Implementation Letter
+              </label>
+            </div>
+
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.uniImplDate || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, uniImplDate: e.target.value })
+                  }
+                />
+              </div>
+
+              <UploadPhoto
+                fieldKey="uniImplLetter"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
+            </div>
+          </div>
+
+          <div className={`${styles.borderFields} ${styles.tabContent}`}>
+            <div className={` ${styles.formGroup3}`}>
+              <label htmlFor="yearlyRelease"> Yearly Release</label>
+            </div>
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Fund Release:</label>
+                <Controller
+                  name="fundRelease"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={fundReleaseOptions}
+                      value={
+                        fundReleaseOptions.find(
+                          (opt) => opt.value === formData.fundRelease
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, fundRelease: opt.value })
+                      }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused
+                            ? "transparent"
+                            : "black",
+                          boxShadow: "none",
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
+
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
+              <div className={styles.formItemNumber}>
+                <label>Amount(Rs):</label>
+
+                <NumberField
+                  value={formData?.FundAmount || 0}
+                  onChange={(val) =>
+                    setFormData({ ...formData, FundAmount: val })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
+
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.fundReleaseDate || ""}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      fundReleaseDate: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <UploadPhoto
+                fieldKey="fundReleaseSanctionLetter"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
+            </div>
+          </div>
+        </>
+      )}
+
+      
     </>
   );
 };
