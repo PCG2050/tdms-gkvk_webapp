@@ -18,6 +18,8 @@
 
 
 
+
+
 .navButtons{
     display: flex;
     flex-direction: column; /* stack buttons vertically */
@@ -117,6 +119,14 @@
   display: flex;
   justify-content: center; /* center child horizontally */
   align-items: center;     /* center child vertically */
+}
+
+.fiuContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5em;
 }
 
 .container {

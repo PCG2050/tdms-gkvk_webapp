@@ -20,6 +20,9 @@ import InfoSocialMediaService from "./Components/InfoSocialMediaService/InfoSoci
 import Ipr from "./Components/IPR/Ipr.jsx"
 import Service from "./Components/Service/Service.jsx"
 import NominationAndRewards from "./Components/NominationAndRewards/NominationAndRewards.jsx";
+import Fiu from "./Components/FIU/Fiu.jsx";
+import VisitorDetails from "./Components/ASM/VisitorDetails.jsx"
+
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -43,6 +46,8 @@ function App() {
     infoSocialMedia: [],
     ipr: [],
     nomination: [],
+    fiu: [],
+    asm: [],
   });
 
   const handleAddOrUpdate = (type, data) => {
@@ -99,7 +104,7 @@ function App() {
 
   const handleView = (type, id, redirectPath) => {
     const item = records[type].find((r) => r.id === id);
-    setViewData({ type, item});
+    setViewData({ type, item });
     navigate(redirectPath);
   }
 
@@ -117,11 +122,23 @@ function App() {
             <Route path="/" element={<Login />} />
 
             <Route path="/land" element={<LandingPage />} />
+            {/* <Route path="/fiu" element={<Fiu />} /> */}
 
+
+            <Route path="/fiuMain" element={<FiuMain />} />
+            <Route path="/asmMain" element={<AsmMain />} />
             <Route path="/deu" element={<DeuMain />} />
             <Route path="/atic" element={<AticMain />} />
-            <Route path="/asm" element={<AsmMain />} />
-            <Route path="/fiu" element={<FiuMain />} />
+            <Route path="/asmMain" element={<AsmMain />} />
+            <Route path="/fiu" element={<Fiu
+              type="fiu"
+              redirectPath="fiu"
+            />} />
+
+            <Route path="/asm" element={<VisitorDetails
+              type="asm"
+              redirectPath="asm"
+            />} />
 
             <Route
               path="/createTraining"
@@ -255,7 +272,7 @@ function App() {
 
             {/* Nomination */}
 
-           {/*  Service */}
+            {/*  Service */}
             <Route
               path="/createService"
               element={
@@ -266,11 +283,11 @@ function App() {
                   onSubmit={(data) =>
                     handleAddOrUpdate("serviceType", data)
                   }
-                     
-              />
+
+                />
               }
             />
-             <Route
+            <Route
               path="/modifyService"
               element={
                 <HistoryPage
@@ -289,16 +306,16 @@ function App() {
                 <NominationAndRewards
                   formData={
                     editData?.type === "nomination" ? editData.item :
-                    // viewData?.type === "nomination" 
-                    // ? viewData.item
-                     {}
+                      // viewData?.type === "nomination" 
+                      // ? viewData.item
+                      {}
                   }
                   onSubmit={(data) =>
                     handleAddOrUpdate("nomination", data)
                   }
                   // readOnly={!!viewData && viewData.type === "nomination"}
                   key={editData?.item?.id || "new"}
-                  //  key={editData?.item?.id || viewData?.item?.id  || "new"}
+                //  key={editData?.item?.id || viewData?.item?.id  || "new"}
                 />
               }
             />
@@ -312,11 +329,11 @@ function App() {
                     handleEdit("nomination", id, "/nomination")
                   }
                   onDelete={(id) => handleDelete("nomination", id)}
-                  // onView={(id) => handleView("nomination", id, "/nomination")}
+                // onView={(id) => handleView("nomination", id, "/nomination")}
                 />
               }
-              />
-           
+            />
+
 
             <Route
               path="/modifyService"

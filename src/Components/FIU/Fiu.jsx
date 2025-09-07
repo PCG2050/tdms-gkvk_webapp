@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaEdit, FaTrash, FaPlus } from "react-icons/fa";
 import styles from "/src/Styles/Atic.module.css";
 import NumberField from "/src/Layouts/NumberField";
+import Header from "../../Layouts/Header";
 
 const Fiu = () => {
   const [data, setData] = useState([]);
@@ -80,6 +81,9 @@ const handleSave = () => {
   };
 
   return (
+    <>
+    <Header/>
+    <div className={styles.fiuContainer} >
     <div className={styles.container}>
       <div className={styles.borderFields}>
         <div className={styles.tabContent}>
@@ -333,6 +337,8 @@ const handleSave = () => {
         </div>
       </div>
     </div>
+    </div>
+    </>
   );
 };
 

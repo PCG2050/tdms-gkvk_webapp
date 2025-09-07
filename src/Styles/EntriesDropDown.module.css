@@ -59,7 +59,7 @@
   font-size: clamp(1rem, 2.5vw, 2rem);
   font-weight: 600;
   margin-bottom: 8px;
-  color: rgb(30, 15, 165);
+  color: black;
   text-align: center;
 }
 
@@ -84,21 +84,26 @@
 
 .navbtn {
   width: 15%;
-  background: linear-gradient(40deg, rgb(247, 238, 141), rgb(255, 187, 0), rgb(255, 145, 0));
+  /* background: linear-gradient(40deg, rgb(247, 238, 141), rgb(255, 187, 0), rgb(255, 145, 0)); */
+  background: rgba(255, 255, 255, 0.849);
   height: 15vh;
   border: 5px solid transparent;
   margin: 10px;
   font-size: clamp(1rem, 1.5vw, 2rem);
   font-weight: 600;
-  border-image: linear-gradient(40deg, rgb(251, 87, 28), rgb(212, 212, 3)) 1;
+  /* border-image: linear-gradient(40deg, rgb(251, 87, 28), rgb(212, 212, 3)) 1; */
   transition: border-image 500ms linear;
   text-decoration: none;
-  color: black;
+  color: rgb(30, 15, 165);
   text-align: center;
   align-items: center;
   display: flex;
   justify-content: center;
   border: none;
   border-radius: 20px;
-  box-shadow: 0 0 0 5px rgb(251, 87, 28);
+  box-shadow: 0 0 0 5px rgb(77, 67, 165);
+}
+
+.navbtn:hover {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.849), rgb(106, 101, 151));
 }

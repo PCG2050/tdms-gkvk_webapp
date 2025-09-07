@@ -1,34 +1,68 @@
-import React, { useState } from "react";
-import Header from "/src/Layouts/Header";
 import backgroundimg from "/src/assets/Background2.png";
-import styles from "/src/Styles/Atic.module.css";
 
-import Fiu from "/src/Components/FIU/Fiu";
-import Other from "/src/Components/ATIC/Other";
-import EntriesDropDown from "../EntriesDropDown";
+import styles from "/src/Styles/MainLayouts.module.css";
+import { useState, useEffect } from "react";
+import Header from '/src/Layouts/Header.jsx'
+import { useNavigate, useLocation, createPath } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { FaArrowLeft, FaBookOpen, FaFileAlt, FaLightbulb, FaLock, FaCogs } from "react-icons/fa";
+import { FaUser, FaNewspaper, FaMedal, FaShareAlt, FaPuzzlePiece, FaStar } from "react-icons/fa";
+import { icon } from '@fortawesome/fontawesome-svg-core';
+import { motion } from "framer-motion";
+
+
 
 const FiuMain = () => {
-  const [activeBtn, setActiveBtn] = useState("fiu"); // default first btn active
-
-  const renderContent = () => {
-    switch (activeBtn) {
-      case "fiu":
-        return <Fiu />;
-      case "other":
-        return (
-          <div  className={styles.dropdown}>
-          <EntriesDropDown
-         
-          type="anyOtherActivities"
-          label="Any Other Activities"
-          name="otherActivities"/>
-          </div>
-        );
-      default:
-        return null;
-    }
+  const animations = {
+    leftToRight: {
+      hidden: { x: "-100vw", opacity: 0 },
+      visible: { x: 0, opacity: 1 },
+    },
+    rightToLeft: {
+      hidden: { x: "100vw", opacity: 0 },
+      visible: { x: 0, opacity: 1 },
+    },
+    topToBottom: {
+      hidden: { y: "-100vh", opacity: 0 },
+      visible: { y: 0, opacity: 1 },
+    },
+    bottomToTop: {
+      hidden: { y: "100vh", opacity: 0 },
+      visible: { y: 0, opacity: 1 },
+    },
+    zoomIn: {
+      hidden: { scale: 0, opacity: 0 },
+      visible: { scale: 1, opacity: 1 },
+    },
   };
 
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [activeDropdown, setActiveDropdown] = useState("training");
+  useEffect(() => {
+    if (location.state?.active) {
+      setActiveDropdown(location.state.active);
+    } else {
+      setActiveDropdown("training");
+    }
+  }, [location.state]);
+
+  const navButtons = [
+    {
+      label: "Farm Information Unit(FIU)",
+      type: "fiu",
+      createPath: "/fiu",
+      animation: "leftToRight",
+    },
+
+    {
+      label: "Other Activities",
+      createPath: "/createAnyActivity",
+      animation: "rightToLeft",
+    },
+
+
+  ];
   return (
     <div
       className={styles.container1}
@@ -39,33 +73,47 @@ const FiuMain = () => {
     >
       <Header />
 
+      <button onClick={() => navigate("/land")} className={styles.landingBack}>
+        <FaArrowLeft /> Back
+      </button>
+
       <div className={styles.mainContent}>
-        {/* Left Buttons */}
-        <div className={styles.navButtons}>
-          <button
-            className={`${styles.btn} ${
-              activeBtn === "fiu" ? styles.activeBtn : ""
-            }`}
-            onClick={() => setActiveBtn("fiu")}
-          >
-            FIU
-          </button>
+        <div className={styles.btn1}>
+          <div className={styles.row2} >
+            {navButtons.map((btn, idx) => (
+              <motion.div
+                key={idx}
+                initial="hidden"
+                animate="visible"
+                transition={{ duration: 1.8, ease: "easeOut" }}
+                variants={animations[btn.animation]}
+              >
+                <Link
+                  to={btn.label.includes("Farm Information Unit") ? btn.createPath : "/entry"}
+                  state={
+                    btn.label.includes("Farm Information Unit")
+                      ? null // no state needed for FIU direct page
+                      : {
+                        type: btn.type,
+                        label: btn.label,
+                        createPath: btn.createPath,
+                        historyPath: btn.historyPath,
+                      }
+                  }
+                  className={styles.navbtn}
+                >
+                  <div className={styles.iconLabel}>
+                    {btn.icon} {btn.label}
+                  </div>
+                </Link>
 
-          <button
-            className={`${styles.btn} ${
-              activeBtn === "other" ? styles.activeBtn : ""
-            }`}
-            onClick={() => setActiveBtn("other")}
-          >
-            Any other activity
-          </button>
+              </motion.div>
+            ))}
+          </div>
         </div>
-
-        {/* Right Container (Dynamic) */}
-        <div className={styles.rightContainer}>{renderContent()}</div>
       </div>
     </div>
   );
 };
 
-export default FiuMain ;
+export default FiuMain;

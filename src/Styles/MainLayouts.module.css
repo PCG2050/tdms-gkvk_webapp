@@ -141,6 +141,10 @@
     box-shadow: 0 0 0 5px rgb(77, 67, 165);
 }
 
+.navbtn:hover {
+    background: linear-gradient(130deg, rgba(255, 255, 255, 0.849),rgb(106, 101, 151));
+}
+
 .landingBack {
     display: block;
     /* margin: auto; */
@@ -170,4 +174,15 @@
     height: 30px;
     color: rgb(81, 70, 180);
     padding: 0 5px;
+}
+
+.row2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 20px;
+    width: 50%;
+    gap: 4%;
+    /* justify-content: center; */
+    margin-top:8em;
+    flex-wrap: wrap;
 }

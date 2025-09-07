@@ -46,6 +46,8 @@ const MainLayouts = () => {
       setActiveDropdown("training");
     }
   }, [location.state]);
+  const selectedInstitute = localStorage.getItem("selectedInstitute");
+
 
   const navButtons = [
     {
@@ -97,7 +99,7 @@ const MainLayouts = () => {
     },
 
     {
-      label: "Services",
+      label: "Services / Facilities",
       type: "serviceType",
       createPath: "/createService",
       historyPath: "/modifyService",
