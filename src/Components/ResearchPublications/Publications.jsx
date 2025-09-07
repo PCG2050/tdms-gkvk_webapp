@@ -372,15 +372,14 @@ const Publications = ({ formData = {}, setFormData }) => {
             />
           </div>
 
-          <div className={` ${styles.formItem}`}>
-            <label>Volume:</label>
-            <input
-              type="number"
-              placeholder="Enter Volume"
-              value={formData?.volume || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, volume: e.target.value })
-              }
+          <div className={styles.formItem}>
+            <label>Volume</label>
+            <NumberField
+              value={formData.volume || 0}
+              onChange={(val) => setFormData({ ...formData, volume: val })}
+              min={0}
+              step={1}
+              className={styles.numberInput}
             />
           </div>
 
@@ -396,27 +395,25 @@ const Publications = ({ formData = {}, setFormData }) => {
             />
           </div>
 
-          <div className={` ${styles.formItem}`}>
+          <div className={styles.formItem}>
             <label>Pages:</label>
-            <input
-              type="number"
-              placeholder="Enter Pages"
-              value={formData?.pages || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, pages: e.target.value })
-              }
+            <NumberField
+                  value={formData.pages || 0}
+              onChange={(val) => setFormData({ ...formData, pages: val })}
+              min={0}
+              step={1}
+              className={styles.numberInput}
             />
           </div>
 
-          <div className={` ${styles.formItem}`}>
+          <div className={styles.formItem}>
             <label>ISBN Number:</label>
-            <input
-              type="number"
-              placeholder="Enter ISBN no."
-              value={formData?.isbnno || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, isbnno: e.target.value })
-              }
+            <NumberField
+              value={formData.isbnno|| 0}
+              onChange={(val) => setFormData({ ...formData, isbnno: val })}
+              min={0}
+              step={1}
+              className={styles.numberInput}
             />
           </div>
 
@@ -432,27 +429,25 @@ const Publications = ({ formData = {}, setFormData }) => {
             />
           </div>
 
-          <div className={` ${styles.formItem}`}>
-            <label>NAAS Rating:</label>
-            <input
-              type="number"
-              placeholder="Enter NAAS Rating"
-              value={formData?.rating || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, rating: e.target.value })
-              }
+          <div className={styles.formItem}>
+            <label>NAAS Rating</label>
+            <NumberField
+              value={formData.rating|| 0}
+              onChange={(val) => setFormData({ ...formData, rating: val })}
+              min={0}
+              step={1}
+              className={styles.numberInput}
             />
           </div>
 
-          <div className={` ${styles.formItem}`}>
-            <label>Impact Factor:</label>
-            <input
-              type="number"
-              placeholder="Enter Impact Factor"
-              value={formData?.factor || ""}
-              onChange={(e) =>
-                setFormData({ ...formData, factor: e.target.value })
-              }
+          <div className={styles.formItem}>
+            <label>Impact Factor</label>
+            <NumberField
+                value={formData.factor|| 0}
+              onChange={(val) => setFormData({ ...formData, factor: val })}
+              min={0}
+              step={1}
+              className={styles.numberInput}
             />
           </div>
 
@@ -623,12 +618,11 @@ const Publications = ({ formData = {}, setFormData }) => {
             <label>Funds(Rs):</label>
 
             <NumberField
-              value={formData?.FundAgencyAmount || 0}
-              onChange={(val) =>
-                setFormData({ ...formData, FundAgencyAmount: val })
-              }
+                 value={formData.fundingAgency|| 0}
+              onChange={(val) => setFormData({ ...formData, fundingAgency: val })}
               min={0}
               step={1}
+              className={styles.numberInput}
             />
           </div>
 

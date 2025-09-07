@@ -443,6 +443,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       </>
                     )}
 
+{(formData.nominationCategory === "Scientific" ||
+  formData.nominationCategory === "NonScientific") && (
+  <>
    <div className={styles.formGroup1}>
                     <div className={styles.formItem}>
                       <label>Region:</label>
@@ -733,6 +736,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                 </>
               )}
+              </>
+              )}
 
               {formData.nominationType === "Awards" && (
                 <>
@@ -862,7 +867,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       watchValue={formData.contribution}
                       expectedValue="Others"
                       name="contributionOther"
-                      label="Other Region"
+                      label="Other Contribution"
                       value={formData?.contributionOther || ""}
                       onChange={(val) =>
                         setFormData({ ...formData, contributionOther: val })

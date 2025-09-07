@@ -1,15 +1,37 @@
-import backgroundimg from '/src/assets/Background2.png'
+import backgroundimg from "/src/assets/Background2.png";
 
-import styles from '/src/Styles/MainLayouts.module.css'
+import styles from "/src/Styles/MainLayouts.module.css";
 import { useState, useEffect } from "react";
-import Header from '/src/Layouts/Header.jsx'
-import EntriesDropDown from '../Components/EntriesDropDown';
-import { useNavigate, useLocation, createPath } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import Header from "/src/Layouts/Header.jsx";
+import EntriesDropDown from "../Components/EntriesDropDown";
+import { useNavigate, useLocation, createPath } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-
+import { motion } from "framer-motion";
 
 const MainLayouts = () => {
+  const animations = {
+    leftToRight: {
+       hidden: { x: "-100vw", opacity: 0 },
+      visible: { x: 0, opacity: 1 },
+    },
+    rightToLeft: {
+     hidden: { x: "100vw", opacity: 0 },
+      visible: { x: 0, opacity: 1 },
+    },
+    topToBottom: {
+       hidden: { y: "-100vh", opacity: 0 },
+      visible: { y: 0, opacity: 1 },
+    },
+    bottomToTop: {
+          hidden: { y: "100vh", opacity: 0 },
+      visible: { y: 0, opacity: 1 },
+    },
+    zoomIn: {
+      hidden: { scale: 0, opacity: 0 }, 
+      visible: { scale: 1, opacity: 1 },
+    },
+  };
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -22,64 +44,70 @@ const MainLayouts = () => {
     }
   }, [location.state]);
 
-
   const navButtons = [
     {
       label: "Programs Organized / Participated",
       type: "training",
       createPath: "/createTraining",
-      historyPath: "/trainingHistory"
+      historyPath: "/trainingHistory",
+      animation: "leftToRight",
     },
 
     {
       label: "Publication",
       type: "researchPublication",
       createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      historyPath: "/modifyResearch",
+      animation: "topToBottom",
     },
 
     {
       label: "IPR",
       type: "ipr",
       createPath: "/ipr",
-      historyPath: "/iprHistory"
+      historyPath: "/iprHistory",
+      animation: "rightToLeft",
     },
 
     {
       label: "Nomination and Rewards",
       type: "nominationtype",
       createPath: "/nomination",
-      historyPath: "/nominationHistory"
+      historyPath: "/nominationHistory",
+      animation: "leftToRight",
     },
 
     {
       label: "Consultancy/Social Media Service",
       type: "infoSocialMedia",
       createPath: "/createInfoSocialMedia",
-      historyPath: "/infoSocialMediaHistory"
+      historyPath: "/infoSocialMediaHistory",
+      animation: "zoomIn",
     },
 
     {
       label: "Service",
       type: "serviceType",
       createPath: "/createService",
-      historyPath: "/modifyService"
+      historyPath: "/modifyService",
+      animation: "rightToLeft",
     },
 
     {
       label: "Other Activities",
       // type: "researchPublication",
       createPath: "/createAnyActivity",
-      historyPath: "/modifyAnyActivity"
+      historyPath: "/modifyAnyActivity",
+      animation: "leftToRight",
     },
 
     {
       label: "Overall Success Stories",
       type: "researchPublication",
       createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      historyPath: "/modifyResearch",
+      animation: "bottomToTop",
     },
-
   ];
   return (
     <div
@@ -91,10 +119,7 @@ const MainLayouts = () => {
     >
       <Header />
 
-      <button
-        onClick={() => navigate("/land")}
-        className= {styles.landingBack}
-      >
+      <button onClick={() => navigate("/land")} className={styles.landingBack}>
         <FaArrowLeft /> Back
       </button>
 
@@ -102,26 +127,31 @@ const MainLayouts = () => {
         <div className={styles.btn1}>
           <div className={styles.row1}>
             {navButtons.map((btn, idx) => (
-              <Link
+              <motion.div
                 key={idx}
-                to="/entry"
-                state={{
-                  type: btn.type,
-                  label: btn.label,
-                  createPath: btn.createPath,
-                  historyPath: btn.historyPath
-                }}
-                className={styles.navbtn}> {btn.label} </Link>
-
+                initial="hidden"
+                animate="visible"
+                transition={{ duration: 1.8, ease: "easeOut" }}
+                variants={animations[btn.animation]}
+              >
+                <Link
+                  to="/entry"
+                  state={{
+                    type: btn.type,
+                    label: btn.label,
+                    createPath: btn.createPath,
+                    historyPath: btn.historyPath,
+                  }}
+                  className={styles.navbtn}
+                >
+                  {btn.label}
+                </Link>
+              </motion.div>
             ))}
           </div>
-
-
         </div>
-
-
       </div>
-    </div >
+    </div>
   );
 };
 

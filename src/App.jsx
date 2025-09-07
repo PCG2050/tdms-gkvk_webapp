@@ -55,6 +55,9 @@ function App() {
       } else if (type === "otherActivities") {
         normalizedData.title = data.activityTitle;
       }
+      else if (type === "nomination") {
+        normalizedData.title = data.nominationType;
+      }
 
       if (!editData) {
         normalizedData.status = "Pending";
