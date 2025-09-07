@@ -35,7 +35,6 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   }, [initialData]);
 
   useEffect(() => {
-
     const checkScroll = () => {
       if (whiteBoxRef.current) {
         const { scrollHeight, clientHeight } = whiteBoxRef.current;
@@ -53,8 +52,6 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
   const location = useLocation();
   const { label } = location.state || { label: "" };
-
-
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -76,6 +73,10 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     { value: "FarmProduce", label: "Farm Produce" },
     { value: "TechnologyProductProduce", label: "Technology Product/Produce" },
     { value: "Accomodation", label: "Accomodation(Hostel)" },
+    {
+      value: "TrainingHallRented",
+      label: "Training Hall/Conference Hall Rented",
+    },
     { value: "Others", label: "Others" },
   ];
 
@@ -98,7 +99,6 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Earthworm", label: "Earthworm(Kgs)" },
     { value: "Azolla", label: "Azolla(Kg)" },
     { value: "VermiCompost", label: "Vermi Compost(Kg)" },
-   
 
     { value: "BioAgents", label: "BioAgents" },
     { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture(Kg)" },
@@ -113,7 +113,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     },
     { value: "FarmProduce", label: "Farm produce(kg/No.)" },
     { value: "Anyother", label: "Any Others" },
-     { value: "Others", label: "Others" },
+    { value: "Others", label: "Others" },
   ];
   const BioAgentsOptions = [
     { value: "Pseudomanas", label: "Pseudomanas (Kgs.)" },
@@ -394,7 +394,6 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     submittedAt: new Date().toLocaleDateString(),
   });
 
-
   const scrollToTop = () => {
     if (whiteBoxRef.current) {
       whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
@@ -466,8 +465,75 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                   )}
                 </div>
 
+                {/* Training Hall/Conference Hall rented */}
+                {formData.category === "TrainingHallRented" && (
+                  <>
+                    <div className={styles.formGroup1}>
+                      <div className={styles.formItem}>
+                        <label className={styles.formLabel}>Date</label>
+                        <input
+                          type="date"
+                          value={formData.trainingHallDate || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              trainingHallDate: e.target.value,
+                            })
+                          }
+                        />
+                      </div>
+
+                      <div className={styles.formItem}>
+                        <label className={styles.formLabel}>Rented To</label>
+                        <input
+                          type="text"
+                          value={formData.trainingHallRented || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              trainingHallRented: e.target.value,
+                            })
+                          }
+                          placeholder=" Rented To"
+                        />
+                      </div>
+
+                      <div className={styles.formItem}>
+                        <label className={styles.formLabel}>
+                          Title of Activity conducted
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.activityTitle || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              activityTitle: e.target.value,
+                            })
+                          }
+                          placeholder="Enter Title"
+                        />
+                      </div>
+
+                      <div className={styles.formItem}>
+                        <label>Amount Released(Rs.)</label>
+                        <NumberField
+                          value={hostelEntry.amountRelease || 0}
+                          onChange={(val) =>
+                            setHostelEntry({
+                              ...hostelEntry,
+                              amountRelease: val,
+                            })
+                          }
+                          className={styles.numberInput}
+                        />
+                      </div>
+                    </div>
+                  </>
+                )}
+
                 {/* ✅ Conditional Rendering */}
-                {formData.category === "Accomodation" ? (
+                {formData.category === "Accomodation" && (
                   <>
                     {/* ===================== ACCOMODATION TABLE ===================== */}
                     <div
@@ -479,10 +545,11 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             No of farmers stayed in hostel during the month
                             <button
                               type="button"
-                              className={`${styles.addbtn} ${activeSection === "table6"
-                                ? styles.activeBtn
-                                : ""
-                                }`}
+                              className={`${styles.addbtn} ${
+                                activeSection === "table6"
+                                  ? styles.activeBtn
+                                  : ""
+                              }`}
                               onClick={() => {
                                 setActiveSection("table6");
                                 setDialogOpen(true);
@@ -709,7 +776,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 <label>No. of days stayed in Hostel</label>
 
                                 <NumberField
-                                  value={hostelEntry.daysStayed || ""}
+                                  value={hostelEntry.daysStayed || 0}
                                   onChange={(val) =>
                                     setHostelEntry({
                                       ...hostelEntry,
@@ -806,67 +873,29 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       </div>
                     )}
                   </>
-                ) : (
-                  <>
-                    {/* ===================== OTHER FIELDS ===================== */}
-                    <div className={styles.formGroup1}>
-                      <div className={styles.formItem}>
-                        <label>Theme:</label>
-                        <Controller
-                          name="theme"
-                          control={control}
-                          render={({ field }) => (
-                            <Select
-                              {...field}
-                              options={ThemeCategoryOptions}
-                              value={
-                                ThemeCategoryOptions.find(
-                                  (opt) => opt.value === formData.theme
-                                ) || null
-                              }
-                              onChange={(opt) =>
-                                setFormData({ ...formData, theme: opt.value })
-                              }
-                              placeholder="-- Select --"
-                              classNamePrefix="controllerSelect"
-                              className={styles.controllerSelect}
-                            />
-                          )}
-                        />
-                      </div>
+                )}
 
-                      <OtherTextField
-                        watchValue={formData.theme}
-                        expectedValue="Others"
-                        name="otherThemeCategory"
-                        label="Other Theme"
-                        value={formData?.otherThemeCategory || ""}
-                        onChange={(val) =>
-                          setFormData({ ...formData, otherThemeCategory: val })
-                        }
-                        className={styles.formItem1}
-                      />
-
-                      {formData.theme == "BioAgents" && (
+                {formData.category !== "TrainingHallRented" &&
+                  formData.category !== "Accomodation" && (
+                    <>
+                      {/* ===================== OTHER FIELDS ===================== */}
+                      <div className={styles.formGroup1}>
                         <div className={styles.formItem}>
-                          <label>BioAgents:</label>
+                          <label>Theme:</label>
                           <Controller
-                            name="bioAgents"
+                            name="theme"
                             control={control}
                             render={({ field }) => (
                               <Select
                                 {...field}
-                                options={BioAgentsOptions}
+                                options={ThemeCategoryOptions}
                                 value={
-                                  BioAgentsOptions.find(
-                                    (opt) => opt.value === formData.bioAgents
+                                  ThemeCategoryOptions.find(
+                                    (opt) => opt.value === formData.theme
                                   ) || null
                                 }
                                 onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    bioAgents: opt.value,
-                                  })
+                                  setFormData({ ...formData, theme: opt.value })
                                 }
                                 placeholder="-- Select --"
                                 classNamePrefix="controllerSelect"
@@ -875,418 +904,41 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             )}
                           />
                         </div>
-                      )}
 
-                      {formData.theme == "MicroNutrientMixtureKg" && (
-                        <div className={styles.formItem}>
-                          <label>MicroNutrient Mixture(Kgs):</label>
-                          <Controller
-                            name="micronutrientKg"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={MicroNutrientsOptions}
-                                value={
-                                  MicroNutrientsOptions.find(
-                                    (opt) =>
-                                      opt.value === formData.micronutrientKg
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    micronutrientKg: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "LiveStock" && (
-                        <div className={styles.formItem}>
-                          <label>Live Stock(Nos.):</label>
-                          <Controller
-                            name="livestock"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={LiveStockOptions}
-                                value={
-                                  LiveStockOptions.find(
-                                    (opt) => opt.value === formData.livestock
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    livestock: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "Equipment" && (
-                        <div className={styles.formItem}>
-                          <label>Equipments (Nos.):</label>
-                          <Controller
-                            name="Equipment"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={EquipmentsOptions}
-                                value={
-                                  EquipmentsOptions.find(
-                                    (opt) => opt.value === formData.Equipment
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    Equipment: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "ValueAddedProducts" && (
-                        <div className={styles.formItem}>
-                          <label>Value added Products:</label>
-                          <Controller
-                            name="ValueAddedProducts"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={ValueAddedProductsOptions}
-                                value={
-                                  ValueAddedProductsOptions.find(
-                                    (opt) =>
-                                      opt.value === formData.ValueAddedProducts
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    ValueAddedProducts: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "OtherAgarabhathi" && (
-                        <div className={styles.formItem}>
-                          <label>Any Others: Agarabathi:</label>
-                          <Controller
-                            name="otherAgarabhathiProduts"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={otherAgarabhathiOptions}
-                                value={
-                                  otherAgarabhathiOptions.find(
-                                    (opt) =>
-                                      opt.value ===
-                                      formData.otherAgarabhathiProduts
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    otherAgarabhathiProduts: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "BakeryProducts" && (
-                        <div className={styles.formItem}>
-                          <label>Bakery products:</label>
-                          <Controller
-                            name="BakeryProductss"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={BakeryProductsOptions}
-                                value={
-                                  BakeryProductsOptions.find(
-                                    (opt) =>
-                                      opt.value === formData.BakeryProductss
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    BakeryProductss: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "Millets" && (
-                        <div className={styles.formItem}>
-                          <label>Millets:</label>
-                          <Controller
-                            name="MilletsProducts"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={MilletsProductsOptions}
-                                value={
-                                  MilletsProductsOptions.find(
-                                    (opt) =>
-                                      opt.value === formData.MilletsProducts
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    MilletsProducts: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "FarmProduce" && (
-                        <div className={styles.formItem}>
-                          <label>Farm produce:</label>
-                          <Controller
-                            name="FarmProduceProducts"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={FarmProduceOptions}
-                                value={
-                                  FarmProduceOptions.find(
-                                    (opt) =>
-                                      opt.value === formData.FarmProduceProducts
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    FarmProduceProducts: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      {formData.theme == "Anyother" && (
-                        <div className={styles.formItem}>
-                          <label>Any Others:</label>
-                          <Controller
-                            name="AnyOtherProducts"
-                            control={control}
-                            render={({ field }) => (
-                              <Select
-                                {...field}
-                                options={AnyOtherOptions}
-                                value={
-                                  AnyOtherOptions.find(
-                                    (opt) =>
-                                      opt.value === formData.AnyOtherProducts
-                                  ) || null
-                                }
-                                onChange={(opt) =>
-                                  setFormData({
-                                    ...formData,
-                                    AnyOtherProducts: opt.value,
-                                  })
-                                }
-                                placeholder="-- Select --"
-                                classNamePrefix="controllerSelect"
-                                className={styles.controllerSelect}
-                              />
-                            )}
-                          />
-                        </div>
-                      )}
-
-                      <div className={styles.formItem}>
-                        <label>Source of Fund/Grants:</label>
-                        <Controller
-                          name="fundGrant"
-                          control={control}
-                          render={({ field }) => (
-                            <Select
-                              {...field}
-                              options={FundOrGrantOptions}
-                              value={
-                                FundOrGrantOptions.find(
-                                  (opt) => opt.value === formData.fundGrant
-                                ) || null
-                              }
-                              onChange={(opt) =>
-                                setFormData({
-                                  ...formData,
-                                  fundGrant: opt.value,
-                                })
-                              }
-                              placeholder="-- Select --"
-                              classNamePrefix="controllerSelect"
-                              className={styles.controllerSelect}
-                            />
-                          )}
-                        />
-                      </div>
-
-                      <OtherTextField
-                        watchValue={formData.fundGrant}
-                        expectedValue="Others"
-                        name="otherSFundGrantCategory"
-                        label="Other Source"
-                        value={formData?.otherSFundGrantCategory || ""}
-                        onChange={(val) =>
-                          setFormData({
-                            ...formData,
-                            otherSFundGrantCategory: val,
-                          })
-                        }
-                        className={styles.formItem1}
-                      />
-
-                      <div className={styles.formItem}>
-                        <label>Component:</label>
-                        <input
-                          type="text"
-                          value={formData.title || ""}
-                          onChange={(e) =>
+                        <OtherTextField
+                          watchValue={formData.theme}
+                          expectedValue="Others"
+                          name="otherThemeCategory"
+                          label="Other Theme"
+                          value={formData?.otherThemeCategory || ""}
+                          onChange={(val) =>
                             setFormData({
                               ...formData,
-                              title: e.target.value,
+                              otherThemeCategory: val,
                             })
                           }
-                          placeholder=" Enter Component"
+                          className={styles.formItem1}
                         />
-                      </div>
 
-                      <div className={styles.formItem}>
-                        <label>Quantity:</label>
-                        <Controller
-                          name="quantity"
-                          control={control}
-                          render={({ field }) => (
-                            <Select
-                              {...field}
-                              options={QuantityOptions}
-                              value={
-                                QuantityOptions.find(
-                                  (opt) => opt.value === formData.quantity
-                                ) || null
-                              }
-                              onChange={(opt) =>
-                                setFormData({
-                                  ...formData,
-                                  quantity: opt.value,
-                                })
-                              }
-                              placeholder="-- Select --"
-                              classNamePrefix="controllerSelect"
-                              className={styles.controllerSelect}
-                            />
-                          )}
-                        />
-                      </div>
-
-                       <div className={styles.formItem}>
-                                  <label>Founds Generated</label>
-                                  <NumberField
-                                    value={hostelEntry.fundsgenerated || 0}
-                                    onChange={(val) =>
-                                      setHostelEntry({
-                                        ...hostelEntry,
-                                        fundsgenerated: val,
-                                      })
-                                    }
-                                    className={styles.numberInput}
-                                  />
-                                </div>
-                    </div>
-
-                    {/* Visitors Section */}
-                    <div className={styles.borderFields}>
-                      <div className={styles.tabContent}>
-                        <label
-                          style={{
-                            fontSize: "24px",
-                            fontWeight: "bold",
-                            color: "rgb(30, 15, 165)",
-                          }}
-                        >
-                          Visitors
-                        </label>
-                        <div className={styles.formGroup1}>
+                        {formData.theme == "BioAgents" && (
                           <div className={styles.formItem}>
-                            <label>Visitors to KVK:</label>
+                            <label>BioAgents:</label>
                             <Controller
-                              name="VisitorKVK"
+                              name="bioAgents"
                               control={control}
                               render={({ field }) => (
                                 <Select
                                   {...field}
-                                  options={VisitorOptions}
+                                  options={BioAgentsOptions}
                                   value={
-                                    VisitorOptions.find(
-                                      (opt) => opt.value === formData.visitorKVK
+                                    BioAgentsOptions.find(
+                                      (opt) => opt.value === formData.bioAgents
                                     ) || null
                                   }
                                   onChange={(opt) =>
                                     setFormData({
                                       ...formData,
-                                      visitorKVK: opt.value,
+                                      bioAgents: opt.value,
                                     })
                                   }
                                   placeholder="-- Select --"
@@ -1296,149 +948,576 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               )}
                             />
                           </div>
-                          <div className={styles.formItem}>
-                            <label>Name of Visitor:</label>
-                            <input
-                              type="text"
-                              value={formData.visitorName || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  visitorName: e.target.value,
-                                })
-                              }
-                              placeholder=" Enter name of visitor"
-                            />
-                          </div>
-                          <div className={styles.formItem}>
-                            <label>Date:</label>
-                            <input
-                              type="date"
-                              value={formData.visitorDate || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  visitorDate: e.target.value,
-                                })
-                              }
-                            />
-                          </div>
-                          <div className={styles.formItem}>
-                            <label>Purpose:</label>
-                            <input
-                              type="text"
-                              value={formData.visitorPurpose || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  visitorPurpose: e.target.value,
-                                })
-                              }
-                              placeholder=" Enter purpose"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                        )}
 
-                    {/* Farmer visit Section */}
-                    <div className={styles.borderFields}>
-                      <div className={styles.tabContent}>
-                        <label
-                          style={{
-                            color: "rgb(30, 15, 165)",
-                            fontSize: "24px",
-                            fontWeight: "bold",
-                          }}
-                        >
-                          Farmer visit to KVK for Guidance
-                        </label>
-                        <div className={styles.formGroup1}>
-                          <div className={styles.formItemNumber}>
-                            <div className={styles.formItem}>
-                              <label>Male SC/ST</label>
-                              <NumberField
-                                value={formData.malescst || 0}
-                                onChange={(val) =>
-                                  setFormData({ ...formData, malescst: val })
-                                }
-                                min={0}
-                                step={1}
-                              />
-                            </div>
-                          </div>
-                          <div className={styles.formItemNumber}>
-                            <div className={styles.formItem}>
-                              <label>Male Gen</label>
-                              <NumberField
-                                value={formData.malegen || 0}
-                                onChange={(val) =>
-                                  setFormData({ ...formData, malegen: val })
-                                }
-                                min={0}
-                                step={1}
-                              />
-                            </div>
-                          </div>
-                          <div className={styles.formItemNumber}>
-                            <div className={styles.formItem}>
-                              <label>Female SC/ST</label>
-                              <NumberField
-                                value={formData.femalescst || 0}
-                                onChange={(val) =>
-                                  setFormData({ ...formData, femalescst: val })
-                                }
-                                min={0}
-                                step={1}
-                              />
-                            </div>
-                          </div>
-                          <div className={styles.formItemNumber}>
-                            <div className={styles.formItem}>
-                              <label>Female Gen</label>
-                              <NumberField
-                                value={formData.femalegen || 0}
-                                onChange={(val) =>
-                                  setFormData({ ...formData, femalegen: val })
-                                }
-                                min={0}
-                                step={1}
-                              />
-                            </div>
-                          </div>
-                          <div className={styles.totalField}>
-                            <label
-                              style={{
-                                fontWeight: "bold",
-                                marginBottom: "5px",
-                                textAlign: "start",
-                                fontSize: "clamp(0.5rem, 10vw, 1rem)",
-                                color: "rgb(30, 15, 165)",
-                              }}
-                            >
-                              Total
-                            </label>
-                            <input
-                              type="text"
-                              value={
-                                (formData.malescst || 0) +
-                                (formData.malegen || 0) +
-                                (formData.femalescst || 0) +
-                                (formData.femalegen || 0)
-                              }
-                              style={{
-                                border: "1px solid #ce5d13",
-                                padding: "10px",
-                                borderRadius: "10px",
-                              }}
-                              readOnly
+                        {formData.theme == "MicroNutrientMixtureKg" && (
+                          <div className={styles.formItem}>
+                            <label>MicroNutrient Mixture(Kgs):</label>
+                            <Controller
+                              name="micronutrientKg"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={MicroNutrientsOptions}
+                                  value={
+                                    MicroNutrientsOptions.find(
+                                      (opt) =>
+                                        opt.value === formData.micronutrientKg
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      micronutrientKg: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
                             />
+                          </div>
+                        )}
+
+                        {formData.theme == "LiveStock" && (
+                          <div className={styles.formItem}>
+                            <label>Live Stock(Nos.):</label>
+                            <Controller
+                              name="livestock"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={LiveStockOptions}
+                                  value={
+                                    LiveStockOptions.find(
+                                      (opt) => opt.value === formData.livestock
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      livestock: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        {formData.theme == "Equipment" && (
+                          <div className={styles.formItem}>
+                            <label>Equipments (Nos.):</label>
+                            <Controller
+                              name="Equipment"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={EquipmentsOptions}
+                                  value={
+                                    EquipmentsOptions.find(
+                                      (opt) => opt.value === formData.Equipment
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      Equipment: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        {formData.theme == "ValueAddedProducts" && (
+                          <div className={styles.formItem}>
+                            <label>Value added Products:</label>
+                            <Controller
+                              name="ValueAddedProducts"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={ValueAddedProductsOptions}
+                                  value={
+                                    ValueAddedProductsOptions.find(
+                                      (opt) =>
+                                        opt.value ===
+                                        formData.ValueAddedProducts
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      ValueAddedProducts: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        {formData.theme == "OtherAgarabhathi" && (
+                          <div className={styles.formItem}>
+                            <label>Any Others: Agarabathi:</label>
+                            <Controller
+                              name="otherAgarabhathiProduts"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={otherAgarabhathiOptions}
+                                  value={
+                                    otherAgarabhathiOptions.find(
+                                      (opt) =>
+                                        opt.value ===
+                                        formData.otherAgarabhathiProduts
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      otherAgarabhathiProduts: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        {formData.theme == "BakeryProducts" && (
+                          <div className={styles.formItem}>
+                            <label>Bakery products:</label>
+                            <Controller
+                              name="BakeryProductss"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={BakeryProductsOptions}
+                                  value={
+                                    BakeryProductsOptions.find(
+                                      (opt) =>
+                                        opt.value === formData.BakeryProductss
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      BakeryProductss: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        {formData.theme == "Millets" && (
+                          <div className={styles.formItem}>
+                            <label>Millets:</label>
+                            <Controller
+                              name="MilletsProducts"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={MilletsProductsOptions}
+                                  value={
+                                    MilletsProductsOptions.find(
+                                      (opt) =>
+                                        opt.value === formData.MilletsProducts
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      MilletsProducts: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        {formData.theme == "FarmProduce" && (
+                          <div className={styles.formItem}>
+                            <label>Farm produce:</label>
+                            <Controller
+                              name="FarmProduceProducts"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={FarmProduceOptions}
+                                  value={
+                                    FarmProduceOptions.find(
+                                      (opt) =>
+                                        opt.value ===
+                                        formData.FarmProduceProducts
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      FarmProduceProducts: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        {formData.theme == "Anyother" && (
+                          <div className={styles.formItem}>
+                            <label>Any Others:</label>
+                            <Controller
+                              name="AnyOtherProducts"
+                              control={control}
+                              render={({ field }) => (
+                                <Select
+                                  {...field}
+                                  options={AnyOtherOptions}
+                                  value={
+                                    AnyOtherOptions.find(
+                                      (opt) =>
+                                        opt.value === formData.AnyOtherProducts
+                                    ) || null
+                                  }
+                                  onChange={(opt) =>
+                                    setFormData({
+                                      ...formData,
+                                      AnyOtherProducts: opt.value,
+                                    })
+                                  }
+                                  placeholder="-- Select --"
+                                  classNamePrefix="controllerSelect"
+                                  className={styles.controllerSelect}
+                                />
+                              )}
+                            />
+                          </div>
+                        )}
+
+                        <div className={styles.formItem}>
+                          <label>Source of Fund/Grants:</label>
+                          <Controller
+                            name="fundGrant"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={FundOrGrantOptions}
+                                value={
+                                  FundOrGrantOptions.find(
+                                    (opt) => opt.value === formData.fundGrant
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    fundGrant: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+
+                        <OtherTextField
+                          watchValue={formData.fundGrant}
+                          expectedValue="Others"
+                          name="otherSFundGrantCategory"
+                          label="Other Source"
+                          value={formData?.otherSFundGrantCategory || ""}
+                          onChange={(val) =>
+                            setFormData({
+                              ...formData,
+                              otherSFundGrantCategory: val,
+                            })
+                          }
+                          className={styles.formItem1}
+                        />
+
+                        <div className={styles.formItem}>
+                          <label>Component:</label>
+                          <input
+                            type="text"
+                            value={formData.title || ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                title: e.target.value,
+                              })
+                            }
+                            placeholder=" Enter Component"
+                          />
+                        </div>
+
+                        <div className={styles.formItem}>
+                          <label>Quantity:</label>
+                          <Controller
+                            name="quantity"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={QuantityOptions}
+                                value={
+                                  QuantityOptions.find(
+                                    (opt) => opt.value === formData.quantity
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    quantity: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                              />
+                            )}
+                          />
+                        </div>
+
+                        <div className={styles.formItem}>
+                          <label>Founds Generated</label>
+                          <NumberField
+                            value={hostelEntry.fundsgenerated || 0}
+                            onChange={(val) =>
+                              setHostelEntry({
+                                ...hostelEntry,
+                                fundsgenerated: val,
+                              })
+                            }
+                            className={styles.numberInput}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Visitors Section */}
+                      <div className={styles.borderFields}>
+                        <div className={styles.tabContent}>
+                          <label
+                            style={{
+                              fontSize: "24px",
+                              fontWeight: "bold",
+                              color: "rgb(30, 15, 165)",
+                            }}
+                          >
+                            Visitors
+                          </label>
+                          <div className={styles.formGroup1}>
+                            <div className={styles.formItem}>
+                              <label>Visitors to KVK:</label>
+                              <Controller
+                                name="VisitorKVK"
+                                control={control}
+                                render={({ field }) => (
+                                  <Select
+                                    {...field}
+                                    options={VisitorOptions}
+                                    value={
+                                      VisitorOptions.find(
+                                        (opt) =>
+                                          opt.value === formData.visitorKVK
+                                      ) || null
+                                    }
+                                    onChange={(opt) =>
+                                      setFormData({
+                                        ...formData,
+                                        visitorKVK: opt.value,
+                                      })
+                                    }
+                                    placeholder="-- Select --"
+                                    classNamePrefix="controllerSelect"
+                                    className={styles.controllerSelect}
+                                  />
+                                )}
+                              />
+                            </div>
+                            <div className={styles.formItem}>
+                              <label>Name of Visitor:</label>
+                              <input
+                                type="text"
+                                value={formData.visitorName || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    visitorName: e.target.value,
+                                  })
+                                }
+                                placeholder=" Enter name of visitor"
+                              />
+                            </div>
+                            <div className={styles.formItem}>
+                              <label>Date:</label>
+                              <input
+                                type="date"
+                                value={formData.visitorDate || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    visitorDate: e.target.value,
+                                  })
+                                }
+                              />
+                            </div>
+                            <div className={styles.formItem}>
+                              <label>Purpose:</label>
+                              <input
+                                type="text"
+                                value={formData.visitorPurpose || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    visitorPurpose: e.target.value,
+                                  })
+                                }
+                                placeholder=" Enter purpose"
+                              />
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </>
-                )}
+
+                      {/* Farmer visit Section */}
+                      <div className={styles.borderFields}>
+                        <div className={styles.tabContent}>
+                          <label
+                            style={{
+                              color: "rgb(30, 15, 165)",
+                              fontSize: "24px",
+                              fontWeight: "bold",
+                            }}
+                          >
+                            Farmer visit to KVK for Guidance
+                          </label>
+                          <div className={styles.formGroup1}>
+                            <div className={styles.formItemNumber}>
+                              <div className={styles.formItem}>
+                                <label>Male SC/ST</label>
+                                <NumberField
+                                  value={formData.malescst || 0}
+                                  onChange={(val) =>
+                                    setFormData({ ...formData, malescst: val })
+                                  }
+                                  min={0}
+                                  step={1}
+                                />
+                              </div>
+                            </div>
+                            <div className={styles.formItemNumber}>
+                              <div className={styles.formItem}>
+                                <label>Male Gen</label>
+                                <NumberField
+                                  value={formData.malegen || 0}
+                                  onChange={(val) =>
+                                    setFormData({ ...formData, malegen: val })
+                                  }
+                                  min={0}
+                                  step={1}
+                                />
+                              </div>
+                            </div>
+                            <div className={styles.formItemNumber}>
+                              <div className={styles.formItem}>
+                                <label>Female SC/ST</label>
+                                <NumberField
+                                  value={formData.femalescst || 0}
+                                  onChange={(val) =>
+                                    setFormData({
+                                      ...formData,
+                                      femalescst: val,
+                                    })
+                                  }
+                                  min={0}
+                                  step={1}
+                                />
+                              </div>
+                            </div>
+                            <div className={styles.formItemNumber}>
+                              <div className={styles.formItem}>
+                                <label>Female Gen</label>
+                                <NumberField
+                                  value={formData.femalegen || 0}
+                                  onChange={(val) =>
+                                    setFormData({ ...formData, femalegen: val })
+                                  }
+                                  min={0}
+                                  step={1}
+                                />
+                              </div>
+                            </div>
+                            <div className={styles.totalField}>
+                              <label
+                                style={{
+                                  fontWeight: "bold",
+                                  marginBottom: "5px",
+                                  textAlign: "start",
+                                  fontSize: "clamp(0.5rem, 10vw, 1rem)",
+                                  color: "rgb(30, 15, 165)",
+                                }}
+                              >
+                                Total
+                              </label>
+                              <input
+                                type="text"
+                                value={
+                                  (formData.malescst || 0) +
+                                  (formData.malegen || 0) +
+                                  (formData.femalescst || 0) +
+                                  (formData.femalegen || 0)
+                                }
+                                style={{
+                                  border: "1px solid #ce5d13",
+                                  padding: "10px",
+                                  borderRadius: "10px",
+                                }}
+                                readOnly
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
 
                 {/* Submit button */}
                 <div className={styles.backContinueBtn}>
