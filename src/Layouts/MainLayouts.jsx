@@ -71,14 +71,14 @@ const MainLayouts = () => {
       animation: "topToBottom",
     },
 
-    {
-      label: "IPR",
-      type: "ipr",
-      createPath: "/ipr",
-      historyPath: "/iprHistory",
-      icon: <FaLock className={styles.myIcon}/>,
-      animation: "rightToLeft",
-    },
+    // {
+    //   label: "IPR",
+    //   type: "ipr",
+    //   createPath: "/ipr",
+    //   historyPath: "/iprHistory",
+    //   icon: <FaLock className={styles.myIcon}/>,
+    //   animation: "rightToLeft",
+    // },
 
     {
       label: "Nomination and Rewards",
