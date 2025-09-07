@@ -276,3 +276,29 @@
 .addbtn:hover{
   background-color: orange;
 }
+
+.scrollButtons {
+  /* position: absolute; */
+  /* bottom: 10px; */
+  right: 10px;
+  display: flex;
+margin-top: -1em;
+  gap: 10px;
+  align-items: center;
+}
+
+.scrollButtons button {
+  border: 1px solid 5146b4;
+  
+  color: gray;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.scrollButtons button:hover {
+  background: #5146b4;
+  color: white;
+}
