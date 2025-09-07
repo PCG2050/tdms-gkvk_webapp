@@ -7,9 +7,9 @@
 .whiteBackground{
     background-color: white;
     width: 70%;
-    max-height: 70vh;
+    max-height: 60vh;
     padding: 20px;
-    margin:5rem 0;
+    margin:2em 0;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     overflow-y: auto;
@@ -462,7 +462,7 @@
   /* bottom: 10px; */
   right: 10px;
   display: flex;
-margin-top: -7em;
+margin-top: -3em;
   gap: 10px;
   align-items: center;
   justify-content: center;

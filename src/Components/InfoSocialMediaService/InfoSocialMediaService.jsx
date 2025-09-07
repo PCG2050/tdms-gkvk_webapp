@@ -2,9 +2,12 @@ import { useForm, Controller, useWatch } from "react-hook-form";
 import Select from "react-select";
 import { useState, useEffect } from "react";
 import styles from "/src/styles/InfoSocialMediaService.module.css";
+import { useNavigate, useLocation } from "react-router-dom";
+import styles1 from "/src/Styles/Stepper.module.css";
+
 import Header from "/src/Layouts/Header";
 import NumberField from "/src/Layouts/NumberField";
-import { useNavigate } from "react-router-dom";
+
 import UploadPhoto from "../../Layouts/UploadPhoto";
 
 const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
@@ -36,6 +39,9 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const { control } = useForm();
+
+  const location = useLocation();
+  const { label } = location.state || { label: "" };
 
   // Dropdown Options
   const CategoryOptions = [
@@ -158,6 +164,12 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
+      <div className={styles1.stepperLabel}>
+        <div className={styles1.stepperLabel1}>
+          {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}
+        </div>
+      </div>
+
       <form onSubmit={handleSubmit}>
         <div className={styles.subMain}>
           <div className={styles.whiteBackground}>

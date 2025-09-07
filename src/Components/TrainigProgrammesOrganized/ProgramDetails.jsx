@@ -522,63 +522,63 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   )}
 
                 {(formData.prgrmType === "Participated" || formData.prgrmType === "Organized") &&
-                (formData.category === "Collaborative Programs") && (
-                  <>
-                    <div className={styles.formSubItem}>
-                      <label>Collaborative Programs Option:</label>
-                      <Controller
-                        name="CollaborativePrograms"
-                        control={control}
-                        render={({ field }) => (
-                          <Select
-                            {...field}
-                            options={CollaborativeProgramsOptions}
-                            value={
-                              CollaborativeProgramsOptions.find(
-                                (opt) => opt.value === formData.CollaborativeProgram
-                              ) || null
-                            }
-                            onChange={(opt) =>
-                              setFormData({ ...formData, CollaborativeProgram: opt.value })
-                            }
-                            placeholder="--Select--"
-                            classNamePrefix="controllerSelect"
-                            className={styles.controllerSelect}
-                            isSearchable={true}
-                            styles={{
-                              control: (base, state) => ({
-                                ...base,
-                                borderColor: state.isFocused ? "transparent" : "black",
-                                boxShadow: "none"
+                  (formData.category === "Collaborative Programs") && (
+                    <>
+                      <div className={styles.formSubItem}>
+                        <label>Collaborative Programs Option:</label>
+                        <Controller
+                          name="CollaborativePrograms"
+                          control={control}
+                          render={({ field }) => (
+                            <Select
+                              {...field}
+                              options={CollaborativeProgramsOptions}
+                              value={
+                                CollaborativeProgramsOptions.find(
+                                  (opt) => opt.value === formData.CollaborativeProgram
+                                ) || null
+                              }
+                              onChange={(opt) =>
+                                setFormData({ ...formData, CollaborativeProgram: opt.value })
+                              }
+                              placeholder="--Select--"
+                              classNamePrefix="controllerSelect"
+                              className={styles.controllerSelect}
+                              isSearchable={true}
+                              styles={{
+                                control: (base, state) => ({
+                                  ...base,
+                                  borderColor: state.isFocused ? "transparent" : "black",
+                                  boxShadow: "none"
 
-                              }),
-                              option: (base) => ({
-                                ...base,
-                                backgroundColor: undefined,
-                                color: undefined,
-                              }),
+                                }),
+                                option: (base) => ({
+                                  ...base,
+                                  backgroundColor: undefined,
+                                  color: undefined,
+                                }),
 
-                              placeholder: (base) => ({
-                                ...base,
-                                color: "gray",
-                              }),
-                            }}
-                          />
-                        )}
-                      />
-                    </div>
+                                placeholder: (base) => ({
+                                  ...base,
+                                  color: "gray",
+                                }),
+                              }}
+                            />
+                          )}
+                        />
+                      </div>
 
-                    <OtherTextField
-                      watchValue={formData.CollaborativeProgram}
-                      expectedValue="Other"
-                      register={register}
-                      name="otherCollaborativePrograms"
-                      label="Other Collaborative Programs"
-                      value={formData?.otherCollaborativePrograms || ""}
-                      onChange={(val) => setFormData({ ...formData, otherCollaborativePrograms: val })}
-                      className={styles.formItem1} />
-                  </>
-                )}
+                      <OtherTextField
+                        watchValue={formData.CollaborativeProgram}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherCollaborativePrograms"
+                        label="Other Collaborative Programs"
+                        value={formData?.otherCollaborativePrograms || ""}
+                        onChange={(val) => setFormData({ ...formData, otherCollaborativePrograms: val })}
+                        className={styles.formItem1} />
+                    </>
+                  )}
 
 
                 {formData.prgrmType === "Projects" && (
@@ -1761,8 +1761,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
 
               </div>
-              {(formData.prgrmType === "Organized" || formData.prgrmType === "Participated" &&
-                formData.category === "On Farm Testing") && (
+              {(formData.prgrmType === "Organized" || formData.prgrmType === "Participated") &&
+                (formData.category === "On Farm Testing" || formData.thematicArea1 === "FLD") && (
                   <>
 
                     <div className={`${styles.borderFields} ${styles.tabContent}`} >
@@ -1770,50 +1770,100 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                         <label htmlFor='result' > Result
                         </label>
                       </div>
-                      <div className={styles.formGroup1}>
-                        {/* <div className={styles.formItem}>
-                        <label>Yield:</label>
-                        </div> */}
-                        <div className={styles.formItemNumber}>
+                      {(formData.prgrmType === "Organized" || formData.prgrmType === "Participated") &&
+                        (formData.category === "On Farm Testing") && (
+                          <div className={styles.formGroup1}>
+
+                            <div className={styles.formItemNumber}>
 
 
-                          <label>T1(Yield):</label>
-                          <DecimalNumber
-                            value={formData?.T1 || 0}
-                            onChange={(val) => setFormData({ ...formData, T1: val })}
-                            min={0}
-                            step={1}
-                          />
-                        </div>
+                              <label>T1(Yield):</label>
+                              <DecimalNumber
+                                value={formData?.T1 || 0}
+                                onChange={(val) => setFormData({ ...formData, T1: val })}
+                                min={0}
+                                step={1}
+                              />
+                            </div>
 
-                        <div className={styles.formItemNumber}>
-                          <label>T2(Yield):</label>
-                          <DecimalNumber
-                            value={formData?.T2 || 0}
-                            onChange={(val) => setFormData({ ...formData, T2: val })}
-                            min={0}
-                            step={1}
-                          />
+                            <div className={styles.formItemNumber}>
+                              <label>T2(Yield):</label>
+                              <DecimalNumber
+                                value={formData?.T2 || 0}
+                                onChange={(val) => setFormData({ ...formData, T2: val })}
+                                min={0}
+                                step={1}
+                              />
 
-                        </div>
-                        <div className={styles.formItem}>
-                          <label>Increment / Decrement:</label>
-                          <input
-                            type="text"
-                            readOnly
-                            value={
-                              formData?.T2
-                                ? formData.T1 > formData.T2
-                                  ? `Increment: ${Math.abs((formData.T1 - formData.T2) / formData.T2 * 100).toFixed(2)} %`
-                                  : formData.T1 < formData.T2
-                                    ? `Decrement: ${Math.abs((formData.T1 - formData.T2) / formData.T2 * 100).toFixed(2)} %`
-                                    : "No Change: 0%"
-                                : ""
-                            }
-                          />
-                        </div>
+                            </div>
+                            <div className={styles.formItem}>
+                              <label>Increment / Decrement:</label>
+                              <input
+                                type="text"
+                                readOnly
+                                value={
+                                  formData?.T2
+                                    ? formData.T1 > formData.T2
+                                      ? `Increment: ${Math.abs((formData.T1 - formData.T2) / formData.T2 * 100).toFixed(2)} %`
+                                      : formData.T1 < formData.T2
+                                        ? `Decrement: ${Math.abs((formData.T1 - formData.T2) / formData.T2 * 100).toFixed(2)} %`
+                                        : "No Change: 0%"
+                                    : ""
+                                }
+                              />
+                            </div>
 
-                      </div>
+                          </div>
+                        )}
+                      {(formData.prgrmType === "Organized" || formData.prgrmType === "Participated") &&
+                        (formData.thematicArea1 === "FLD") && (
+                          <>
+                            <div className={styles.formGroup1}>
+
+                              <div className={styles.formItemNumber}>
+
+
+                                <label>Demo:</label>
+                                <DecimalNumber
+                                  value={formData?.demo || 0}
+                                  onChange={(val) => setFormData({ ...formData, demo: val })}
+                                  min={0}
+                                  step={1}
+                                />
+                              </div>
+
+                              <div className={styles.formItemNumber}>
+                                <label>Check:</label>
+                                <DecimalNumber
+                                  value={formData?.check || 0}
+                                  onChange={(val) => setFormData({ ...formData, check: val })}
+                                  min={0}
+                                  step={1}
+                                />
+
+                              </div>
+                              <div className={styles.formItem}>
+                                <label>Increment / Decrement:</label>
+                                <input
+                                  type="text"
+                                  readOnly
+                                  value={
+                                    formData?.check
+                                      ? formData.demo > formData.check
+                                        ? `Increment: ${Math.abs((formData.demo - formData.check) / formData.check * 100).toFixed(2)} %`
+                                        : formData.demo < formData.check
+                                          ? `Decrement: ${Math.abs((formData.demo - formData.check) / formData.check * 100).toFixed(2)} %`
+                                          : "No Change: 0%"
+                                      : ""
+                                  }
+                                />
+                              </div>
+
+                            </div>
+                          </>
+                        )}
+
+
                     </div>
 
                   </>

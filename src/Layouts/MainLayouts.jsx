@@ -6,7 +6,9 @@ import Header from '/src/Layouts/Header.jsx'
 import EntriesDropDown from '../Components/EntriesDropDown';
 import { useNavigate, useLocation, createPath } from 'react-router-dom';
 import { Link } from 'react-router-dom';
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaBookOpen, FaFileAlt, FaLightbulb, FaLock, FaCogs } from "react-icons/fa";
+import { FaUser, FaNewspaper, FaMedal, FaShareAlt, FaPuzzlePiece, FaStar } from "react-icons/fa";
+import { icon } from '@fortawesome/fontawesome-svg-core';
 
 
 const MainLayouts = () => {
@@ -28,56 +30,67 @@ const MainLayouts = () => {
       label: "Programs Organized / Participated",
       type: "training",
       createPath: "/createTraining",
-      historyPath: "/trainingHistory"
+      historyPath: "/trainingHistory",
+      icon: <FaUser className={styles.myIcon} />
     },
 
     {
       label: "Publication",
       type: "researchPublication",
       createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      historyPath: "/modifyResearch",
+      // icon: <FaNewspaper className={styles.myIcon}/>
+      // icon: <FaBookOpen className={styles.myIcon}/>
+      icon: <FaFileAlt className={styles.myIcon}/>
+
     },
 
     {
       label: "IPR",
       type: "ipr",
       createPath: "/ipr",
-      historyPath: "/iprHistory"
+      historyPath: "/iprHistory",
+      icon: <FaLock className={styles.myIcon}/>
     },
 
     {
       label: "Nomination and Rewards",
       type: "nominationtype",
       createPath: "/nomination",
-      historyPath: "/nominationHistory"
+      historyPath: "/nominationHistory",
+      icon: <FaMedal className={styles.myIcon}/>
     },
 
     {
-      label: "Consultancy/Social Media Service",
+      label: "Consultancy/Social Media Services",
       type: "infoSocialMedia",
       createPath: "/createInfoSocialMedia",
-      historyPath: "/infoSocialMediaHistory"
+      historyPath: "/infoSocialMediaHistory",
+      icon: <FaShareAlt className={styles.myIcon}/>
     },
 
     {
-      label: "Service",
+      label: "Services",
       type: "serviceType",
       createPath: "/createService",
-      historyPath: "/modifyService"
+      historyPath: "/modifyService",
+      icon: <FaCogs className={styles.myIcon}/>
     },
 
     {
       label: "Other Activities",
       // type: "researchPublication",
       createPath: "/createAnyActivity",
-      historyPath: "/modifyAnyActivity"
+      historyPath: "/modifyAnyActivity",
+      icon: <FaPuzzlePiece className={styles.myIcon}/>
     },
 
     {
       label: "Overall Success Stories",
       type: "researchPublication",
       createPath: "/createResearch",
-      historyPath: "/modifyResearch"
+      historyPath: "/modifyResearch",
+      icon: <FaStar className={styles.myIcon}/>
     },
 
   ];
@@ -93,7 +106,7 @@ const MainLayouts = () => {
 
       <button
         onClick={() => navigate("/land")}
-        className= {styles.landingBack}
+        className={styles.landingBack}
       >
         <FaArrowLeft /> Back
       </button>
@@ -111,7 +124,11 @@ const MainLayouts = () => {
                   createPath: btn.createPath,
                   historyPath: btn.historyPath
                 }}
-                className={styles.navbtn}> {btn.label} </Link>
+                className={styles.navbtn}>
+                <div className= {styles.iconLabel}>
+                  {btn.icon} {btn.label}
+                </div>
+              </Link>
 
             ))}
           </div>

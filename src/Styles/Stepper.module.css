@@ -60,8 +60,9 @@
 }
 
 .stepName {
-  font-size: 14px;
+  font-size: 16px;
   color: rgb(30, 15, 165);
+  font-weight: bold;
 
 }
 

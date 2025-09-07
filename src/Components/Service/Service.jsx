@@ -2,7 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import Header from "/src/Layouts/Header";
 import styles from "/src/styles/InfoSocialMediaService.module.css";
 import OtherTextField from "../../Layouts/OtherTextField";
-import { useNavigate } from "react-router-dom";
+
+import { useNavigate, useLocation } from "react-router-dom";
+import styles1 from "/src/Styles/Stepper.module.css";
+
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import NumberField from "/src/Layouts/NumberField";
@@ -24,7 +27,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   useEffect(() => {
     if (initialData && Object.keys(initialData).length > 0) {
       setFormData(initialData);
-      setSavedData({ table6: initialData.extensions || [] }); 
+      setSavedData({ table6: initialData.extensions || [] });
     } else {
       setFormData({});
       setSavedData({ table6: [] });
@@ -47,6 +50,11 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
       window.removeEventListener("resize", checkScroll);
     };
   }, [formData]);
+
+  const location = useLocation();
+  const { label } = location.state || { label: "" };
+
+
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -219,6 +227,12 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
+      <div className={styles1.stepperLabel}>
+        <div className={styles1.stepperLabel1}>
+          {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}
+        </div>
+      </div>
+
       <form onSubmit={handleSubmit}>
         <div className={styles.subMain}>
           <div className={styles.whiteBackground}>

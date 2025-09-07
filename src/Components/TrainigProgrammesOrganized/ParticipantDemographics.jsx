@@ -18,7 +18,6 @@ const ParticipantDemographics = () => {
   const TypeOptions = [
     { value: "Participant", label: "Participant" },
     { value: "Dealer", label: "Dealer" },
-    { value: "Demo", label: "Demo" },
 
   ];
   function initialFormState() {
@@ -136,28 +135,28 @@ const ParticipantDemographics = () => {
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th rowSpan="3">Sl No</th>
-                    <th rowSpan="3">Participant</th>
-                    <th colSpan="4">Staying In Hostel</th>
+                    <th rowSpan="2">Sl No</th>
+                    <th rowSpan="2">Participant</th>
 
-                    <th rowSpan="3">Total</th>
-                    <th rowSpan="3">Actions</th>
+                    <th colSpan="4">Male</th>
+
+                    <th colSpan="4">Female</th>
+                    <th rowSpan="2">Total</th>
+                    <th rowSpan="2">Actions</th>
                   </tr>
+
 
                   <tr>
+                    <th >SC/ST</th>
+                    <th>Stayed In Hostel</th>
+                    <th >Gen</th>
+                    <th>Stayed In Hostel</th>
+                    <th>SC/ST</th>
+                    <th>Stayed In Hostel</th>
+                    <th >Gen</th>
+                    <th>Stayed In Hostel</th>
+                  </tr>
 
-                    <th colSpan="2">Male</th>
-                      
-                    <th colSpan="2">Female</th>
-                
-                  </tr>
-                  <tr>
-                    <th>SC/ST</th>
-                    <th>Gen</th>
-                    <th>SC/ST</th>
-                    <th>Gen</th>
-                  </tr>
-                  
                 </thead>
                 <tbody>
                   {data.length > 0 ? (
@@ -173,9 +172,13 @@ const ParticipantDemographics = () => {
                           <td>{index + 1}</td>
                           <td>{item.participant}</td>
                           <td>{item.male_scst}</td>
+                          <td>{item.stayedInHostel_MaleScst}</td>
                           <td>{item.male_gen}</td>
+                          <td>{item.stayedInHostel_MaleGen}</td>
                           <td>{item.female_scst}</td>
+                          <td>{item.stayedInHostel_FemaleScst}</td>
                           <td>{item.female_gen}</td>
+                          <td>{item.stayedInHostel_FemaleGen}</td>
                           <td>{total}</td>
                           <td>
                             <FaEdit
@@ -197,7 +200,7 @@ const ParticipantDemographics = () => {
                   ) : (
                     <tr>
                       <td
-                        colSpan="8"
+                        colSpan="12"
                         style={{ textAlign: "center", padding: "10px", color: "rgb(81, 70, 180)" }}
                       >
                         No Record
@@ -212,7 +215,7 @@ const ParticipantDemographics = () => {
             {dialogOpen && (
               <div className={styles.dialogOverlay}>
                 <div className={styles.dialogBox}>
-                  <div className={styles.formGroup1}>
+                  <div className={styles.formGroup5}>
                     <div className={`${styles.formItem} ${styles.paddingDialog}`}>
                       <label style={{ fontSize: "20px" }}>
                         {editIndex !== null ? "Edit Entry" : "Add Entry"}
@@ -220,7 +223,7 @@ const ParticipantDemographics = () => {
                       <hr />
 
                       {/* Participant Dropdown */}
-                      <label>Participant/Dealer/Demo</label>
+                      <label>Participant/Dealer</label>
                       <Controller
                         name="participant"
                         control={control}
@@ -256,28 +259,70 @@ const ParticipantDemographics = () => {
                       />
 
                       {/* Input Fields */}
-                      <div className= {styles.pdLabel}>
-                      <label>Staying In Hostel: </label>
+                      <div className={styles.pdLabel}>
+                        <label>Male: </label>
                       </div>
-                      <div className={styles.participantInputs}>
-                        
-                        {[
-                           
-                          { name: "male_scst", label: "Male SC/ST" },
-                          { name: "male_gen", label: "Male Gen" },
-                          { name: "female_scst", label: "Female SC/ST" },
-                          { name: "female_gen", label: "Female Gen" },
-                        ].map((field) => (
-                          <div key={field.name} className={styles.formItemNumber}>
-                            <label>{field.label}</label>
-                            <NumberField
-                              value={formData[field.name]}
-                              onChange={(val) =>
-                                setFormData({ ...formData, [field.name]: val })
-                              }
-                            />
+                      <div className={styles.formGroup5}>
+
+                        <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                          <div className={styles.participantInputs}>
+
+                            {[
+
+                              { name: "male_scst", label: "SC/ST" },
+                              { name: "stayedInHostel_MaleScst", label: "Styed In Hostel" },
+                              { name: "male_gen", label: "Gen" },
+                              { name: "stayedInHostel_MaleGen", label: "Styed In Hostel" },
+
+                            ].map((field) => (
+                              <div key={field.name} className={styles.formItemNumber}>
+                                <label>{field.label}</label>
+                                <NumberField
+                                  value={formData[field.name]}
+                                  onChange={(val) =>
+                                    setFormData({ ...formData, [field.name]: val })
+                                  }
+                                />
+                              </div>
+                            ))}
                           </div>
-                        ))}
+                        </div>
+                      </div>
+
+                      <div className={styles.pdLabel}>
+                        <label>Female: </label>
+                      </div>
+                      <div className={styles.formGroup5}>
+
+                        <div className={`${styles.borderFields} ${styles.tabContent}`} >
+                          <div className={styles.participantInputs}>
+
+                            {[
+
+
+                              { name: "female_scst", label: "SC/ST" },
+                              { name: "stayedInHostel_FemaleScst", label: "Styed In Hostel" },
+                              { name: "female_gen", label: "Gen" },
+                              { name: "stayedInHostel_FemaleGen", label: "Styed In Hostel" },
+                            ].map((field) => (
+
+                              <div key={field.name} className={styles.formItemNumber}>
+
+                                <label>{field.label}</label>
+
+                                <NumberField
+                                  value={formData[field.name]}
+                                  onChange={(val) =>
+                                    setFormData({ ...formData, [field.name]: val })
+                                  }
+                                />
+                              </div>
+
+
+                            ))}
+                          </div>
+                        </div>
+
                       </div>
                     </div>
                   </div>
