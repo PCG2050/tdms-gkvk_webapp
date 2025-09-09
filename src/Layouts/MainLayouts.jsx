@@ -64,10 +64,7 @@ const MainLayouts = () => {
       type: "researchPublication",
       createPath: "/createResearch",
       historyPath: "/modifyResearch",
-      // icon: <FaNewspaper className={styles.myIcon}/>
-      // icon: <FaBookOpen className={styles.myIcon}/>
       icon: <FaFileAlt className={styles.myIcon}/>,
-
       animation: "topToBottom",
     },
 

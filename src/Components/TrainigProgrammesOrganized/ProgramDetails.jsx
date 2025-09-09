@@ -1426,7 +1426,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
               <div className={styles.formItem}>
                 
-                <RequiredLabel label="Start Date" value={formData.endDate} />
+                <RequiredLabel label="End Date" value={formData.endDate} />
                 <input
                   type="date"
                   value={formData?.endDate || ""}

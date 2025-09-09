@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Form, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { BsEye, BsEyeSlash } from "react-icons/bs";
-import Header from '../Layouts/Header';
+import Header from '/src/Layouts/Header';
 
 const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm({ mode: "onChange" });

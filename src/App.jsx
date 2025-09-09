@@ -3,8 +3,8 @@ import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import MainLayouts from "./Layouts/MainLayouts.jsx";
 import EntriesDropDown from "./Components/EntriesDropDown.jsx";
-import { DropDownProvider } from "./Components/DropDownContext.jsx";
-import HistoryPage from "./Components/TrainigProgrammesOrganized/HistoryPage.jsx";
+// import { DropDownProvider } from "./Components/DropDownContext.jsx";
+import HistoryPage from "./Layouts/HistoryPage.jsx";
 import StepFieldsMap from "/src/Layouts/StepFieldsMap.jsx";
 import LandingPage from "./Components/LandingPage.jsx";
 import { UserProvider } from "./Components/UserNameContext.jsx";
@@ -12,7 +12,7 @@ import AticMain from "./Components/ATIC/AticMain.jsx";
 import FiuMain from "./Components/FIU/FiuMain.jsx";
 import AsmMain from "./Components/ASM/AsmMain.jsx";
 import DeuMain from "./Components/DEU/DeuMain.jsx";
-import Login from "./Components/Login.jsx";
+import Login from "./Components/Authentication/Login.jsx";
 import Other from "./Components/ATIC/Other.jsx";
 import InfoSocialMediaService from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
 import Ipr from "./Components/IPR/Ipr.jsx";
@@ -104,7 +104,6 @@ function App() {
   return (
     <>
       <UserProvider>
-        <DropDownProvider>
           <Routes>
             {/* <Route
               path="/infoSocialMedia"
@@ -398,7 +397,8 @@ function App() {
             }
           />
            </Routes>
-        </DropDownProvider>
+    
+       
       </UserProvider>
     </>
   );
