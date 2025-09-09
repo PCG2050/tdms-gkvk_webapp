@@ -46,8 +46,6 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Collaborative", label: "Collaborative" },
     { value: "Paid Course", label: "Paid Course" },
     { value: "Skill Development", label: "Skill Development " },
-
-    { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
   ];
 
@@ -230,7 +228,6 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Bhoochetana ", label: "Bhoochetana " },
     { value: "ATMA activities ", label: "ATMA activities " },
     { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
-    { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
   ];
 

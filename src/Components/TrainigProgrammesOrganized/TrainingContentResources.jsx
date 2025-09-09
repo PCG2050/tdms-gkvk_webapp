@@ -100,7 +100,6 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
     { value: "Power Point Presentations", label: "Power Point Presentations" },
     { value: "Short Videos", label: "Short Videos" },
     { value: "CDs", label: "CDs" },
-    { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
 
   ];
