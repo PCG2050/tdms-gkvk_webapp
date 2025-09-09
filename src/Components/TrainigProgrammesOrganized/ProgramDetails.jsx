@@ -37,23 +37,18 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const TypeOptions = [
-    { value: "Farmers", label: "Farmers" },
-    { value: "Rural Youths", label: "Rural Youths" },
-    { value: "Women", label: "Women" },
-    { value: "Extension Personnel", label: "Extension Personnel" },
     { value: "Vocational", label: "Vocational" },
     { value: "Sponsored", label: "Sponsored" },
     { value: "Collaborative", label: "Collaborative" },
     { value: "Paid Course", label: "Paid Course" },
     { value: "Skill Development", label: "Skill Development " },
-
-    { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
   ];
 
   const SubTypeOptions = [
     { value: "UAS", label: "UAS" },
     { value: "SAGY", label: "SAGY" },
+    { value: "Regular", label: "Regular" },
   ];
 
   const ThematicAreaOptions = [
@@ -62,6 +57,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Result demonstration", label: "Result demonstration" },
     { value: "Method demonstration", label: "Method demonstration" },
     { value: "Skill demonstration", label: "Skill demonstration" },
+    { value: "Annual Group Meeting", label: "Annual Group Meeting " },
     { value: "Paid", label: "Paid" },
     { value: "STRY", label: "STRY" },
     { value: "ARYA", label: "ARYA" },
@@ -78,7 +74,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "IFS", label: "IFS" },
     { value: "one year diploma", label: "one year diploma" },
     { value: "PGDA", label: "PGDA" },
-    { value: "Field Days Organized", label: "Field Days Organized" },
+    { value: "FLD", label: "FLD" },
+    { value: "On Farm Testing(OFT)", label: "On Farm Testing(OFT)" },
     { value: "Organic farming (Postal)", label: "Organic farming (Postal)" },
     { value: "Bee Keeping", label: "Bee Keeping" },
     { value: "Human health", label: "Human health" },
@@ -190,7 +187,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "seminars", label: "seminars " },
     { value: "symposia", label: "symposia " },
     { value: "workshops", label: "workshops " },
-    { value: "On Farm Testing", label: "On Farm Testing " },
+    { value: "Testing / Trials", label: "Testing / Trials" },
     { value: "Demonstration", label: "Demonstration " },
     { value: "training programmes", label: "training programmes " },
     { value: "winter school", label: "winter school " },
@@ -205,7 +202,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Exhibition", label: "Exhibition " },
     { value: "Mela's", label: "Mela's " },
     { value: "Field days", label: "Field days " },
-    { value: "Annual Group Meeting", label: "Annual Group Meeting " },
+
     { value: "Group discussion", label: "Group discussion " },
     { value: "Visits", label: "Visits " },
     { value: "Educational tour", label: "Educational tour " },
@@ -217,11 +214,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Diploma courses", label: "Diploma courses" },
     { value: "Certificate Courses", label: "Certificate Courses" },
     { value: "Summer Special courses", label: "Summer Special courses" },
-
     { value: "Orientation Programmes", label: "Orientation Programmes" },
-    { value: "Collaborative Programs", label: "Collaborative Programs" },
+    // { value: "Collaborative Programs", label: "Collaborative Programs" },
     { value: "Short term course", label: "Short term course" },
-    { value: "Extension Work", label: "Extension Work" },
+    { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "Other", label: "Other" },
   ];
 
@@ -230,7 +226,6 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Bhoochetana ", label: "Bhoochetana " },
     { value: "ATMA activities ", label: "ATMA activities " },
     { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
-    { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
   ];
 
@@ -243,8 +238,11 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const FundOptions = [
-    { value: "Governament", label: "Governament" },
+    { value: "State Governament", label: "State Governament" },
+    { value: "Central Governament", label: "Central Governament" },
     { value: "Private", label: "Private" },
+    { value: "University", label: "University" },
+    { value: "ICAR", label: "ICAR" },
     { value: "Other", label: "Other" },
   ];
 
@@ -287,7 +285,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "AICRP", label: "AICRP" },
     { value: "AICRP - voluntary center", label: "AICRP - voluntary center" },
     { value: "University", label: "University" },
-    { value: "Extension Work", label: "Extension Work" },
+    { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "Other", label: "Others" },
   ];
 
@@ -372,8 +370,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   classNamePrefix="controllerSelect"
                   className={styles.controllerSelect}
                   isSearchable={true}
-                   menuPosition="fixed"
-                   menuPlacement="auto"
+                  menuPosition="fixed"
+                  menuPlacement="auto"
                   styles={{
                     control: (base, state) => ({
                       ...base,
@@ -533,76 +531,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     </>
                   )}
 
-                {(formData.prgrmType === "Participated" ||
-                  formData.prgrmType === "Organized") &&
-                  formData.category === "Collaborative Programs" && (
-                    <>
-                      <div className={styles.formSubItem}>
-                        <label>Collaborative Programs Option:</label>
-                        <Controller
-                          name="CollaborativePrograms"
-                          control={control}
-                          render={({ field }) => (
-                            <Select
-                              {...field}
-                              options={CollaborativeProgramsOptions}
-                              value={
-                                CollaborativeProgramsOptions.find(
-                                  (opt) =>
-                                    opt.value === formData.CollaborativeProgram
-                                ) || null
-                              }
-                              onChange={(opt) =>
-                                setFormData({
-                                  ...formData,
-                                  CollaborativeProgram: opt.value,
-                                })
-                              }
-                              placeholder="--Select--"
-                              classNamePrefix="controllerSelect"
-                              className={styles.controllerSelect}
-                              isSearchable={true}
-                              styles={{
-                                control: (base, state) => ({
-                                  ...base,
-                                  borderColor: state.isFocused
-                                    ? "transparent"
-                                    : "black",
-                                  boxShadow: "none",
-                                }),
-                                option: (base) => ({
-                                  ...base,
-                                  backgroundColor: undefined,
-                                  color: undefined,
-                                }),
 
-                                placeholder: (base) => ({
-                                  ...base,
-                                  color: "gray",
-                                }),
-                              }}
-                            />
-                          )}
-                        />
-                      </div>
-
-                      <OtherTextField
-                        watchValue={formData.CollaborativeProgram}
-                        expectedValue="Other"
-                        register={register}
-                        name="otherCollaborativePrograms"
-                        label="Other Collaborative Programs"
-                        value={formData?.otherCollaborativePrograms || ""}
-                        onChange={(val) =>
-                          setFormData({
-                            ...formData,
-                            otherCollaborativePrograms: val,
-                          })
-                        }
-                        className={styles.formItem1}
-                      />
-                    </>
-                  )}
 
                 {formData.prgrmType === "Projects" && (
                   <>
@@ -1004,6 +933,76 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     />
                   </>
                 )}
+
+                {
+                  formData.type === "Collaborative"&& (
+                    <>
+                      <div className={styles.formSubItem}>
+                        <label>Collaborative Programs Option:</label>
+                        <Controller
+                          name="CollaborativePrograms"
+                          control={control}
+                          render={({ field }) => (
+                            <Select
+                              {...field}
+                              options={CollaborativeProgramsOptions}
+                              value={
+                                CollaborativeProgramsOptions.find(
+                                  (opt) =>
+                                    opt.value === formData.CollaborativeProgram
+                                ) || null
+                              }
+                              onChange={(opt) =>
+                                setFormData({
+                                  ...formData,
+                                  CollaborativeProgram: opt.value,
+                                })
+                              }
+                              placeholder="--Select--"
+                              classNamePrefix="controllerSelect"
+                              className={styles.controllerSelect}
+                              isSearchable={true}
+                              styles={{
+                                control: (base, state) => ({
+                                  ...base,
+                                  borderColor: state.isFocused
+                                    ? "transparent"
+                                    : "black",
+                                  boxShadow: "none",
+                                }),
+                                option: (base) => ({
+                                  ...base,
+                                  backgroundColor: undefined,
+                                  color: undefined,
+                                }),
+
+                                placeholder: (base) => ({
+                                  ...base,
+                                  color: "gray",
+                                }),
+                              }}
+                            />
+                          )}
+                        />
+                      </div>
+
+                      <OtherTextField
+                        watchValue={formData.CollaborativeProgram}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherCollaborativePrograms"
+                        label="Other Collaborative Programs"
+                        value={formData?.otherCollaborativePrograms || ""}
+                        onChange={(val) =>
+                          setFormData({
+                            ...formData,
+                            otherCollaborativePrograms: val,
+                          })
+                        }
+                        className={styles.formItem1}
+                      />
+                    </>
+                  )}
 
 
                 <OtherTextField
@@ -1843,7 +1842,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               </div>
               {(formData.prgrmType === "Organized" ||
                 formData.prgrmType === "Participated") &&
-                (formData.category === "On Farm Testing" ||
+                (formData.thematicArea1 === "On Farm Testing(OFT)" ||
                   formData.thematicArea1 === "FLD") && (
                   <>
                     <div
@@ -1854,7 +1853,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       </div>
                       {(formData.prgrmType === "Organized" ||
                         formData.prgrmType === "Participated") &&
-                        formData.category === "On Farm Testing" && (
+                        formData.thematicArea1 === "On Farm Testing(OFT)" && (
                           <div className={styles.formGroup1}>
                             <div className={styles.formItemNumber}>
                               <label>T1(Yield):</label>

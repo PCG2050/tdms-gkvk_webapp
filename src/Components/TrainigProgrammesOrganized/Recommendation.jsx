@@ -102,6 +102,26 @@ const Recommendation = ({ formData = {}, setFormData }) => {
 
                     </div>
 
+                      <div className={styles.formItem3}>
+                        <label htmlFor='impactOutcome' > Impact / Outcome
+                        </label>
+                        <textarea value={formData.impactOutcome}
+                            style={{ height: "120px", width: "100%" }}
+                            onChange={(e) => {
+                                const text = e.target.value;
+                                const words = text.trim().split(/\s+/);
+                                if (words.length <= 500) {
+                                    setFormData({
+                                        ...formData,
+                                        impactOutcome: text,
+                                    });
+                                }
+                            }
+                            } placeholder='Enter up to 500 words'></textarea>
+
+                    </div>
+
+
 
                 </div>
             </div>
