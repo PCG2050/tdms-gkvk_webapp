@@ -1,5 +1,3 @@
-
-
 import "./App.css";
 import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -17,12 +15,10 @@ import DeuMain from "./Components/DEU/DeuMain.jsx";
 import Login from "./Components/Authentication/Login.jsx";
 import Other from "./Components/ATIC/Other.jsx";
 import InfoSocialMediaService from "./Components/InfoSocialMediaService/InfoSocialMediaService.jsx";
-import Ipr from "./Components/IPR/Ipr.jsx"
-import Service from "./Components/Service/Service.jsx"
+import Ipr from "./Components/IPR/Ipr.jsx";
+import Service from "./Components/Service/Service.jsx";
 import NominationAndRewards from "./Components/NominationAndRewards/NominationAndRewards.jsx";
-import Fiu from "./Components/FIU/Fiu.jsx";
-import VisitorDetails from "./Components/ASM/VisitorDetails.jsx"
-
+import SuccessStory from "./Components/SuccessStory/SuccessStory.jsx";
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -46,8 +42,6 @@ function App() {
     infoSocialMedia: [],
     ipr: [],
     nomination: [],
-    fiu: [],
-    asm: [],
   });
 
   const handleAddOrUpdate = (type, data) => {
@@ -59,8 +53,7 @@ function App() {
         normalizedData.title = data.titleOfPublication;
       } else if (type === "otherActivities") {
         normalizedData.title = data.activityTitle;
-      }
-      else if (type === "nomination") {
+      } else if (type === "nomination") {
         normalizedData.title = data.nominationType;
       }
 
@@ -106,7 +99,7 @@ function App() {
     const item = records[type].find((r) => r.id === id);
     setViewData({ type, item });
     navigate(redirectPath);
-  }
+  };
 
   return (
     <>
@@ -121,23 +114,11 @@ function App() {
             <Route path="/" element={<Login />} />
 
             <Route path="/land" element={<LandingPage />} />
-            {/* <Route path="/fiu" element={<Fiu />} /> */}
 
-
-            <Route path="/fiuMain" element={<FiuMain />} />
-            <Route path="/asmMain" element={<AsmMain />} />
             <Route path="/deu" element={<DeuMain />} />
             <Route path="/atic" element={<AticMain />} />
-            <Route path="/asmMain" element={<AsmMain />} />
-            <Route path="/fiu" element={<Fiu
-              type="fiu"
-              redirectPath="fiu"
-            />} />
-
-            <Route path="/asm" element={<VisitorDetails
-              type="asm"
-              redirectPath="asm"
-            />} />
+            <Route path="/asm" element={<AsmMain />} />
+            <Route path="/fiu" element={<FiuMain />} />
 
             <Route
               path="/createTraining"
@@ -239,18 +220,13 @@ function App() {
               }
             />
 
-
             {/* IPR */}
             <Route
               path="/ipr"
               element={
                 <Ipr
-                  formData={
-                    editData?.type === "ipr" ? editData.item : {}
-                  }
-                  onSubmit={(data) =>
-                    handleAddOrUpdate("ipr", data)
-                  }
+                  formData={editData?.type === "ipr" ? editData.item : {}}
+                  onSubmit={(data) => handleAddOrUpdate("ipr", data)}
                 />
               }
             />
@@ -260,14 +236,11 @@ function App() {
               element={
                 <HistoryPage
                   data={records.ipr || []}
-                  onEdit={(id) =>
-                    handleEdit("ipr", id, "/ipr")
-                  }
+                  onEdit={(id) => handleEdit("ipr", id, "/ipr")}
                   onDelete={(id) => handleDelete("ipr", id)}
                 />
               }
             />
-
 
             {/* Nomination */}
 
@@ -279,10 +252,7 @@ function App() {
                   formData={
                     editData?.type === "serviceType" ? editData.item : {}
                   }
-                  onSubmit={(data) =>
-                    handleAddOrUpdate("serviceType", data)
-                  }
-
+                  onSubmit={(data) => handleAddOrUpdate("serviceType", data)}
                 />
               }
             />
@@ -304,17 +274,16 @@ function App() {
               element={
                 <NominationAndRewards
                   formData={
-                    editData?.type === "nomination" ? editData.item :
-                      // viewData?.type === "nomination" 
-                      // ? viewData.item
-                      {}
+                    editData?.type === "nomination"
+                      ? editData.item
+                      : // viewData?.type === "nomination"
+                        // ? viewData.item
+                        {}
                   }
-                  onSubmit={(data) =>
-                    handleAddOrUpdate("nomination", data)
-                  }
+                  onSubmit={(data) => handleAddOrUpdate("nomination", data)}
                   // readOnly={!!viewData && viewData.type === "nomination"}
                   key={editData?.item?.id || "new"}
-                //  key={editData?.item?.id || viewData?.item?.id  || "new"}
+                  //  key={editData?.item?.id || viewData?.item?.id  || "new"}
                 />
               }
             />
@@ -324,15 +293,12 @@ function App() {
               element={
                 <HistoryPage
                   data={records.nomination || []}
-                  onEdit={(id) =>
-                    handleEdit("nomination", id, "/nomination")
-                  }
+                  onEdit={(id) => handleEdit("nomination", id, "/nomination")}
                   onDelete={(id) => handleDelete("nomination", id)}
-                // onView={(id) => handleView("nomination", id, "/nomination")}
+                  // onView={(id) => handleView("nomination", id, "/nomination")}
                 />
               }
             />
-
 
             <Route
               path="/modifyService"
@@ -374,34 +340,6 @@ function App() {
 
             {/* Other Activity */}
             <Route
-              path="/createOtherActivity"
-              element={
-                <StepFieldsMap
-                  onSubmit={(data) =>
-                    handleAddOrUpdate("otherActivities", data)
-                  }
-                  editData={
-                    editData?.type === "otherActivities" ? editData.item : null
-                  }
-                  type="otherActivities"
-                  redirectPath="otherActivities"
-                />
-              }
-            />
-            <Route
-              path="/modifyOtherActivity"
-              element={
-                <HistoryPage
-                  data={records.otherActivities}
-                  onEdit={(id) =>
-                    handleEdit("otherActivities", id, "/createOtherActivity")
-                  }
-                  onDelete={(id) => handleDelete("otherActivities", id)}
-                  redirectPath="otherActivities"
-                />
-              }
-            />
-            <Route
               path="/createAnyActivity"
               element={
                 <Other
@@ -432,7 +370,34 @@ function App() {
                 />
               }
             />
-          </Routes>
+         
+
+          {/* Overall success story */}
+          <Route
+            path="/createSuccessStory"
+            element={
+              <SuccessStory
+                formData={
+                  editData?.type === "SuccessStoryType" ? editData.item : {}
+                }
+                onSubmit={(data) => handleAddOrUpdate("SuccessStoryType", data)}
+              />
+            }
+          />
+          <Route
+            path="/modifySuccessStory"
+            element={
+              <HistoryPage
+                data={records.serviceType || []}
+                onEdit={(id) =>
+                  handleEdit("SuccessStoryType", id, "/createSuccessStory")
+                }
+                onDelete={(id) => handleDelete("SuccessStoryType", id)}
+              />
+            }
+          />
+           </Routes>
+    
        
       </UserProvider>
     </>
@@ -440,5 +405,3 @@ function App() {
 }
 
 export default App;
-
-
