@@ -10,7 +10,7 @@ import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import NumberField from "/src/Layouts/NumberField";
 import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
-import { FaArrowUp, FaArrowDown } from "react-icons/fa";
+import { FaArrowUp, FaArrowDown,FaArrowLeft } from "react-icons/fa";
 
 const Service = ({ formData: initialData = {}, onSubmit }) => {
   const [formData, setFormData] = useState(initialData);
@@ -423,6 +423,10 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
+          <button onClick={() => navigate("/mainLayout")} className={styles.landingBack}>
+              <FaArrowLeft /> Back
+            </button>
+
       <div className={styles1.stepperLabel}>
         <div className={styles1.stepperLabel1}>
           {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}
@@ -1432,7 +1436,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             <div className={styles.formItem}>
                               <label>Phone No.:</label>
                               <input
-                                type="text"
+                                type="number"
                                 value={formData.visitorPhoneNo || ""}
                                 onChange={(e) =>
                                   setFormData({
@@ -1575,16 +1579,25 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                           </div>
 
                           <div className={styles.tabContent}>
-                            <label
+                            <div
                               style={{
-                                color: "rgb(30, 15, 165)",
-                                fontSize: "24px",
-                                fontWeight: "bold",
+                                display: "flex",
+                                justifyContent: "space-between",
+                              textalign:"center",
+                                 width: "100%",
                               }}
                             >
-                              Farmer Details
-                            </label>
-                            <p className={styles.titleaddbtn}>
+                              <label
+                                style={{
+                                  color: "rgb(30, 15, 165)",
+                                  fontSize: "24px",
+                                  fontWeight: "bold",
+                                  // textalign:"left"
+                                }}
+                              >
+                                Farmer Details
+                              </label>
+
                               <button
                                 type="button"
                                 className={styles.addbtn}
@@ -1608,7 +1621,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 />{" "}
                                 Add
                               </button>
-                            </p>
+                            </div>
 
                             <div className={styles.tableWrapper}>
                               <table className={styles.table}>
@@ -1707,7 +1720,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           }}
         >
           <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
-            {farmerEditIndex !== null ? "Edit Farmer" : "Add Farmer"}
+            {farmerEditIndex !== null ? "Edit Entry" : "Add Entry"}
           </h2>
 
           <div className={styles.formItem}>
@@ -1718,17 +1731,19 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
               onChange={(e) =>
                 setFarmerEntry({ ...farmerEntry, name: e.target.value })
               }
+              placeholder="Enter Name"
             />
           </div>
 
           <div className={styles.formItem}>
             <label>Mobile No.:</label>
             <input
-              type="text"
+              type="number"
               value={farmerEntry.mobile}
               onChange={(e) =>
                 setFarmerEntry({ ...farmerEntry, mobile: e.target.value })
               }
+              placeholder="Enter Mobile No."
             />
           </div>
 
@@ -1740,10 +1755,19 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
               onChange={(e) =>
                 setFarmerEntry({ ...farmerEntry, location: e.target.value })
               }
+              placeholder="Enter location"
             />
           </div>
 
-          <div style={{ marginTop: "15px", textAlign: "center" }}>
+          <div
+            style={{ marginTop: "15px", textAlign: "center", display: "flex" }}
+          >
+            <button
+              className={styles.continueButton}
+              onClick={() => setFarmerDialogOpen(false)}
+            >
+              Cancel
+            </button>
             <button
               className={styles.continueButton}
               onClick={() => {
@@ -1756,15 +1780,9 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                 setFarmerDetails(updated);
                 setFarmerDialogOpen(false);
               }}
-              style={{ marginRight: "10px" }}
+              style={{ marginRight: "" }}
             >
               {farmerEditIndex !== null ? "Save" : "Add"}
-            </button>
-            <button
-              className={styles.continueButton}
-              onClick={() => setFarmerDialogOpen(false)}
-            >
-              Cancel
             </button>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import styles from "/src/styles/InfoSocialMediaService.module.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles1 from "/src/Styles/Stepper.module.css";
-
+import { FaArrowUp, FaArrowDown,FaArrowLeft } from "react-icons/fa";
 import Header from "/src/Layouts/Header";
 import NumberField from "/src/Layouts/NumberField";
 
@@ -164,6 +164,10 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
+        <button onClick={() => navigate("/mainLayout")} className={styles.landingBack}>
+                              <FaArrowLeft /> Back
+                            </button>
+                            
       <div className={styles1.stepperLabel}>
         <div className={styles1.stepperLabel1}>
           {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}

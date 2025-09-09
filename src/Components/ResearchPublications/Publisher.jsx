@@ -4,6 +4,7 @@ import UploadPhoto from "../../Layouts/UploadPhoto";
 const Publisher = ({ formData = {}, setFormData }) => {
   return (
     <>
+    
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
          <div className={` ${styles.formGroup3}`}>
           <label htmlFor="publisher"> Publisher</label>

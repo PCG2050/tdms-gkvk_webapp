@@ -5,6 +5,7 @@ import Select from "react-select";
 import OtherTextField from "../../Layouts/OtherTextField";
 import NumberField from "../../Layouts/NumberField";
 import UploadPhoto from "../../Layouts/UploadPhoto";
+import { FaArrowLeft } from "react-icons/fa";
 
 const Publications = ({ formData = {}, setFormData }) => {
   const { control, register, watch } = useForm();
@@ -164,7 +165,9 @@ const Publications = ({ formData = {}, setFormData }) => {
     }
   };
   return (
+    
     <>
+   
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={`${styles.formGroup1}`}>
           <div className={styles.formItem}>

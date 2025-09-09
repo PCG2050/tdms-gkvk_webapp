@@ -8,6 +8,8 @@ import Select from "react-select";
 import OtherTextField from "../../Layouts/OtherTextField";
 import UploadPhoto from "../../Layouts/UploadPhoto";
 import TextField from "../../layouts/TextField"
+import { FaArrowLeft } from "react-icons/fa";
+
 const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   const { control } = useForm();
   const [formData, setFormData] = useState({
@@ -159,6 +161,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
+        <button onClick={() => navigate("/mainLayout")} className={styles.landingBack}>
+                        <FaArrowLeft /> Back
+                      </button>
       <form onSubmit={handleSubmit}>
         <div className={styles1.stepperLabel}>
           <div className={styles1.stepperLabel1}>
@@ -246,6 +251,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             classNamePrefix="controllerSelect"
                             className={styles.controllerSelect}
                             isSearchable={true}
+                            menuPosition="fixed"
+                            menuPlacement="auto"
                             styles={{
                               control: (base, state) => ({
                                 ...base,

@@ -622,3 +622,20 @@ input[type="file"]::file-selector-button {
   }
 }
 
+.landingBack {
+    display: block;
+    /* margin: auto; */
+    cursor: pointer;
+    height: 2rem;
+    width: 10%;
+    border: 2px solid #d98400;
+    color: black;
+    background-color: #FFC90E;
+    border-radius: 20px;
+    font-size: 18px;
+    margin-top: 5PX;
+}
+
+.landingBack:hover {
+    background-color: orange !important;
+}

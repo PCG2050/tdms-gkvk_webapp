@@ -91,4 +91,22 @@ box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
 
 }
 
+.landingBack {
+    display: block;
+    /* margin: auto; */
+    cursor: pointer;
+    height: 2rem;
+    width: 10%;
+    border: 2px solid #d98400;
+    color: black;
+    background-color: #FFC90E;
+    border-radius: 20px;
+    font-size: 18px;
+    margin-top: 5PX;
+}
+
+.landingBack:hover {
+    background-color: orange !important;
+}
+
 
