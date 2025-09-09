@@ -1,7 +1,7 @@
 import React from 'react'
 import '/src/Styles/Number.css'
 
-const DecimalNumber = ({ value, onChange, min = 0, step = 1 }) => {
+const DecimalNumber = ({ value, onChange, min = 0, step = 0.1 }) => {
   const increment = (e) => {
     e.preventDefault();
     onChange((parseFloat(value) || 0) + step);

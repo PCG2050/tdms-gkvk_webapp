@@ -114,7 +114,7 @@ const MainLayouts = () => {
     },
 
     {
-      label: "Overall Success Stories",
+      label: "Outcome / Overall Success Stories",
       type: "researchPublication",
       createPath: "/createResearch",
       historyPath: "/modifyResearch",
