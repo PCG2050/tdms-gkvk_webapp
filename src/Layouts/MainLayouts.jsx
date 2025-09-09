@@ -118,9 +118,9 @@ const MainLayouts = () => {
 
     {
       label: "Overall Success Stories",
-      type: "researchPublication",
-      createPath: "/createResearch",
-      historyPath: "/modifyResearch",
+      type: "SuccessStoryType",
+      createPath: "/createSuccessStory",
+      historyPath: "/modifySuccessStory",
       icon: <FaStar className={styles.myIcon}/>,
       animation: "bottomToTop",
     },

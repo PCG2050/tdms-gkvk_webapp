@@ -1,0 +1,94 @@
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 30px;
+  padding: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+  border:2px solid black;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+
+}
+
+.photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.unit {
+  font-size: 16px;
+  color: #666;
+  margin: 4px 0;
+}
+
+.designation {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0066cc;
+}
+
+.description {
+  font-size: 16px;
+  color: #444;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.subMain{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.whiteBackground{
+    background-color: white;
+    width: 70%;
+    max-height: 60vh;
+    padding: 20px;
+    margin:2em 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+
+.borderFields {
+    border: 1px solid #333;
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    /* overflow-y: auto;
+    overflow-x: auto; */
+    padding: 10px;
+    margin-top:15px!important;
+   
+
+}
+
+.tabContent {
+    
+    padding: 20px;
+    background: transparent;
+    margin-top: 10px;
+    border-radius: 10px;
+
+}
+
+
