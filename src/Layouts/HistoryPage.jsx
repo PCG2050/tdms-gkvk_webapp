@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from "react";
 import styles from "/src/Styles/Stepper.module.css";
-import { FaEdit, FaTrash, FaEye } from "react-icons/fa";
-import Header from "../../Layouts/Header";
+import styles1 from "/src/Styles/MainLayouts.module.css";
+import { FaEdit, FaTrash, FaEye, FaArrowLeft } from "react-icons/fa";
+import Header from "./Header";
+import { useNavigate } from "react-router-dom";
 
 const HistoryPage = ({ data = [], onEdit, onDelete, onView }) => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [filteredData, setFilteredData] = useState(data);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     setFilteredData(data);
@@ -60,6 +64,9 @@ const HistoryPage = ({ data = [], onEdit, onDelete, onView }) => {
   return (
     <>
       <Header />
+      <button onClick={() => navigate("/mainLayout")} className={styles1.landingBack}>
+        <FaArrowLeft /> Back
+      </button>
       <div className={styles.subMain}>
         <div className={styles.formGroup1}>
           <div className={styles.formItem}>
