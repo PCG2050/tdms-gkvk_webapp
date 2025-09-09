@@ -114,7 +114,7 @@ const MainLayouts = () => {
     },
 
     {
-      label: "Overall Success Stories",
+      label: "Outcome / Overall Success Stories",
       type: "SuccessStoryType",
       createPath: "/createSuccessStory",
       historyPath: "/modifySuccessStory",
