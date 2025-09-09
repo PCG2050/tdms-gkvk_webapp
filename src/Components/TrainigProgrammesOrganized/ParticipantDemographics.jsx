@@ -4,14 +4,16 @@ import NumberField from "../../Layouts/NumberField";
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
+import OtherTextField from "../../Layouts/OtherTextField";
 
 const ParticipantDemographics = () => {
-  const { control } = useForm();
+  const { control, register, } = useForm();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
 
   // List of saved entries
   const [data, setData] = useState([]);
+ 
 
   // Form state for single entry
   const [formData, setFormData] = useState(initialFormState());
@@ -79,6 +81,19 @@ const ParticipantDemographics = () => {
     const updated = data.filter((_, i) => i !== index);
     setData(updated);
   };
+
+
+  const participantOrDealerOptions = [
+    { value: "Farmer", label: "Farmer" },
+    { value: "Dealer", label: "Dealer" },
+    { value: "Student", label: "Student" },
+    { value: "Rural Youths", label: "Rural Youths" },
+    { value: "Women", label: "Women" },
+    { value: "Extension Personnel", label: "Extension Personnel" },
+    { value: "Line Departments / Extension Functionaries", label: "Line Departments / Extension Functionaries" },
+    { value: "Entrepreneurs", label: "Entrepreneurs" },
+    { value: "Other", label: "Others" }
+  ];
 
   return (
     <>
@@ -225,31 +240,19 @@ const ParticipantDemographics = () => {
                       {/* Participant Dropdown */}
                       <label>Participant/Dealer</label>
                       <Controller
-                        name="participant"
+                        name="participantOrDealer"
                         control={control}
                         render={({ field }) => (
                           <Select
                             {...field}
-                            options={[
-                              { value: "Farmer", label: "Farmer" },
-                              { value: "Dealer", label: "Dealer" },
-                              { value: "Student", label: "Student" },
-                              { value: "Trainer", label: "Trainer" },
-
-                            ]}
+                            options={participantOrDealerOptions}
                             value={
-                              [
-                                { value: "Farmer", label: "Farmer" },
-                                { value: "Dealer", label: "Dealer" },
-                                { value: "Student", label: "Student" },
-                                { value: "Trainer", label: "Trainer" },
-
-                              ].find(
-                                (opt) => opt.value === formData.participant
+                              participantOrDealerOptions.find(
+                                (opt) => opt.value === formData.participantOrDealer
                               ) || null
                             }
                             onChange={(opt) =>
-                              setFormData({ ...formData, participant: opt.value })
+                              setFormData({ ...formData, participantOrDealer: opt.value })
                             }
                             placeholder="-- Select --"
                             classNamePrefix="controllerSelect"
@@ -258,7 +261,22 @@ const ParticipantDemographics = () => {
                         )}
                       />
 
-                      {/* Input Fields */}
+                     
+                        <OtherTextField
+                          watchValue={formData.participantOrDealer}
+                          expectedValue="Other"
+                          register={register}
+                          name="otherTypeOfParticipant"
+                          label="Others"
+                          value={formData?.otherTypeOfParticipant || ""}
+                          onChange={(val) =>
+                            setFormData({ ...formData, otherTypeOfParticipant: val })
+                          }
+                          className={styles.formItem}
+                          style={{paddingLeft: "0"}}
+                          
+                        />
+                      
                       <div className={styles.pdLabel}>
                         <label>Male: </label>
                       </div>
