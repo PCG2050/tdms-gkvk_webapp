@@ -394,6 +394,17 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     submittedAt: new Date().toLocaleDateString(),
   });
 
+  // Farmer Details Table
+  const [farmerDetails, setFarmerDetails] = useState([]);
+  const [farmerEntry, setFarmerEntry] = useState({
+    name: "",
+    mobile: "",
+    location: "",
+    submittedDate: new Date().toLocaleDateString(),
+  });
+  const [farmerDialogOpen, setFarmerDialogOpen] = useState(false);
+  const [farmerEditIndex, setFarmerEditIndex] = useState(null);
+
   const scrollToTop = () => {
     if (whiteBoxRef.current) {
       whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
@@ -837,8 +848,6 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             />
                           </div>
 
-                          
-
                           <div className={styles.backContinueBtn}>
                             <button
                               className={styles.continueButton}
@@ -919,6 +928,24 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                           }
                           className={styles.formItem1}
                         />
+
+                        {formData.theme && (
+                          <div className={styles.formItem}>
+                            <label>Name:</label>
+                            <input
+                              type="text"
+                              value={formData.Themename || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  Themename: e.target.value,
+                                })
+                              }
+                              placeholder="Enter Name"
+                              className={styles.textInput}
+                            />
+                          </div>
+                        )}
 
                         {formData.theme == "BioAgents" && (
                           <div className={styles.formItem}>
@@ -1386,6 +1413,37 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 placeholder=" Enter name of visitor"
                               />
                             </div>
+
+                            <div className={styles.formItem}>
+                              <label>Location:</label>
+                              <input
+                                type="text"
+                                value={formData.visitorlocation || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    visitorlocation: e.target.value,
+                                  })
+                                }
+                                placeholder=" Enter Location of visitor"
+                              />
+                            </div>
+
+                            <div className={styles.formItem}>
+                              <label>Phone No.:</label>
+                              <input
+                                type="text"
+                                value={formData.visitorPhoneNo || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    visitorPhoneNo: e.target.value,
+                                  })
+                                }
+                                placeholder=" Enter Phone no. of visitor"
+                              />
+                            </div>
+
                             <div className={styles.formItem}>
                               <label>Date:</label>
                               <input
@@ -1443,6 +1501,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 />
                               </div>
                             </div>
+
                             <div className={styles.formItemNumber}>
                               <div className={styles.formItem}>
                                 <label>Male Gen</label>
@@ -1514,6 +1573,107 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               />
                             </div>
                           </div>
+
+                          <div className={styles.tabContent}>
+                            <label
+                              style={{
+                                color: "rgb(30, 15, 165)",
+                                fontSize: "24px",
+                                fontWeight: "bold",
+                              }}
+                            >
+                              Farmer Details
+                            </label>
+                            <p className={styles.titleaddbtn}>
+                              <button
+                                type="button"
+                                className={styles.addbtn}
+                                onClick={() => {
+                                  setFarmerEntry({
+                                    name: "",
+                                    mobile: "",
+                                    location: "",
+                                    submittedDate:
+                                      new Date().toLocaleDateString(),
+                                  });
+                                  setFarmerEditIndex(null);
+                                  setFarmerDialogOpen(true);
+                                }}
+                              >
+                                <FaPlus
+                                  style={{
+                                    color: "#ce5d13",
+                                    textAlign: "right",
+                                  }}
+                                />{" "}
+                                Add
+                              </button>
+                            </p>
+
+                            <div className={styles.tableWrapper}>
+                              <table className={styles.table}>
+                                <thead>
+                                  <tr>
+                                    <th>Sl. No</th>
+                                    <th>Name</th>
+                                    <th>Mobile No.</th>
+                                    <th>Location</th>
+                                    <th>Submitted Date</th>
+                                    <th>Action</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {farmerDetails.length > 0 ? (
+                                    farmerDetails.map((item, index) => (
+                                      <tr key={index}>
+                                        <td>{index + 1}</td>
+                                        <td>{item.name}</td>
+                                        <td>{item.mobile}</td>
+                                        <td>{item.location}</td>
+                                        <td>{item.submittedDate}</td>
+                                        <td>
+                                          <FaEdit
+                                            style={{
+                                              cursor: "pointer",
+                                              marginRight: "10px",
+                                              color: "green",
+                                            }}
+                                            onClick={() => {
+                                              setFarmerEntry(item);
+                                              setFarmerEditIndex(index);
+                                              setFarmerDialogOpen(true);
+                                            }}
+                                          />
+                                          <FaTrash
+                                            style={{
+                                              cursor: "pointer",
+                                              color: "red",
+                                            }}
+                                            onClick={() =>
+                                              setFarmerDetails(
+                                                farmerDetails.filter(
+                                                  (_, i) => i !== index
+                                                )
+                                              )
+                                            }
+                                          />
+                                        </td>
+                                      </tr>
+                                    ))
+                                  ) : (
+                                    <tr>
+                                      <td
+                                        colSpan="6"
+                                        style={{ textAlign: "center" }}
+                                      >
+                                        No records yet
+                                      </td>
+                                    </tr>
+                                  )}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </>
@@ -1530,6 +1690,85 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           </div>
         </div>
       </form>
+
+      {farmerDialogOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: "10%",
+            left: "50%",
+            transform: "translateX(-50%)",
+            backgroundColor: "white",
+            border: "1px solid #ccc",
+            padding: "20px",
+            zIndex: 1000,
+            width: "400px",
+            borderRadius: "8px",
+          }}
+        >
+          <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
+            {farmerEditIndex !== null ? "Edit Farmer" : "Add Farmer"}
+          </h2>
+
+          <div className={styles.formItem}>
+            <label>Name:</label>
+            <input
+              type="text"
+              value={farmerEntry.name}
+              onChange={(e) =>
+                setFarmerEntry({ ...farmerEntry, name: e.target.value })
+              }
+            />
+          </div>
+
+          <div className={styles.formItem}>
+            <label>Mobile No.:</label>
+            <input
+              type="text"
+              value={farmerEntry.mobile}
+              onChange={(e) =>
+                setFarmerEntry({ ...farmerEntry, mobile: e.target.value })
+              }
+            />
+          </div>
+
+          <div className={styles.formItem}>
+            <label>Location:</label>
+            <input
+              type="text"
+              value={farmerEntry.location}
+              onChange={(e) =>
+                setFarmerEntry({ ...farmerEntry, location: e.target.value })
+              }
+            />
+          </div>
+
+          <div style={{ marginTop: "15px", textAlign: "center" }}>
+            <button
+              className={styles.continueButton}
+              onClick={() => {
+                let updated = [...farmerDetails];
+                if (farmerEditIndex !== null) {
+                  updated[farmerEditIndex] = farmerEntry;
+                } else {
+                  updated.push(farmerEntry);
+                }
+                setFarmerDetails(updated);
+                setFarmerDialogOpen(false);
+              }}
+              style={{ marginRight: "10px" }}
+            >
+              {farmerEditIndex !== null ? "Save" : "Add"}
+            </button>
+            <button
+              className={styles.continueButton}
+              onClick={() => setFarmerDialogOpen(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
 
       {showScrollButtons && (
         <div className={styles.scrollButtons}>

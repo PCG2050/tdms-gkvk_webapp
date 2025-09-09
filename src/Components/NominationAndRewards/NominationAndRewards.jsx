@@ -58,6 +58,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   const NominationCategoryOptions = [
     { value: "Scientific", label: "Scientific" },
     { value: "NonScientific", label: "Non-Scientific" },
+    { value: "entrepreneur", label: "Entrepreneur" },
     { value: "FarmersRecogniesd", label: "Farmers Recogniesd" },
   ];
   const regionOptions = [
@@ -80,9 +81,10 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Member", label: "Member" },
     { value: "Chair", label: "Chair" },
     { value: "CoChair", label: "CoChair" },
-    { value: "Editor", label: "Editor" },
+    { value: "AssociateEditor", label: "Associate Editor" },
     { value: "Fellower", label: "Fellower" },
     { value: "Reviwer", label: "Reviwer" },
+    { value: "convener", label: "convener" },
     { value: "Others", label: "Others" },
   ];
   const awardregionOptions = [
@@ -443,6 +445,181 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                     </>
                   )}
 
+                                 {formData.nominationCategory === "entrepreneur" && (
+                    <>
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <div className={` ${styles.formGroup3}`}>
+                          <label htmlFor="FIR">
+                            {" "}
+                            IFS  Entrepreneur recognized
+                          </label>
+                        </div>
+                        <div className={`${styles.formGroup1}`}>
+
+
+                          <TextField
+                            label="Name and Address"
+                            value={formData?.EntrepreneurfirSecNameAndAddress || ""}
+                            placeholder="Enter Name and Address"
+                            onChange={(val) =>
+                              setFormData({
+                                ...formData,
+                                EntrepreneurfirSecNameAndAddress: val,
+                              })
+                            }
+                            className={styles.formItem}
+                          />
+                          <div className={styles.formItem}>
+                            <label>Enter Phone Number:</label>
+                            <input
+                              type="tel"
+                              pattern="[0-9]{10}"
+                              placeholder="Enter Phone Number"
+                              value={formData?.EntrepreneurfirSecPhoneNumber || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  EntrepreneurfirSecPhoneNumber: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <TextField
+                            label="Components of IFS"
+                            value={formData?.EntrepreneurcomponentsOfIFS || ""}
+                            placeholder="Enter Components of IFS"
+                            onChange={(val) =>
+                              setFormData({
+                                ...formData,
+                                EntrepreneurcomponentsOfIFS: val,
+                              })
+                            }
+                            className={styles.formItem}
+                          />
+                        </div>
+                      </div>
+
+
+
+
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <div className={` ${styles.formGroup3}`}>
+                          <label htmlFor="FIR">
+                            {" "}
+                            Entrepreneur Innovation / ITK Identified / Recognized
+                          </label>
+                        </div>
+                        <div className={`${styles.formGroup1}`}>
+                          <TextField
+                            label="Type"
+                            value={formData?.EntrepreneurfirType || ""}
+                            placeholder="Enter Type"
+                            onChange={(val) =>
+                              setFormData({ ...formData, EntrepreneurfirType: val })
+                            }
+                            className={styles.formItem}
+                          />
+
+                          <TextField
+                            label="Name and Address"
+                            value={formData?.EntrepreneurfirNameAndAddress || ""}
+                            placeholder="Enter Name and Address"
+                            onChange={(val) =>
+                              setFormData({
+                                ...formData,
+                                EntrepreneurfirNameAndAddress: val,
+                              })
+                            }
+                            className={styles.formItem}
+                          />
+                          <div className={styles.formItem}>
+                            <label>Enter Phone Number:</label>
+                            <input
+                              type="tel"
+                              pattern="[0-9]{10}"
+                              placeholder="Enter Phone Number"
+                              value={formData?.EntrepreneurfirPhoneNumber || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  EntrepreneurfirPhoneNumber: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <TextField
+                            label="Details of Innovation / ITK's"
+                            value={formData?.EntrepreneurfirDetailsOfInnovation || ""}
+                            placeholder="Enter Details of Innovation / ITK's"
+                            onChange={(val) =>
+                              setFormData({
+                                ...formData,
+                                EntrepreneurfirDetailsOfInnovation: val,
+                              })
+                            }
+                            className={styles.formItem}
+                          />
+                        </div>
+                      </div>
+
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <div className={` ${styles.formGroup3}`}>
+                          <label htmlFor="FRO">
+                            {" "}
+                            Entrepreneur Recognized for Organic Farming
+                          </label>
+                        </div>
+                        <div className={`${styles.formGroup2}`}>
+                          <TextField
+                            label="Name and Address"
+                            value={formData?.EntrepreneurfroNameAndAddress || ""}
+                            placeholder="Enter Name and Address"
+                            onChange={(val) =>
+                              setFormData({
+                                ...formData,
+                                EntrepreneurfroNameAndAddress: val,
+                              })
+                            }
+                            className={styles.formItem}
+                          />
+
+                          <div className={styles.formItem}>
+                            <label>Enter Phone Number:</label>
+                            <input
+                              type="tel"
+                              placeholder="Enter Phone Number"
+                              pattern="[0-9]{10}"
+                              value={formData?.EntrepreneurfroPhoneNumber || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  EntrepreneurfroPhoneNumber: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                          <TextField
+                            label="Crops Grown and Produce Sold as Organic"
+                            value={formData?.EntrepreneurfroCropsGrown || ""}
+                            placeholder="Enter Crops Grown"
+                            onChange={(val) =>
+                              setFormData({ ...formData, EntrepreneurfroCropsGrown: val })
+                            }
+                            className={styles.formItem3}
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
+
                   {(formData.nominationCategory === "Scientific" ||
                     formData.nominationCategory === "NonScientific") && (
                       <>
@@ -576,6 +753,21 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   })
                                 }
                                 placeholder="Enter Institution/General/Board Name"
+                              />
+                            </div>
+
+                               <div className={styles.formItem}>
+                              <label>Resource Person Name:</label>
+                              <input
+                                type="text"
+                                value={formData.resourcePerson || ""}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    resourcePerson: e.target.value,
+                                  })
+                                }
+                                placeholder="Enter Resource Person Name"
                               />
                             </div>
 
