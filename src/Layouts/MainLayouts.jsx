@@ -55,7 +55,7 @@ const MainLayouts = () => {
       type: "training",
       createPath: "/createTraining",
       historyPath: "/trainingHistory",
-      icon: <FaUser className={styles.myIcon} />,
+      icon: <FaUser className={`${styles.myIcon} ${styles.progrmIcon}`} />,
       animation: "leftToRight",
     },
 
@@ -64,7 +64,7 @@ const MainLayouts = () => {
       type: "researchPublication",
       createPath: "/createResearch",
       historyPath: "/modifyResearch",
-      icon: <FaFileAlt className={styles.myIcon}/>,
+      icon: <FaFileAlt className={`${styles.myIcon} ${styles.publicationIcon}`}/>,
       animation: "topToBottom",
     },
 
@@ -82,7 +82,7 @@ const MainLayouts = () => {
       type: "nominationtype",
       createPath: "/nomination",
       historyPath: "/nominationHistory",
-      icon: <FaMedal className={styles.myIcon}/>,
+      icon: <FaMedal className={`${styles.myIcon} ${styles.nominateIcon}`} />,
       animation: "leftToRight",
     },
 
@@ -91,7 +91,7 @@ const MainLayouts = () => {
       type: "infoSocialMedia",
       createPath: "/createInfoSocialMedia",
       historyPath: "/infoSocialMediaHistory",
-      icon: <FaShareAlt className={styles.myIcon}/>,
+      icon: <FaShareAlt className={`${styles.myIcon} ${styles.shareIcon}`}/>,
       animation: "zoomIn",
     },
 
@@ -100,7 +100,7 @@ const MainLayouts = () => {
       type: "serviceType",
       createPath: "/createService",
       historyPath: "/modifyService",
-      icon: <FaCogs className={styles.myIcon}/>,
+      icon: <FaCogs className={`${styles.myIcon} ${styles.serviceIcon}`}/>,
       animation: "rightToLeft",
     },
 
@@ -109,7 +109,7 @@ const MainLayouts = () => {
       // type: "researchPublication",
       createPath: "/createAnyActivity",
       historyPath: "/modifyAnyActivity",
-      icon: <FaPuzzlePiece className={styles.myIcon}/>,
+      icon: <FaPuzzlePiece className={`${styles.myIcon} ${styles.otherActivityIcon}`} />,
       animation: "leftToRight",
     },
 
@@ -118,7 +118,7 @@ const MainLayouts = () => {
       type: "SuccessStoryType",
       createPath: "/createSuccessStory",
       historyPath: "/modifySuccessStory",
-      icon: <FaStar className={styles.myIcon}/>,
+      icon: <FaStar className={styles.myIcon} style={{color:"goldenrod"}}/>,
       animation: "bottomToTop",
     },
   ];

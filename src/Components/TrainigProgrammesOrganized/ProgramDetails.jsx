@@ -1013,7 +1013,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   label="Other Type"
                   value={formData?.otherType || ""}
                   onChange={(val) => setFormData({ ...formData, otherType: val })}
-                  className={styles.formItem1}
+                  className={styles.formItem}
                 />
 
                 {(formData.prgrmType === "Participated" ||
@@ -1487,7 +1487,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   onChange={(val) =>
                     setFormData({ ...formData, otherRegion: val })
                   }
-                  className={styles.formItem1}
+                  className={styles.formItem}
                 />
 
                 <div className={styles.formItem}>
@@ -1574,7 +1574,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       onChange={(val) =>
                         setFormData({ ...formData, otherSourceOfFund: val })
                       }
-                      className={styles.formItem1}
+                      className={styles.formItem}
                     />
                   </>
                 )}
@@ -1669,7 +1669,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       onChange={(val) =>
                         setFormData({ ...formData, otherPartSourceOfFund: val })
                       }
-                      className={styles.formItem1}
+                      className={styles.formItem}
                     />
 
                     <div className={styles.formItemNumber}>
@@ -2102,7 +2102,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 onChange={(val) =>
                   setFormData({ ...formData, otherSourceOfInformation: val })
                 }
-                className={styles.formItem1}
+                className={styles.formItem}
               />
 
               <UploadPhoto
@@ -2174,7 +2174,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 onChange={(val) =>
                   setFormData({ ...formData, otherSourceOfInformation: val })
                 }
-                className={styles.formItem1}
+                className={styles.formItem}
               />
 
               <div className={styles.formItem}>
