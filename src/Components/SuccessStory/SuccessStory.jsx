@@ -4,9 +4,11 @@ import Header from "/src/Layouts/Header";
 import profilePhoto from "/src/assets/profilePhoto.png"
 import styles1 from "/src/Styles/Stepper.module.css";
 import { FaArrowLeft } from "react-icons/fa";
-
 import { useNavigate, useLocation } from "react-router-dom";
+
+ 
 const SuccessStory = () => {
+   const navigate = useNavigate();
       const location = useLocation();
       const { label } = location.state || { label: "" };
   const people = [

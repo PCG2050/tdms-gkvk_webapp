@@ -20,6 +20,7 @@ const AnyOtherActivity = ({ formData = {}, setFormData }) => {
     };
 
     return (
+        
         <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={styles.formGroup1}>
                 <div className={styles.formItem}>
