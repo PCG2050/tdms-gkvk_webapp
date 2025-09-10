@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import styles from '/src/Styles/Stepper.module.css'
+import styles1 from "/src/Styles/MainLayouts.module.css";
 import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '../Layouts/Header'
-import { FaArrowUp, FaArrowDown } from "react-icons/fa";
+import {FaArrowLeft, FaArrowUp, FaArrowDown } from "react-icons/fa";
 const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, label }) => {
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -55,7 +56,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
   }, [shouldSubmit, onSubmit, formData]);
 
   useEffect(() => {
-    
+
     const checkScroll = () => {
       if (whiteBoxRef.current) {
         const { scrollHeight, clientHeight } = whiteBoxRef.current;
@@ -134,6 +135,9 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     <>
       <div className={styles.mainStepper}>
         <Header />
+        <button onClick={() => navigate("/mainLayout")} className={styles1.landingBack}>
+          <FaArrowLeft /> Back
+        </button>
         <div className={styles.stepperLabel}>
           <div className={styles.stepperLabel1}>
             {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
@@ -182,10 +186,10 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
             </div>
           </div>
           <div className={styles.whiteBgContainer} ref={whiteBoxRef}>
-            
+
             <ActiveComponent formData={formData} setFormData={setFormData}
             />
-           
+
 
             {!isComplete && (
               <>
@@ -204,10 +208,10 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
               </>
             )}
 
-            
+
           </div>
 
-           {showScrollButtons && (
+          {showScrollButtons && (
             <div className={styles.scrollButtons}>
               <button onClick={scrollToTop}>
                 <FaArrowUp />

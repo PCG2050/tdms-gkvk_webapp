@@ -58,7 +58,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Method demonstration", label: "Method demonstration" },
     { value: "Skill demonstration", label: "Skill demonstration" },
     { value: "Annual Group Meeting", label: "Annual Group Meeting " },
-    { value: "Paid", label: "Paid" },
+   
     { value: "STRY", label: "STRY" },
     { value: "ARYA", label: "ARYA" },
     { value: "NICRA", label: "NICRA" },
@@ -82,7 +82,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Animal Health", label: "Animal Health" },
     { value: "Soil health", label: "Soil health" },
     { value: "Other mela's", label: "Other mela's" },
-    { value: "Field visit", label: "Field visit" },
+    
     { value: "Diagnostic field visit", label: "Diagnostic field visit" },
     { value: "Exposure visit", label: "Exposure visit" },
     { value: "RSK visit", label: "RSK visit" },
