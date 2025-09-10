@@ -639,3 +639,8 @@ input[type="file"]::file-selector-button {
 .landingBack:hover {
     background-color: orange !important;
 }
+
+.subHead {
+    font-size: 24px;
+    padding-left: 0.6em !important;
+}

@@ -1849,7 +1849,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       className={`${styles.borderFields} ${styles.tabContent}`}
                     >
                       <div className={` ${styles.formGroup3}`}>
-                        <label htmlFor="result"> Result</label>
+                        <label htmlFor="result" className= {styles.subHead}> Result</label>
                       </div>
                       {(formData.prgrmType === "Organized" ||
                         formData.prgrmType === "Participated") &&
@@ -1965,7 +1965,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
               <div className={`${styles.borderFields} ${styles.tabContent}`}>
                 <div className={` ${styles.formGroup3}`}>
-                  <label htmlFor="fundSanction"> Funds Sanction Letter</label>
+                  <label htmlFor="fundSanction" className= {styles.subHead}> Funds Sanction Letter</label>
                 </div>
 
                 <div className={`${styles.formGroup1}`}>
@@ -1999,7 +1999,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="uniSanctionLetter"> Organizer</label>
+              <label htmlFor="uniSanctionLetter" className= {styles.subHead}> Organizer</label>
             </div>
 
             <div className={`${styles.formGroup2}`}>
@@ -2193,7 +2193,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="proposal"> Paper / Poster / Abstract</label>
+              <label htmlFor="paper" className= {styles.subHead}> Paper / Poster / Abstract</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2219,7 +2219,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="proposal"> University Permission Letter</label>
+              <label htmlFor="uniPermissionLtr" className= {styles.subHead}> University Permission Letter</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2253,7 +2253,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           <>
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={` ${styles.formGroup3}`}>
-                <label htmlFor="proposal"> Proposal</label>
+                <label htmlFor="proposal" className= {styles.subHead}> Proposal</label>
               </div>
 
               <div className={`${styles.formGroup1}`}>
@@ -2286,7 +2286,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="uniSanctionLetter">
+              <label htmlFor="uniSanctionLetter" className= {styles.subHead}>
                 {" "}
                 University Sanction Letter
               </label>
@@ -2322,7 +2322,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="testingSpecification">
+              <label htmlFor="testingSpecification" className= {styles.subHead}>
                 Trial Specification Sent
               </label>
             </div>
@@ -2351,8 +2351,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             </div>
           </div>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
-            <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="testingSanction">Testing Sanction Letter</label>
+            <div className={` ${styles.formGroup3}`} >
+              <label htmlFor="testingSanction" className= {styles.subHead}>Testing Sanction Letter</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2384,8 +2384,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       {formData.prgrmType === "Projects" && (
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
-            <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="projectSanction">Project Sanction Letter</label>
+            <div className={` ${styles.formGroup3}`} >
+              <label htmlFor="projectSanction" className= {styles.subHead}>Project Sanction Letter</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2419,7 +2419,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           <>
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={` ${styles.formGroup3}`}>
-                <label htmlFor="universityImpl">
+                <label htmlFor="universityImpl" className= {styles.subHead}>
                   {" "}
                   University Implementation Letter
                 </label>
@@ -2448,7 +2448,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={` ${styles.formGroup3}`}>
-                <label htmlFor="yearlyRelease"> Yearly Release</label>
+                <label htmlFor="yearlyRelease" className= {styles.subHead}> Yearly Release</label>
               </div>
               <div className={`${styles.formGroup1}`}>
                 <div className={styles.formItem}>

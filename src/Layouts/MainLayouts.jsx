@@ -10,6 +10,14 @@ import { FaArrowLeft, FaBookOpen, FaFileAlt, FaLightbulb, FaLock, FaCogs } from 
 import { FaUser, FaNewspaper, FaMedal, FaShareAlt, FaPuzzlePiece, FaStar } from "react-icons/fa";
 import { icon } from '@fortawesome/fontawesome-svg-core';
 import { motion } from "framer-motion";
+import projectIcon from "/src/assets/user.gif"
+import publicationIcon from "/src/assets/newspaper.gif"
+import nominateIcon from "/src/assets/medal.gif"
+import shareIcon from "/src/assets/social-media.gif"
+import serviceIcon from "/src/assets/box.gif"
+import otherActivityIcon from "/src/assets/puzzle.gif"
+import successIcon from "/src/assets/perseverance.gif"
+
 
 
 const MainLayouts = () => {
@@ -55,7 +63,7 @@ const MainLayouts = () => {
       type: "training",
       createPath: "/createTraining",
       historyPath: "/trainingHistory",
-      icon: <FaUser className={`${styles.myIcon} ${styles.progrmIcon}`} />,
+      icon: <img src={projectIcon} className={`${styles.myIcon} `} />,
       animation: "leftToRight",
     },
 
@@ -64,7 +72,7 @@ const MainLayouts = () => {
       type: "researchPublication",
       createPath: "/createResearch",
       historyPath: "/modifyResearch",
-      icon: <FaFileAlt className={`${styles.myIcon} ${styles.publicationIcon}`}/>,
+      icon: <img src={publicationIcon} className={`${styles.myIcon}`}/>,
       animation: "topToBottom",
     },
 
@@ -82,7 +90,7 @@ const MainLayouts = () => {
       type: "nominationtype",
       createPath: "/nomination",
       historyPath: "/nominationHistory",
-      icon: <FaMedal className={`${styles.myIcon} ${styles.nominateIcon}`} />,
+      icon: <img src= {nominateIcon} className={`${styles.myIcon} `} />,
       animation: "leftToRight",
     },
 
@@ -91,7 +99,7 @@ const MainLayouts = () => {
       type: "infoSocialMedia",
       createPath: "/createInfoSocialMedia",
       historyPath: "/infoSocialMediaHistory",
-      icon: <FaShareAlt className={`${styles.myIcon} ${styles.shareIcon}`}/>,
+      icon: <img src={shareIcon} className={`${styles.myIcon} `}/>,
       animation: "zoomIn",
     },
 
@@ -100,7 +108,7 @@ const MainLayouts = () => {
       type: "serviceType",
       createPath: "/createService",
       historyPath: "/modifyService",
-      icon: <FaCogs className={`${styles.myIcon} ${styles.serviceIcon}`}/>,
+      icon: <img src={serviceIcon} className={`${styles.myIcon} `}/>,
       animation: "rightToLeft",
     },
 
@@ -109,7 +117,7 @@ const MainLayouts = () => {
       // type: "researchPublication",
       createPath: "/createAnyActivity",
       historyPath: "/modifyAnyActivity",
-      icon: <FaPuzzlePiece className={`${styles.myIcon} ${styles.otherActivityIcon}`} />,
+      icon: <img src= {otherActivityIcon} className={`${styles.myIcon} `} />,
       animation: "leftToRight",
     },
 
@@ -118,7 +126,7 @@ const MainLayouts = () => {
       type: "SuccessStoryType",
       createPath: "/createSuccessStory",
       historyPath: "/modifySuccessStory",
-      icon: <FaStar className={styles.myIcon} style={{color:"goldenrod"}}/>,
+      icon: <img src={successIcon} className={styles.myIcon} />,
       animation: "bottomToTop",
     },
   ];

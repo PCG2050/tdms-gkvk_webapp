@@ -155,7 +155,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
       <>
         <div className={`${styles.borderFields} ${styles.tabContent}`} >
           <div className={` ${styles.formGroup3}`} >
-            <label htmlFor='resourcePerson' > Resource Person
+            <label htmlFor='resourcePerson' className= {styles.subHead}> Resource Person
             </label>
           </div>
 
@@ -318,7 +318,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
         <div className={`${styles.borderFields} ${styles.tabContent}`} >
           <div className={` ${styles.formGroup3}`} >
-            <label htmlFor='proposal' > Proposal
+            <label htmlFor='proposal' className= {styles.subHead} > Proposal
             </label>
           </div>
 
@@ -349,7 +349,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
         <div className={`${styles.borderFields} ${styles.tabContent}`} >
           <div className={` ${styles.formGroup3}`} >
-            <label htmlFor='sanctionLetter' > University Sanction Letter
+            <label htmlFor='sanctionLetter' className= {styles.subHead} > University Sanction Letter
             </label>
           </div>
 

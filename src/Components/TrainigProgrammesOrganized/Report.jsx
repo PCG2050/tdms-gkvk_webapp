@@ -42,7 +42,7 @@ const Report = ({ formData = {}, setFormData }) => {
       <div className={`${styles.borderFields} ${styles.tabContent}`} >
         <div className={`${styles.borderFields} ${styles.tabContent}`} >
           <div className={` ${styles.formGroup3}`} >
-            <label htmlFor='progressReport' > Progress Report
+            <label htmlFor='progressReport' className= {styles.subHead}> Progress Report
             </label>
           </div>
           <div className={` ${styles.formGroup1}`} >
@@ -129,7 +129,7 @@ const Report = ({ formData = {}, setFormData }) => {
 
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
               <div className={` ${styles.formGroup3}`} >
-                <label htmlFor='geoTagged' > Geotagged Photos
+                <label htmlFor='geoTagged' className= {styles.subHead} > Geotagged Photos
                 </label>
               </div>
 
@@ -151,7 +151,7 @@ const Report = ({ formData = {}, setFormData }) => {
           <>
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
               <div className={` ${styles.formGroup3}`} >
-                <label htmlFor='testingReport' > Completion Report
+                <label htmlFor='testingReport' className= {styles.subHead}> Completion Report
                 </label>
               </div>
               <div className={` ${styles.formGroup1}`} >
@@ -187,7 +187,7 @@ const Report = ({ formData = {}, setFormData }) => {
           <>
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
               <div className={` ${styles.formGroup3}`} >
-                <label htmlFor='progressReport' > Project Completion Report
+                <label htmlFor='progressReport' className= {styles.subHead}> Project Completion Report
                 </label>
               </div>
               <div className={` ${styles.formGroup1}`} >
@@ -223,7 +223,7 @@ const Report = ({ formData = {}, setFormData }) => {
 
             <div className={`${styles.borderFields} ${styles.tabContent}`} >
               <div className={` ${styles.formGroup3}`} >
-                <label htmlFor='specialReport' > Special Reports Prepared
+                <label htmlFor='specialReport' className= {styles.subHead}> Special Reports Prepared
                 </label>
               </div>
               <div className={` ${styles.formGroup1}`} >
