@@ -1,6 +1,8 @@
 import backgroundimg from "/src/assets/Background2.png";
 
 import styles from "/src/Styles/MainLayouts.module.css";
+import styles1 from '/src/Styles/Stepper.module.css'
+
 import { useState, useEffect } from "react";
 import Header from '/src/Layouts/Header.jsx'
 import EntriesDropDown from '../Components/EntriesDropDown';
@@ -23,23 +25,23 @@ import successIcon from "/src/assets/perseverance.gif"
 const MainLayouts = () => {
   const animations = {
     leftToRight: {
-       hidden: { x: "-100vw", opacity: 0 },
+      hidden: { x: "-100vw", opacity: 0 },
       visible: { x: 0, opacity: 1 },
     },
     rightToLeft: {
-     hidden: { x: "100vw", opacity: 0 },
+      hidden: { x: "100vw", opacity: 0 },
       visible: { x: 0, opacity: 1 },
     },
     topToBottom: {
-       hidden: { y: "-100vh", opacity: 0 },
+      hidden: { y: "-100vh", opacity: 0 },
       visible: { y: 0, opacity: 1 },
     },
     bottomToTop: {
-          hidden: { y: "100vh", opacity: 0 },
+      hidden: { y: "100vh", opacity: 0 },
       visible: { y: 0, opacity: 1 },
     },
     zoomIn: {
-      hidden: { scale: 0, opacity: 0 }, 
+      hidden: { scale: 0, opacity: 0 },
       visible: { scale: 1, opacity: 1 },
     },
   };
@@ -54,6 +56,7 @@ const MainLayouts = () => {
       setActiveDropdown("training");
     }
   }, [location.state]);
+
   const selectedInstitute = localStorage.getItem("selectedInstitute");
 
 
@@ -72,7 +75,7 @@ const MainLayouts = () => {
       type: "researchPublication",
       createPath: "/createResearch",
       historyPath: "/modifyResearch",
-      icon: <img src={publicationIcon} className={`${styles.myIcon}`}/>,
+      icon: <img src={publicationIcon} className={`${styles.myIcon}`} />,
       animation: "topToBottom",
     },
 
@@ -90,7 +93,7 @@ const MainLayouts = () => {
       type: "nominationtype",
       createPath: "/nomination",
       historyPath: "/nominationHistory",
-      icon: <img src= {nominateIcon} className={`${styles.myIcon} `} />,
+      icon: <img src={nominateIcon} className={`${styles.myIcon} `} />,
       animation: "leftToRight",
     },
 
@@ -99,7 +102,7 @@ const MainLayouts = () => {
       type: "infoSocialMedia",
       createPath: "/createInfoSocialMedia",
       historyPath: "/infoSocialMediaHistory",
-      icon: <img src={shareIcon} className={`${styles.myIcon} `}/>,
+      icon: <img src={shareIcon} className={`${styles.myIcon} `} />,
       animation: "zoomIn",
     },
 
@@ -108,7 +111,7 @@ const MainLayouts = () => {
       type: "serviceType",
       createPath: "/createService",
       historyPath: "/modifyService",
-      icon: <img src={serviceIcon} className={`${styles.myIcon} `}/>,
+      icon: <img src={serviceIcon} className={`${styles.myIcon} `} />,
       animation: "rightToLeft",
     },
 
@@ -117,7 +120,7 @@ const MainLayouts = () => {
       // type: "researchPublication",
       createPath: "/createAnyActivity",
       historyPath: "/modifyAnyActivity",
-      icon: <img src= {otherActivityIcon} className={`${styles.myIcon} `} />,
+      icon: <img src={otherActivityIcon} className={`${styles.myIcon} `} />,
       animation: "leftToRight",
     },
 
@@ -144,6 +147,16 @@ const MainLayouts = () => {
         <FaArrowLeft /> Back
       </button>
 
+      <div className={styles1.stepperLabel}>
+        <div className={styles1.stepperLabel1}>
+          {
+            selectedInstitute && (
+              <h2 className={styles1.dropdownLabel}>{selectedInstitute}</h2>
+            )
+          }
+        </div>
+      </div>
+
       <div className={styles.mainContent}>
         <div className={styles.btn1}>
           <div className={styles.row1}>
@@ -152,7 +165,7 @@ const MainLayouts = () => {
                 key={idx}
                 initial="hidden"
                 animate="visible"
-                 whileHover={{ scale: 1.1 }} 
+                whileHover={{ scale: 1.1 }}
                 transition={{ duration: 1.0, ease: "easeOut" }}
                 variants={animations[btn.animation]}
               >
@@ -166,9 +179,9 @@ const MainLayouts = () => {
                   }}
                   className={styles.navbtn}
                 >
-                   <div className= {styles.iconLabel}>
-                  {btn.icon} {btn.label}
-                </div>
+                  <div className={styles.iconLabel}>
+                    {btn.icon} {btn.label}
+                  </div>
                 </Link>
               </motion.div>
             ))}

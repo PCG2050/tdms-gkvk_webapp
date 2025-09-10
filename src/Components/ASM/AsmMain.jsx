@@ -1,6 +1,8 @@
 import backgroundimg from "/src/assets/Background2.png";
 
 import styles from "/src/Styles/MainLayouts.module.css";
+import styles1 from '/src/Styles/Stepper.module.css'
+
 import { useState, useEffect } from "react";
 import Header from '/src/Layouts/Header.jsx'
 import { useNavigate, useLocation, createPath } from 'react-router-dom';
@@ -47,6 +49,8 @@ const AsmMain = () => {
     }
   }, [location.state]);
 
+  const selectedInstitute = localStorage.getItem("selectedInstitute");
+
   const navButtons = [
     {
       label: "Visitor Details",
@@ -57,7 +61,7 @@ const AsmMain = () => {
 
     {
       label: "Other Activities",
-     
+
       createPath: "/createAnyActivity",
       animation: "rightToLeft",
     },
@@ -78,6 +82,19 @@ const AsmMain = () => {
         <FaArrowLeft /> Back
       </button>
 
+      <div className={styles1.stepperLabel}>
+        <div className={styles1.stepperLabel1}>
+          {
+            selectedInstitute && (
+              <motion.h2
+              animate="visible"
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className={styles1.dropdownLabel}>{selectedInstitute}</motion.h2>
+            )
+          }
+        </div>
+      </div>
+
       <div className={styles.mainContent}>
         <div className={styles.btn1}>
           <div className={styles.row2} >
@@ -86,7 +103,11 @@ const AsmMain = () => {
                 key={idx}
                 initial="hidden"
                 animate="visible"
-                transition={{ duration: 1.8, ease: "easeOut" }}
+                whileHover={{
+                  scale: 1.1,
+
+                }}
+                transition={{ duration: 1.1, ease: "easeOut" }}
                 variants={animations[btn.animation]}
               >
                 <Link

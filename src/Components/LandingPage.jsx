@@ -31,7 +31,7 @@ const LandingPage = () => {
     const handleNextDropDown = () => {
         if (selectedOption?.url) {
             
-            localStorage.setItem("selectedInstitute", selectedOption.value);
+            localStorage.setItem("selectedInstitute", selectedOption.label);
             navigate(selectedOption.url);
         } else {
             alert("Please select an option before proceeding!!");
