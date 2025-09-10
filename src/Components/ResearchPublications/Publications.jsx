@@ -362,7 +362,7 @@ const Publications = ({ formData = {}, setFormData }) => {
 
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="publication"> Publication</label>
+          <label htmlFor="publication" style={{fontSize:"24px", paddingLeft:"15px"}}> Publication</label>
         </div>
         <div className={`${styles.formGroup1}`}>
           <div className={` ${styles.formItem}`}>
@@ -544,9 +544,9 @@ const Publications = ({ formData = {}, setFormData }) => {
         <label
           style={{
             color: "rgb(30, 15, 165)",
-            fontSize: "18px",
+            fontSize: "24px",
             fontWeight: "bold",
-            paddingLeft: "1em",
+           paddingLeft:"15px"
           }}
           htmlFor="sourceOfInfo"
         >
@@ -669,7 +669,7 @@ const Publications = ({ formData = {}, setFormData }) => {
 
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="fundingAgency"> Funding Agency</label>
+          <label htmlFor="fundingAgency" style={{fontSize:"24px", paddingLeft:"15px"}}> Funding Agency</label>
         </div>
 
         <div className={`${styles.formGroup1}`}>
@@ -701,7 +701,7 @@ const Publications = ({ formData = {}, setFormData }) => {
 
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="permissionLetter">
+          <label htmlFor="permissionLetter" style={{fontSize:"24px", paddingLeft:"15px"}}>
             {" "}
             University Permission Letter
           </label>

@@ -283,7 +283,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
                         <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR">
+                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
                             {" "}
                             IFS Farmer recognized
                           </label>
@@ -341,7 +341,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
                         <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR">
+                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
                             {" "}
                             Farmer Innovation / ITK Identified / Recognized
                           </label>
@@ -404,7 +404,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
                         <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FRO">
+                          <label htmlFor="FRO" style={{fontSize:"24px", paddingLeft:"15px"}}>
                             {" "}
                             Farmer Recognized for Organic Farming
                           </label>
@@ -458,9 +458,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
                         <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR">
+                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
                             {" "}
-                            IFS  Entrepreneur recognized
+                            IFS Entrepreneur recognized
                           </label>
                         </div>
                         <div className={`${styles.formGroup1}`}>
@@ -516,7 +516,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
                         <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR">
+                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
                             {" "}
                             Entrepreneur Innovation / ITK Identified / Recognized
                           </label>
@@ -579,7 +579,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
                         <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FRO">
+                          <label htmlFor="FRO" style={{fontSize:"24px", paddingLeft:"15px"}}>
                             {" "}
                             Entrepreneur Recognized for Organic Farming
                           </label>
@@ -741,8 +741,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             style={{
                               color: "rgb(30, 15, 165)",
                               fontWeight: "bold",
-                              fontSize: "16px",
-                              paddingLeft: "1em",
+                              fontSize: "24px",
+                              paddingLeft: "15px",
                             }}
                           >
                             Institution
@@ -904,8 +904,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             style={{
                               color: "rgb(30, 15, 165)",
                               fontWeight: "bold",
-                              fontSize: "16px",
-                              paddingLeft: "1em",
+                              fontSize: "24px",
+                              paddingLeft: "15px",
                             }}
                           >
                             Nomination Letter

@@ -49,7 +49,7 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
         <div className={styles.formGroup5}>
 
           <div className={styles.formItem5Label}>
-            <label >Extension Literature any publication sold or distributed</label>
+            <label style={{fontSize:"24px"}}>Extension Literature any publication sold or distributed</label>
             <button className={styles.dialogbtn}
               onClick={openAddDialog}
             >
