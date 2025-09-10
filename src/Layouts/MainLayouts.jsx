@@ -152,7 +152,8 @@ const MainLayouts = () => {
                 key={idx}
                 initial="hidden"
                 animate="visible"
-                transition={{ duration: 1.8, ease: "easeOut" }}
+                 whileHover={{ scale: 1.1 }} 
+                transition={{ duration: 1.0, ease: "easeOut" }}
                 variants={animations[btn.animation]}
               >
                 <Link

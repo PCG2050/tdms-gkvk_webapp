@@ -58,6 +58,8 @@ const LandingPage = () => {
                                     placeholder="--Select-- "
                                     classNamePrefix="controllerSelect1"
                                     isSearchable
+                                    menuPlacement='auto'
+                                    menuPosition='fixed'
                                     onChange={(selected) => {
                                         field.onChange(selected);
                                         setSelectedOption(selected);
