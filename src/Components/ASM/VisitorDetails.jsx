@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { FaEdit, FaTrash, FaPlus } from "react-icons/fa";
+import { FaEdit, FaTrash, FaPlus, FaArrowLeft } from "react-icons/fa";
 import styles from "/src/Styles/Atic.module.css";
+import styles1 from "/src/Styles/MainLayouts.module.css";
 import NumberField from "/src/Layouts/NumberField";
 import Header from "../../Layouts/Header";
+import { useNavigate } from "react-router-dom";
 
 
 const VisitorDetails = () => {
@@ -10,6 +12,7 @@ const VisitorDetails = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormState());
   const [editIndex, setEditIndex] = useState(null);
+  const navigate = useNavigate();
 
   function initialFormState() {
     return {
@@ -57,6 +60,9 @@ const VisitorDetails = () => {
   return (
     <>
       <Header />
+      <button onClick={() => navigate("/asmMain")} className={styles1.landingBack}>
+        <FaArrowLeft /> Back
+      </button>
       <div className={styles.fiuContainer} >
         <div className={styles.container}>
           <div className={styles.borderFields}>
