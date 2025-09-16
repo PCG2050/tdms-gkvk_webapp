@@ -651,3 +651,31 @@ input[type="file"]::file-selector-button {
   color: rgb(83, 82, 82);
   margin-top: 2px;
 }
+
+.addTables {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /*gap: 2em;  spacing between multiple tables */
+}
+
+.addTables p{
+    font-size: 24px;
+    font-weight:bold;
+}
+
+.titleaddbtn{
+  display: flex;
+  width:100%;
+  justify-content: space-between;
+  color: rgb(30, 15, 165);
+}
+
+.addbtn {
+   border: 2px solid #d98400;
+    border-radius: 5px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: #FFC90E;
+    
+}

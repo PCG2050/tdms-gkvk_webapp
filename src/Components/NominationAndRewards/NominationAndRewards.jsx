@@ -7,10 +7,108 @@ import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from "../../Layouts/OtherTextField";
 import UploadPhoto from "../../Layouts/UploadPhoto";
-import TextField from "../../layouts/TextField"
-import { FaArrowLeft } from "react-icons/fa";
+import TextField from "../../layouts/TextField";
+import { FaArrowLeft, FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 
 const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
+  // 🟢 State for Farmers Recognised
+  const [savedFarmersIFS, setSavedFarmersIFS] = useState([]); // Table 1
+  const [savedFarmersInnovation, setSavedFarmersInnovation] = useState([]); // Table 2
+  const [savedFarmersOrganic, setSavedFarmersOrganic] = useState([]); // Table 3
+
+  const [farmerDialogOpen, setFarmerDialogOpen] = useState(false);
+  const [activeFarmerSection, setActiveFarmerSection] = useState(null);
+  const [editFarmerIndex, setEditFarmerIndex] = useState(null);
+  const [farmerEntry, setFarmerEntry] = useState({});
+
+  // 🟢 State for Entrepreneur
+  const [savedEntrepreneurIFS, setSavedEntrepreneurIFS] = useState([]);
+  const [savedEntrepreneurInnovation, setSavedEntrepreneurInnovation] =
+    useState([]);
+  const [savedEntrepreneurOrganic, setSavedEntrepreneurOrganic] = useState([]);
+
+  const [entrepreneurDialogOpen, setEntrepreneurDialogOpen] = useState(false);
+  const [activeEntrepreneurSection, setActiveEntrepreneurSection] =
+    useState(null);
+  const [editEntrepreneurIndex, setEditEntrepreneurIndex] = useState(null);
+  const [entrepreneurEntry, setEntrepreneurEntry] = useState({});
+
+  const handleFarmerSave = () => {
+    if (activeFarmerSection === "IFS") {
+      let updated = [...savedFarmersIFS];
+      if (editFarmerIndex !== null) {
+        // Edit existing entry
+        updated[editFarmerIndex] = farmerEntry;
+      } else {
+        // Add new entry
+        updated.push(farmerEntry);
+      }
+      setSavedFarmersIFS(updated);
+    }
+
+    if (activeFarmerSection === "Innovation") {
+      let updated = [...savedFarmersInnovation];
+      if (editFarmerIndex !== null) {
+        updated[editFarmerIndex] = farmerEntry;
+      } else {
+        updated.push(farmerEntry);
+      }
+      setSavedFarmersInnovation(updated);
+    }
+
+    if (activeFarmerSection === "Organic") {
+      let updated = [...savedFarmersOrganic];
+      if (editFarmerIndex !== null) {
+        updated[editFarmerIndex] = farmerEntry;
+      } else {
+        updated.push(farmerEntry);
+      }
+      setSavedFarmersOrganic(updated);
+    }
+
+    // Reset dialog state
+    setFarmerDialogOpen(false);
+    setEditFarmerIndex(null);
+    setFarmerEntry({});
+  };
+
+  const handleEntrepreneurSave = () => {
+    if (activeEntrepreneurSection === "IFS") {
+      let updated = [...savedEntrepreneurIFS];
+      if (editEntrepreneurIndex !== null) {
+        updated[editEntrepreneurIndex] = entrepreneurEntry;
+      } else {
+        updated.push(entrepreneurEntry);
+      }
+      setSavedEntrepreneurIFS(updated);
+    }
+
+    if (activeEntrepreneurSection === "Innovation") {
+      let updated = [...savedEntrepreneurInnovation];
+      if (editEntrepreneurIndex !== null) {
+        updated[editEntrepreneurIndex] = entrepreneurEntry;
+      } else {
+        updated.push(entrepreneurEntry);
+      }
+      setSavedEntrepreneurInnovation(updated);
+    }
+
+    if (activeEntrepreneurSection === "Organic") {
+      let updated = [...savedEntrepreneurOrganic];
+      if (editEntrepreneurIndex !== null) {
+        updated[editEntrepreneurIndex] = entrepreneurEntry;
+      } else {
+        updated.push(entrepreneurEntry);
+      }
+      setSavedEntrepreneurOrganic(updated);
+    }
+
+    // Reset dialog state
+    setEntrepreneurDialogOpen(false);
+    setEditEntrepreneurIndex(null);
+    setEntrepreneurEntry({});
+  };
+
   const { control } = useForm();
   const [formData, setFormData] = useState({
     fsoDate: "",
@@ -60,7 +158,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   const NominationCategoryOptions = [
     { value: "Scientific", label: "Scientific" },
     { value: "NonScientific", label: "Non-Scientific" },
-    { value: "entrepreneur", label: "Entrepreneur" },
+    { value: "entrepreneur", label: "Entrepreneur/SAG/FPO" },
     { value: "FarmersRecogniesd", label: "Farmers Recogniesd" },
   ];
   const regionOptions = [
@@ -86,20 +184,25 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
     { value: "AssociateEditor", label: "Associate Editor" },
     { value: "Fellower", label: "Fellower" },
     { value: "Reviwer", label: "Reviwer" },
-    { value: "convener", label: "convener" },
+    { value: "convener", label: "Convener" },
+    { value: "Evaluator", label: "Evaluator" },
+    { value: "Rapporteur", label: "Rapporteur" },
+    { value: "Examiner", label: "Examiner" },
     { value: "Others", label: "Others" },
   ];
   const awardregionOptions = [
     { value: "International", label: "International" },
     { value: "National", label: "National" },
     { value: "State", label: "State" },
-    { value: "UniversitySociety", label: "University /RegisteredSociety" },
+    { value: "University", label: "University" },
+    { value: "Society", label: "Registered Society" },
     { value: "Others", label: "Others" },
   ];
 
   const contributionOptions = [
     { value: "Research", label: "Research" },
     { value: "Innovation", label: "Innovation" },
+    { value: "CertificationOfMerit", label: "Certification of Merit" },
     { value: "TechnologyTransfer", label: "Technology Transfer" },
     { value: "SanctionOfProject", label: "Sanction Of Project" },
     { value: "TechnologyTransfer", label: "Technology Transfer" },
@@ -161,9 +264,12 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   return (
     <>
       <Header />
-        <button onClick={() => navigate("/mainLayout")} className={styles.landingBack}>
-                        <FaArrowLeft /> Back
-                      </button>
+      <button
+        onClick={() => navigate("/mainLayout")}
+        className={styles.landingBack}
+      >
+        <FaArrowLeft /> Back
+      </button>
       <form onSubmit={handleSubmit}>
         <div className={styles1.stepperLabel}>
           <div className={styles1.stepperLabel1}>
@@ -277,7 +383,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                     </div>
                   </div>
 
-                  {formData.nominationCategory === "FarmersRecogniesd" && (
+                  {/* {formData.nominationCategory === "FarmersRecogniesd" && (
                     <>
                       <div
                         className={`${styles.borderFields} ${styles.tabContent}`}
@@ -400,6 +506,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         </div>
                       </div>
 
+
+
+
                       <div
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
@@ -450,203 +559,1157 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         </div>
                       </div>
                     </>
-                  )}
+                  )} */}
 
-                                 {formData.nominationCategory === "entrepreneur" && (
+                  {formData.nominationCategory === "FarmersRecogniesd" && (
                     <>
+                      {/* ============= Table 1: IFS Farmer Recognised ============= */}
                       <div
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
-                            {" "}
-                            IFS Entrepreneur recognized
-                          </label>
-                        </div>
-                        <div className={`${styles.formGroup1}`}>
-
-
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.EntrepreneurfirSecNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                EntrepreneurfirSecNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              pattern="[0-9]{10}"
-                              placeholder="Enter Phone Number"
-                              value={formData?.EntrepreneurfirSecPhoneNumber || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  EntrepreneurfirSecPhoneNumber: e.target.value,
-                                })
-                              }
-                            />
+                        <div className={styles.formGroup}>
+                          <div className={styles.addTables}>
+                            <p className={styles.titleaddbtn}>
+                              IFS Farmer Recognised
+                              <button
+                                type="button"
+                                className={styles.addbtn}
+                                onClick={() => {
+                                  setActiveFarmerSection("IFS");
+                                  setEditFarmerIndex(null);
+                                  setFarmerEntry({});
+                                  setFarmerDialogOpen(true);
+                                }}
+                              >
+                                <FaPlus style={{ color: "#ce5d13" }} /> Add
+                              </button>
+                            </p>
                           </div>
 
-                          <TextField
-                            label="Components of IFS"
-                            value={formData?.EntrepreneurcomponentsOfIFS || ""}
-                            placeholder="Enter Components of IFS"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                EntrepreneurcomponentsOfIFS: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
+                          <div className={styles.tableWrapper}>
+                            <table className={styles.table}>
+                              <thead>
+                                <tr>
+                                  <th>SL No</th>
+                                  <th>Name & Address</th>
+                                  <th>Phone</th>
+                                  <th>Components of IFS</th>
+                                  <th>Actions</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {savedFarmersIFS.length > 0 ? (
+                                  savedFarmersIFS.map((item, index) => (
+                                    <tr key={index}>
+                                      <td>{index + 1}</td>
+                                      <td>{item.ifsnameaddress}</td>
+                                      <td>{item.ifsphone}</td>
+                                      <td>{item.components}</td>
+                                      <td>
+                                        <FaEdit
+                                          style={{
+                                            cursor: "pointer",
+                                            marginRight: "10px",
+                                            color: "green",
+                                          }}
+                                          onClick={() => {
+                                            setFarmerEntry(item);
+                                            setEditFarmerIndex(index);
+                                            setActiveFarmerSection("IFS");
+                                            setFarmerDialogOpen(true);
+                                          }}
+                                        />
+                                        <FaTrash
+                                          style={{
+                                            cursor: "pointer",
+                                            color: "red",
+                                          }}
+                                          onClick={() => {
+                                            const updated =
+                                              savedFarmersIFS.filter(
+                                                (_, i) => i !== index
+                                              );
+                                            setSavedFarmersIFS(updated);
+                                          }}
+                                        />
+                                      </td>
+                                    </tr>
+                                  ))
+                                ) : (
+                                  <tr>
+                                    <td
+                                      colSpan={5}
+                                      style={{ textAlign: "center" }}
+                                    >
+                                      No records yet
+                                    </td>
+                                  </tr>
+                                )}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
                       </div>
 
-
-
-
+                      {/* ============= Table 2: Farmer Innovation / ITK ============= */}
                       <div
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
-                            {" "}
-                            Entrepreneur Innovation / ITK Identified / Recognized
-                          </label>
+                        <div className={styles.addTables}>
+                          <p className={styles.titleaddbtn}>
+                            Farmer Innovation / ITK
+                            <button
+                              type="button"
+                              className={styles.addbtn}
+                              onClick={() => {
+                                setActiveFarmerSection("Innovation");
+                                setEditFarmerIndex(null);
+                                setFarmerEntry({});
+                                setFarmerDialogOpen(true);
+                              }}
+                            >
+                              <FaPlus style={{ color: "#ce5d13" }} /> Add
+                            </button>
+                          </p>
                         </div>
-                        <div className={`${styles.formGroup1}`}>
-                          <TextField
-                            label="Type"
-                            value={formData?.EntrepreneurfirType || ""}
-                            placeholder="Enter Type"
-                            onChange={(val) =>
-                              setFormData({ ...formData, EntrepreneurfirType: val })
-                            }
-                            className={styles.formItem}
-                          />
 
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.EntrepreneurfirNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                EntrepreneurfirNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              pattern="[0-9]{10}"
-                              placeholder="Enter Phone Number"
-                              value={formData?.EntrepreneurfirPhoneNumber || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  EntrepreneurfirPhoneNumber: e.target.value,
-                                })
-                              }
-                            />
-                          </div>
-
-                          <TextField
-                            label="Details of Innovation / ITK's"
-                            value={formData?.EntrepreneurfirDetailsOfInnovation || ""}
-                            placeholder="Enter Details of Innovation / ITK's"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                EntrepreneurfirDetailsOfInnovation: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
+                        <div className={styles.tableWrapper}>
+                          <table className={styles.table}>
+                            <thead>
+                              <tr>
+                                <th>SL No</th>
+                                <th>Type</th>
+                                <th>Name & Address</th>
+                                <th>Phone</th>
+                                <th>Details of Innovation</th>
+                                <th>Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {savedFarmersInnovation.length > 0 ? (
+                                savedFarmersInnovation.map((item, index) => (
+                                  <tr key={index}>
+                                    <td>{index + 1}</td>
+                                    <td>{item.type}</td>
+                                    <td>{item.innovationname}</td>
+                                    <td>{item.innovationphone}</td>
+                                    <td>{item.details}</td>
+                                    <td>
+                                      <FaEdit
+                                        style={{
+                                          cursor: "pointer",
+                                          marginRight: "10px",
+                                          color: "green",
+                                        }}
+                                        onClick={() => {
+                                          setFarmerEntry(item);
+                                          setEditFarmerIndex(index);
+                                          setActiveFarmerSection("IFS");
+                                          setFarmerDialogOpen(true);
+                                        }}
+                                      />
+                                      <FaTrash
+                                        style={{
+                                          cursor: "pointer",
+                                          color: "red",
+                                        }}
+                                        onClick={() => {
+                                          const updated =
+                                            savedFarmersIFS.filter(
+                                              (_, i) => i !== index
+                                            );
+                                          setSavedFarmersIFS(updated);
+                                        }}
+                                      />
+                                    </td>
+                                  </tr>
+                                ))
+                              ) : (
+                                <tr>
+                                  <td
+                                    colSpan={6}
+                                    style={{ textAlign: "center" }}
+                                  >
+                                    No records yet
+                                  </td>
+                                </tr>
+                              )}
+                            </tbody>
+                          </table>
                         </div>
                       </div>
 
+                      {/* ============= Table 3: Organic Farming ============= */}
                       <div
                         className={`${styles.borderFields} ${styles.tabContent}`}
                       >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FRO" style={{fontSize:"24px", paddingLeft:"15px"}}>
-                            {" "}
-                            Entrepreneur Recognized for Organic Farming
-                          </label>
-                        </div>
-                        <div className={`${styles.formGroup2}`}>
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.EntrepreneurfroNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                EntrepreneurfroNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
+                        <div className={styles.addTables}>
+                          <p className={styles.titleaddbtn}>
+                            Organic Farming
+                            <button
+                              type="button"
+                              className={styles.addbtn}
+                              onClick={() => {
+                                setActiveFarmerSection("Organic");
 
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              placeholder="Enter Phone Number"
-                              pattern="[0-9]{10}"
-                              value={formData?.EntrepreneurfroPhoneNumber || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  EntrepreneurfroPhoneNumber: e.target.value,
-                                })
-                              }
-                            />
-                          </div>
-                          <TextField
-                            label="Crops Grown and Produce Sold as Organic"
-                            value={formData?.EntrepreneurfroCropsGrown || ""}
-                            placeholder="Enter Crops Grown"
-                            onChange={(val) =>
-                              setFormData({ ...formData, EntrepreneurfroCropsGrown: val })
-                            }
-                            className={styles.formItem3}
-                          />
+                                setEditFarmerIndex(null);
+                                setFarmerEntry({});
+                                setFarmerDialogOpen(true);
+                              }}
+                            >
+                              <FaPlus style={{ color: "#ce5d13" }} /> Add
+                            </button>
+                          </p>
+                        </div>
+
+                        <div className={styles.tableWrapper}>
+                          <table className={styles.table}>
+                            <thead>
+                              <tr>
+                                <th>SL No</th>
+                                <th>Name & Address</th>
+                                <th>Phone</th>
+                                <th>Crops Grown</th>
+                                <th>Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {savedFarmersOrganic.length > 0 ? (
+                                savedFarmersOrganic.map((item, index) => (
+                                  <tr key={index}>
+                                    <td>{index + 1}</td>
+                                    <td>{item.organicname}</td>
+                                    <td>{item.organicphone}</td>
+                                    <td>{item.cropsdetails}</td>
+                                    <td>
+                                      <FaEdit
+                                        style={{
+                                          cursor: "pointer",
+                                          marginRight: "10px",
+                                          color: "green",
+                                        }}
+                                        onClick={() => {
+                                          setFarmerEntry(item);
+                                          setEditFarmerIndex(index);
+                                          setActiveFarmerSection("IFS");
+                                          setFarmerDialogOpen(true);
+                                        }}
+                                      />
+                                      <FaTrash
+                                        style={{
+                                          cursor: "pointer",
+                                          color: "red",
+                                        }}
+                                        onClick={() => {
+                                          const updated =
+                                            savedFarmersIFS.filter(
+                                              (_, i) => i !== index
+                                            );
+                                          setSavedFarmersIFS(updated);
+                                        }}
+                                      />
+                                    </td>
+                                  </tr>
+                                ))
+                              ) : (
+                                <tr>
+                                  <td
+                                    colSpan={5}
+                                    style={{ textAlign: "center" }}
+                                  >
+                                    No records yet
+                                  </td>
+                                </tr>
+                              )}
+                            </tbody>
+                          </table>
                         </div>
                       </div>
                     </>
                   )}
 
+                  {farmerDialogOpen && (
+                    <div
+                      style={{
+                        position: "fixed",
+                        top: "10%",
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        backgroundColor: "white",
+                        border: "1px solid #ccc",
+                        padding: "20px",
+                        zIndex: 1000,
+                        width: "500px",
+                        borderRadius: "8px",
+                        boxShadow: "0px 4px 12px rgba(0,0,0,0.2)",
+                      }}
+                    >
+                      <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
+                        {editFarmerIndex !== null ? "Edit Entry" : "Add Entry"}
+                      </h2>
+
+                      {activeFarmerSection === "IFS" && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Name and Address</label>
+                            <input
+                              type="text"
+                              placeholder="Name & Address"
+                              value={farmerEntry.ifsnameaddress || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  ifsnameaddress: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Phone Number</label>
+                            <input
+                              type="tel"
+                              placeholder="Phone"
+                              value={farmerEntry.ifsphone || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  ifsphone: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Components of IFS</label>
+                            <input
+                              type="text"
+                              placeholder="Components of IFS"
+                              value={farmerEntry.components || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  components: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      {activeFarmerSection === "Innovation" && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Type</label>
+                            <input
+                              type="text"
+                              placeholder="Enter Type"
+                              value={farmerEntry.type || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  type: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Name and Address</label>
+                            <input
+                              type="text"
+                              placeholder="Name & Address"
+                              value={farmerEntry.innovationname || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  innovationname: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Phone Number</label>
+                            <input
+                              type="tel"
+                              placeholder="Phone"
+                              value={farmerEntry.innovationphone || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  innovationphone: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Details of Innovation/ITK's</label>
+                            <input
+                              type="text"
+                              placeholder="Enter Details of Innovation/ITK's"
+                              value={farmerEntry.details || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  details: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      {activeFarmerSection === "Organic" && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Name and Address</label>
+                            <input
+                              type="text"
+                              placeholder="Name & Address"
+                              value={farmerEntry.organicname || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  organicname: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Phone Number</label>
+                            <input
+                              type="tel"
+                              placeholder="Phone"
+                              value={farmerEntry.organicphone || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  organicphone: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>
+                              Crops Grown and Produce Sold as Organic
+                            </label>
+                            <input
+                              type="text"
+                              placeholder="Enter Crops grown"
+                              value={farmerEntry.cropsdetails || ""}
+                              onChange={(e) =>
+                                setFarmerEntry({
+                                  ...farmerEntry,
+                                  cropsdetails: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      <div className={styles.backContinueBtn}>
+                        <button
+                          className={styles.continueButton}
+                          onClick={() => setFarmerDialogOpen(false)}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          className={styles.continueButton}
+                          onClick={handleFarmerSave}
+                        >
+                          {" "}
+                          {editFarmerIndex !== null ? "Save" : "Add"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {formData.nominationCategory === "entrepreneur" && (
+                    <>
+                      {/* Table 1: IFS Entrepreneur */}
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <div className={styles.addTables}>
+                          <p className={styles.titleaddbtn}>
+                            IFS Entrepreneur Recognised
+                            <button
+                              type="button"
+                              className={styles.addbtn}
+                              onClick={() => {
+                                setActiveEntrepreneurSection("IFS");
+                                setEntrepreneurDialogOpen(true);
+                                setEditEntrepreneurIndex(null); // reset edit mode
+                                setEntrepreneurEntry({});
+                              }}
+                            >
+                              <FaPlus style={{ color: "#ce5d13" }} /> Add
+                            </button>
+                          </p>
+                        </div>
+                        <div className={styles.tableWrapper}>
+                          <table className={styles.table}>
+                            <thead>
+                              <tr>
+                                <th>SL No</th>
+                                <th>Name & Address</th>
+                                <th>Phone</th>
+                                <th>Components of IFS</th>
+                                <th>Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {savedEntrepreneurIFS.length > 0 ? (
+                                savedEntrepreneurIFS.map((item, index) => (
+                                  <tr key={index}>
+                                    <td>{index + 1}</td>
+                                    <td>{item.ifsnameaddress}</td>
+                                    <td>{item.ifsphone}</td>
+                                    <td>{item.components}</td>
+                                    <td>
+                                      <FaEdit
+                                        style={{
+                                          cursor: "pointer",
+                                          marginRight: "10px",
+                                          color: "green",
+                                        }}
+                                        onClick={() => {
+                                          setEntrepreneurEntry(item);
+                                          setEditEntrepreneurIndex(index);
+                                          setActiveEntrepreneurSection("IFS");
+                                          setEntrepreneurDialogOpen(true);
+                                        }}
+                                      />
+                                      <FaTrash
+                                        style={{
+                                          cursor: "pointer",
+                                          color: "red",
+                                        }}
+                                        onClick={() => {
+                                          const updated =
+                                            savedEntrepreneurIFS.filter(
+                                              (_, i) => i !== index
+                                            );
+                                          setSavedEntrepreneurIFS(updated);
+                                        }}
+                                      />
+                                    </td>
+                                  </tr>
+                                ))
+                              ) : (
+                                <tr>
+                                  <td
+                                    colSpan={5}
+                                    style={{ textAlign: "center" }}
+                                  >
+                                    No records yet
+                                  </td>
+                                </tr>
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      {/* Table 2: Entrepreneur Innovation */}
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <div className={styles.addTables}>
+                          <p className={styles.titleaddbtn}>
+                            Entrepreneur Innovation / ITK
+                            <button
+                              type="button"
+                              className={styles.addbtn}
+                              onClick={() => {
+                                setActiveEntrepreneurSection("Innovation");
+                                setEditEntrepreneurIndex(null); // reset edit mode
+                                setEntrepreneurEntry({});
+                                setEntrepreneurDialogOpen(true);
+                              }}
+                            >
+                              <FaPlus style={{ color: "#ce5d13" }} /> Add
+                            </button>
+                          </p>
+                        </div>
+                        <div className={styles.tableWrapper}>
+                          <table className={styles.table}>
+                            <thead>
+                              <tr>
+                                <th>SL No</th>
+                                <th>Type</th>
+                                <th>Name & Address</th>
+                                <th>Phone</th>
+                                <th>Details of Innovation</th>
+                                <th>Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {savedEntrepreneurInnovation.length > 0 ? (
+                                savedEntrepreneurInnovation.map(
+                                  (item, index) => (
+                                    <tr key={index}>
+                                      <td>{index + 1}</td>
+                                      <td>{item.type}</td>
+                                      <td>{item.innovationname}</td>
+                                      <td>{item.innovationphone}</td>
+                                      <td>{item.details}</td>
+                                      <td>
+                                        <FaEdit
+                                          style={{
+                                            cursor: "pointer",
+                                            marginRight: "10px",
+                                            color: "green",
+                                          }}
+                                          onClick={() => {
+                                            setEntrepreneurEntry(item);
+                                            setEditEntrepreneurIndex(index);
+                                            setActiveEntrepreneurSection(
+                                              "Innovation"
+                                            );
+                                            setEntrepreneurDialogOpen(true);
+                                          }}
+                                        />
+                                        <FaTrash
+                                          style={{
+                                            cursor: "pointer",
+                                            color: "red",
+                                          }}
+                                          onClick={() => {
+                                            const updated =
+                                              savedEntrepreneurInnovation.filter(
+                                                (_, i) => i !== index
+                                              );
+                                            setSavedEntrepreneurInnovation(
+                                              updated
+                                            );
+                                          }}
+                                        />
+                                      </td>
+                                    </tr>
+                                  )
+                                )
+                              ) : (
+                                <tr>
+                                  <td
+                                    colSpan={6}
+                                    style={{ textAlign: "center" }}
+                                  >
+                                    No records yet
+                                  </td>
+                                </tr>
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      {/* Table 3: Entrepreneur Organic */}
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <div className={styles.addTables}>
+                          <p className={styles.titleaddbtn}>
+                            Entrepreneur Recognised for Organic Farming
+                            <button
+                              type="button"
+                              className={styles.addbtn}
+                              onClick={() => {
+                                setActiveEntrepreneurSection("Organic");
+                                setEditEntrepreneurIndex(null); // reset edit mode
+                                setEntrepreneurEntry({});
+                                setEntrepreneurDialogOpen(true);
+                              }}
+                            >
+                              <FaPlus style={{ color: "#ce5d13" }} /> Add
+                            </button>
+                          </p>
+                        </div>
+                        <div className={styles.tableWrapper}>
+                          <table className={styles.table}>
+                            <thead>
+                              <tr>
+                                <th>SL No</th>
+                                <th>Name & Address</th>
+                                <th>Phone</th>
+                                <th>Crops Grown</th>
+                                <th>Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {savedEntrepreneurOrganic.length > 0 ? (
+                                savedEntrepreneurOrganic.map((item, index) => (
+                                  <tr key={index}>
+                                    <td>{index + 1}</td>
+                                    <td>{item.organicname}</td>
+                                    <td>{item.organicphone}</td>
+                                    <td>{item.cropsdetails}</td>
+                                    <td>
+                                      <FaEdit
+                                        style={{
+                                          cursor: "pointer",
+                                          marginRight: "10px",
+                                          color: "green",
+                                        }}
+                                        onClick={() => {
+                                          setEntrepreneurEntry(item);
+                                          setEditEntrepreneurIndex(index);
+                                          setActiveEntrepreneurSection(
+                                            "Organic"
+                                          );
+                                          setEntrepreneurDialogOpen(true);
+                                        }}
+                                      />
+                                      <FaTrash
+                                        style={{
+                                          cursor: "pointer",
+                                          color: "red",
+                                        }}
+                                        onClick={() => {
+                                          const updated =
+                                            savedEntrepreneurOrganic.filter(
+                                              (_, i) => i !== index
+                                            );
+                                          setSavedEntrepreneurOrganic(updated);
+                                        }}
+                                      />
+                                    </td>
+                                  </tr>
+                                ))
+                              ) : (
+                                <tr>
+                                  <td
+                                    colSpan={5}
+                                    style={{ textAlign: "center" }}
+                                  >
+                                    No records yet
+                                  </td>
+                                </tr>
+                              )}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {entrepreneurDialogOpen && (
+                    <div
+                      style={{
+                        position: "fixed",
+                        top: "10%",
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        backgroundColor: "white",
+                        border: "1px solid #ccc",
+                        padding: "20px",
+                        zIndex: 1000,
+                        width: "500px",
+                        borderRadius: "8px",
+                        boxShadow: "0px 4px 12px rgba(0,0,0,0.2)",
+                      }}
+                    >
+                      {/* Title */}
+                      <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
+                        {editFarmerIndex !== null ? "Edit Entry" : "Add Entry"}
+                      </h2>
+
+                      {/* IFS Entrepreneur Form */}
+                      {activeEntrepreneurSection === "IFS" && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Name & Address</label>
+                            <input
+                              type="text"
+                              value={entrepreneurEntry.ifsnameaddress || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  ifsnameaddress: e.target.value,
+                                })
+                              }
+                              placeholder="Enter name and address"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Phone</label>
+                            <input
+                              type="tel"
+                              pattern="[0-9]{10}"
+                              value={entrepreneurEntry.ifsphone || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  ifsphone: e.target.value,
+                                })
+                              }
+                              placeholder="Enter phone number"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Components of IFS</label>
+                            <input
+                              type="text"
+                              value={entrepreneurEntry.components || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  components: e.target.value,
+                                })
+                              }
+                              placeholder="Enter components of IFS"
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      {/* Entrepreneur Innovation Form */}
+                      {activeEntrepreneurSection === "Innovation" && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Type</label>
+                            <input
+                              type="text"
+                              value={entrepreneurEntry.type || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  type: e.target.value,
+                                })
+                              }
+                              placeholder="Enter type"
+                            />
+                          </div>
+                          <div className={styles.formItem}>
+                            <label>Name & Address</label>
+                            <input
+                              type="text"
+                              value={entrepreneurEntry.innovationname || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  innovationname: e.target.value,
+                                })
+                              }
+                              placeholder="Enter name and address"
+                            />
+                          </div>
+                          <div className={styles.formItem}>
+                            <label>Phone</label>
+                            <input
+                              type="tel"
+                              pattern="[0-9]{10}"
+                              value={entrepreneurEntry.innovationphone || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  innovationphone: e.target.value,
+                                })
+                              }
+                              placeholder="Enter phone number"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Details of Innovation</label>
+                            <input
+                              type="text"
+                              value={entrepreneurEntry.details || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  details: e.target.value,
+                                })
+                              }
+                              placeholder="Enter details of innovation"
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      {/* Entrepreneur Organic Form */}
+                      {activeEntrepreneurSection === "Organic" && (
+                        <>
+                          <div className={styles.formItem}>
+                            <label>Name & Address</label>
+                            <input
+                              type="text"
+                              value={entrepreneurEntry.organicname || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  organicname: e.target.value,
+                                })
+                              }
+                              placeholder="Enter name and address"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Phone</label>
+                            <input
+                              type="tel"
+                              pattern="[0-9]{10}"
+                              value={entrepreneurEntry.organicphone || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  organicphone: e.target.value,
+                                })
+                              }
+                              placeholder="Enter phone number"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Crops Grown</label>
+                            <input
+                              type="text"
+                              value={entrepreneurEntry.cropsdetails || ""}
+                              onChange={(e) =>
+                                setEntrepreneurEntry({
+                                  ...entrepreneurEntry,
+                                  cropsdetails: e.target.value,
+                                })
+                              }
+                              placeholder="Enter crops grown"
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      {/* Buttons */}
+                      <div className={styles.backContinueBtn}>
+                        <button
+                          className={styles.continueButton}
+                          onClick={() => setEntrepreneurDialogOpen(false)}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          className={styles.continueButton}
+                          onClick={handleEntrepreneurSave}
+                        >
+                          {" "}
+                          {editFarmerIndex !== null ? "Save" : "Add"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   {(formData.nominationCategory === "Scientific" ||
                     formData.nominationCategory === "NonScientific") && (
-                      <>
+                    <>
+                      <div className={styles.formGroup1}>
+                        <div className={styles.formItem}>
+                          <label>Region:</label>
+                          <Controller
+                            name="region"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={regionOptions}
+                                value={
+                                  regionOptions.find(
+                                    (opt) => opt.value === formData.region
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({
+                                    ...formData,
+                                    region: opt.value,
+                                  })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
+
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
+                          />
+                        </div>
+
+                        <OtherTextField
+                          watchValue={formData.region}
+                          expectedValue="Others"
+                          name="otherRegion"
+                          label="Other Region"
+                          value={formData?.otherRegion || ""}
+                          onChange={(val) =>
+                            setFormData({ ...formData, otherRegion: val })
+                          }
+                          className={styles.formItem}
+                        />
+
+                        <div className={styles.formItem}>
+                          <label>Mode:</label>
+                          <Controller
+                            name="mode"
+                            control={control}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={modeOptions}
+                                value={
+                                  modeOptions.find(
+                                    (opt) => opt.value === formData.mode
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({ ...formData, mode: opt.value })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
+
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
+                          />
+                        </div>
+                      </div>
+
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <label
+                          style={{
+                            color: "rgb(30, 15, 165)",
+                            fontWeight: "bold",
+                            fontSize: "24px",
+                            paddingLeft: "15px",
+                          }}
+                        >
+                          Institution
+                        </label>
                         <div className={styles.formGroup1}>
                           <div className={styles.formItem}>
-                            <label>Region:</label>
+                            <label>Institution/General/Board Name:</label>
+                            <input
+                              type="text"
+                              value={formData.institute || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  institute: e.target.value,
+                                })
+                              }
+                              placeholder="Enter Institution/General/Board Name"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Name:</label>
+                            <input
+                              type="text"
+                              value={formData.resourcePerson || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  resourcePerson: e.target.value,
+                                })
+                              }
+                              placeholder="Enter Name"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Designation:</label>
+                            <input
+                              type="text"
+                              value={formData.designation || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  designation: e.target.value,
+                                })
+                              }
+                              placeholder="Enter Designation"
+                            />
+                          </div>
+
+                          <div className={styles.formItem}>
+                            <label>Address:</label>
+                            <input
+                              type="text"
+                              value={formData.address || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  address: e.target.value,
+                                })
+                              }
+                              placeholder="Enter Address"
+                            />
+                          </div>
+                        </div>
+
+                        <div className={styles.formGroup1}>
+                          <div className={styles.formItem}>
+                            <label>Position:</label>
                             <Controller
-                              name="region"
+                              name="position"
                               control={control}
                               render={({ field }) => (
                                 <Select
                                   {...field}
-                                  options={regionOptions}
+                                  options={positionOptions}
                                   value={
-                                    regionOptions.find(
-                                      (opt) => opt.value === formData.region
+                                    positionOptions.find(
+                                      (opt) => opt.value === formData.position
                                     ) || null
                                   }
                                   onChange={(opt) =>
-                                    setFormData({ ...formData, region: opt.value })
+                                    setFormData({
+                                      ...formData,
+                                      position: opt.value,
+                                    })
                                   }
                                   placeholder="-- Select --"
                                   classNamePrefix="controllerSelect"
@@ -677,264 +1740,93 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                           </div>
 
                           <OtherTextField
-                            watchValue={formData.region}
+                            watchValue={formData.position}
                             expectedValue="Others"
-                            name="otherRegion"
-                            label="Other Region"
-                            value={formData?.otherRegion || ""}
+                            name="otherPosition"
+                            label="Other Position"
+                            value={formData?.otherPosition || ""}
                             onChange={(val) =>
-                              setFormData({ ...formData, otherRegion: val })
+                              setFormData({ ...formData, otherPosition: val })
                             }
                             className={styles.formItem}
                           />
-
                           <div className={styles.formItem}>
-                            <label>Mode:</label>
-                            <Controller
-                              name="mode"
-                              control={control}
-                              render={({ field }) => (
-                                <Select
-                                  {...field}
-                                  options={modeOptions}
-                                  value={
-                                    modeOptions.find(
-                                      (opt) => opt.value === formData.mode
-                                    ) || null
-                                  }
-                                  onChange={(opt) =>
-                                    setFormData({ ...formData, mode: opt.value })
-                                  }
-                                  placeholder="-- Select --"
-                                  classNamePrefix="controllerSelect"
-                                  className={styles.controllerSelect}
-                                  isSearchable={true}
-                                  styles={{
-                                    control: (base, state) => ({
-                                      ...base,
-                                      borderColor: state.isFocused
-                                        ? "transparent"
-                                        : "black",
-                                      boxShadow: "none",
-                                    }),
-                                    option: (base) => ({
-                                      ...base,
-                                      backgroundColor: undefined,
-                                      color: undefined,
-                                    }),
-
-                                    placeholder: (base) => ({
-                                      ...base,
-                                      color: "gray",
-                                    }),
-                                  }}
-                                />
-                              )}
+                            <label>From Date</label>
+                            <input
+                              type="date"
+                              value={formData.fromDate || ""}
+                              onChange={(e) => {
+                                setFormData({
+                                  ...formData,
+                                  fromDate: e.target.value,
+                                });
+                                handleFromDate(e);
+                              }}
+                            />
+                          </div>
+                          <div className={styles.formItem}>
+                            <label>To Date</label>
+                            <input
+                              type="date"
+                              value={formData.toDate || ""}
+                              onChange={(e) => {
+                                setFormData({
+                                  ...formData,
+                                  toDate: e.target.value,
+                                });
+                                handleToDate(e);
+                              }}
+                            />
+                          </div>
+                          <div className={styles.formItem}>
+                            <label>Duration (months)</label>
+                            <input
+                              type="number"
+                              value={formData.duration || duration}
+                              readOnly
                             />
                           </div>
                         </div>
+                      </div>
 
-                        <div
-                          className={`${styles.borderFields} ${styles.tabContent}`}
+                      <div
+                        className={`${styles.borderFields} ${styles.tabContent}`}
+                      >
+                        <label
+                          style={{
+                            color: "rgb(30, 15, 165)",
+                            fontWeight: "bold",
+                            fontSize: "24px",
+                            paddingLeft: "15px",
+                          }}
                         >
-                          <label
-                            style={{
-                              color: "rgb(30, 15, 165)",
-                              fontWeight: "bold",
-                              fontSize: "24px",
-                              paddingLeft: "15px",
-                            }}
-                          >
-                            Institution
-                          </label>
-                          <div className={styles.formGroup1}>
-                            <div className={styles.formItem}>
-                              <label>Institution/General/Board Name:</label>
-                              <input
-                                type="text"
-                                value={formData.institute || ""}
-                                onChange={(e) =>
-                                  setFormData({
-                                    ...formData,
-                                    institute: e.target.value,
-                                  })
-                                }
-                                placeholder="Enter Institution/General/Board Name"
-                              />
-                            </div>
-
-                               <div className={styles.formItem}>
-                              <label>Resource Person Name:</label>
-                              <input
-                                type="text"
-                                value={formData.resourcePerson || ""}
-                                onChange={(e) =>
-                                  setFormData({
-                                    ...formData,
-                                    resourcePerson: e.target.value,
-                                  })
-                                }
-                                placeholder="Enter Resource Person Name"
-                              />
-                            </div>
-
-                            <div className={styles.formItem}>
-                              <label>Address:</label>
-                              <input
-                                type="text"
-                                value={formData.address || ""}
-                                onChange={(e) =>
-                                  setFormData({
-                                    ...formData,
-                                    address: e.target.value,
-                                  })
-                                }
-                                placeholder="Enter Address"
-                              />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div
-                          className={`${styles.borderFields} ${styles.tabContent}`}
-                        >
-                          <div className={styles.formGroup1}>
-                            <div className={styles.formItem}>
-                              <label>Position:</label>
-                              <Controller
-                                name="position"
-                                control={control}
-                                render={({ field }) => (
-                                  <Select
-                                    {...field}
-                                    options={positionOptions}
-                                    value={
-                                      positionOptions.find(
-                                        (opt) => opt.value === formData.position
-                                      ) || null
-                                    }
-                                    onChange={(opt) =>
-                                      setFormData({
-                                        ...formData,
-                                        position: opt.value,
-                                      })
-                                    }
-                                    placeholder="-- Select --"
-                                    classNamePrefix="controllerSelect"
-                                    className={styles.controllerSelect}
-                                    isSearchable={true}
-                                    styles={{
-                                      control: (base, state) => ({
-                                        ...base,
-                                        borderColor: state.isFocused
-                                          ? "transparent"
-                                          : "black",
-                                        boxShadow: "none",
-                                      }),
-                                      option: (base) => ({
-                                        ...base,
-                                        backgroundColor: undefined,
-                                        color: undefined,
-                                      }),
-
-                                      placeholder: (base) => ({
-                                        ...base,
-                                        color: "gray",
-                                      }),
-                                    }}
-                                  />
-                                )}
-                              />
-                            </div>
-
-                            <OtherTextField
-                              watchValue={formData.position}
-                              expectedValue="Others"
-                              name="otherPosition"
-                              label="Other Position"
-                              value={formData?.otherPosition || ""}
-                              onChange={(val) =>
-                                setFormData({ ...formData, otherPosition: val })
+                          Nomination Letter
+                        </label>
+                        <div className={styles.formGroup1}>
+                          <div className={styles.formItem}>
+                            <label>Date</label>
+                            <input
+                              type="date"
+                              value={formData.nominationDate || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  nominationDate: e.target.value,
+                                })
                               }
-                              className={styles.formItem}
-                            />
-                            <div className={styles.formItem}>
-                              <label>From Date</label>
-                              <input
-                                type="date"
-                                value={formData.fromDate || ""}
-                                onChange={(e) => {
-                                  setFormData({
-                                    ...formData,
-                                    fromDate: e.target.value,
-                                  });
-                                  handleFromDate(e);
-                                }}
-                              />
-                            </div>
-                            <div className={styles.formItem}>
-                              <label>To Date</label>
-                              <input
-                                type="date"
-                                value={formData.toDate || ""}
-                                onChange={(e) => {
-                                  setFormData({
-                                    ...formData,
-                                    toDate: e.target.value,
-                                  });
-                                  handleToDate(e);
-                                }}
-                              />
-                            </div>
-                            <div className={styles.formItem}>
-                              <label>Duration (months)</label>
-                              <input
-                                type="number"
-                                value={formData.duration || duration}
-                                readOnly
-                              />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div
-                          className={`${styles.borderFields} ${styles.tabContent}`}
-                        >
-                          <label
-                            style={{
-                              color: "rgb(30, 15, 165)",
-                              fontWeight: "bold",
-                              fontSize: "24px",
-                              paddingLeft: "15px",
-                            }}
-                          >
-                            Nomination Letter
-                          </label>
-                          <div className={styles.formGroup1}>
-                            <div className={styles.formItem}>
-                              <label>Date</label>
-                              <input
-                                type="date"
-                                value={formData.nominationDate || ""}
-                                onChange={(e) =>
-                                  setFormData({
-                                    ...formData,
-                                    nominationDate: e.target.value,
-                                  })
-                                }
-                              />
-                            </div>
-                            <UploadPhoto
-                              fieldKey="nominationLetter"
-                              label="Upload Pdf:"
-                              formData={formData}
-                              setFormData={setFormData}
-                              className={` ${styles.formItem}`}
                             />
                           </div>
+                          <UploadPhoto
+                            fieldKey="nominationLetter"
+                            label="Upload Pdf:"
+                            formData={formData}
+                            setFormData={setFormData}
+                            className={` ${styles.formItem}`}
+                          />
                         </div>
-                      </>
-                    )}
+                      </div>
+                    </>
+                  )}
                 </>
               )}
 
@@ -1168,8 +2060,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       style={{
                         color: "rgb(30, 15, 165)",
                         fontWeight: "bold",
-                        fontSize: "16px",
-                        paddingLeft: "1em",
+                        fontSize: "24px",
+                        paddingLeft: "15px",
                       }}
                     >
                       Organizer
@@ -1214,8 +2106,46 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       style={{
                         color: "rgb(30, 15, 165)",
                         fontWeight: "bold",
-                        fontSize: "16px",
-                        paddingLeft: "1em",
+                        fontSize: "24px",
+                        paddingLeft: "15px",
+                      }}
+                    >
+                      Award Application
+                    </label>
+                    <div className={styles.formGroup1}>
+                      <div className={styles.formItem}>
+                        <label>Date:</label>
+                        <input
+                          type="date"
+                          value={formData.awardApplicationDate || ""}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              awardApplicationDate: e.target.value,
+                            })
+                          }
+                        />
+                      </div>
+
+                      <UploadPhoto
+                        fieldKey="applicationAward"
+                        label="Upload Pdf:"
+                        formData={formData}
+                        setFormData={setFormData}
+                        className={` ${styles.formItem}`}
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    className={`${styles.borderFields} ${styles.tabContent}`}
+                  >
+                    <label
+                      style={{
+                        color: "rgb(30, 15, 165)",
+                        fontWeight: "bold",
+                        fontSize: "24px",
+                        paddingLeft: "15px",
                       }}
                     >
                       Awarding Event
@@ -1259,46 +2189,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       style={{
                         color: "rgb(30, 15, 165)",
                         fontWeight: "bold",
-                        fontSize: "16px",
-                        paddingLeft: "1em",
-                      }}
-                    >
-                      Award Application
-                    </label>
-                    <div className={styles.formGroup1}>
-                      <div className={styles.formItem}>
-                        <label>Date:</label>
-                        <input
-                          type="date"
-                          value={formData.awardApplicationDate || ""}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              awardApplicationDate: e.target.value,
-                            })
-                          }
-                        />
-                      </div>
-
-                      <UploadPhoto
-                        fieldKey="applicationAward"
-                        label="Upload Pdf:"
-                        formData={formData}
-                        setFormData={setFormData}
-                        className={` ${styles.formItem}`}
-                      />
-                    </div>
-                  </div>
-
-                  <div
-                    className={`${styles.borderFields} ${styles.tabContent}`}
-                  >
-                    <label
-                      style={{
-                        color: "rgb(30, 15, 165)",
-                        fontWeight: "bold",
-                        fontSize: "16px",
-                        paddingLeft: "1em",
+                        fontSize: "24px",
+                        paddingLeft: "15px",
                       }}
                     >
                       University Sanction Letter
@@ -1335,8 +2227,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       style={{
                         color: "rgb(30, 15, 165)",
                         fontWeight: "bold",
-                        fontSize: "16px",
-                        paddingLeft: "1em",
+                        fontSize: "24px",
+                        paddingLeft: "15px",
                       }}
                     >
                       Paper/Poster/Abstract
@@ -1373,8 +2265,8 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       style={{
                         color: "rgb(30, 15, 165)",
                         fontWeight: "bold",
-                        fontSize: "16px",
-                        paddingLeft: "1em",
+                        fontSize: "24px",
+                        paddingLeft: "15px",
                       }}
                     >
                       Photos
@@ -1382,7 +2274,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                     <div className={styles.formGroup2}>
                       <UploadPhoto
                         fieldKey="photosOne"
-                        label="Award Receiving Photo(GeoTagged):"
+                        label="Award Receiving Photo:"
                         formData={formData}
                         setFormData={setFormData}
                         className={` ${styles.formItem}`}

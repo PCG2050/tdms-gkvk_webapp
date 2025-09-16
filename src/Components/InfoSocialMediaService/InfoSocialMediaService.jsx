@@ -7,6 +7,7 @@ import styles1 from "/src/Styles/Stepper.module.css";
 import { FaArrowUp, FaArrowDown,FaArrowLeft } from "react-icons/fa";
 import Header from "/src/Layouts/Header";
 import NumberField from "/src/Layouts/NumberField";
+import OtherTextField from "/src/Layouts/OtherTextField";
 
 import UploadPhoto from "../../Layouts/UploadPhoto";
 
@@ -63,35 +64,39 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Consultancy", label: "Consultancy" },
     { value: "WhatsApp", label: "WhatsApp" },
     { value: "SMS", label: "SMS" },
+    { value: "LinkedIn", label: "LinkedIn" },
+    { value: "Instagram", label: "Instagram" },
+    { value: "YouTube", label: "YouTube" },
   ];
 
   const RelatedToOptions = [
-    { value: "OFT", label: "OFT" },
-    { value: "FLD", label: "FLD" },
+    { value: "CapacityBuilding", label: "Capacity Building" },
+    { value: "Others", label: "Others" },
     { value: "Training", label: "Training" },
     { value: "Project", label: "Project" },
-    { value: "FFS", label: "FFS" },
     { value: "ExtensionActivity", label: "Extension Activity" },
   ];
 
   const ExtensionActivityOptions = [
-    { value: "CCINM", label: "CCINM " },
-    { value: "Conference", label: "Conference " },
-    { value: "seminars", label: "seminars " },
-    { value: "symposia", label: "symposia " },
-    { value: "workshops", label: "workshops " },
-    { value: "On Farm Testing", label: "On Farm Testing " },
-    { value: "Demonstration", label: "Demonstration " },
-    { value: "training programmes", label: "training programmes " },
-    { value: "winter school", label: "winter school " },
-    { value: "summer school", label: "summer school " },
-    { value: "FFS", label: "FFS " },
-    { value: "Awareness Programme", label: "Awareness Programme " },
-    { value: "Walkathon", label: "Walkathon " },
-    { value: "Brainstorming session", label: "Brainstorming session " },
-    { value: "Conclave", label: "Conclave " },
-    { value: "Congress", label: "Congress " },
-    { value: "Campaign", label: "Campaign " },
+    { value: "Nutrigarden", label: "Nutrigarden" },
+    { value: "EDP", label: "EDP" },
+    { value: "CCINM", label: "CCINM" },
+    { value: "Conference", label: "Conference" },
+    { value: "seminars", label: "seminars" },
+    { value: "symposia", label: "symposia" },
+    { value: "workshops", label: "workshops" },
+    { value: "On Farm Testing", label: "On Farm Testing" },
+    { value: "Demonstration", label: "Demonstration" },
+    { value: "training programmes", label: "training programmes" },
+    { value: "winter school", label: "winter school" },
+    { value: "summer school", label: "summer school" },
+    { value: "FFS", label: "FFS" },
+    { value: "Awareness Programme", label: "Awareness Programme" },
+    { value: "Walkathon", label: "Walkathon" },
+    { value: "Brainstorming session", label: "Brainstorming session" },
+    { value: "Conclave", label: "Conclave" },
+    { value: "Congress", label: "Congress" },
+    { value: "Campaign", label: "Campaign" },
     { value: "meeting", label: "meeting " },
     { value: "Exhibition", label: "Exhibition " },
     { value: "Mela's", label: "Mela's " },
@@ -155,6 +160,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
     { value: "RuralYouths", label: "Rural Youths" },
     { value: "ExtensionPersonnel", label: "Extension Personnel" },
     { value: "Youths", label: "Youths" },
+    { value: "Others", label: "Others" },
   ];
 
   // Watching dropdown selections
@@ -261,6 +267,18 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                         />
                       </div>
 
+                       <OtherTextField
+                        watchValue={formData.relatedTo}
+                        expectedValue="Others"
+                        name="otherRelatedTo"
+                        label="Related to:"
+                        value={formData?.otherRelatedTo || ""}
+                        onChange={(val) =>
+                          setFormData({ ...formData, otherRelatedTo: val })
+                        }
+                        className={styles.formItem}
+                      />
+
                       <div className={styles.formItem}>
                         <label>Extension Activity:</label>
                         <Controller
@@ -350,6 +368,17 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                           )}
                         />
                       </div>
+                        <OtherTextField
+                        watchValue={formData.particular}
+                        expectedValue="Others"
+                        name="otherParticular"
+                        label="Other Particular:"
+                        value={formData?.otherParticular || ""}
+                        onChange={(val) =>
+                          setFormData({ ...formData, otherParticular: val })
+                        }
+                        className={styles.formItem}
+                      />
 
                       <div className={styles.formItem}>
                         <label>Mode and Outreach:</label>
@@ -432,6 +461,18 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                         />
                       </div>
 
+                      <OtherTextField
+                        watchValue={formData.relatedTo}
+                        expectedValue="Others"
+                        name="otherRelatedTo"
+                        label="Related to:"
+                        value={formData?.otherRelatedTo || ""}
+                        onChange={(val) =>
+                          setFormData({ ...formData, otherRelatedTo: val })
+                        }
+                        className={styles.formItem}
+                      />
+
                       <div className={styles.formItem}>
                         <label>Location:</label>
                         <input
@@ -490,6 +531,20 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                           )}
                         />
                       </div>
+                      <OtherTextField
+                        watchValue={formData.particular}
+                        expectedValue="Others"
+                        name="otherParticular"
+                        label="Other Particular:"
+                        value={formData?.otherParticular || ""}
+                        onChange={(val) =>
+                          setFormData({ ...formData, otherParticular: val })
+                        }
+                        className={styles.formItem}
+                      />
+
+
+                      
 
                       <div className={styles.formItem}>
                         <label>Mode and Outreach:</label>
