@@ -7,7 +7,7 @@ const Publisher = ({ formData = {}, setFormData }) => {
     
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
          <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="publisher"> Publisher</label>
+          <label htmlFor="publisher" style={{fontSize:"24px", paddingLeft:"30px"}}> Publisher</label>
           </div>
         <div className={`${styles.formGroup1}`}>
           
