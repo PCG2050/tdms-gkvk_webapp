@@ -58,7 +58,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Method demonstration", label: "Method demonstration" },
     { value: "Skill demonstration", label: "Skill demonstration" },
     { value: "Annual Group Meeting", label: "Annual Group Meeting " },
-   
+
     { value: "STRY", label: "STRY" },
     { value: "ARYA", label: "ARYA" },
     { value: "NICRA", label: "NICRA" },
@@ -72,20 +72,20 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "ASCI", label: "ASCI" },
     { value: "CCINM", label: "CCINM" },
     { value: "IFS", label: "IFS" },
-    { value: "one year diploma", label: "one year diploma" },
+    { value: "one year diploma", label: "One Year Diploma" },
     { value: "PGDA", label: "PGDA" },
     { value: "FLD", label: "FLD" },
     { value: "On Farm Testing(OFT)", label: "On Farm Testing(OFT)" },
-    { value: "Organic farming (Postal)", label: "Organic farming (Postal)" },
+    { value: "Organic farming (Postal)", label: "Organic Farming (Postal)" },
     { value: "Bee Keeping", label: "Bee Keeping" },
-    { value: "Human health", label: "Human health" },
+    { value: "Human health", label: "Human Health" },
     { value: "Animal Health", label: "Animal Health" },
-    { value: "Soil health", label: "Soil health" },
-    { value: "Other mela's", label: "Other mela's" },
-    
-    { value: "Diagnostic field visit", label: "Diagnostic field visit" },
-    { value: "Exposure visit", label: "Exposure visit" },
-    { value: "RSK visit", label: "RSK visit" },
+    { value: "Soil health", label: "Soil Health" },
+    { value: "Other mela's", label: "Other Mela's" },
+
+    { value: "Diagnostic field visit", label: "Diagnostic Field Visit" },
+    { value: "Exposure visit", label: "Exposure Visit" },
+    { value: "RSK visit", label: "RSK Visit" },
     { value: "Other", label: "Other" },
   ];
 
@@ -148,17 +148,17 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const EventOptions = [
-    { value: "International women's day", label: "International women's day" },
-    { value: "World water day", label: "World water day" },
-    { value: "Environmental day", label: "Environmental day" },
-    { value: "Breast feeding week", label: "Breast feeding week" },
-    { value: "National nutrition week", label: "National nutrition week" },
-    { value: "World food day", label: "World food day" },
-    { value: "Parthenium awareness week", label: "Parthenium awareness week" },
-    { value: "Women in agril day", label: "Women in agril day" },
-    { value: "Kisan day", label: "Kisan day" },
+    { value: "International women's day", label: "International Women's Day" },
+    { value: "World water day", label: "World Water Day" },
+    { value: "Environmental day", label: "Environmental Day" },
+    { value: "Breast feeding week", label: "Breast Feeding Week" },
+    { value: "National nutrition week", label: "National Nutrition Week" },
+    { value: "World food day", label: "World Food Day" },
+    { value: "Parthenium awareness week", label: "Parthenium Awareness Week" },
+    { value: "Women in agril day", label: "Women in Agril Day" },
+    { value: "Kisan day", label: "Kisan Day" },
     { value: "Soil Health Day", label: "Soil Health Day" },
-    { value: "Swatchhata abhiyana", label: "Swatchhata abhiyana" },
+    { value: "Swatchhata abhiyana", label: "Swatchhata Abhiyana" },
     { value: "Other", label: "Other" },
   ];
 
@@ -184,39 +184,39 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   const categoryOptions = [
 
     { value: "Conference", label: "Conference " },
-    { value: "seminars", label: "seminars " },
-    { value: "symposia", label: "symposia " },
-    { value: "workshops", label: "workshops " },
+    { value: "seminars", label: "Seminars " },
+    { value: "symposia", label: "Symposia " },
+    { value: "workshops", label: "Workshops " },
     { value: "Testing / Trials", label: "Testing / Trials" },
     { value: "Demonstration", label: "Demonstration " },
-    { value: "training programmes", label: "training programmes " },
-    { value: "winter school", label: "winter school " },
-    { value: "summer school", label: "summer school " },
+    { value: "training programmes", label: "Training Programmes " },
+    { value: "winter school", label: "Winter School " },
+    { value: "summer school", label: "Summer School " },
     { value: "Awareness Programme", label: "Awareness Programme " },
     { value: "Walkathon", label: "Walkathon " },
-    { value: "Brainstorming session", label: "Brainstorming session " },
+    { value: "Brainstorming session", label: "Brainstorming Session " },
     { value: "Conclave", label: "Conclave " },
     { value: "Congress", label: "Congress " },
     { value: "Campaign", label: "Campaign " },
-    { value: "meeting", label: "meeting " },
+    { value: "meeting", label: "Meeting " },
     { value: "Exhibition", label: "Exhibition " },
     { value: "Mela's", label: "Mela's " },
-    { value: "Field days", label: "Field days " },
+    { value: "Field days", label: "Field Days " },
 
-    { value: "Group discussion", label: "Group discussion " },
+    { value: "Group discussion", label: "Group Discussion " },
     { value: "Visits", label: "Visits " },
-    { value: "Educational tour", label: "Educational tour " },
+    { value: "Educational tour", label: "Educational Tour " },
     {
       value: "Important events/ days/ programs",
-      label: "Important events/ days/ programs ",
+      label: "Important Events/ Days/ Programs ",
     },
     { value: "Camps", label: "Camps " },
-    { value: "Diploma courses", label: "Diploma courses" },
+    { value: "Diploma courses", label: "Diploma Courses" },
     { value: "Certificate Courses", label: "Certificate Courses" },
-    { value: "Summer Special courses", label: "Summer Special courses" },
+    { value: "Summer Special courses", label: "Summer Special Courses" },
     { value: "Orientation Programmes", label: "Orientation Programmes" },
     // { value: "Collaborative Programs", label: "Collaborative Programs" },
-    { value: "Short term course", label: "Short term course" },
+    { value: "Short term course", label: "Short Term Course" },
     { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "Other", label: "Other" },
   ];
@@ -224,7 +224,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   const CollaborativeProgramsOptions = [
     { value: "Kharif Campaigns", label: "Kharif Campaigns" },
     { value: "Bhoochetana ", label: "Bhoochetana " },
-    { value: "ATMA activities ", label: "ATMA activities " },
+    { value: "ATMA activities ", label: "ATMA Activities " },
     { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
     { value: "Other", label: "Other" },
   ];
@@ -283,7 +283,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "ICAR-Adhoc", label: "ICAR-Adhoc" },
     { value: "ICAR-Emeritus", label: "ICAR-Emeritus" },
     { value: "AICRP", label: "AICRP" },
-    { value: "AICRP - voluntary center", label: "AICRP - voluntary center" },
+    { value: "AICRP - voluntary center", label: "AICRP - Voluntary Center" },
     { value: "University", label: "University" },
     { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "Other", label: "Others" },
@@ -302,8 +302,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Herbicide", label: "Herbicide" },
     { value: "Fungicide", label: "Fungicide" },
     { value: "Insecticide", label: "Insecticide" },
-    { value: "Seed germination", label: "Seed germination" },
-    { value: "Seed pathogen", label: "Seed pathogen" },
+    { value: "Seed germination", label: "Seed Germination" },
+    { value: "Seed pathogen", label: "Seed Pathogen" },
     { value: "Aracicide", label: "Aracicide" },
     { value: "Biofertilizer", label: "Biofertilizer" },
     { value: "Equipments", label: "Equipments" },
@@ -316,8 +316,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   const sourceInfoOptions = [
     { value: "Project", label: "Project" },
     { value: "Student Research work", label: "Student Research work" },
-    { value: "Review articles", label: "Review articles" },
-    { value: "Extension work", label: "Extension work" },
+    { value: "Review articles", label: "Review Articles" },
+    { value: "Extension work", label: "Extension Work" },
     { value: "Other", label: "Others" },
   ];
 
@@ -748,78 +748,6 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 )}
 
                 <div className={styles.formItem}>
-                  <label>Name of Sponsored org:</label>
-                  <input
-                    type="text"
-                    value={formData?.sponsoredName || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, sponsoredName: e.target.value })
-                    }
-                    placeholder="Enter Name of Sponsored org"
-                  />
-                </div>
-
-                <div className={styles.formItem}>
-                  {/* <label>Title :</label> */}
-
-                  <RequiredLabel label="Title" value={formData.title} />
-                  <input
-                    type="text"
-                    value={formData?.title || ""}
-                    onChange={(e) =>
-                      setFormData({ ...formData, title: e.target.value })
-                    }
-                    placeholder="Enter Title"
-                  />
-                </div>
-
-                <div className={styles.formItem}>
-                  <label>Mode:</label>
-                  <Controller
-                    name="modeOfTraining"
-                    control={control}
-                    // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                    render={({ field }) => (
-                      <Select
-                        {...field}
-                        options={TrainingModeOptions}
-                        value={
-                          TrainingModeOptions.find(
-                            (opt) => opt.value === formData.modeOfTraining
-                          ) || null
-                        }
-                        onChange={(opt) =>
-                          setFormData({ ...formData, modeOfTraining: opt.value })
-                        }
-                        placeholder="-- Select --"
-                        classNamePrefix="controllerSelect"
-                        className={styles.controllerSelect}
-                        isSearchable={true}
-                        styles={{
-                          control: (base, state) => ({
-                            ...base,
-                            borderColor: state.isFocused
-                              ? "transparent"
-                              : "black",
-                            boxShadow: "none",
-                          }),
-                          option: (base) => ({
-                            ...base,
-                            backgroundColor: undefined,
-                            color: undefined,
-                          }),
-
-                          placeholder: (base) => ({
-                            ...base,
-                            color: "gray",
-                          }),
-                        }}
-                      />
-                    )}
-                  />
-                </div>
-
-                <div className={styles.formItem}>
                   <label>Type:</label>
                   <Controller
                     name="Type"
@@ -935,7 +863,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 )}
 
                 {
-                  formData.type === "Collaborative"&& (
+                  formData.type === "Collaborative" && (
                     <>
                       <div className={styles.formSubItem}>
                         <label>Collaborative Programs Option:</label>
@@ -1020,64 +948,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   formData.prgrmType === "Organized") &&
                   formData.category !== "Important events/ days/ programs" && (
                     <>
-                      <div className={styles.formItem}>
-                        <label>Thematic Area :</label>
-                        <Controller
-                          name="theme"
-                          control={control}
-                          // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                          render={({ field }) => (
-                            <Select
-                              {...field}
-                              options={ThemeOptions}
-                              value={
-                                ThemeOptions.find(
-                                  (opt) => opt.value === formData.theme
-                                ) || null
-                              }
-                              onChange={(opt) =>
-                                setFormData({ ...formData, theme: opt.value })
-                              }
-                              placeholder="-- Select --"
-                              classNamePrefix="controllerSelect"
-                              className={styles.controllerSelect}
-                              isSearchable={true}
-                              styles={{
-                                control: (base, state) => ({
-                                  ...base,
-                                  borderColor: state.isFocused
-                                    ? "transparent"
-                                    : "black",
-                                  boxShadow: "none",
-                                }),
-                                option: (base) => ({
-                                  ...base,
-                                  backgroundColor: undefined,
-                                  color: undefined,
-                                }),
 
-                                placeholder: (base) => ({
-                                  ...base,
-                                  color: "gray",
-                                }),
-                              }}
-                            />
-                          )}
-                        />
-                      </div>
-
-                      <OtherTextField
-                        watchValue={formData.theme}
-                        expectedValue="Other"
-                        register={register}
-                        name="otherTheme"
-                        label="Other Thematic Area"
-                        value={formData?.otherTheme || ""}
-                        onChange={(val) =>
-                          setFormData({ ...formData, otherTheme: val })
-                        }
-                        className={styles.formItem}
-                      />
 
                       <div className={styles.formItem}>
                         <label> Theme:</label>
@@ -1389,8 +1260,143 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                           />
                         </>
                       )}
+
+                      <div className={styles.formItem}>
+                        <label>Thematic Area :</label>
+                        <Controller
+                          name="theme"
+                          control={control}
+                          // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                          render={({ field }) => (
+                            <Select
+                              {...field}
+                              options={ThemeOptions}
+                              value={
+                                ThemeOptions.find(
+                                  (opt) => opt.value === formData.theme
+                                ) || null
+                              }
+                              onChange={(opt) =>
+                                setFormData({ ...formData, theme: opt.value })
+                              }
+                              placeholder="-- Select --"
+                              classNamePrefix="controllerSelect"
+                              className={styles.controllerSelect}
+                              isSearchable={true}
+                              styles={{
+                                control: (base, state) => ({
+                                  ...base,
+                                  borderColor: state.isFocused
+                                    ? "transparent"
+                                    : "black",
+                                  boxShadow: "none",
+                                }),
+                                option: (base) => ({
+                                  ...base,
+                                  backgroundColor: undefined,
+                                  color: undefined,
+                                }),
+
+                                placeholder: (base) => ({
+                                  ...base,
+                                  color: "gray",
+                                }),
+                              }}
+                            />
+                          )}
+                        />
+                      </div>
+
+                      <OtherTextField
+                        watchValue={formData.theme}
+                        expectedValue="Other"
+                        register={register}
+                        name="otherTheme"
+                        label="Other Thematic Area"
+                        value={formData?.otherTheme || ""}
+                        onChange={(val) =>
+                          setFormData({ ...formData, otherTheme: val })
+                        }
+                        className={styles.formItem}
+                      />
                     </>
                   )}
+
+                <div className={styles.formItem}>
+                  <label>Name of Sponsored org:</label>
+                  <input
+                    type="text"
+                    value={formData?.sponsoredName || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, sponsoredName: e.target.value })
+                    }
+                    placeholder="Enter Name of Sponsored org"
+                  />
+                </div>
+
+                <div className={styles.formItem}>
+                  {/* <label>Title :</label> */}
+
+                  <RequiredLabel label="Title" value={formData.title} />
+                  <input
+                    type="text"
+                    value={formData?.title || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, title: e.target.value })
+                    }
+                    placeholder="Enter Title"
+                  />
+                </div>
+
+                <div className={styles.formItem}>
+                  <label>Mode:</label>
+                  <Controller
+                    name="modeOfTraining"
+                    control={control}
+                    // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={TrainingModeOptions}
+                        value={
+                          TrainingModeOptions.find(
+                            (opt) => opt.value === formData.modeOfTraining
+                          ) || null
+                        }
+                        onChange={(opt) =>
+                          setFormData({ ...formData, modeOfTraining: opt.value })
+                        }
+                        placeholder="-- Select --"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused
+                              ? "transparent"
+                              : "black",
+                            boxShadow: "none",
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
+                </div>
+
+
+
+
 
                 <div className={styles.formItem}>
 
@@ -1849,7 +1855,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       className={`${styles.borderFields} ${styles.tabContent}`}
                     >
                       <div className={` ${styles.formGroup3}`}>
-                        <label htmlFor="result" className= {styles.subHead}> Result</label>
+                        <label htmlFor="result" className={styles.subHead}> Result</label>
                       </div>
                       {(formData.prgrmType === "Organized" ||
                         formData.prgrmType === "Participated") &&
@@ -1963,34 +1969,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   </>
                 )}
 
-              <div className={`${styles.borderFields} ${styles.tabContent}`}>
-                <div className={` ${styles.formGroup3}`}>
-                  <label htmlFor="fundSanction" className= {styles.subHead}> Funds Sanction Letter</label>
-                </div>
 
-                <div className={`${styles.formGroup1}`}>
-                  <div className={styles.formItem}>
-                    <label>Date:</label>
-                    <input
-                      type="date"
-                      value={formData?.fundSanctionDate || ""}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          fundSanctionDate: e.target.value,
-                        })
-                      }
-                    />
-                  </div>
-
-                  <UploadPhoto
-                    fieldKey="fundSanctionPhoto"
-                    label="Upload Photo:"
-                    formData={formData}
-                    setFormData={setFormData}
-                  />
-                </div>
-              </div>
             </>
           )}
       </div>
@@ -1999,7 +1978,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="uniSanctionLetter" className= {styles.subHead}> Organizer</label>
+              <label htmlFor="uniSanctionLetter" className={styles.subHead}> Organizer</label>
             </div>
 
             <div className={`${styles.formGroup2}`}>
@@ -2193,7 +2172,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="paper" className= {styles.subHead}> Paper / Poster / Abstract</label>
+              <label htmlFor="paper" className={styles.subHead}> Paper / Poster / Abstract</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2219,7 +2198,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="uniPermissionLtr" className= {styles.subHead}> University Permission Letter</label>
+              <label htmlFor="uniPermissionLtr" className={styles.subHead}> University Permission Letter</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2253,7 +2232,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           <>
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={` ${styles.formGroup3}`}>
-                <label htmlFor="proposal" className= {styles.subHead}> Proposal</label>
+                <label htmlFor="proposal" className={styles.subHead}> Proposal</label>
               </div>
 
               <div className={`${styles.formGroup1}`}>
@@ -2286,7 +2265,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="uniSanctionLetter" className= {styles.subHead}>
+              <label htmlFor="uniSanctionLetter" className={styles.subHead}>
                 {" "}
                 University Sanction Letter
               </label>
@@ -2322,7 +2301,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`}>
-              <label htmlFor="testingSpecification" className= {styles.subHead}>
+              <label htmlFor="testingSpecification" className={styles.subHead}>
                 Trial Specification Sent
               </label>
             </div>
@@ -2352,7 +2331,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           </div>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`} >
-              <label htmlFor="testingSanction" className= {styles.subHead}>Testing Sanction Letter</label>
+              <label htmlFor="testingSanction" className={styles.subHead}>Testing Sanction Letter</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2385,7 +2364,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
         <>
           <div className={`${styles.borderFields} ${styles.tabContent}`}>
             <div className={` ${styles.formGroup3}`} >
-              <label htmlFor="projectSanction" className= {styles.subHead}>Project Sanction Letter</label>
+              <label htmlFor="projectSanction" className={styles.subHead}>Project Sanction Letter</label>
             </div>
 
             <div className={`${styles.formGroup1}`}>
@@ -2419,7 +2398,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           <>
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={` ${styles.formGroup3}`}>
-                <label htmlFor="universityImpl" className= {styles.subHead}>
+                <label htmlFor="universityImpl" className={styles.subHead}>
                   {" "}
                   University Implementation Letter
                 </label>
@@ -2448,7 +2427,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={` ${styles.formGroup3}`}>
-                <label htmlFor="yearlyRelease" className= {styles.subHead}> Yearly Release</label>
+                <label htmlFor="yearlyRelease" className={styles.subHead}> Yearly Release</label>
               </div>
               <div className={`${styles.formGroup1}`}>
                 <div className={styles.formItem}>
@@ -2532,7 +2511,40 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
           </>
         )}
 
+      {(formData.prgrmType === "Organized" ||
+        formData.prgrmType === "Participated" ||
+        formData.prgrmType === "Projects" ||
+        formData.prgrmType === "Testing Trial") && (
 
+          <div className={`${styles.borderFields} ${styles.tabContent}`}>
+            <div className={` ${styles.formGroup3}`}>
+              <label htmlFor="fundSanction" className={styles.subHead}> Funds Sanction Letter</label>
+            </div>
+
+            <div className={`${styles.formGroup1}`}>
+              <div className={styles.formItem}>
+                <label>Date:</label>
+                <input
+                  type="date"
+                  value={formData?.fundSanctionDate || ""}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      fundSanctionDate: e.target.value,
+                    })
+                  }
+                />
+              </div>
+
+              <UploadPhoto
+                fieldKey="fundSanctionPhoto"
+                label="Upload Photo:"
+                formData={formData}
+                setFormData={setFormData}
+              />
+            </div>
+          </div>
+        )}
     </>
   );
 };

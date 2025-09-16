@@ -1348,7 +1348,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                         </div>
 
                         <div className={styles.formItem}>
-                          <label>Founds Generated</label>
+                          <label>Funds Generated</label>
                           <NumberField
                             value={hostelEntry.fundsgenerated || 0}
                             onChange={(val) =>

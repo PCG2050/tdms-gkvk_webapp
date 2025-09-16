@@ -314,69 +314,6 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
 
         </div>
 
-
-
-        <div className={`${styles.borderFields} ${styles.tabContent}`} >
-          <div className={` ${styles.formGroup3}`} >
-            <label htmlFor='proposal' className= {styles.subHead} > Proposal
-            </label>
-          </div>
-
-          <div className={`${styles.formGroup1}`} >
-            <div className={styles.formItem}>
-              <label>Date:</label>
-              <input
-                type="date"
-                value={formData?.proposalDate || ""}
-                onChange={(e) =>
-                  setFormData({ ...formData, proposalDate: e.target.value })
-                }
-
-              />
-
-            </div>
-
-            <UploadPhoto
-              fieldKey="programProposalPhoto"
-              label="Upload Photo:"
-              formData={formData}
-              setFormData={setFormData}
-            />
-
-
-          </div>
-        </div>
-
-        <div className={`${styles.borderFields} ${styles.tabContent}`} >
-          <div className={` ${styles.formGroup3}`} >
-            <label htmlFor='sanctionLetter' className= {styles.subHead} > University Sanction Letter
-            </label>
-          </div>
-
-          <div className={`${styles.formGroup1}`} >
-            <div className={styles.formItem}>
-              <label>Date:</label>
-              <input
-                type="date"
-                value={formData?.sanctionDate || ""}
-                onChange={(e) =>
-                  setFormData({ ...formData, sanctionDate: e.target.value })
-                }
-
-              />
-
-            </div>
-
-            <UploadPhoto
-              fieldKey="universitySanctionPhoto"
-              label="Upload Photo:"
-              formData={formData}
-              setFormData={setFormData}
-            />
-
-          </div>
-        </div>
-
         <div className={styles.formGroup5}>
           <div className={styles.formItem5Label}>
             <label >Topics Covered in Class</label>

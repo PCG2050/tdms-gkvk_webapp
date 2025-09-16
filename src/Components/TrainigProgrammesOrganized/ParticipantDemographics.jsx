@@ -288,9 +288,9 @@ const ParticipantDemographics = () => {
                             {[
 
                               { name: "male_scst", label: "SC/ST" },
-                              { name: "stayedInHostel_MaleScst", label: "Styed In Hostel" },
+                              { name: "stayedInHostel_MaleScst", label: "Stayed In Hostel" },
                               { name: "male_gen", label: "Gen" },
-                              { name: "stayedInHostel_MaleGen", label: "Styed In Hostel" },
+                              { name: "stayedInHostel_MaleGen", label: "Stayed In Hostel" },
 
                             ].map((field) => (
                               <div key={field.name} className={styles.formItemNumber}>
@@ -319,9 +319,9 @@ const ParticipantDemographics = () => {
 
 
                               { name: "female_scst", label: "SC/ST" },
-                              { name: "stayedInHostel_FemaleScst", label: "Styed In Hostel" },
+                              { name: "stayedInHostel_FemaleScst", label: "Stayed In Hostel" },
                               { name: "female_gen", label: "Gen" },
-                              { name: "stayedInHostel_FemaleGen", label: "Styed In Hostel" },
+                              { name: "stayedInHostel_FemaleGen", label: "Stayed In Hostel" },
                             ].map((field) => (
 
                               <div key={field.name} className={styles.formItemNumber}>
