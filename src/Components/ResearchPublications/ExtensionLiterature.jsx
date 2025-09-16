@@ -130,12 +130,21 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
             borderRadius: "8px",
           }}
         >
+  <h2
+                          style={{
+                            textAlign: "center",
+                            marginBottom: "10px",
+                            color: "rgb(30, 15, 165)",
+                          }}
+                        >
+                          {editIndex !== null ? "Edit Entry" : "Add Entry"}
+                        </h2>
 
           <div className={styles.formGroup1}>
 
             <div className={`${styles.formItem} ${styles.paddingDialog}`}>
-              <label style={{ paddingLeft: '5em', fontSize: "20px" }}>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
-              <span style={{ height: '1px', width: '100%', backgroundColor: 'gray', marginBottom: '1em' }}></span>
+             
+             
 
               <label>
                 Date:</label>
@@ -155,18 +164,20 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                     setExtensionLiterature({ ...extensionLiterature, extensionPubName: e.target.value })
                   }
                   style={{ width: "100%", padding: "6px" }}
+                   placeholder="Enter Publication  Name"
                 />
+               
              
 
               <label style={{marginTop: "1em"}}>Number sold / distributed:</label>
               <NumberField
-                value={extensionLiterature.numberSoldOrDistributed}
+                value={extensionLiterature.numberSoldOrDistributed || 0} 
                 onChange={(val) => setExtensionLiterature({ ...extensionLiterature, numberSoldOrDistributed: val })}
               />
 
               <label style={{marginTop: "1em"}}>Total Number of farmers:</label>
               <NumberField
-                value={extensionLiterature.totalNumberOfFarmers}
+                value={extensionLiterature.totalNumberOfFarmers || 0}
                 onChange={(val) => setExtensionLiterature({ ...extensionLiterature, totalNumberOfFarmers: val })}
               />
 

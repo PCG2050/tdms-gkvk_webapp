@@ -51,11 +51,14 @@ const Publications = ({ formData = {}, setFormData }) => {
     { value: "Papers", label: "Papers" },
     { value: "Online", label: "Online" },
     { value: "Hardcopy", label: "Hardcopy" },
+    { value: "Magazine", label: "Magazine" },
+    { value: "localNewsPaper", label: "Local News Paper" },
     { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
   ];
 
   const regionOptions = [
+    { value: "District", label: "District" },
     { value: "State", label: "State" },
     { value: "National", label: "National" },
     { value: "InterNational", label: "InterNational" },
@@ -108,7 +111,10 @@ const Publications = ({ formData = {}, setFormData }) => {
     { value: "Group discussion", label: "Group discussion " },
     { value: "Visits", label: "Visits " },
     { value: "Educational tour", label: "Educational tour " },
-    { value: "Important events/ days/ programs", label: "Important events/ days/ programs " },
+    {
+      value: "Important events/ days/ programs",
+      label: "Important events/ days/ programs ",
+    },
     { value: "Camps", label: "Camps " },
     { value: "Diploma courses", label: "Diploma courses" },
     { value: "Certificate Courses", label: "Certificate Courses" },
@@ -146,7 +152,34 @@ const Publications = ({ formData = {}, setFormData }) => {
     { value: "Equipments", label: "Equipments" },
     { value: "Fertilizer", label: "Fertilizer" },
     { value: "Form Trials Conducted", label: "Form Trials Conducted" },
+  ];
 
+  const magazineTypes = [
+    { value: "Sudha", label: "Sudha" },
+    { value: "Roopatara", label: "Roopatara" },
+    { value: "VishwaKannada", label: "Vishwa Kannada" },
+    { value: "Taranga", label: "Taranga" },
+    { value: "Grihshobha", label: "Grihshobha" },
+    { value: "StreeJagan", label: "Stree Jagan" },
+    { value: "TheWeek", label: "The Week" },
+    { value: "IndiaToday", label: "India Today" },
+  ];
+
+  const newsPaperTypes = [
+    { value: "Prajavani", label: "Prajavani" },
+    { value: "VijayaKarnataka", label: "Vijaya Karnataka" },
+    { value: "Udayavani", label: "Udayavani" },
+    { value: "SamyukthaKarnataka", label: "Samyuktha Karnataka" },
+    { value: "Vijayavani", label: "Vijayavani" },
+    { value: "KannadaPrabha", label: "Kannada Prabha" },
+    { value: "Varthabharathi", label: "Varthabharathi" },
+    { value: "HosaDigantha", label: "Hosa Digantha" },
+    { value: "Vishwavani", label: "Vishwavani" },
+    { value: "Sanjevani", label: "Sanjevani" },
+    { value: "MangaluruSamchara", label: "Mangaluru Samachara" },
+    { value: "DeccanHerald", label: "Deccan Herald" },
+    { value: "TheNewIndianExpress", label: "The New Indian Express" },
+    { value: "TheHindu", label: "The Hindu" },
   ];
 
   const handleFileChange = (e, key) => {
@@ -165,9 +198,7 @@ const Publications = ({ formData = {}, setFormData }) => {
     }
   };
   return (
-    
     <>
-   
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={`${styles.formGroup1}`}>
           <div className={styles.formItem}>
@@ -292,6 +323,104 @@ const Publications = ({ formData = {}, setFormData }) => {
             className={styles.formItem}
           />
 
+          {formData.modeOfPublication == "Magazine" && (
+            <>
+              <div className={styles.formItem}>
+                <label>Magazine:</label>
+                <Controller
+                  name="magazine"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={magazineTypes}
+                      value={
+                        magazineTypes.find(
+                          (opt) => opt.value === formData.magazine
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, magazine: opt.value })
+                      }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused
+                            ? "transparent"
+                            : "black",
+                          boxShadow: "none",
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
+
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
+            </>
+          )}
+
+          {formData.modeOfPublication == "localNewsPaper" && (
+            <>
+              <div className={styles.formItem}>
+                <label>Local News Paper:</label>
+                <Controller
+                  name="localnewspaper"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={newsPaperTypes}
+                      value={
+                        newsPaperTypes.find(
+                          (opt) => opt.value === formData.localnewspaper
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, localnewspaper: opt.value })
+                      }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused
+                            ? "transparent"
+                            : "black",
+                          boxShadow: "none",
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
+
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
+            </>
+          )}
+
           <div className={styles.formItem}>
             <label>Region:</label>
             <Controller
@@ -362,7 +491,13 @@ const Publications = ({ formData = {}, setFormData }) => {
 
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="publication" style={{fontSize:"24px", paddingLeft:"15px"}}> Publication</label>
+          <label
+            htmlFor="publication"
+            style={{ fontSize: "24px", paddingLeft: "15px" }}
+          >
+            {" "}
+            Publication
+          </label>
         </div>
         <div className={`${styles.formGroup1}`}>
           <div className={` ${styles.formItem}`}>
@@ -390,46 +525,50 @@ const Publications = ({ formData = {}, setFormData }) => {
           </div>
 
           <div className={styles.formItem}>
-            <label>Year:</label>
-            <Controller
-              name="year"
-              control={control}
-              render={({ field }) => (
-                <Select
-                  {...field}
-                  options={YearOptions}
-                  value={
-                    YearOptions.find((opt) => opt.value === formData.year) ||
-                    null
-                  }
-                  onChange={(opt) =>
-                    setFormData({ ...formData, year: opt.value })
-                  }
-                  placeholder="-- Select --"
-                  classNamePrefix="controllerSelect"
-                  className={styles.controllerSelect}
-                  isSearchable={true}
-                  styles={{
-                    control: (base, state) => ({
-                      ...base,
-                      borderColor: state.isFocused ? "transparent" : "black",
-                      boxShadow: "none",
-                    }),
-                    option: (base) => ({
-                      ...base,
-                      backgroundColor: undefined,
-                      color: undefined,
-                    }),
+  <label>Year:</label>
+  <Controller
+    name="year"
+    control={control}
+    render={({ field }) => (
+      <Select
+        {...field}
+        options={Array.from({ length: 70 }, (_, i) => {
+          const year = new Date().getFullYear() - i;
+          return { value: year, label: year.toString() };
+        })}
+        value={
+          formData.year
+            ? { value: formData.year, label: formData.year.toString() }
+            : null
+        }
+        onChange={(opt) =>
+          setFormData({ ...formData, year: opt ? opt.value : "" })
+        }
+        placeholder="-- Select Year --"
+        classNamePrefix="controllerSelect"
+        className={styles.controllerSelect}
+        isSearchable={true}
+        styles={{
+          control: (base, state) => ({
+            ...base,
+            borderColor: state.isFocused ? "transparent" : "black",
+            boxShadow: "none",
+          }),
+          option: (base) => ({
+            ...base,
+            backgroundColor: undefined,
+            color: undefined,
+          }),
+          placeholder: (base) => ({
+            ...base,
+            color: "gray",
+          }),
+        }}
+      />
+    )}
+  />
+</div>
 
-                    placeholder: (base) => ({
-                      ...base,
-                      color: "gray",
-                    }),
-                  }}
-                />
-              )}
-            />
-          </div>
 
           <div className={styles.formItem}>
             <label>Volume</label>
@@ -455,10 +594,21 @@ const Publications = ({ formData = {}, setFormData }) => {
           </div>
 
           <div className={styles.formItem}>
-            <label>Pages:</label>
+            <label>Pages From:</label>
             <NumberField
-                  value={formData.pages || 0}
-              onChange={(val) => setFormData({ ...formData, pages: val })}
+              value={formData.pagesfrom || 0}
+              onChange={(val) => setFormData({ ...formData, pagesfrom: val })}
+              min={0}
+              step={1}
+              className={styles.numberInput}
+            />
+          </div>
+
+             <div className={styles.formItem}>
+            <label>Pages To:</label>
+            <NumberField
+              value={formData.pagesto || 0}
+              onChange={(val) => setFormData({ ...formData, pagesto: val })}
               min={0}
               step={1}
               className={styles.numberInput}
@@ -468,7 +618,7 @@ const Publications = ({ formData = {}, setFormData }) => {
           <div className={styles.formItem}>
             <label>ISBN Number:</label>
             <NumberField
-              value={formData.isbnno|| 0}
+              value={formData.isbnno || 0}
               onChange={(val) => setFormData({ ...formData, isbnno: val })}
               min={0}
               step={1}
@@ -491,7 +641,7 @@ const Publications = ({ formData = {}, setFormData }) => {
           <div className={styles.formItem}>
             <label>NAAS Rating</label>
             <NumberField
-              value={formData.rating|| 0}
+              value={formData.rating || 0}
               onChange={(val) => setFormData({ ...formData, rating: val })}
               min={0}
               step={1}
@@ -502,7 +652,7 @@ const Publications = ({ formData = {}, setFormData }) => {
           <div className={styles.formItem}>
             <label>Impact Factor</label>
             <NumberField
-                value={formData.factor|| 0}
+              value={formData.factor || 0}
               onChange={(val) => setFormData({ ...formData, factor: val })}
               min={0}
               step={1}
@@ -524,7 +674,10 @@ const Publications = ({ formData = {}, setFormData }) => {
 
           <UploadPhoto
             fieldKey="firstpdf"
-            label="1st page/cover page with name:"
+            label="1st page/cover page:"
+            note="(PDF, DOC, DOCX allowed, max 2MB)"
+            accept=".pdf,.doc,.docx"
+            maxSizeMB = {2}
             formData={formData}
             setFormData={setFormData}
             className={` ${styles.formItem}`}
@@ -533,6 +686,9 @@ const Publications = ({ formData = {}, setFormData }) => {
           <UploadPhoto
             fieldKey="secondpdf"
             label="Whole publication:"
+            note="(PDF, DOC, DOCX allowed, max 5MB)"
+            accept=".pdf,.doc,.docx"
+            maxSizeMB = {5}
             formData={formData}
             setFormData={setFormData}
             className={` ${styles.formItem}`}
@@ -546,7 +702,7 @@ const Publications = ({ formData = {}, setFormData }) => {
             color: "rgb(30, 15, 165)",
             fontSize: "24px",
             fontWeight: "bold",
-           paddingLeft:"15px"
+            paddingLeft: "15px",
           }}
           htmlFor="sourceOfInfo"
         >
@@ -669,7 +825,13 @@ const Publications = ({ formData = {}, setFormData }) => {
 
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="fundingAgency" style={{fontSize:"24px", paddingLeft:"15px"}}> Funding Agency</label>
+          <label
+            htmlFor="fundingAgency"
+            style={{ fontSize: "24px", paddingLeft: "15px" }}
+          >
+            {" "}
+            Funding Agency
+          </label>
         </div>
 
         <div className={`${styles.formGroup1}`}>
@@ -677,8 +839,10 @@ const Publications = ({ formData = {}, setFormData }) => {
             <label>Funds(Rs):</label>
 
             <NumberField
-                 value={formData.fundingAgency|| 0}
-              onChange={(val) => setFormData({ ...formData, fundingAgency: val })}
+              value={formData.fundingAgency || 0}
+              onChange={(val) =>
+                setFormData({ ...formData, fundingAgency: val })
+              }
               min={0}
               step={1}
               className={styles.numberInput}
@@ -701,7 +865,10 @@ const Publications = ({ formData = {}, setFormData }) => {
 
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={` ${styles.formGroup3}`}>
-          <label htmlFor="permissionLetter" style={{fontSize:"24px", paddingLeft:"15px"}}>
+          <label
+            htmlFor="permissionLetter"
+            style={{ fontSize: "24px", paddingLeft: "15px" }}
+          >
             {" "}
             University Permission Letter
           </label>
@@ -721,7 +888,10 @@ const Publications = ({ formData = {}, setFormData }) => {
 
           <UploadPhoto
             fieldKey="uniPermissionLtr"
-            label="Upload Photo:"
+            label="Upload file:"
+            note="(PDF, DOC, DOCX allowed, max 2MB)"
+            accept=".pdf,.doc,.docx"
+            maxSizeMB = {2}
             formData={formData}
             setFormData={setFormData}
           />
