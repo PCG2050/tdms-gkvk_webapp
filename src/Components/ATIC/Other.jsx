@@ -47,7 +47,7 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
             style={{
               fontSize: "clamp(1.2rem, 2.5vw, 1.5rem)",
               fontWeight: "bold",
-              marginBottom: "20px",
+              marginBottom: "10px",
               textAlign: "center",
               color: "rgb(30, 15, 165)"
             }}
@@ -57,7 +57,25 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
 
           {/* Activity Name */}
           <div style={{ marginBottom: "20px" }}>
+               <div className={styles.formItem} style={{paddingLeft: "1em"}}>
+                                    <label>Title:</label>
+                                    <input
+                                      type="text"
+                                      value={formData.titlename || ""}
+                                      onChange={(e) =>
+                                        setFormData({
+                                          ...formData,
+                                          titlename: e.target.value,
+                                        })
+                                      }
+                                      placeholder="Enter Title"
+                                    />
+                                  </div>
 
+            <div className={styles.formItem} >
+              <label style={{marginTop:"20px",paddingLeft: "1em"}}>Description:</label> 
+            </div>
+                                
             <textarea
               value={formData.activityName}
               maxLength={200}
@@ -65,17 +83,18 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
                 setFormData({ ...formData, activityName: e.target.value })
               }
               style={{
-                width: "100%",
-                minHeight: "80px", // bigger textarea
+                width: "90%",
+                minHeight: "100px", // bigger textarea
                 border: "1px solid #ce5d13",
                 borderRadius: "5px",
                 backgroundColor: "whitesmoke",
                 fontSize: "14px",
                 resize: "vertical", // allow user to resize
+                marginLeft: "1em",
               }}
               placeholder="Enter Other Activities"
             />
-            <div style={{ fontSize: "12px", color: "rgb(81, 70, 180)", marginTop: "5px" }}>
+            <div style={{ fontSize: "12px", color: "rgb(81, 70, 180)", marginTop: "5px",    paddingLeft: "1em", }}>
               {formData.activityName.length}/200 characters
             </div>
           </div>
@@ -83,7 +102,10 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
           {/* Photo Upload */}
           <UploadPhoto
             fieldKey="fundReleaseSanctionLetter"
-            label="Upload Photo:"
+            label="Upload Photo/Video/Pdf:"
+             note="(PDF, DOC, DOCX, JPEG, PNG, SVG, MP4, WEBM allowed, max 5MB)"
+              accept=".pdf,.doc,.docx,.jpeg,.png,.svg,.mp4,.webm"
+              maxSizeMB = {5}
             formData={formData}
             setFormData={setFormData}
           />

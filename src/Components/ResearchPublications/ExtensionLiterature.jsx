@@ -7,18 +7,35 @@ import { FaPlus } from "react-icons/fa";
 const ExtensionLiterature = ({ formData = {}, setFormData }) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
-  const [extensionLiterature, setExtensionLiterature] = useState({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
+  const [extensionLiterature, setExtensionLiterature] = useState({
+    extensionDate: "",
+    extensionPubName: "",
+    numberSoldOrDistributed: "",
+    totalNumberOfFarmers: "",
+  });
 
   // Open Add Dialog
   const openAddDialog = () => {
-    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
+    setExtensionLiterature({
+      extensionDate: "",
+      extensionPubName: "",
+      numberSoldOrDistributed: "",
+      totalNumberOfFarmers: "",
+    });
     setEditIndex(null);
     setDialogOpen(true);
   };
 
   // Open Edit Dialog
   const openEditDialog = (index) => {
-    setExtensionLiterature(formData.extensions?.[index] || { extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
+    setExtensionLiterature(
+      formData.extensions?.[index] || {
+        extensionDate: "",
+        extensionPubName: "",
+        numberSoldOrDistributed: "",
+        totalNumberOfFarmers: "",
+      }
+    );
     setEditIndex(index);
     setDialogOpen(true);
   };
@@ -34,7 +51,12 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
     setFormData({ ...formData, extensions: updated });
     setDialogOpen(false);
     setEditIndex(null);
-    setExtensionLiterature({ extensionDate: "", extensionPubName: "", numberSoldOrDistributed: "", totalNumberOfFarmers: "" });
+    setExtensionLiterature({
+      extensionDate: "",
+      extensionPubName: "",
+      numberSoldOrDistributed: "",
+      totalNumberOfFarmers: "",
+    });
   };
 
   // Delete entry
@@ -47,20 +69,15 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
         <div className={styles.formGroup5}>
-
           <div className={styles.formItem5Label}>
-            <label style={{fontSize:"24px"}}>Extension Literature any publication sold or distributed</label>
-            <button className={styles.dialogbtn}
-              onClick={openAddDialog}
-            >
-              <FaPlus
-                className={styles.plusIcon} />
+            <label style={{ fontSize: "24px" }}>
+              Extension Literature any publication sold or distributed
+            </label>
+            <button className={styles.dialogbtn} onClick={openAddDialog}>
+              <FaPlus className={styles.plusIcon} />
               Add
-
             </button>
           </div>
-
-
 
           <div className={styles.tableWrapper}>
             <table className={styles.table}>
@@ -72,7 +89,6 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                   <th>Number sold / distributed</th>
                   <th>Total Number of farmers</th>
                   <th>Actions</th>
-
                 </tr>
               </thead>
               <tbody>
@@ -100,19 +116,25 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                       </td>
                     </tr>
                   ))
-                ) : (<tr>
-                  <td colSpan="6" style={{ textAlign: "center", padding: "10px", color: "rgb(81, 70, 180)" }}>
-                    No data added yet
-                  </td>
-                </tr>
+                ) : (
+                  <tr>
+                    <td
+                      colSpan="6"
+                      style={{
+                        textAlign: "center",
+                        padding: "10px",
+                        color: "rgb(81, 70, 180)",
+                      }}
+                    >
+                      No data added yet
+                    </td>
+                  </tr>
                 )}
               </tbody>
             </table>
           </div>
-
         </div>
       </div>
-
 
       {/* Dialog Box */}
       {dialogOpen && (
@@ -130,51 +152,78 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
             borderRadius: "8px",
           }}
         >
+          <h2
+            style={{
+              textAlign: "center",
+              marginBottom: "10px",
+              color: "rgb(30, 15, 165)",
+            }}
+          >
+            {editIndex !== null ? "Edit Entry" : "Add Entry"}
+          </h2>
 
           <div className={styles.formGroup1}>
-
             <div className={`${styles.formItem} ${styles.paddingDialog}`}>
-              <label style={{ paddingLeft: '5em', fontSize: "20px" }}>{editIndex !== null ? "Edit Aid" : "Add Aid"}</label>
-              <span style={{ height: '1px', width: '100%', backgroundColor: 'gray', marginBottom: '1em' }}></span>
-
-              <label>
-                Date:</label>
-                <input
-                  type="date"
-                  value={extensionLiterature.extensionDate}
-                  onChange={(e) => setExtensionLiterature({ ...extensionLiterature, extensionDate: e.target.value })}
-                  style={{ width: "100%", padding: "6px" }}
-                />
-              
-              <label style={{marginTop: "1em"}}>
-                Name of the Publication: </label>
-                <input
-                  type="text"
-                  value={extensionLiterature.extensionPubName}
-                  onChange={(e) =>
-                    setExtensionLiterature({ ...extensionLiterature, extensionPubName: e.target.value })
-                  }
-                  style={{ width: "100%", padding: "6px" }}
-                />
-             
-
-              <label style={{marginTop: "1em"}}>Number sold / distributed:</label>
-              <NumberField
-                value={extensionLiterature.numberSoldOrDistributed}
-                onChange={(val) => setExtensionLiterature({ ...extensionLiterature, numberSoldOrDistributed: val })}
+              <label>Date:</label>
+              <input
+                type="date"
+                value={extensionLiterature.extensionDate}
+                onChange={(e) =>
+                  setExtensionLiterature({
+                    ...extensionLiterature,
+                    extensionDate: e.target.value,
+                  })
+                }
+                style={{ width: "100%", padding: "6px" }}
               />
 
-              <label style={{marginTop: "1em"}}>Total Number of farmers:</label>
-              <NumberField
-                value={extensionLiterature.totalNumberOfFarmers}
-                onChange={(val) => setExtensionLiterature({ ...extensionLiterature, totalNumberOfFarmers: val })}
+              <label style={{ marginTop: "1em" }}>
+                Name of the Publication:{" "}
+              </label>
+              <input
+                type="text"
+                value={extensionLiterature.extensionPubName}
+                onChange={(e) =>
+                  setExtensionLiterature({
+                    ...extensionLiterature,
+                    extensionPubName: e.target.value,
+                  })
+                }
+                style={{ width: "100%", padding: "6px" }}
+                placeholder="Enter Publication  Name"
               />
 
+              <label style={{ marginTop: "1em" }}>
+                Number sold / distributed:
+              </label>
+              <NumberField
+                value={extensionLiterature.numberSoldOrDistributed || 0}
+                onChange={(val) =>
+                  setExtensionLiterature({
+                    ...extensionLiterature,
+                    numberSoldOrDistributed: val,
+                  })
+                }
+              />
+
+              <label style={{ marginTop: "1em" }}>
+                Total Number of farmers:
+              </label>
+              <NumberField
+                value={extensionLiterature.totalNumberOfFarmers || 0}
+                onChange={(val) =>
+                  setExtensionLiterature({
+                    ...extensionLiterature,
+                    totalNumberOfFarmers: val,
+                  })
+                }
+              />
             </div>
           </div>
 
           <div className={styles.backContinueBtn}>
-            <button className={styles.continueButton}
+            <button
+              className={styles.continueButton}
               onClick={() => {
                 setDialogOpen(false);
                 setEditIndex(null);
@@ -184,7 +233,8 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
               Cancel
             </button>
             <button className={styles.continueButton} onClick={handleSave}>
-             {editIndex !== null ? "Save" : "Add"} </button>
+              {editIndex !== null ? "Save" : "Add"}{" "}
+            </button>
           </div>
         </div>
       )}

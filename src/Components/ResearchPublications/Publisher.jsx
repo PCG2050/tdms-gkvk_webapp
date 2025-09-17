@@ -15,6 +15,9 @@ const Publisher = ({ formData = {}, setFormData }) => {
             <UploadPhoto
               fieldKey="broucher"
               label="Broucher:"
+              note="(PDF, DOC, DOCX allowed, max 2MB)"
+              accept=".pdf,.doc,.docx"
+              maxSizeMB = {2}
               formData={formData}
               setFormData={setFormData}
               className={` ${styles.formItem}`}
@@ -25,7 +28,7 @@ const Publisher = ({ formData = {}, setFormData }) => {
             <label>Publisher Name:</label>
             <input
               type="text"
-              placeholder="Enter publisher name"
+              placeholder="Enter Publisher Name"
               value={formData?.publisherName || ""}
               onChange={(e) =>
                 setFormData({ ...formData, publisherName: e.target.value })
