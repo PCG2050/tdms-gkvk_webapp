@@ -268,10 +268,11 @@
 
 .totalField {
   grid-column: 1 / -1;       /* span all 4 columns */
-  display: flex;
+  display: grid;
   justify-content: center;   /* center horizontally */
   align-items: center;       /* center vertically */
   gap: 10px;                 /* spacing between label and input */
+  margin-top:10px!important;
 }
 
 .totalField label {

@@ -151,20 +151,21 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const NominationTypeOptions = [
-    { value: "Nomination", label: "Nomination" },
     { value: "Awards", label: "Awards" },
+    { value: "Nomination", label: "Nomination" },
   ];
 
   const NominationCategoryOptions = [
-    { value: "Scientific", label: "Scientific" },
-    { value: "NonScientific", label: "Non-Scientific" },
     { value: "entrepreneur", label: "Entrepreneur/SAG/FPO" },
     { value: "FarmersRecogniesd", label: "Farmers Recogniesd" },
+    { value: "NonScientific", label: "Non-Scientific" },
+    { value: "Scientific", label: "Scientific" }, 
   ];
+
   const regionOptions = [
-    { value: "State", label: "State" },
-    { value: "National", label: "National" },
     { value: "InterNational", label: "InterNational" },
+    { value: "National", label: "National" },
+    { value: "State", label: "State" },
     { value: "Others", label: "Others" },
   ];
   const modeOptions = [
@@ -172,53 +173,53 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Nominated", label: "Nominated" },
   ];
 
-  const positionOptions = [
-    { value: "President", label: "President" },
-    { value: "VicePresident", label: "Vice President" },
-    { value: "Secratory", label: "Secratory" },
-    { value: "ECMember", label: "EC Member" },
-    { value: "Treasure", label: "Treasure" },
-    { value: "Member", label: "Member" },
-    { value: "Chair", label: "Chair" },
-    { value: "CoChair", label: "CoChair" },
-    { value: "AssociateEditor", label: "Associate Editor" },
-    { value: "Fellower", label: "Fellower" },
-    { value: "Reviwer", label: "Reviwer" },
-    { value: "convener", label: "Convener" },
-    { value: "Evaluator", label: "Evaluator" },
-    { value: "Rapporteur", label: "Rapporteur" },
-    { value: "Examiner", label: "Examiner" },
-    { value: "Others", label: "Others" },
-  ];
+const positionOptions = [
+  { value: "AssociateEditor", label: "Associate Editor" },
+  { value: "Chair", label: "Chair" },
+  { value: "CoChair", label: "CoChair" },
+  { value: "convener", label: "Convener" },
+  { value: "ECMember", label: "EC Member" },
+  { value: "Evaluator", label: "Evaluator" },
+  { value: "Examiner", label: "Examiner" },
+  { value: "Fellower", label: "Fellower" },
+  { value: "Member", label: "Member" },
+  { value: "Others", label: "Others" },
+  { value: "President", label: "President" },
+  { value: "Rapporteur", label: "Rapporteur" },
+  { value: "Reviwer", label: "Reviwer" },
+  { value: "Secratory", label: "Secratory" },
+  { value: "Treasure", label: "Treasure" },
+  { value: "VicePresident", label: "Vice President" },
+];
+
   const awardregionOptions = [
     { value: "International", label: "International" },
     { value: "National", label: "National" },
+    { value: "Society", label: "Registered Society" },
     { value: "State", label: "State" },
     { value: "University", label: "University" },
-    { value: "Society", label: "Registered Society" },
     { value: "Others", label: "Others" },
   ];
 
-  const contributionOptions = [
-    { value: "Research", label: "Research" },
-    { value: "Innovation", label: "Innovation" },
-    { value: "CertificationOfMerit", label: "Certification of Merit" },
-    { value: "TechnologyTransfer", label: "Technology Transfer" },
-    { value: "SanctionOfProject", label: "Sanction Of Project" },
-    { value: "TechnologyTransfer", label: "Technology Transfer" },
-    { value: "Extension", label: "Extension" },
-    {
-      value: "PaperPosterAbstractPresentation",
-      label: "Paper  Poster  Abstract Presentation",
-    },
-    { value: "ArticleBookPublished", label: "Article  Book Published" },
-    { value: "Others", label: "Others" },
-  ];
+const contributionOptions = [
+  { value: "ArticleBookPublished", label: "Article  Book Published" },
+  { value: "CertificationOfMerit", label: "Certification of Merit" },
+  { value: "Extension", label: "Extension" },
+  { value: "Innovation", label: "Innovation" },
+  { value: "Others", label: "Others" },
+  { value: "PaperPosterAbstractPresentation", label: "Paper  Poster  Abstract Presentation" },
+  { value: "Research", label: "Research" },
+  { value: "SanctionOfProject", label: "Sanction Of Project" },
+  { value: "TechnologyTransfer", label: "Technology Transfer" },
+  { value: "TechnologyTransfer", label: "Technology Transfer" },
+];
+
 
   const AwardModeOptions = [
-    { value: "Online", label: "Online" },
     { value: "Offline", label: "Offline" },
+    { value: "Online", label: "Online" },
   ];
+
   //Duration Calculation
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -383,183 +384,6 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                     </div>
                   </div>
 
-                  {/* {formData.nominationCategory === "FarmersRecogniesd" && (
-                    <>
-                      <div
-                        className={`${styles.borderFields} ${styles.tabContent}`}
-                      >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
-                            {" "}
-                            IFS Farmer recognized
-                          </label>
-                        </div>
-                        <div className={`${styles.formGroup1}`}>
-
-
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.firSecNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                firSecNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              pattern="[0-9]{10}"
-                              placeholder="Enter Phone Number"
-                              value={formData?.firSecPhoneNumber || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  firSecPhoneNumber: e.target.value,
-                                })
-                              }
-                            />
-                          </div>
-
-                          <TextField
-                            label="Components of IFS"
-                            value={formData?.componentsOfIFS || ""}
-                            placeholder="Enter Components of IFS"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                componentsOfIFS: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                        </div>
-                      </div>
-
-
-
-
-                      <div
-                        className={`${styles.borderFields} ${styles.tabContent}`}
-                      >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FIR" style={{fontSize:"24px", paddingLeft:"15px"}}>
-                            {" "}
-                            Farmer Innovation / ITK Identified / Recognized
-                          </label>
-                        </div>
-                        <div className={`${styles.formGroup1}`}>
-                          <TextField
-                            label="Type"
-                            value={formData?.firType || ""}
-                            placeholder="Enter Type"
-                            onChange={(val) =>
-                              setFormData({ ...formData, firType: val })
-                            }
-                            className={styles.formItem}
-                          />
-
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.firNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                firNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              pattern="[0-9]{10}"
-                              placeholder="Enter Phone Number"
-                              value={formData?.firPhoneNumber || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  firPhoneNumber: e.target.value,
-                                })
-                              }
-                            />
-                          </div>
-
-                          <TextField
-                            label="Details of Innovation / ITK's"
-                            value={formData?.firDetailsOfInnovation || ""}
-                            placeholder="Enter Details of Innovation / ITK's"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                firDetailsOfInnovation: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-                        </div>
-                      </div>
-
-
-
-
-                      <div
-                        className={`${styles.borderFields} ${styles.tabContent}`}
-                      >
-                        <div className={` ${styles.formGroup3}`}>
-                          <label htmlFor="FRO" style={{fontSize:"24px", paddingLeft:"15px"}}>
-                            {" "}
-                            Farmer Recognized for Organic Farming
-                          </label>
-                        </div>
-                        <div className={`${styles.formGroup2}`}>
-                          <TextField
-                            label="Name and Address"
-                            value={formData?.froNameAndAddress || ""}
-                            placeholder="Enter Name and Address"
-                            onChange={(val) =>
-                              setFormData({
-                                ...formData,
-                                froNameAndAddress: val,
-                              })
-                            }
-                            className={styles.formItem}
-                          />
-
-                          <div className={styles.formItem}>
-                            <label>Enter Phone Number:</label>
-                            <input
-                              type="tel"
-                              placeholder="Enter Phone Number"
-                              pattern="[0-9]{10}"
-                              value={formData?.froPhoneNumber || ""}
-                              onChange={(e) =>
-                                setFormData({
-                                  ...formData,
-                                  froPhoneNumber: e.target.value,
-                                })
-                              }
-                            />
-                          </div>
-                          <TextField
-                            label="Crops Grown and Produce Sold as Organic"
-                            value={formData?.froCropsGrown || ""}
-                            placeholder="Enter Crops Grown"
-                            onChange={(val) =>
-                              setFormData({ ...formData, froCropsGrown: val })
-                            }
-                            className={styles.formItem3}
-                          />
-                        </div>
-                      </div>
-                    </>
-                  )} */}
 
                   {formData.nominationCategory === "FarmersRecogniesd" && (
                     <>
@@ -844,7 +668,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                         boxShadow: "0px 4px 12px rgba(0,0,0,0.2)",
                       }}
                     >
-                      <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
+                      <h2 style={{ textAlign: "center",
+              marginBottom: "10px",
+              color: "rgb(30, 15, 165)", }}>
                         {editFarmerIndex !== null ? "Edit Entry" : "Add Entry"}
                       </h2>
 
@@ -854,7 +680,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             <label>Name and Address</label>
                             <input
                               type="text"
-                              placeholder="Name & Address"
+                              placeholder="Enter Name & Address"
                               value={farmerEntry.ifsnameaddress || ""}
                               onChange={(e) =>
                                 setFarmerEntry({
@@ -869,7 +695,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             <label>Phone Number</label>
                             <input
                               type="tel"
-                              placeholder="Phone"
+                              placeholder="Enter Phone No."
                               value={farmerEntry.ifsphone || ""}
                               onChange={(e) =>
                                 setFarmerEntry({
@@ -884,7 +710,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             <label>Components of IFS</label>
                             <input
                               type="text"
-                              placeholder="Components of IFS"
+                              placeholder="Enter Components of IFS"
                               value={farmerEntry.components || ""}
                               onChange={(e) =>
                                 setFarmerEntry({
@@ -918,7 +744,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             <label>Name and Address</label>
                             <input
                               type="text"
-                              placeholder="Name & Address"
+                              placeholder="Enter Name & Address"
                               value={farmerEntry.innovationname || ""}
                               onChange={(e) =>
                                 setFarmerEntry({
@@ -933,7 +759,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             <label>Phone Number</label>
                             <input
                               type="tel"
-                              placeholder="Phone"
+                              placeholder="Enter Phone No."
                               value={farmerEntry.innovationphone || ""}
                               onChange={(e) =>
                                 setFarmerEntry({
@@ -967,7 +793,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             <label>Name and Address</label>
                             <input
                               type="text"
-                              placeholder="Name & Address"
+                              placeholder="Enter Name & Address"
                               value={farmerEntry.organicname || ""}
                               onChange={(e) =>
                                 setFarmerEntry({
@@ -982,7 +808,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                             <label>Phone Number</label>
                             <input
                               type="tel"
-                              placeholder="Phone"
+                              placeholder="Enter Phone No."
                               value={farmerEntry.organicphone || ""}
                               onChange={(e) =>
                                 setFarmerEntry({
@@ -1316,7 +1142,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       }}
                     >
                       {/* Title */}
-                      <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
+                      <h2 style={{     textAlign: "center",
+              marginBottom: "10px",
+              color: "rgb(30, 15, 165)", }}>
                         {editFarmerIndex !== null ? "Edit Entry" : "Add Entry"}
                       </h2>
 
@@ -1334,7 +1162,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   ifsnameaddress: e.target.value,
                                 })
                               }
-                              placeholder="Enter name and address"
+                              placeholder="Enter Name & Address"
                             />
                           </div>
 
@@ -1350,7 +1178,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   ifsphone: e.target.value,
                                 })
                               }
-                              placeholder="Enter phone number"
+                              placeholder="Enter Phone Number"
                             />
                           </div>
 
@@ -1365,7 +1193,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   components: e.target.value,
                                 })
                               }
-                              placeholder="Enter components of IFS"
+                              placeholder="Enter Components of IFS"
                             />
                           </div>
                         </>
@@ -1399,7 +1227,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   innovationname: e.target.value,
                                 })
                               }
-                              placeholder="Enter name and address"
+                              placeholder="Enter Name & Address"
                             />
                           </div>
                           <div className={styles.formItem}>
@@ -1414,7 +1242,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   innovationphone: e.target.value,
                                 })
                               }
-                              placeholder="Enter phone number"
+                              placeholder="Enter Phone Number"
                             />
                           </div>
 
@@ -1429,7 +1257,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   details: e.target.value,
                                 })
                               }
-                              placeholder="Enter details of innovation"
+                              placeholder="Enter Details of Innovation"
                             />
                           </div>
                         </>
@@ -1449,7 +1277,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   organicname: e.target.value,
                                 })
                               }
-                              placeholder="Enter name and address"
+                              placeholder="Enter Name & Address"
                             />
                           </div>
 
@@ -1465,7 +1293,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   organicphone: e.target.value,
                                 })
                               }
-                              placeholder="Enter phone number"
+                              placeholder="Enter Phone Number"
                             />
                           </div>
 
@@ -1480,7 +1308,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                                   cropsdetails: e.target.value,
                                 })
                               }
-                              placeholder="Enter crops grown"
+                              placeholder="Enter Crops grown"
                             />
                           </div>
                         </>
@@ -1818,7 +1646,10 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                           </div>
                           <UploadPhoto
                             fieldKey="nominationLetter"
-                            label="Upload Pdf:"
+                            label="Upload file:"
+                             note="(PDF, DOC, DOCX allowed, max 2MB)"
+                            accept=".pdf,.doc,.docx"
+                            maxSizeMB = {2}
                             formData={formData}
                             setFormData={setFormData}
                             className={` ${styles.formItem}`}
@@ -2129,7 +1960,10 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
 
                       <UploadPhoto
                         fieldKey="applicationAward"
-                        label="Upload Pdf:"
+                        label="Upload file:"
+                        note="(PDF, DOC, DOCX allowed, max 2MB)"
+                            accept=".pdf,.doc,.docx"
+                            maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
                         className={` ${styles.formItem}`}
@@ -2212,7 +2046,10 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
 
                       <UploadPhoto
                         fieldKey="sanctionLetter"
-                        label="Upload Pdf:"
+                        label="Upload file:"
+                        note="(PDF, DOC, DOCX allowed, max 2MB)"
+                            accept=".pdf,.doc,.docx"
+                            maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
                         className={` ${styles.formItem}`}
@@ -2250,7 +2087,10 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
 
                       <UploadPhoto
                         fieldKey="paperPoaterAbstract"
-                        label="Printed Pdf:"
+                        label="Upload file:"
+                        note="(PDF, DOC, DOCX allowed, max 2MB)"
+                            accept=".pdf,.doc,.docx"
+                            maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
                         className={` ${styles.formItem}`}
@@ -2275,6 +2115,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       <UploadPhoto
                         fieldKey="photosOne"
                         label="Award Receiving Photo:"
+                        note="(PNG, JPEG, SVG allowed, max 2MB)"
+                            accept=".jpeg,.png,.svg"
+                            maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
                         className={` ${styles.formItem}`}
@@ -2283,6 +2126,9 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
                       <UploadPhoto
                         fieldKey="photosTwo"
                         label="Certificate:"
+                        note="(PDF, DOC, DOCX allowed, max 2MB)"
+                            accept=".pdf,.doc,.docx"
+                            maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
                         className={` ${styles.formItem}`}
