@@ -66,18 +66,6 @@ const modeOfPublicationTypes = [
     { value: "Other", label: "Other" },
   ];
 
-  // const YearOptions = [
-  //   { value: "One", label: "1" },
-  //   { value: "Two", label: "2" },
-  //   { value: "Three", label: "3" },
-  //   { value: "Four", label: "4" },
-  //   { value: "Five", label: "5" },
-  //   { value: "Six", label: "6" },
-  //   { value: "Seven", label: "7" },
-  //   { value: "Eight", label: "8" },
-  //   { value: "Nine", label: "9" },
-  //   { value: "Ten", label: "10" },
-  // ];
 
   const SourceInfoOptions = [
     { value: "ExtensionWork", label: "Extension Work" },
@@ -775,8 +763,8 @@ const englishNewsPaper=[
           <UploadPhoto
             fieldKey="firstpdf"
             label="1st page/cover page:"
-            note="(PDF, DOC, DOCX allowed, max 2MB)"
-            accept=".pdf,.doc,.docx"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+            accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
             maxSizeMB = {2}
             formData={formData}
             setFormData={setFormData}
@@ -786,8 +774,8 @@ const englishNewsPaper=[
           <UploadPhoto
             fieldKey="secondpdf"
             label="Whole publication:"
-            note="(PDF, DOC, DOCX allowed, max 5MB)"
-            accept=".pdf,.doc,.docx"
+             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+            accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
             maxSizeMB = {5}
             formData={formData}
             setFormData={setFormData}
@@ -989,8 +977,8 @@ const englishNewsPaper=[
           <UploadPhoto
             fieldKey="uniPermissionLtr"
             label="Upload file:"
-            note="(PDF, DOC, DOCX allowed, max 2MB)"
-            accept=".pdf,.doc,.docx"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+            accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
             maxSizeMB = {2}
             formData={formData}
             setFormData={setFormData}

@@ -21,6 +21,7 @@ import NominationAndRewards from "./Components/NominationAndRewards/NominationAn
 import SuccessStory from "./Components/SuccessStory/SuccessStory.jsx";
 import Fiu from "./Components/FIU/Fiu.jsx";
 import VisitorDetails from "./Components/ASM/VisitorDetails.jsx"
+import { SelectedInstituteProvider } from './Layouts/SelectedInstituteContext';
 // import HomePage from './Components/HomePage.jsx'
 
 function App() {
@@ -108,6 +109,7 @@ function App() {
   return (
     <>
       <UserProvider>
+         <SelectedInstituteProvider>
         <Routes>
           {/* <Route
               path="/infoSocialMedia"
@@ -422,7 +424,7 @@ function App() {
           />
         </Routes>
 
-
+</SelectedInstituteProvider>
       </UserProvider>
     </>
   );
