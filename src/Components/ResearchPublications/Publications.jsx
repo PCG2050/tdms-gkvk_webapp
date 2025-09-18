@@ -18,12 +18,17 @@ const PublicationTypes = [
   { value: "Broucher", label: "Broucher" },
   { value: "bulletin", label: "Bulletin" },
   { value: "CaseStudies", label: "Case Studies" },
+  { value: "Composium", label: "Composium" },
   { value: "coordinated to TV and radio programme", label: "coordinated to TV and radio programme" },
+  { value: "Flashcards", label: "Flashcards" },
   { value: "Folder", label: "Folder" },
   { value: "Handouts", label: "Handouts" },
   { value: "Kvk times", label: "KVK times" },
   { value: "Leaflets", label: "Leaflets" },
   { value: "Literature/news", label: "Literature/news" },
+  { value: "localNewsPaper", label: "News Paper" },
+  { value: "Magazine", label: "Magazine" },
+   { value: "Mannual", label: "Mannual" },
   { value: "News Letter", label: "News Letter" },
   { value: "Popular Articles", label: "Popular Articles" },
   { value: "Poster", label: "Poster" },
@@ -44,8 +49,6 @@ const PublicationTypes = [
 const modeOfPublicationTypes = [
   { value: "Hardcopy", label: "Hardcopy" },
   { value: "Journals", label: "Journals" },
-  { value: "localNewsPaper", label: "Local News Paper" },
-  { value: "Magazine", label: "Magazine" },
   { value: "NewsPaper", label: "NewsPaper" },
   { value: "Online", label: "Online" },
   { value: "Papers", label: "Papers" },
@@ -149,27 +152,30 @@ const modeOfPublicationTypes = [
 ];
 
 
-  const magazineTypes = [
-  { value: "Grihshobha", label: "Grihshobha" },
-  { value: "IndiaToday", label: "India Today" },
+
+const kannadaMagazine=[
+    { value: "Grihshobha", label: "Grihshobha" },
   { value: "Roopatara", label: "Roopatara" },
   { value: "StreeJagan", label: "Stree Jagan" },
   { value: "Sudha", label: "Sudha" },
   { value: "Taranga", label: "Taranga" },
-  { value: "TheWeek", label: "The Week" },
   { value: "VishwaKannada", label: "Vishwa Kannada" },
-];
+] 
 
-const newsPaperTypes = [
-  { value: "DeccanHerald", label: "Deccan Herald" },
+const englishMagazine=[
+  { value: "BusinessToday", label: "Business Today" },
+  { value: "Forbes", label: "Forbes" },
+  { value: "IndiaToday", label: "India Today" },
+  { value: "TheWeek", label: "The Week" },
+]
+
+const kannadaNewsPaper=[
   { value: "HosaDigantha", label: "Hosa Digantha" },
   { value: "KannadaPrabha", label: "Kannada Prabha" },
   { value: "MangaluruSamchara", label: "Mangaluru Samachara" },
   { value: "Prajavani", label: "Prajavani" },
   { value: "SamyukthaKarnataka", label: "Samyuktha Karnataka" },
   { value: "Sanjevani", label: "Sanjevani" },
-  { value: "TheHindu", label: "The Hindu" },
-  { value: "TheNewIndianExpress", label: "The New Indian Express" },
   { value: "Udayavani", label: "Udayavani" },
   { value: "Varthabharathi", label: "Varthabharathi" },
   { value: "VijayaKarnataka", label: "Vijaya Karnataka" },
@@ -177,6 +183,14 @@ const newsPaperTypes = [
   { value: "Vishwavani", label: "Vishwavani" },
 ];
 
+const englishNewsPaper=[
+    { value: "BangaloreLine", label: "Bangalore Line" },
+     { value: "BangaloreMirror", label: "Bangalore Mirror" },
+      { value: "DeccanHerald", label: "Deccan Herald" },
+        { value: "TheHindu", label: "The Hindu" },
+          { value: "TheNewIndianExpress", label: "The New Indian Express" },
+           { value: "TheTimesofIndia", label: "The Times of India" },
+]
 
   const handleFileChange = (e, key) => {
     const file = e.target.files[0];
@@ -319,19 +333,19 @@ const newsPaperTypes = [
             className={styles.formItem}
           />
 
-          {formData.modeOfPublication == "Magazine" && (
+          {formData.typeOfPublication=="Magazine" && formData.modeOfPublication == "Hardcopy" && (
             <>
               <div className={styles.formItem}>
-                <label>Magazine:</label>
+                <label>Kannada Magazine:</label>
                 <Controller
                   name="magazine"
                   control={control}
                   render={({ field }) => (
                     <Select
                       {...field}
-                      options={magazineTypes}
+                      options={kannadaMagazine}
                       value={
-                        magazineTypes.find(
+                        kannadaMagazine.find(
                           (opt) => opt.value === formData.magazine
                         ) || null
                       }
@@ -365,27 +379,117 @@ const newsPaperTypes = [
                   )}
                 />
               </div>
+
+               <div className={styles.formItem}>
+                <label>English Magazine:</label>
+                <Controller
+                  name="englishmagazine"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={englishMagazine}
+                      value={
+                        englishMagazine.find(
+                          (opt) => opt.value === formData.englishmagazine
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, englishmagazine: opt.value })
+                      }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused
+                            ? "transparent"
+                            : "black",
+                          boxShadow: "none",
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
+
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
             </>
           )}
 
-          {formData.modeOfPublication == "localNewsPaper" && (
+          {formData.typeOfPublication == "localNewsPaper" && formData.modeOfPublication == "Hardcopy" &&(
             <>
               <div className={styles.formItem}>
-                <label>Local News Paper:</label>
+                <label>Kannada NewsPaper:</label>
                 <Controller
                   name="localnewspaper"
                   control={control}
                   render={({ field }) => (
                     <Select
                       {...field}
-                      options={newsPaperTypes}
+                      options={kannadaNewsPaper}
                       value={
-                        newsPaperTypes.find(
+                        kannadaNewsPaper.find(
                           (opt) => opt.value === formData.localnewspaper
                         ) || null
                       }
                       onChange={(opt) =>
                         setFormData({ ...formData, localnewspaper: opt.value })
+                      }
+                      placeholder="-- Select --"
+                      classNamePrefix="controllerSelect"
+                      className={styles.controllerSelect}
+                      isSearchable={true}
+                      styles={{
+                        control: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused
+                            ? "transparent"
+                            : "black",
+                          boxShadow: "none",
+                        }),
+                        option: (base) => ({
+                          ...base,
+                          backgroundColor: undefined,
+                          color: undefined,
+                        }),
+
+                        placeholder: (base) => ({
+                          ...base,
+                          color: "gray",
+                        }),
+                      }}
+                    />
+                  )}
+                />
+              </div>
+
+              <div className={styles.formItem}>
+                <label>English NewsPaper:</label>
+                <Controller
+                  name="localEngnewspaper"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={englishNewsPaper}
+                      value={
+                        englishNewsPaper.find(
+                          (opt) => opt.value === formData.localEngnewspaper
+                        ) || null
+                      }
+                      onChange={(opt) =>
+                        setFormData({ ...formData, localEngnewspaper: opt.value })
                       }
                       placeholder="-- Select --"
                       classNamePrefix="controllerSelect"

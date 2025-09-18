@@ -85,9 +85,9 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                 <tr>
                   <th>SLNo</th>
                   <th>Date</th>
-                  <th>Name of the Publication</th>
-                  <th>Number sold / distributed</th>
-                  <th>Total Number of farmers</th>
+                  <th>Amount Per Copy</th>
+                  <th>Total Number of Copies Sold/Distributed to Farmers/Public</th>
+                  <th>Total Amount Generated</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -97,9 +97,9 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                     <tr key={index}>
                       <td>{index + 1}</td>
                       <td>{item.extensionDate}</td>
-                      <td>{item.extensionPubName}</td>
-                      <td>{item.numberSoldOrDistributed}</td>
-                      <td>{item.totalNumberOfFarmers}</td>
+                      <td>{item.amountpercopy}</td>
+                      <td>{item.totalnumofcopies}</td>
+                      <td>{(item.amountpercopy)*(item.totalnumofcopies)}</td>
                       <td>
                         <FaEdit
                           onClick={() => openEditDialog(index)}
@@ -162,7 +162,7 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
             {editIndex !== null ? "Edit Entry" : "Add Entry"}
           </h2>
 
-          <div className={styles.formGroup1}>
+          <div className={styles.formGroupDialog}>
             <div className={`${styles.formItem} ${styles.paddingDialog}`}>
               <label>Date:</label>
               <input
@@ -177,36 +177,33 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                 style={{ width: "100%", padding: "6px" }}
               />
 
-              <label style={{ marginTop: "1em" }}>
-                Name of the Publication:{" "}
-              </label>
-              <input
-                type="text"
-                value={extensionLiterature.extensionPubName}
-                onChange={(e) =>
-                  setExtensionLiterature({
-                    ...extensionLiterature,
-                    extensionPubName: e.target.value,
-                  })
-                }
-                style={{ width: "100%", padding: "6px" }}
-                placeholder="Enter Publication  Name"
-              />
-
-              <label style={{ marginTop: "1em" }}>
-                Number sold / distributed:
+             <label style={{ marginTop: "1em" }}>
+                Amount Per Copy:
               </label>
               <NumberField
-                value={extensionLiterature.numberSoldOrDistributed || 0}
+                value={extensionLiterature.amountpercopy || 0}
                 onChange={(val) =>
                   setExtensionLiterature({
                     ...extensionLiterature,
-                    numberSoldOrDistributed: val,
+                    amountpercopy: val,
                   })
                 }
               />
 
               <label style={{ marginTop: "1em" }}>
+                Total Number of Copies Sold/Distributed to Farmers/Public:
+              </label>
+              <NumberField
+                value={extensionLiterature.totalnumofcopies || 0}
+                onChange={(val) =>
+                  setExtensionLiterature({
+                    ...extensionLiterature,
+                    totalnumofcopies: val,
+                  })
+                }
+              />
+
+              {/* <label style={{ marginTop: "1em" }}>
                 Total Number of farmers:
               </label>
               <NumberField
@@ -217,7 +214,7 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
                     totalNumberOfFarmers: val,
                   })
                 }
-              />
+              /> */}
             </div>
           </div>
 
