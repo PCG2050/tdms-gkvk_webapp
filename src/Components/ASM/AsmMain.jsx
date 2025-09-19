@@ -78,7 +78,7 @@ const AsmMain = () => {
     >
       <Header />
 
-      <button onClick={() => navigate("/")} className={styles.landingBack}>
+      <button onClick={() => navigate("/land")} className={styles.landingBack}>
         <FaArrowLeft /> Back
       </button>
 

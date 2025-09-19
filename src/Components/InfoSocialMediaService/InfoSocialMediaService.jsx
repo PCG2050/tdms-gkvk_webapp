@@ -172,12 +172,8 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
 
   const allFields = [
     "No of Phone Calls",
-    "Male SC",
-    "Male ST",
-    "Female SC",
-    "Female ST",
-    "Male OBC",
-    "Female OBC",
+    "Male SC/ST",
+    "Female SC/ST",
     "No of Facebook Posts",
     "No of SMS sent to registered farmers",
     "No of WhatsApp Groups",
