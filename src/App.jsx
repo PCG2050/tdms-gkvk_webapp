@@ -8,6 +8,8 @@ import HistoryPage from "./Layouts/HistoryPage.jsx";
 import StepFieldsMap from "/src/Layouts/StepFieldsMap.jsx";
 import LandingPage from "./Components/LandingPage.jsx";
 import { UserProvider } from "./Components/UserNameContext.jsx";
+import { LoginUserProvider } from "./Components/Authentication/LoginUserContext";
+
 import AticMain from "./Components/ATIC/AticMain.jsx";
 import FiuMain from "./Components/FIU/FiuMain.jsx";
 import AsmMain from "./Components/ASM/AsmMain.jsx";
@@ -108,103 +110,104 @@ function App() {
 
   return (
     <>
-      <UserProvider>
-         <SelectedInstituteProvider>
-        <Routes>
-          {/* <Route
+      <LoginUserProvider>
+        <UserProvider>
+          <SelectedInstituteProvider>
+            <Routes>
+              {/* <Route
               path="/infoSocialMedia"
               element={<InfoSocialMediaService />}
             /> */}
-          <Route path="/mainLayout" element={<MainLayouts />} />
-          <Route path="/entry" element={<EntriesDropDown />} />
-          <Route path="/" element={<Login />} />
+              <Route path="/mainLayout" element={<MainLayouts />} />
+              <Route path="/entry" element={<EntriesDropDown />} />
+              <Route path="/" element={<Login />} />
 
-          <Route path="/land" element={<LandingPage />} />
+              <Route path="/land" element={<LandingPage />} />
 
-          <Route path="/deu" element={<DeuMain />} />
-          <Route path="/atic" element={<AticMain />} />
-          <Route path="/asmMain" element={<AsmMain />} />
-          <Route path="/fiuMain" element={<FiuMain />} />
+              <Route path="/deu" element={<DeuMain />} />
+              <Route path="/atic" element={<AticMain />} />
+              <Route path="/asmMain" element={<AsmMain />} />
+              <Route path="/fiuMain" element={<FiuMain />} />
 
-          <Route
-            path="/fiu"
-            element={
-              <Fiu
-                type="fiu"
-                redirectPath="fiu"
-              />
-            }
-          />
-
-          <Route
-            path="/asm"
-            element={
-              <VisitorDetails
-                type = "asm"
-                redirectPath = "asm"
-              />
-            }
-          />
-
-          <Route
-            path="/createTraining"
-            element={
-              <StepFieldsMap
-                onSubmit={(data) => handleAddOrUpdate("training", data)}
-                editData={
-                  editData?.type === "training" ? editData.item : null
+              <Route
+                path="/fiu"
+                element={
+                  <Fiu
+                    type="fiu"
+                    redirectPath="fiu"
+                  />
                 }
-                type="training"
-                redirectPath="training"
               />
-            }
-          />
-          <Route
-            path="/trainingHistory"
-            element={
-              <HistoryPage
-                data={records.training}
-                onEdit={(id) => handleEdit("training", id, "/createTraining")}
-                onDelete={(id) => handleDelete("training", id)}
-                redirectPath="training"
-              />
-            }
-          />
 
-          {/* Research Publication */}
-          <Route
-            path="/createResearch"
-            element={
-              <StepFieldsMap
-                onSubmit={(data) =>
-                  handleAddOrUpdate("researchPublications", data)
+              <Route
+                path="/asm"
+                element={
+                  <VisitorDetails
+                    type="asm"
+                    redirectPath="asm"
+                  />
                 }
-                editData={
-                  editData?.type === "researchPublications"
-                    ? editData.item
-                    : null
-                }
-                type="researchPublication"
-                redirectPath="researchPublication"
               />
-            }
-          />
-          <Route
-            path="/modifyResearch"
-            element={
-              <HistoryPage
-                data={records.researchPublications}
-                onEdit={(id) =>
-                  handleEdit("researchPublications", id, "/createResearch")
-                }
-                onDelete={(id) => handleDelete("researchPublications", id)}
-                redirectPath="researchPublication"
-              />
-            }
-          />
 
-          {/* General Info */}
-          {/* <Route
+              <Route
+                path="/createTraining"
+                element={
+                  <StepFieldsMap
+                    onSubmit={(data) => handleAddOrUpdate("training", data)}
+                    editData={
+                      editData?.type === "training" ? editData.item : null
+                    }
+                    type="training"
+                    redirectPath="training"
+                  />
+                }
+              />
+              <Route
+                path="/trainingHistory"
+                element={
+                  <HistoryPage
+                    data={records.training}
+                    onEdit={(id) => handleEdit("training", id, "/createTraining")}
+                    onDelete={(id) => handleDelete("training", id)}
+                    redirectPath="training"
+                  />
+                }
+              />
+
+              {/* Research Publication */}
+              <Route
+                path="/createResearch"
+                element={
+                  <StepFieldsMap
+                    onSubmit={(data) =>
+                      handleAddOrUpdate("researchPublications", data)
+                    }
+                    editData={
+                      editData?.type === "researchPublications"
+                        ? editData.item
+                        : null
+                    }
+                    type="researchPublication"
+                    redirectPath="researchPublication"
+                  />
+                }
+              />
+              <Route
+                path="/modifyResearch"
+                element={
+                  <HistoryPage
+                    data={records.researchPublications}
+                    onEdit={(id) =>
+                      handleEdit("researchPublications", id, "/createResearch")
+                    }
+                    onDelete={(id) => handleDelete("researchPublications", id)}
+                    redirectPath="researchPublication"
+                  />
+                }
+              />
+
+              {/* General Info */}
+              {/* <Route
               path="/createGeneral"
               element={
                 <StepFieldsMap
@@ -218,214 +221,215 @@ function App() {
               }
             /> */}
 
-          {/* Information/ Social Media Service */}
-          <Route
-            path="/createInfoSocialMedia"
-            element={
-              <InfoSocialMediaService
-                formData={
-                  editData?.type === "infoSocialMedia" ? editData.item : {}
+              {/* Information/ Social Media Service */}
+              <Route
+                path="/createInfoSocialMedia"
+                element={
+                  <InfoSocialMediaService
+                    formData={
+                      editData?.type === "infoSocialMedia" ? editData.item : {}
+                    }
+                    onSubmit={(data) =>
+                      handleAddOrUpdate("infoSocialMedia", data)
+                    }
+                  />
                 }
-                onSubmit={(data) =>
-                  handleAddOrUpdate("infoSocialMedia", data)
+              />
+
+              <Route
+                path="/infoSocialMediaHistory"
+                element={
+                  <HistoryPage
+                    data={records.infoSocialMedia || []}
+                    onEdit={(id) =>
+                      handleEdit("infoSocialMedia", id, "/createInfoSocialMedia")
+                    }
+                    onDelete={(id) => handleDelete("infoSocialMedia", id)}
+                  />
                 }
               />
-            }
-          />
 
-          <Route
-            path="/infoSocialMediaHistory"
-            element={
-              <HistoryPage
-                data={records.infoSocialMedia || []}
-                onEdit={(id) =>
-                  handleEdit("infoSocialMedia", id, "/createInfoSocialMedia")
+              {/* IPR */}
+              <Route
+                path="/ipr"
+                element={
+                  <Ipr
+                    formData={editData?.type === "ipr" ? editData.item : {}}
+                    onSubmit={(data) => handleAddOrUpdate("ipr", data)}
+                  />
                 }
-                onDelete={(id) => handleDelete("infoSocialMedia", id)}
               />
-            }
-          />
 
-          {/* IPR */}
-          <Route
-            path="/ipr"
-            element={
-              <Ipr
-                formData={editData?.type === "ipr" ? editData.item : {}}
-                onSubmit={(data) => handleAddOrUpdate("ipr", data)}
-              />
-            }
-          />
-
-          <Route
-            path="/iprHistory"
-            element={
-              <HistoryPage
-                data={records.ipr || []}
-                onEdit={(id) => handleEdit("ipr", id, "/ipr")}
-                onDelete={(id) => handleDelete("ipr", id)}
-              />
-            }
-          />
-
-          {/* Nomination */}
-
-          {/*  Service */}
-          <Route
-            path="/createService"
-            element={
-              <Service
-                formData={
-                  editData?.type === "serviceType" ? editData.item : {}
+              <Route
+                path="/iprHistory"
+                element={
+                  <HistoryPage
+                    data={records.ipr || []}
+                    onEdit={(id) => handleEdit("ipr", id, "/ipr")}
+                    onDelete={(id) => handleDelete("ipr", id)}
+                  />
                 }
-                onSubmit={(data) => handleAddOrUpdate("serviceType", data)}
               />
-            }
-          />
-          <Route
-            path="/modifyService"
-            element={
-              <HistoryPage
-                data={records.serviceType || []}
-                onEdit={(id) =>
-                  handleEdit("serviceType", id, "/createService")
-                }
-                onDelete={(id) => handleDelete("serviceType", id)}
-              />
-            }
-          />
 
-          <Route
-            path="/nomination"
-            element={
-              <NominationAndRewards
-                formData={
-                  editData?.type === "nomination"
-                    ? editData.item
-                    : // viewData?.type === "nomination"
-                    // ? viewData.item
-                    {}
-                }
-                onSubmit={(data) => handleAddOrUpdate("nomination", data)}
-                // readOnly={!!viewData && viewData.type === "nomination"}
-                key={editData?.item?.id || "new"}
-              //  key={editData?.item?.id || viewData?.item?.id  || "new"}
-              />
-            }
-          />
+              {/* Nomination */}
 
-          <Route
-            path="/nominationHistory"
-            element={
-              <HistoryPage
-                data={records.nomination || []}
-                onEdit={(id) => handleEdit("nomination", id, "/nomination")}
-                onDelete={(id) => handleDelete("nomination", id)}
-              // onView={(id) => handleView("nomination", id, "/nomination")}
-              />
-            }
-          />
-
-          <Route
-            path="/modifyService"
-            element={
-              <HistoryPage
-                data={records.infoSocialMedia || []}
-                onEdit={(id) =>
-                  handleEdit("serviceType", id, "/createService")
+              {/*  Service */}
+              <Route
+                path="/createService"
+                element={
+                  <Service
+                    formData={
+                      editData?.type === "serviceType" ? editData.item : {}
+                    }
+                    onSubmit={(data) => handleAddOrUpdate("serviceType", data)}
+                  />
                 }
-                onDelete={(id) => handleDelete("serviceType", id)}
               />
-            }
-          />
-
-          <Route
-            path="/createTraining"
-            element={
-              <StepFieldsMap
-                onSubmit={(data) => handleAddOrUpdate("training", data)}
-                editData={
-                  editData?.type === "training" ? editData.item : null
+              <Route
+                path="/modifyService"
+                element={
+                  <HistoryPage
+                    data={records.serviceType || []}
+                    onEdit={(id) =>
+                      handleEdit("serviceType", id, "/createService")
+                    }
+                    onDelete={(id) => handleDelete("serviceType", id)}
+                  />
                 }
-                type="training"
-                redirectPath="training"
               />
-            }
-          />
-          <Route
-            path="/trainingHistory"
-            element={
-              <HistoryPage
-                data={records.training}
-                onEdit={(id) => handleEdit("training", id, "/createTraining")}
-                onDelete={(id) => handleDelete("training", id)}
-                redirectPath="training"
-              />
-            }
-          />
 
-          {/* Other Activity */}
-          <Route
-            path="/createAnyActivity"
-            element={
-              <Other
-                onSubmit={(data) =>
-                  handleAddOrUpdate("anyOtherActivities", data)
+              <Route
+                path="/nomination"
+                element={
+                  <NominationAndRewards
+                    formData={
+                      editData?.type === "nomination"
+                        ? editData.item
+                        : // viewData?.type === "nomination"
+                        // ? viewData.item
+                        {}
+                    }
+                    onSubmit={(data) => handleAddOrUpdate("nomination", data)}
+                    // readOnly={!!viewData && viewData.type === "nomination"}
+                    key={editData?.item?.id || "new"}
+                  //  key={editData?.item?.id || viewData?.item?.id  || "new"}
+                  />
                 }
-                editData={
-                  editData?.type === "anyOtherActivities"
-                    ? editData.item
-                    : null
-                }
-                type="anyOtherActivities"
-                redirectPath="anyOtherActivities"
               />
-            }
-          />
 
-          <Route
-            path="/modifyAnyActivity"
-            element={
-              <HistoryPage
-                data={records.anyOtherActivities}
-                onEdit={(id) =>
-                  handleEdit("anyOtherActivities", id, "/createAnyActivity")
+              <Route
+                path="/nominationHistory"
+                element={
+                  <HistoryPage
+                    data={records.nomination || []}
+                    onEdit={(id) => handleEdit("nomination", id, "/nomination")}
+                    onDelete={(id) => handleDelete("nomination", id)}
+                  // onView={(id) => handleView("nomination", id, "/nomination")}
+                  />
                 }
-                onDelete={(id) => handleDelete("anyOtherActivities", id)}
-                redirectPath="anyOtherActivities"
               />
-            }
-          />
 
-
-          {/* Overall success story */}
-          <Route
-            path="/createSuccessStory"
-            element={
-              <SuccessStory
-                formData={
-                  editData?.type === "SuccessStoryType" ? editData.item : {}
+              <Route
+                path="/modifyService"
+                element={
+                  <HistoryPage
+                    data={records.infoSocialMedia || []}
+                    onEdit={(id) =>
+                      handleEdit("serviceType", id, "/createService")
+                    }
+                    onDelete={(id) => handleDelete("serviceType", id)}
+                  />
                 }
-                onSubmit={(data) => handleAddOrUpdate("SuccessStoryType", data)}
               />
-            }
-          />
-          <Route
-            path="/modifySuccessStory"
-            element={
-              <HistoryPage
-                data={records.serviceType || []}
-                onEdit={(id) =>
-                  handleEdit("SuccessStoryType", id, "/createSuccessStory")
-                }
-                onDelete={(id) => handleDelete("SuccessStoryType", id)}
-              />
-            }
-          />
-        </Routes>
 
-</SelectedInstituteProvider>
-      </UserProvider>
+              <Route
+                path="/createTraining"
+                element={
+                  <StepFieldsMap
+                    onSubmit={(data) => handleAddOrUpdate("training", data)}
+                    editData={
+                      editData?.type === "training" ? editData.item : null
+                    }
+                    type="training"
+                    redirectPath="training"
+                  />
+                }
+              />
+              <Route
+                path="/trainingHistory"
+                element={
+                  <HistoryPage
+                    data={records.training}
+                    onEdit={(id) => handleEdit("training", id, "/createTraining")}
+                    onDelete={(id) => handleDelete("training", id)}
+                    redirectPath="training"
+                  />
+                }
+              />
+
+              {/* Other Activity */}
+              <Route
+                path="/createAnyActivity"
+                element={
+                  <Other
+                    onSubmit={(data) =>
+                      handleAddOrUpdate("anyOtherActivities", data)
+                    }
+                    editData={
+                      editData?.type === "anyOtherActivities"
+                        ? editData.item
+                        : null
+                    }
+                    type="anyOtherActivities"
+                    redirectPath="anyOtherActivities"
+                  />
+                }
+              />
+
+              <Route
+                path="/modifyAnyActivity"
+                element={
+                  <HistoryPage
+                    data={records.anyOtherActivities}
+                    onEdit={(id) =>
+                      handleEdit("anyOtherActivities", id, "/createAnyActivity")
+                    }
+                    onDelete={(id) => handleDelete("anyOtherActivities", id)}
+                    redirectPath="anyOtherActivities"
+                  />
+                }
+              />
+
+
+              {/* Overall success story */}
+              <Route
+                path="/createSuccessStory"
+                element={
+                  <SuccessStory
+                    formData={
+                      editData?.type === "SuccessStoryType" ? editData.item : {}
+                    }
+                    onSubmit={(data) => handleAddOrUpdate("SuccessStoryType", data)}
+                  />
+                }
+              />
+              <Route
+                path="/modifySuccessStory"
+                element={
+                  <HistoryPage
+                    data={records.serviceType || []}
+                    onEdit={(id) =>
+                      handleEdit("SuccessStoryType", id, "/createSuccessStory")
+                    }
+                    onDelete={(id) => handleDelete("SuccessStoryType", id)}
+                  />
+                }
+              />
+            </Routes>
+
+          </SelectedInstituteProvider>
+        </UserProvider>
+      </LoginUserProvider>
     </>
   );
 }

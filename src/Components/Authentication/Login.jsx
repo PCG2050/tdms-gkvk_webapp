@@ -5,37 +5,50 @@ import { Form, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 import Header from '/src/Layouts/Header';
+import { useContext } from "react";
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 
 const Login = () => {
+    const { setInstitute } = useContext(LoginUserContext);
+
     const { register, handleSubmit, formState: { errors } } = useForm({ mode: "onChange" });
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
 
-    const onSubmit = (data) => {
-        const hardCodedUser = {
-            email: "abc@gmail.com",
-            mobileNumber: "9876543210",
-            password: "654321"
-        };
+    // ✅ 10 valid users (email, mobile, password)
+const users = [
+  { email: "abc@fit.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Institute of Technology (FIT)", redirectPath: "/mainLayout" },
+  { email: "abc@ibtva.com", mobileNumber: "9123456780", password: "654321", institute: "Institute of Biotechnology Training & Value Addition (IBTVA)", redirectPath: "/mainLayout" },
+  { email: "abc@kvk.com", mobileNumber: "9000000001", password: "654321", institute: "Krishi Vigyan Kendra (KVK)", redirectPath: "/mainLayout" },
+  { email: "abc@stu.com", mobileNumber: "9000000002", password: "654321", institute: "State Training Unit (STU)", redirectPath: "/mainLayout" },
+  { email: "abc@eeu.com", mobileNumber: "9000000003", password: "654321", institute: "Extension Education Unit (EEU)", redirectPath: "/mainLayout" },
+  { email: "abc@naep.com", mobileNumber: "9000000004", password: "654321", institute: "National Agricultural Extension Project (NAEP)", redirectPath: "/mainLayout" },
+  { email: "abc@atic.com", mobileNumber: "9000000005", password: "654321", institute: "Agricultural Technology Information Centre (ATIC)", redirectPath: "/mainLayout" },
+  { email: "abc@fiu.com", mobileNumber: "9000000006", password: "654321", institute: "Farmers Training Institute (FTI)", redirectPath: "/fiuMain" },
+  { email: "abc@asm.com", mobileNumber: "9000000007", password: "654321", institute: "Agricultural Service Mission (ASM)", redirectPath: "/asmMain" },
+  { email: "abc@deu.com", mobileNumber: "9000000008", password: "654321", institute: "Development Extension Unit (DEU)", redirectPath: "/mainLayout" },
+];
 
-        const input = data.email.trim();
-        const enteredPassword = data.password;
 
-        const isUserMatch =
-            hardCodedUser.email === input || hardCodedUser.mobileNumber === input;
+  const onSubmit = (data) => {
+  const input = data.email.trim();
+  const enteredPassword = data.password;
 
-        if (!isUserMatch) {
-            alert("User not found. Please enter valid email or phone");
-            return;
-        }
+  // ✅ Find the actual user instead of just true/false
+  const foundUser = users.find(
+    (u) =>
+      (u.email === input || u.mobileNumber === input) &&
+      u.password === enteredPassword
+  );
 
-        if (hardCodedUser.password === enteredPassword) {
+  if (foundUser) {
+    setInstitute(foundUser.institute);  // ✅ update context + localStorage
+    navigate(foundUser.redirectPath);            // ✅ go to main layout
+  } else {
+    alert("Invalid email/mobile or password");
+  }
+};
 
-            navigate("/land");
-        } else {
-            alert("Incorrect Password");
-        }
-    };
 
     return (
         <>
@@ -45,17 +58,15 @@ const Login = () => {
                     <div className={styles.logContainer}>
                         <Form className="mt-5" onSubmit={handleSubmit(onSubmit)} >
 
-                            {/* Email / Mobile */}
+                            {/* Email or Mobile */}
                             <Form.Group className={`mb-3 ${styles.formSubContainer}`}>
                                 <Form.Label className={`mt-5 ${styles.formItem} ${styles.formLabel}`}>
                                     Enter Email or Mobile Number
                                 </Form.Label>
                                 <div style={{ position: "relative", width: "100%" }}>
                                     <Form.Control
-
                                         className={styles.formInput}
                                         placeholder="Enter Email or Mobile Number"
-                                        
                                         {...register("email", { required: true })}
                                     />
                                 </div>
@@ -85,7 +96,6 @@ const Login = () => {
                                     >
                                         {showPassword ? <BsEyeSlash /> : <BsEye />}
                                     </span>
-
                                 </div>
                                 {errors.password && <span style={{ color: 'red' }}>Password is required</span>}
                             </Form.Group>
