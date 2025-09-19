@@ -96,7 +96,7 @@ const ParticipantDemographics = () => {
 
   const selectedInstitute = localStorage.getItem("selectedInstitute");
   const isStayedInHostel = (institute.includes("Development Extension Unit (DEU)") ||
-    selectedInstitute.includes("Institute of Biotechnology Training & Value Addition (IBTVA)"));
+    institute.includes("Institute of Biotechnology Training & Value Addition (IBTVA)"));
 
 
 
