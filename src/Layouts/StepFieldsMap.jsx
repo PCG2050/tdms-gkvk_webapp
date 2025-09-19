@@ -18,6 +18,8 @@ import Recommendation from "../Components/TrainigProgrammesOrganized/Recommendat
 import { useLocation } from "react-router-dom";
 import Publisher from "../Components/ResearchPublications/Publisher"
 import Result from "../Components/TrainigProgrammesOrganized/Result";
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+import { useContext } from "react";
 
 const TRAINING_STEPS = [
   {
@@ -99,11 +101,12 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
   const location = useLocation();
   console.log("Location state:", location.state);
   const { label } = location.state || { label: "" };
+   const { institute } = useContext(LoginUserContext);
   
-  const selectedInstitute = localStorage.getItem("selectedInstitute");
+  // const selectedInstitute = localStorage.getItem("selectedInstitute");
 
   const dynamicTrainingSteps = TRAINING_STEPS.map(step =>
-    step.name === "Reports" && selectedInstitute?.includes("Krishi Vigyan Kendras(KVK)")
+    step.name === "Reports" && institute?.includes("Krishi Vigyan Kendra (KVK)")
     ? { ...step, name: "Result" }
     : step
   );
