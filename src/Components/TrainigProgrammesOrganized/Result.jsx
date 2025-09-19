@@ -14,12 +14,11 @@ import DecimalNumber from '../../Layouts/DecimalNumber';
 
 const Result = ({ formData = {}, setFormData }) => {
     const { control } = useForm();
-    const [year, setYear] = useState();
+    
 
     const location = useLocation();
     console.log("Location state:", location.state);
-    const selectedInstitute = localStorage.getItem("selectedInstitute");
-
+    
     const TechOptions = [
         { value: "TO1", label: "TO1" },
         { value: "TO2", label: "TO2" },

@@ -74,7 +74,7 @@ const MainLayouts = () => {
     }
   }, [location.state]);
 
-  const selectedInstitute = localStorage.getItem("selectedInstitute");
+  // const selectedInstitute = localStorage.getItem("selectedInstitute");
 
   const navButtons = [
     {

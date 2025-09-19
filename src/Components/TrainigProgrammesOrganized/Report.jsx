@@ -11,6 +11,8 @@ import TextField from '../../Layouts/TextField';
 import DecimalNumber from '../../Layouts/DecimalNumber';
 import NumberField from '../../Layouts/NumberField';
 import Result from './Result';
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+import { useContext } from "react";
 
 const Report = ({ formData = {}, setFormData }) => {
 
@@ -19,25 +21,17 @@ const Report = ({ formData = {}, setFormData }) => {
 
   const location = useLocation();
   console.log("Location state:", location.state);
-  const selectedInstitute = localStorage.getItem("selectedInstitute");
-
-  const TechOptions = [
-    { value: "TO1", label: "TO1" },
-    { value: "TO2", label: "TO2" },
-    { value: "TO3", label: "TO3" },
-    { value: "TO4", label: "TO4" },
-    { value: "TO5", label: "TO5" },
-  ];
-
+  const { institute } = useContext(LoginUserContext);
+   
 
   return (
     <>
 
-      {selectedInstitute?.includes("Krishi Vigyan Kendras(KVK)") && (formData.category === "On Farm Testing(OFT)" || 
+      {institute?.includes("Krishi Vigyan Kendra (KVK)") && (formData.category === "On Farm Testing(OFT)" || 
         formData.category === "FLD") ? (
 
         <>
-          <Result formData={formData} />
+          <Result formData={formData} setFormData={setFormData}/>
         </>
       ) : (
         <>

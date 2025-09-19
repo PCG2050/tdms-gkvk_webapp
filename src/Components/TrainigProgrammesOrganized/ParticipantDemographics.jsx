@@ -5,11 +5,15 @@ import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 import OtherTextField from "../../Layouts/OtherTextField";
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+import { useContext } from "react";
 
 const ParticipantDemographics = () => {
   const { control, register, } = useForm();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
+
+  const { institute } = useContext(LoginUserContext);
 
   // List of saved entries
   const [data, setData] = useState([]);
@@ -91,8 +95,8 @@ const ParticipantDemographics = () => {
   };
 
   const selectedInstitute = localStorage.getItem("selectedInstitute");
-  const isStayedInHostel = (selectedInstitute.includes("Distance Education Unit(DEU)") ||
-    selectedInstitute.includes("Institute of Baking Technology and Value Addition(IBT & VA)"));
+  const isStayedInHostel = (institute.includes("Development Extension Unit (DEU)") ||
+    institute.includes("Institute of Biotechnology Training & Value Addition (IBTVA)"));
 
 
 
