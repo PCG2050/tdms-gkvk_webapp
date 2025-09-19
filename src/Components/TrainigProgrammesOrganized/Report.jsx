@@ -31,7 +31,7 @@ const Report = ({ formData = {}, setFormData }) => {
         formData.category === "FLD") ? (
 
         <>
-          <Result formData={formData} />
+          <Result formData={formData} setFormData={setFormData}/>
         </>
       ) : (
         <>

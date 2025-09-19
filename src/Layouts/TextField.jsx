@@ -10,7 +10,7 @@ const TextField = ({ value, onChange, placeholder, label, className = "",
                 <input
                     type='text'
                     value={value ?? ""}
-                    onChange={(e) => onChange(e.target.value)}
+                    onChange={(e) => onChange(e.target.value)} 
                      placeholder={`Enter ${label?.toLowerCase() || "value"}`}
                 />
             </div>
