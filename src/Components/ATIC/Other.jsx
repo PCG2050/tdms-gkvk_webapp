@@ -102,9 +102,9 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
           {/* Photo Upload */}
           <UploadPhoto
             fieldKey="fundReleaseSanctionLetter"
-            label="Upload Photo/Video/Pdf:"
-             note="(PDF, DOC, DOCX, JPEG, PNG, SVG, MP4, WEBM allowed, max 5MB)"
-              accept=".pdf,.doc,.docx,.jpeg,.png,.svg,.mp4,.webm"
+            label="Upload Photo/Video/file:"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, .mp4 max 2MB)"
+            accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg, .mp4"
               maxSizeMB = {5}
             formData={formData}
             setFormData={setFormData}

@@ -1647,8 +1647,8 @@ const contributionOptions = [
                           <UploadPhoto
                             fieldKey="nominationLetter"
                             label="Upload file:"
-                             note="(PDF, DOC, DOCX allowed, max 2MB)"
-                            accept=".pdf,.doc,.docx"
+                            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+                            accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
                             maxSizeMB = {2}
                             formData={formData}
                             setFormData={setFormData}
@@ -1961,8 +1961,8 @@ const contributionOptions = [
                       <UploadPhoto
                         fieldKey="applicationAward"
                         label="Upload file:"
-                        note="(PDF, DOC, DOCX allowed, max 2MB)"
-                            accept=".pdf,.doc,.docx"
+                        note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+                        accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
                             maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
@@ -2047,8 +2047,8 @@ const contributionOptions = [
                       <UploadPhoto
                         fieldKey="sanctionLetter"
                         label="Upload file:"
-                        note="(PDF, DOC, DOCX allowed, max 2MB)"
-                            accept=".pdf,.doc,.docx"
+                        note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+                        accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
                             maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
@@ -2088,8 +2088,8 @@ const contributionOptions = [
                       <UploadPhoto
                         fieldKey="paperPoaterAbstract"
                         label="Upload file:"
-                        note="(PDF, DOC, DOCX allowed, max 2MB)"
-                            accept=".pdf,.doc,.docx"
+                       note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+                        accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
                             maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
@@ -2115,8 +2115,8 @@ const contributionOptions = [
                       <UploadPhoto
                         fieldKey="photosOne"
                         label="Award Receiving Photo:"
-                        note="(PNG, JPEG, SVG allowed, max 2MB)"
-                            accept=".jpeg,.png,.svg"
+                        note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+                        accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
                             maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
@@ -2126,8 +2126,8 @@ const contributionOptions = [
                       <UploadPhoto
                         fieldKey="photosTwo"
                         label="Certificate:"
-                        note="(PDF, DOC, DOCX allowed, max 2MB)"
-                            accept=".pdf,.doc,.docx"
+                        note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+                         accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
                             maxSizeMB = {2}
                         formData={formData}
                         setFormData={setFormData}
