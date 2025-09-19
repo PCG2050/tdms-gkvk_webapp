@@ -257,9 +257,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     // reset dialog fields
     setHostelEntry({
       date: "",
-      male_scst: 0,
+      male_sc: 0,
+      male_st: 0,
+      male_obc: 0,
       male_gen: 0,
-      female_scst: 0,
+      female_sc: 0,
+      female_st: 0,
+      female_obc: 0,
       female_gen: 0,
       village: "",
       daysStayed: "",
@@ -277,9 +281,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
   const [hostelEntry, setHostelEntry] = useState({
     date: "",
-    male_scst: 0,
+    male_sc: 0,
+    male_st: 0,
+    male_obc: 0,
     male_gen: 0,
-    female_scst: 0,
+    female_sc: 0,
+    female_st: 0,
+    female_obc: 0,
     female_gen: 0,
     daysStayed: "",
     purpose: "",
@@ -293,9 +301,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     name: "",
     mobile: "",
     location: "",
-    male_scst: 0,
+    male_sc: 0,
+    male_st: 0,
+    male_obc: 0,
     male_gen: 0,
-    female_scst: 0,
+    female_sc: 0,
+    female_st: 0,
+    female_obc: 0,
     female_gen: 0,
     submittedDate: new Date().toLocaleDateString(),
   });
@@ -374,7 +386,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                           className={styles.controllerSelect}
                           isSearchable={true}
                           menuPosition="fixed"
-                            menuPlacement="auto"
+                          menuPlacement="auto"
                         />
                       )}
                     />
@@ -397,85 +409,89 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                 {/* revolving fund status table */}
                 {formData.category === "RevolvingFundStatus" && (
                   <>
-                  <div
-                    className={`${styles.borderFields} ${styles.tabContent}`}
-                  >
-                    <div className={styles.addTables}>
-                      <p className={styles.titleaddbtn}>
-                        Revolving Fund Status
-                        <button
-                          type="button"
-                          className={styles.addbtn}
-                          onClick={() => {
-                            setEditRevolvingFundIndex(null);
-                            setRevolvingFundEntry({});
-                            setRevolvingFundDialogOpen(true);
-                          }}
-                        >
-                          <FaPlus style={{ color: "#ce5d13" }} /> Add
-                        </button>
-                      </p>
-                    </div>
+                    <div
+                      className={`${styles.borderFields} ${styles.tabContent}`}
+                    >
+                      <div className={styles.addTables}>
+                        <p className={styles.titleaddbtn}>
+                          Revolving Fund Status
+                          <button
+                            type="button"
+                            className={styles.addbtn}
+                            onClick={() => {
+                              setEditRevolvingFundIndex(null);
+                              setRevolvingFundEntry({});
+                              setRevolvingFundDialogOpen(true);
+                            }}
+                          >
+                            <FaPlus style={{ color: "#ce5d13" }} /> Add
+                          </button>
+                        </p>
+                      </div>
 
-                    <div className={styles.tableWrapper}>
-                      <table className={styles.table}>
-                        <thead>
-                          <tr>
-                            <th>SL No</th>
-                            <th>Opening Balance</th>
-                            <th>Expenditure</th>
-                            <th>Receipt No</th>
-                            <th>Closing Balance</th>
+                      <div className={styles.tableWrapper}>
+                        <table className={styles.table}>
+                          <thead>
+                            <tr>
+                              <th>SL No</th>
+                              <th>Opening Balance</th>
+                              <th>Expenditure</th>
+                              <th>Receipt No</th>
+                              <th>Closing Balance</th>
 
-                            <th>Actions</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {savedRevolvingFund.length > 0 ? (
-                            savedRevolvingFund.map((item, index) => (
-                              <tr key={index}>
-                                <td>{index + 1}</td>
-                                <td>{item.openingBalance}</td>
-                                <td>{item.expenditure}</td>
-                                <td>{item.receiptNo}</td>
-                                <td>{item.closingBalance}</td>
+                              <th>Actions</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {savedRevolvingFund.length > 0 ? (
+                              savedRevolvingFund.map((item, index) => (
+                                <tr key={index}>
+                                  <td>{index + 1}</td>
+                                  <td>{item.openingBalance}</td>
+                                  <td>{item.expenditure}</td>
+                                  <td>{item.receiptNo}</td>
+                                  <td>{item.closingBalance}</td>
 
-                                <td>
-                                  <FaEdit
-                                    style={{
-                                      cursor: "pointer",
-                                      marginRight: "10px",
-                                      color: "green",
-                                    }}
-                                    onClick={() => {
-                                      setRevolvingFundEntry(item);
-                                      setEditRevolvingFundIndex(index);
-                                      setRevolvingFundDialogOpen(true);
-                                    }}
-                                  />
-                                  <FaTrash
-                                    style={{ cursor: "pointer", color: "red" }}
-                                    onClick={() => {
-                                      const updated = savedRevolvingFund.filter(
-                                        (_, i) => i !== index
-                                      );
-                                      setSavedRevolvingFund(updated);
-                                    }}
-                                  />
+                                  <td>
+                                    <FaEdit
+                                      style={{
+                                        cursor: "pointer",
+                                        marginRight: "10px",
+                                        color: "green",
+                                      }}
+                                      onClick={() => {
+                                        setRevolvingFundEntry(item);
+                                        setEditRevolvingFundIndex(index);
+                                        setRevolvingFundDialogOpen(true);
+                                      }}
+                                    />
+                                    <FaTrash
+                                      style={{
+                                        cursor: "pointer",
+                                        color: "red",
+                                      }}
+                                      onClick={() => {
+                                        const updated =
+                                          savedRevolvingFund.filter(
+                                            (_, i) => i !== index
+                                          );
+                                        setSavedRevolvingFund(updated);
+                                      }}
+                                    />
+                                  </td>
+                                </tr>
+                              ))
+                            ) : (
+                              <tr>
+                                <td colSpan={7} style={{ textAlign: "center" }}>
+                                  No records yet
                                 </td>
                               </tr>
-                            ))
-                          ) : (
-                            <tr>
-                              <td colSpan={7} style={{ textAlign: "center" }}>
-                                No records yet
-                              </td>
-                            </tr>
-                          )}
-                        </tbody>
-                      </table>
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                  </div>
                   </>
                 )}
 
@@ -695,8 +711,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             <thead>
                               <tr>
                                 <th rowSpan="2">Date</th>
-                                <th colSpan="2">Male</th>
-                                <th colSpan="2">Female</th>
+                                <th colSpan="4">Male</th>
+                                <th colSpan="4">Female</th>
                                 <th rowSpan="2">Total</th>
                                 <th rowSpan="2">No. of Days Stayed</th>
                                 <th rowSpan="2">Purpose</th>
@@ -705,9 +721,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 <th rowSpan="2">Actions</th>
                               </tr>
                               <tr>
-                                <th>SC/ST</th>
+                                <th>SC</th>
+                                <th>ST</th>
+                                <th>OBC</th>
                                 <th>Gen</th>
-                                <th>SC/ST</th>
+                                <th>SC</th>
+                                <th>ST</th>
+                                <th>OBC</th>
                                 <th>Gen</th>
                               </tr>
                             </thead>
@@ -716,14 +736,22 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 savedData.table6.map((item, index) => (
                                   <tr key={index}>
                                     <td>{item.date || "-"}</td>
-                                    <td>{item.male_scst || 0}</td>
+                                    <td>{item.male_sc || 0}</td>
+                                    <td>{item.male_st || 0}</td>
+                                    <td>{item.male_obc || 0}</td>
                                     <td>{item.male_gen || 0}</td>
-                                    <td>{item.female_scst || 0}</td>
+                                    <td>{item.female_sc || 0}</td>
+                                    <td>{item.female_st || 0}</td>
+                                    <td>{item.female_obc || 0}</td>
                                     <td>{item.female_gen || 0}</td>
                                     <td>
-                                      {(item.male_scst || 0) +
+                                      {(item.male_sc || 0) +
+                                        (item.male_st || 0) +
+                                        (item.male_obc || 0) +
                                         (item.male_gen || 0) +
-                                        (item.female_scst || 0) +
+                                        (item.female_sc || 0) +
+                                        (item.female_st || 0) +
+                                        (item.female_obc || 0) +
                                         (item.female_gen || 0)}
                                     </td>
                                     <td>{item.daysStayed || "-"}</td>
@@ -768,7 +796,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               ) : (
                                 <tr>
                                   <td
-                                    colSpan={11}
+                                    colSpan={15}
                                     style={{
                                       textAlign: "center",
                                       color: "rgb(81, 70, 180)",
@@ -798,6 +826,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                           zIndex: 1000,
                           width: "500px",
                           borderRadius: "8px",
+                          maxHeight: "80vh", // limit height to 70% of viewport
+                          overflowY: "auto",
                         }}
                       >
                         {/* 🔹 Dialog Title */}
@@ -840,13 +870,46 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 }}
                               >
                                 <div className={styles.formItem}>
-                                  <label>SC/ST</label>
+                                  <label>SC</label>
                                   <NumberField
-                                    value={hostelEntry.male_scst || 0}
+                                    value={hostelEntry.male_sc || 0}
                                     onChange={(val) =>
                                       setHostelEntry({
                                         ...hostelEntry,
-                                        male_scst: val,
+                                        male_sc: val,
+                                      })
+                                    }
+                                    className={styles.numberInput}
+                                  />
+                                </div>
+                                <div className={styles.formItem}>
+                                  <label>ST</label>
+                                  <NumberField
+                                    value={hostelEntry.male_st || 0}
+                                    onChange={(val) =>
+                                      setHostelEntry({
+                                        ...hostelEntry,
+                                        male_st: val,
+                                      })
+                                    }
+                                    className={styles.numberInput}
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className={styles.formGroup11}>
+                            <div className={styles.formItemNumber}>
+                              <div style={{ display: "flex", gap: "15px" }}>
+                                <div className={styles.formItem}>
+                                  <label>OBC</label>
+                                  <NumberField
+                                    value={hostelEntry.male_obc || 0}
+                                    onChange={(val) =>
+                                      setHostelEntry({
+                                        ...hostelEntry,
+                                        male_obc: val,
                                       })
                                     }
                                     className={styles.numberInput}
@@ -865,19 +928,54 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                   />
                                 </div>
                               </div>
+                            </div>
+                          </div>
 
+                          <div className={styles.formGroup11}>
+                            <div className={styles.formItemNumber}>
                               <strong style={{ color: "rgb(30, 15, 165)" }}>
                                 Female
                               </strong>
                               <div style={{ display: "flex", gap: "15px" }}>
                                 <div className={styles.formItem}>
-                                  <label>SC/ST</label>
+                                  <label>SC</label>
                                   <NumberField
-                                    value={hostelEntry.female_scst || 0}
+                                    value={hostelEntry.female_sc || 0}
                                     onChange={(val) =>
                                       setHostelEntry({
                                         ...hostelEntry,
-                                        female_scst: val,
+                                        female_sc: val,
+                                      })
+                                    }
+                                  />
+                                </div>
+                                <div className={styles.formItem}>
+                                  <label>ST</label>
+                                  <NumberField
+                                    value={hostelEntry.female_st || 0}
+                                    onChange={(val) =>
+                                      setHostelEntry({
+                                        ...hostelEntry,
+                                        female_st: val,
+                                      })
+                                    }
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className={styles.formGroup11}>
+                            <div className={styles.formItemNumber}>
+                              <div style={{ display: "flex", gap: "15px" }}>
+                                <div className={styles.formItem}>
+                                  <label>OBC</label>
+                                  <NumberField
+                                    value={hostelEntry.female_obc || 0}
+                                    onChange={(val) =>
+                                      setHostelEntry({
+                                        ...hostelEntry,
+                                        female_obc: val,
                                       })
                                     }
                                   />
@@ -976,9 +1074,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 setEditIndex(null);
                                 setHostelEntry({
                                   date: "",
-                                  male_scst: 0,
+                                  male_sc: 0,
+                                  male_st: 0,
+                                  male_obc: 0,
                                   male_gen: 0,
-                                  female_scst: 0,
+                                  female_sc: 0,
+                                  female_st: 0,
+                                  female_obc: 0,
                                   female_gen: 0,
                                   daysStayed: "",
                                   purpose: "",
@@ -1006,8 +1108,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
                 {formData.category !== "TrainingHallRented" &&
                   formData.category !== "Accomodation" &&
-                  formData.category !== "visitors" && 
-                    formData.category !== "RevolvingFundStatus" &&(
+                  formData.category !== "visitors" &&
+                  formData.category !== "RevolvingFundStatus" && (
                     <>
                       {/* ===================== OTHER FIELDS ===================== */}
                       <div className={styles.formGroup1}>
@@ -1372,7 +1474,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                           <tr>
                                             {/* total columns = 11, so colspan should be 11 */}
                                             <td
-                                              colSpan={7}
+                                              colSpan={11}
                                               style={{ textAlign: "center" }}
                                             >
                                               No records yet
@@ -1420,9 +1522,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                       name: "",
                                       mobile: "",
                                       location: "",
-                                      male_scst: 0,
+                                      male_sc: 0,
+                                      male_st: 0,
+                                      male_obc: 0,
                                       male_gen: 0,
-                                      female_scst: 0,
+                                      female_sc: 0,
+                                      female_st: 0,
+                                      female_obc: 0,
                                       female_gen: 0,
                                       submittedDate:
                                         new Date().toLocaleDateString(),
@@ -1451,7 +1557,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                       <th rowSpan={2}>Location</th>
 
                                       {/* top-level header spanning the 4 farmer columns */}
-                                      <th colSpan={4}>No of Farmers</th>
+                                      <th colSpan={8}>No of Farmers</th>
 
                                       <th rowSpan={2}>Total</th>
                                       <th rowSpan={2}>Submitted Date</th>
@@ -1460,9 +1566,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
                                     {/* second header row: the four columns under "No of Farmers" */}
                                     <tr>
-                                      <th>Male SC/ST</th>
+                                      <th>Male SC</th>
+                                      <th>Male ST</th>
+                                      <th>Male OBC</th>
                                       <th>Male Gen</th>
-                                      <th>Female SC/ST</th>
+                                      <th>Female SC</th>
+                                      <th>Female ST</th>
+                                      <th>Female OBC</th>
                                       <th>Female Gen</th>
                                     </tr>
                                   </thead>
@@ -1476,15 +1586,23 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                           <td>{item.mobile}</td>
                                           <td>{item.location}</td>
 
-                                          <td>{item.male_scst || 0}</td>
+                                          <td>{item.male_sc || 0}</td>
+                                          <td>{item.male_st || 0}</td>
+                                          <td>{item.male_obc || 0}</td>
                                           <td>{item.male_gen || 0}</td>
-                                          <td>{item.female_scst || 0}</td>
+                                          <td>{item.female_sc || 0}</td>
+                                          <td>{item.female_st || 0}</td>
+                                          <td>{item.female_obc || 0}</td>
                                           <td>{item.female_gen || 0}</td>
 
                                           <td>
-                                            {(item.male_scst || 0) +
+                                            {(item.male_sc || 0) +
+                                              (item.male_st || 0) +
+                                              (item.male_obc || 0) +
                                               (item.male_gen || 0) +
-                                              (item.female_scst || 0) +
+                                              (item.female_sc || 0) +
+                                              (item.female_st || 0) +
+                                              (item.female_obc || 0) +
                                               (item.female_gen || 0)}
                                           </td>
 
@@ -1522,7 +1640,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                       <tr>
                                         {/* total columns = 11, so colspan should be 11 */}
                                         <td
-                                          colSpan={11}
+                                          colSpan={15}
                                           style={{ textAlign: "center" }}
                                         >
                                           No records yet
@@ -1565,6 +1683,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
             zIndex: 1000,
             width: "400px",
             borderRadius: "8px",
+            maxHeight: "80vh", // limit height to 70% of viewport
+            overflowY: "auto",
           }}
         >
           <h2
@@ -1613,60 +1733,132 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
             />
           </div>
 
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Male SC/ST</label>
-              <NumberField
-                value={farmerEntry.male_scst || 0}
-                onChange={(val) =>
-                  setFarmerEntry({ ...farmerEntry, male_scst: val })
-                }
-                min={0}
-                step={1}
-              />
+          <div className={styles.formGroup11}>
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Male SC</label>
+                <NumberField
+                  value={farmerEntry.male_sc || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({ ...farmerEntry, male_sc: val })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
+            </div>
+
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Male ST</label>
+                <NumberField
+                  value={farmerEntry.male_st || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({ ...farmerEntry, male_st: val })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
             </div>
           </div>
 
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Male Gen</label>
-              <NumberField
-                value={farmerEntry.male_gen || 0}
-                onChange={(val) =>
-                  setFarmerEntry({ ...farmerEntry, male_gen: val })
-                }
-                min={0}
-                step={1}
-              />
+          <div className={styles.formGroup11}>
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Male OBC</label>
+                <NumberField
+                  value={farmerEntry.male_obc || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({ ...farmerEntry, male_obc: val })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
+            </div>
+
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Male Gen</label>
+                <NumberField
+                  value={farmerEntry.male_gen || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({ ...farmerEntry, male_gen: val })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
             </div>
           </div>
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Female SC/ST</label>
-              <NumberField
-                value={farmerEntry.female_scst || 0}
-                onChange={(val) =>
-                  setFarmerEntry({
-                    ...farmerEntry,
-                    female_scst: val,
-                  })
-                }
-                min={0}
-                step={1}
-              />
+
+          <div className={styles.formGroup11}>
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Female SC</label>
+                <NumberField
+                  value={farmerEntry.female_sc || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({
+                      ...farmerEntry,
+                      female_sc: val,
+                    })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
+            </div>
+
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Female ST</label>
+                <NumberField
+                  value={farmerEntry.female_st || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({
+                      ...farmerEntry,
+                      female_st: val,
+                    })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
             </div>
           </div>
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Female Gen</label>
-              <NumberField
-                value={farmerEntry.female_gen || 0}
-                onChange={(val) =>
-                  setFarmerEntry({ ...farmerEntry, female_gen: val })
-                }
-                min={0}
-                step={1}
-              />
+
+          <div className={styles.formGroup11}>
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Female OBC</label>
+                <NumberField
+                  value={farmerEntry.female_obc || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({
+                      ...farmerEntry,
+                      female_obc: val,
+                    })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
+            </div>
+
+            <div className={styles.formItemNumber}>
+              <div className={styles.formItem}>
+                <label>Female Gen</label>
+                <NumberField
+                  value={farmerEntry.female_gen || 0}
+                  onChange={(val) =>
+                    setFarmerEntry({ ...farmerEntry, female_gen: val })
+                  }
+                  min={0}
+                  step={1}
+                />
+              </div>
             </div>
           </div>
           <div className={styles.totalField}>
@@ -1684,9 +1876,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
             <input
               type="text"
               value={
-                (farmerEntry.male_scst || 0) +
+                (farmerEntry.male_sc || 0) +
+                (farmerEntry.male_st || 0) +
+                (farmerEntry.male_obc || 0) +
                 (farmerEntry.male_gen || 0) +
-                (farmerEntry.female_scst || 0) +
+                (farmerEntry.female_sc || 0) +
+                (farmerEntry.female_st || 0) +
+                (farmerEntry.female_obc || 0) +
                 (farmerEntry.female_gen || 0)
               }
               style={{

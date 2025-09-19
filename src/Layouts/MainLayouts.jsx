@@ -1,28 +1,45 @@
 import backgroundimg from "/src/assets/Background2.png";
 
 import styles from "/src/Styles/MainLayouts.module.css";
-import styles1 from '/src/Styles/Stepper.module.css'
+import styles1 from "/src/Styles/Stepper.module.css";
 
 import { useState, useEffect } from "react";
-import Header from '/src/Layouts/Header.jsx'
-import EntriesDropDown from '../Components/EntriesDropDown';
-import { useNavigate, useLocation, createPath } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-import { FaArrowLeft, FaBookOpen, FaFileAlt, FaLightbulb, FaLock, FaCogs } from "react-icons/fa";
-import { FaUser, FaNewspaper, FaMedal, FaShareAlt, FaPuzzlePiece, FaStar } from "react-icons/fa";
-import { icon } from '@fortawesome/fontawesome-svg-core';
+import Header from "/src/Layouts/Header.jsx";
+import EntriesDropDown from "../Components/EntriesDropDown";
+import { useNavigate, useLocation, createPath } from "react-router-dom";
+import { Link } from "react-router-dom";
+import {
+  FaArrowLeft,
+  FaBookOpen,
+  FaFileAlt,
+  FaLightbulb,
+  FaLock,
+  FaCogs,
+} from "react-icons/fa";
+import {
+  FaUser,
+  FaNewspaper,
+  FaMedal,
+  FaShareAlt,
+  FaPuzzlePiece,
+  FaStar,
+} from "react-icons/fa";
+import { icon } from "@fortawesome/fontawesome-svg-core";
 import { motion } from "framer-motion";
-import projectIcon from "/src/assets/user.gif"
-import publicationIcon from "/src/assets/newspaper.gif"
-import nominateIcon from "/src/assets/medal.gif"
-import shareIcon from "/src/assets/social-media.gif"
-import serviceIcon from "/src/assets/box.gif"
-import otherActivityIcon from "/src/assets/puzzle.gif"
-import successIcon from "/src/assets/perseverance.gif"
+import projectIcon from "/src/assets/user.gif";
+import publicationIcon from "/src/assets/newspaper.gif";
+import nominateIcon from "/src/assets/medal.gif";
+import shareIcon from "/src/assets/social-media.gif";
+import serviceIcon from "/src/assets/box.gif";
+import otherActivityIcon from "/src/assets/puzzle.gif";
+import successIcon from "/src/assets/perseverance.gif";
 
-
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+import { useContext } from "react";
 
 const MainLayouts = () => {
+  const { institute } = useContext(LoginUserContext);
+
   const animations = {
     leftToRight: {
       hidden: { x: "-100vw", opacity: 0 },
@@ -58,7 +75,6 @@ const MainLayouts = () => {
   }, [location.state]);
 
   const selectedInstitute = localStorage.getItem("selectedInstitute");
-
 
   const navButtons = [
     {
@@ -143,17 +159,14 @@ const MainLayouts = () => {
     >
       <Header />
 
-      <button onClick={() => navigate("/land")} className={styles.landingBack}>
+      <button onClick={() => navigate("/")} className={styles.landingBack}>
         <FaArrowLeft /> Back
       </button>
 
-      <div className={styles1.stepperLabel}>
-        <div className={styles1.stepperLabel1}>
-          {
-            selectedInstitute && (
-              <h2 className={styles1.dropdownLabel}>{selectedInstitute}</h2>
-            )
-          }
+    <div className={styles1.stepperLabel}>
+  <div className={styles1.stepperLabel1}>
+          {institute && <h2 className={styles1.dropdownLabel}>{institute}</h2>}
+
         </div>
       </div>
 
