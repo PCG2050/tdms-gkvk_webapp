@@ -9,7 +9,8 @@ const UploadPhoto = ({
   accept,
   formData,
   setFormData,
-  maxSizeMB = 2, // default = 2MB
+  maxSizeMB = 2,
+   style = {},
 }) => {
   const fileInputRefs = useRef({});
 
@@ -67,7 +68,7 @@ const UploadPhoto = ({
   };
 
   return (
-    <div className={styles.formItem}>
+    <div className={styles.formItem} style={style}>
       <label>{label}</label>
 
       <input

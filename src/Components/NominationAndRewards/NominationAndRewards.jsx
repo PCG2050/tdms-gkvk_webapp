@@ -7,7 +7,7 @@ import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from "../../Layouts/OtherTextField";
 import UploadPhoto from "../../Layouts/UploadPhoto";
-import TextField from "../../layouts/TextField";
+
 import { FaArrowLeft, FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 
 const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {

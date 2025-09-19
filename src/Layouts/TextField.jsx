@@ -11,7 +11,7 @@ const TextField = ({ value, onChange, placeholder, label, className = "",
                     type='text'
                     value={value ?? ""}
                     onChange={(e) => onChange(e.target.value)}
-                    placeholder={placeholder}
+                     placeholder={`Enter ${label?.toLowerCase() || "value"}`}
                 />
             </div>
 

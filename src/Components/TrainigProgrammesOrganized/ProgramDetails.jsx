@@ -9,6 +9,7 @@ import { FaTimes } from "react-icons/fa";
 import UploadPhoto from "../../Layouts/UploadPhoto";
 import DecimalNumber from "../../Layouts/DecimalNumber";
 import RequiredLabel from "../../Layouts/RequiredLabel"
+import TextField from "../../Layouts/TextField";
 const ProgramDetails = ({ formData = {}, setFormData }) => {
   const { control, register, watch } = useForm();
   const location = useLocation();
@@ -30,10 +31,12 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   };
 
   const TrainingModeOptions = [
-    { value: "Online", label: "Online" },
+    { value: "Hybrid", label: "Hybrid" },
+    { value: "OffCampus", label: "OffCampus" },
     { value: "Offline", label: "Offline" },
     { value: "OnCampus", label: "OnCampus" },
-    { value: "OffCampus", label: "OffCampus" },
+    { value: "Online", label: "Online" },
+
   ];
 
   const TypeOptions = [
@@ -42,6 +45,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Collaborative", label: "Collaborative" },
     { value: "Paid Course", label: "Paid Course" },
     { value: "Skill Development", label: "Skill Development " },
+    { value: "SAC", label: "SAC" },
+    { value: "PD", label: "PD" },
+    { value: "Samethi(South)", label: "Samethi(South)" },
+    { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
   ];
 
@@ -52,120 +59,114 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const ThematicAreaOptions = [
-    { value: "Village Adoptive Program", label: "Village Adoptive Program" },
-    { value: "Farmer Field School", label: "Farmer Field School" },
-    { value: "Result demonstration", label: "Result demonstration" },
-    { value: "Method demonstration", label: "Method demonstration" },
-    { value: "Skill demonstration", label: "Skill demonstration" },
+    { value: "AC and ABC", label: "AC and ABC" },
+    { value: "Agriculture Farming Maintainance", label: "Agriculture Farming Maintainance" },
     { value: "Annual Group Meeting", label: "Annual Group Meeting " },
-
-    { value: "STRY", label: "STRY" },
-    { value: "ARYA", label: "ARYA" },
-    { value: "NICRA", label: "NICRA" },
-    { value: "Krushi Sakhi", label: "Krushi Sakhi" },
-    { value: "FOCT", label: "FOCT" },
-    { value: "SDC", label: "SDC" },
-    { value: "MDP", label: "MDP" },
-    { value: "Orientation", label: "Orientation" },
-    { value: "Induction", label: "Induction" },
-    { value: "DAESI", label: "DAESI" },
-    { value: "ASCI", label: "ASCI" },
-    { value: "CCINM", label: "CCINM" },
-    { value: "IFS", label: "IFS" },
-    { value: "one year diploma", label: "One Year Diploma" },
-    { value: "PGDA", label: "PGDA" },
-    { value: "FLD", label: "FLD" },
-    { value: "On Farm Testing(OFT)", label: "On Farm Testing(OFT)" },
-    { value: "Organic farming (Postal)", label: "Organic Farming (Postal)" },
-    { value: "Bee Keeping", label: "Bee Keeping" },
-    { value: "Human health", label: "Human Health" },
     { value: "Animal Health", label: "Animal Health" },
-    { value: "Soil health", label: "Soil Health" },
-    { value: "Other mela's", label: "Other Mela's" },
-
+    { value: "ARYA", label: "ARYA" },
+    { value: "ASCI", label: "ASCI" },
+    { value: "Bee Keeping", label: "Bee Keeping" },
+    { value: "CCINM", label: "CCINM" },
+    { value: "DAESI", label: "DAESI" },
     { value: "Diagnostic field visit", label: "Diagnostic Field Visit" },
-    { value: "Exposure visit", label: "Exposure Visit" },
-    { value: "RSK visit", label: "RSK Visit" },
+    { value: "Farmer Field School", label: "Farmer Field School" },
+    { value: "FOCT", label: "FOCT" },
+    { value: "Human health", label: "Human Health" },
+    { value: "IFS", label: "IFS" },
+    { value: "Induction", label: "Induction" },
+    { value: "Krushi Sakhi", label: "Krushi Sakhi" },
+    { value: "MDP", label: "MDP" },
+    { value: "Method demonstration", label: "Method demonstration" },
+    { value: "NICRA", label: "NICRA" },
+    { value: "one year diploma", label: "One Year Diploma" },
+    { value: "Organic farming (Postal)", label: "Organic Farming (Postal)" },
+    { value: "Orientation", label: "Orientation" },
     { value: "Other", label: "Other" },
+    { value: "Other mela's", label: "Other Mela's" },
+    { value: "PGDA", label: "PGDA" },
+    { value: "PGDAEM", label: "PGDAEM" },
+    { value: "Result demonstration", label: "Result demonstration" },
+    { value: "RSK visit", label: "RSK Visit" },
+    { value: "SDC", label: "SDC" },
+    { value: "Skill demonstration", label: "Skill demonstration" },
+    { value: "Soil health", label: "Soil Health" },
+    { value: "STRY", label: "STRY" },
+    { value: "Village Adoptive Program", label: "Village Adoptive Program" },
+
+
+
   ];
 
   const ThemeOptions = [
     { value: "Agricultural Extension", label: "Agricultural Extension" },
     { value: "Agroforestry", label: "Agroforestry" },
-    {
-      value: "Capacity Building and Group Dynamics",
-      label: "Capacity Building and Group Dynamics",
-    },
+    { value: "Capacity Building and Group Dynamics", label: "Capacity Building and Group Dynamics" },
     { value: "Crop Diversification", label: "Crop Diversification" },
     { value: "Crop Production", label: "Crop Production" },
-    {
-      value: "Entrepreneurship Development",
-      label: "Entrepreneurship Development",
-    },
+    { value: "Entrepreneurship Development", label: "Entrepreneurship Development" },
     { value: "Farm Implements", label: "Farm Implements" },
     { value: "Fisheries", label: "Fisheries" },
-    { value: "Fruits", label: "Fruits" },
     { value: "Flower", label: "Flower" },
-    {
-      value: "Livestock Production and Management",
-      label: "Livestock Production and Management",
-    },
-    {
-      value: "Medicinal and Aromatic Plants",
-      label: "Medicinal and Aromatic Plants",
-    },
-    {
-      value: "Natural Resource Management",
-      label: "Natural Resource Management",
-    },
+    { value: "Fruits", label: "Fruits" },
+    { value: "Information and Communication", label: "Information and Communication" },
+    { value: "Livestock Production and Management", label: "Livestock Production and Management" },
+    { value: "Market Lead Extension", label: "Market Lead Extension" },
+    { value: "Medicinal and Aromatic Plants", label: "Medicinal and Aromatic Plants" },
+    { value: "Natural Resource Management", label: "Natural Resource Management" },
     { value: "Nutrition Security", label: "Nutrition Security" },
     { value: "Ornamental Plants", label: "Ornamental Plants" },
+    { value: "Other", label: "Other" },
     { value: "Plant Protection", label: "Plant Protection" },
     { value: "Plantation Crops", label: "Plantation Crops" },
-    {
-      value: "Problematic Soil Management",
-      label: "Problematic Soil Management",
-    },
-    {
-      value: "Processing and Value Addition",
-      label: "Processing and Value Addition",
-    },
-    {
-      value: "Production of Inputs at Site",
-      label: "Production of Inputs at Site",
-    },
-    {
-      value: "Soil Health & Fertility Management",
-      label: "Soil Health & Fertility Management",
-    },
+    { value: "Problematic Soil Management", label: "Problematic Soil Management" },
+    { value: "Processing and Value Addition", label: "Processing and Value Addition" },
+    { value: "Production of Inputs at Site", label: "Production of Inputs at Site" },
+    { value: "Soil Health & Fertility Management", label: "Soil Health & Fertility Management" },
     { value: "Species", label: "Species" },
     { value: "Tuber Crops", label: "Tuber Crops" },
-    {
-      value: "Vegetable Crops & Women Empowerment",
-      label: "Vegetable Crops & Women Empowerment",
-    },
-    { value: "Other", label: "Other" },
+    { value: "Vegetable Crops", label: "Vegetable Crops" },
+    { value: "Women Empowerment", label: "Women Empowerment" },
+
   ];
 
   const EventOptions = [
-    { value: "International women's day", label: "International Women's Day" },
-    { value: "World water day", label: "World Water Day" },
-    { value: "Environmental day", label: "Environmental Day" },
     { value: "Breast feeding week", label: "Breast Feeding Week" },
-    { value: "National nutrition week", label: "National Nutrition Week" },
-    { value: "World food day", label: "World Food Day" },
-    { value: "Parthenium awareness week", label: "Parthenium Awareness Week" },
-    { value: "Women in agril day", label: "Women in Agril Day" },
+    { value: "Environmental day", label: "Environmental Day" },
+    { value: "International women's day", label: "International Women's Day" },
     { value: "Kisan day", label: "Kisan Day" },
+    { value: "National nutrition week", label: "National Nutrition Week" },
+    { value: "Other", label: "Other" },
+    { value: "Parthenium awareness week", label: "Parthenium Awareness Week" },
     { value: "Soil Health Day", label: "Soil Health Day" },
     { value: "Swatchhata abhiyana", label: "Swatchhata Abhiyana" },
-    { value: "Other", label: "Other" },
+    { value: "Women in agril day", label: "Women in Agril Day" },
+    { value: "World food day", label: "World Food Day" },
+    { value: "World water day", label: "World Water Day" },
+
   ];
 
   const collaborativeOptions = [
+    { value: "Agriculture", label: "Agriculture" },
+    { value: "Companies", label: "Companies" },
+    { value: "DAH & VS", label: "DAH & VS" },
+    { value: "EEI - Hyderabad", label: "EEI - Hyderabad" },
+    { value: "ICR", label: "ICR" },
     { value: "Health Department", label: "Health Department" },
     { value: "KMF", label: "KMF" },
-    { value: "DAH & VS", label: "DAH & VS" },
+    { value: "KSDA", label: "KSDA" },
+    { value: "Manage - Hyderabad", label: "Manage - Hyderabad" },
+    { value: "NAAR - Hyderabad", label: "NAAR - Hyderabad" },
+    { value: "NGO", label: "NGO" },
+    { value: "Other", label: "Other" },
+  ];
+
+  const CollaborativeProgramsOptions = [
+    { value: "ATMA activities ", label: "Atma Activities " },
+    { value: "Bhoochetana ", label: "Bhoochetana " },
+    { value: "Kharif Campaigns", label: "Kharif Campaigns" },
+    { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
+    { value: "Line Department", label: "Line Department" },
+    { value: "Scientist", label: "Scientist" },
     { value: "Other", label: "Other" },
   ];
 
@@ -183,67 +184,73 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
   const categoryOptions = [
 
-    { value: "Conference", label: "Conference " },
-    { value: "seminars", label: "Seminars " },
-    { value: "symposia", label: "Symposia " },
-    { value: "workshops", label: "Workshops " },
-    { value: "Testing / Trials", label: "Testing / Trials" },
-    { value: "Demonstration", label: "Demonstration " },
-    { value: "training programmes", label: "Training Programmes " },
-    { value: "winter school", label: "Winter School " },
-    { value: "summer school", label: "Summer School " },
     { value: "Awareness Programme", label: "Awareness Programme " },
-    { value: "Walkathon", label: "Walkathon " },
     { value: "Brainstorming session", label: "Brainstorming Session " },
-    { value: "Conclave", label: "Conclave " },
-    { value: "Congress", label: "Congress " },
     { value: "Campaign", label: "Campaign " },
-    { value: "meeting", label: "Meeting " },
-    { value: "Exhibition", label: "Exhibition " },
-    { value: "Mela's", label: "Mela's " },
-    { value: "Field days", label: "Field Days " },
-
-    { value: "Group discussion", label: "Group Discussion " },
-    { value: "Visits", label: "Visits " },
-    { value: "Educational tour", label: "Educational Tour " },
-    {
-      value: "Important events/ days/ programs",
-      label: "Important Events/ Days/ Programs ",
-    },
     { value: "Camps", label: "Camps " },
-    { value: "Diploma courses", label: "Diploma Courses" },
     { value: "Certificate Courses", label: "Certificate Courses" },
-    { value: "Summer Special courses", label: "Summer Special Courses" },
-    { value: "Orientation Programmes", label: "Orientation Programmes" },
-    // { value: "Collaborative Programs", label: "Collaborative Programs" },
-    { value: "Short term course", label: "Short Term Course" },
+    { value: "Conclave", label: "Conclave " },
+    { value: "Conference", label: "Conference " },
+    { value: "Congress", label: "Congress " },
+    { value: "Demonstration", label: "Demonstration " },
+    { value: "Diploma courses", label: "Diploma Courses" },
+    { value: "EDP", label: "EDP" },
+    { value: "Educational tour", label: "Educational Tour " },
+    { value: "Exhibition", label: "Exhibition " },
     { value: "Extension Work / Activities", label: "Extension Work / Activities" },
+    { value: "Exposure visit", label: "Exposure Visit" },
+    { value: "FFS", label: "FFS" },
+    { value: "Field days", label: "Field Days " },
+    { value: "FLD", label: "FLD" },
+    { value: "Group discussion", label: "Group Discussion " },
+    { value: "Important events/ days/ programs", label: "Important Events/ Days/ Programs " },
+    { value: "meeting", label: "Meeting " },
+    { value: "Mela's", label: "Mela's " },
+    { value: "Nutri Garden", label: "Nutri Garden" },
+    { value: "On Farm Testing(OFT)", label: "On Farm Testing(OFT)" },
+    { value: "Orientation Programmes", label: "Orientation Programmes" },
     { value: "Other", label: "Other" },
+    { value: "seminars", label: "Seminars " },
+    { value: "Short term course", label: "Short Term Course" },
+    { value: "Summer Special courses", label: "Summer Special Courses" },
+    { value: "summer school", label: "Summer School " },
+    { value: "symposia", label: "Symposia " },
+    { value: "Testing / Trials", label: "Testing / Trials" },
+    { value: "training programmes", label: "Training Programmes " },
+    { value: "Visits", label: "Visits " },
+    { value: "Walkathon", label: "Walkathon " },
+    { value: "winter school", label: "Winter School " },
+    { value: "Workshops", label: "Workshops " },
+
   ];
 
-  const CollaborativeProgramsOptions = [
-    { value: "Kharif Campaigns", label: "Kharif Campaigns" },
-    { value: "Bhoochetana ", label: "Bhoochetana " },
-    { value: "ATMA activities ", label: "ATMA Activities " },
-    { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
-    { value: "Other", label: "Other" },
-  ];
+
 
 
   const RegionOptions = [
-    { value: "State", label: "State" },
-    { value: "National", label: "National" },
+    { value: "District", label: "District" },
     { value: "InterNational", label: "InterNational" },
+    { value: "National", label: "National" },
     { value: "Other", label: "Others" },
+    { value: "State", label: "State" },
+    { value: "Regional", label: "Regional" },
   ];
 
   const FundOptions = [
-    { value: "State Governament", label: "State Governament" },
-    { value: "Central Governament", label: "Central Governament" },
-    { value: "Private", label: "Private" },
-    { value: "University", label: "University" },
+    { value: "ATARE", label: "ATARE" },
+    { value: "Central / State Governament", label: "Central / State Governament" },
+    { value: "Companies", label: "Companies" },
+    { value: "GOI", label: "GOI" },
+    { value: "GOK", label: "GOK" },
     { value: "ICAR", label: "ICAR" },
+    { value: "MNC", label: "MNC" },
+    { value: "NGO", label: "NGO" },
     { value: "Other", label: "Other" },
+    { value: "Private Company", label: "Private Company" },
+    { value: "UAS", label: "UAS" },
+    { value: "University", label: "University" },
+
+
   ];
 
   const ParticipatedFundOptions = [
@@ -791,6 +798,43 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     )}
                   />
                 </div>
+
+                {formData.type === "SAC" && (
+                  <>
+                    <div className={styles.formItem}>
+
+                      <label value={formData.startDate}>Date </label>
+                      <input
+                        type="date"
+                        value={formData?.sacDate || ""}
+                        onChange={(e) =>
+                          setFormData({ ...formData, sacDate: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className={styles.formItemNumber}>
+                      <label>TP No:</label>
+
+                      <NumberField
+                        value={formData?.tpNo || 0}
+                        onChange={(val) => setFormData({ ...formData, tpNo: val })}
+                        min={0}
+                        step={1}
+                      />
+                    </div>
+
+                    <div className={styles.formItemNumber}>
+                      <label>SD:</label>
+
+                      <NumberField
+                        value={formData?.batchNo || 0}
+                        onChange={(val) => setFormData({ ...formData, batchNo: val })}
+                        min={0}
+                        step={1}
+                      />
+                    </div>
+                  </>
+                )}
 
                 {formData.type === "Collaborative" && (
                   <>
@@ -1814,7 +1858,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     </>
                   )}
 
-                <div className={styles.formItemNumber}>
+                {/* <div className={styles.formItemNumber}>
                   <label>TP No:</label>
 
                   <NumberField
@@ -1823,7 +1867,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     min={0}
                     step={1}
                   />
-                </div>
+                </div> */}
 
                 <div className={styles.formItemNumber}>
                   <label>Batch No:</label>
@@ -1848,8 +1892,8 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               </div>
               {(formData.prgrmType === "Organized" ||
                 formData.prgrmType === "Participated") &&
-                (formData.thematicArea1 === "On Farm Testing(OFT)" ||
-                  formData.thematicArea1 === "FLD") && (
+                (formData.category === "On Farm Testing(OFT)" ||
+                  formData.category === "FLD") && (
                   <>
                     <div
                       className={`${styles.borderFields} ${styles.tabContent}`}
@@ -1859,7 +1903,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       </div>
                       {(formData.prgrmType === "Organized" ||
                         formData.prgrmType === "Participated") &&
-                        formData.thematicArea1 === "On Farm Testing(OFT)" && (
+                        formData.category === "On Farm Testing(OFT)" && (
                           <div className={styles.formGroup1}>
                             <div className={styles.formItemNumber}>
                               <label>T1(Yield):</label>
@@ -1912,7 +1956,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                         )}
                       {(formData.prgrmType === "Organized" ||
                         formData.prgrmType === "Participated") &&
-                        formData.thematicArea1 === "FLD" && (
+                        formData.category === "FLD" && (
                           <>
                             <div className={styles.formGroup1}>
                               <div className={styles.formItemNumber}>
@@ -1982,11 +2026,16 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
             </div>
 
             <div className={`${styles.formGroup2}`}>
+              
               <UploadPhoto
                 fieldKey="broucherPhoto"
                 label="Upload Broucher:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
               <div className={styles.formItem}>
                 <label>Institution Name:</label>
@@ -2084,11 +2133,15 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 className={styles.formItem}
               />
 
-              <UploadPhoto
+               <UploadPhoto
                 fieldKey="uniPermissionPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+               note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>
@@ -2189,9 +2242,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
               <UploadPhoto
                 fieldKey="abstractPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>
@@ -2218,9 +2275,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
               <UploadPhoto
                 fieldKey="uniPermissionPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>
@@ -2250,12 +2311,17 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   />
                 </div>
 
+  
                 <UploadPhoto
-                  fieldKey="projectProposalPhoto"
-                  label="Upload Photo:"
-                  formData={formData}
-                  setFormData={setFormData}
-                />
+                fieldKey="projectProposalPhoto"
+                label="Upload File:"
+               note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
+                formData={formData}
+                setFormData={setFormData}
+                className={` ${styles.formItem}`}
+              />
               </div>
             </div>
           </>
@@ -2288,9 +2354,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
               <UploadPhoto
                 fieldKey="uniSanctionPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>
@@ -2323,9 +2393,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
               <UploadPhoto
                 fieldKey="testingSpecificationPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>
@@ -2349,11 +2423,15 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 />
               </div>
 
-              <UploadPhoto
+               <UploadPhoto
                 fieldKey="testingSanctionPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>
@@ -2382,11 +2460,16 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 />
               </div>
 
-              <UploadPhoto
+
+               <UploadPhoto
                 fieldKey="projectSanctionPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>
@@ -2417,11 +2500,15 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 </div>
 
                 <UploadPhoto
-                  fieldKey="uniImplLetter"
-                  label="Upload Photo:"
-                  formData={formData}
-                  setFormData={setFormData}
-                />
+                fieldKey="uniImplLetter"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
+                formData={formData}
+                setFormData={setFormData}
+                className={` ${styles.formItem}`}
+              />
               </div>
             </div>
 
@@ -2500,12 +2587,17 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     }
                   />
                 </div>
+               
                 <UploadPhoto
-                  fieldKey="fundReleaseSanctionLetter"
-                  label="Upload Photo:"
-                  formData={formData}
-                  setFormData={setFormData}
-                />
+                fieldKey="fundReleaseSanctionLetter"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
+                formData={formData}
+                setFormData={setFormData}
+                className={` ${styles.formItem}`}
+              />
               </div>
             </div>
           </>
@@ -2538,9 +2630,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
               <UploadPhoto
                 fieldKey="fundSanctionPhoto"
-                label="Upload Photo:"
+                label="Upload File:"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                maxSizeMB={2}
                 formData={formData}
                 setFormData={setFormData}
+                className={` ${styles.formItem}`}
               />
             </div>
           </div>

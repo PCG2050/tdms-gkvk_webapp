@@ -1,15 +1,17 @@
 import React from 'react'
 import '/src/Styles/Number.css'
 
-const NumberField = ({ value, onChange, min = 0, step = 1 }) => {
+const NumberField = ({ value, onChange, min = 0, max, step = 1 }) => {
   const increment = (e) => {
     e.preventDefault();
-    onChange((value || 0) + step);
+    const newVal = (value || 0) + step;
+    onChange(max !== undefined ? Math.min(newVal, max) : newVal);
   };
 
   const decrement = (e) => {
     e.preventDefault();
-    onChange(Math.max((value || 0) - step, min));
+    const newVal = (value || 0) - step;
+    onChange(Math.max(newVal, min));
   };
 
   const handleChange = (e) => {
@@ -22,7 +24,10 @@ const NumberField = ({ value, onChange, min = 0, step = 1 }) => {
 
     const num = parseInt(val, 10);
     if (!isNaN(num)) {
-      onChange(num);
+      let newVal = num;
+      if (min !== undefined) newVal = Math.max(newVal, min);
+      if (max !== undefined) newVal = Math.min(newVal, max);
+      onChange(newVal);
     }
   };
 
@@ -35,6 +40,7 @@ const NumberField = ({ value, onChange, min = 0, step = 1 }) => {
         value={value ?? ""}
         onChange={handleChange}
         min={min}
+        max={max}
         step={step}
       />
 

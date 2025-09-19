@@ -17,6 +17,7 @@ import Report from "../Components/TrainigProgrammesOrganized/Report";
 import Recommendation from "../Components/TrainigProgrammesOrganized/Recommendation";
 import { useLocation } from "react-router-dom";
 import Publisher from "../Components/ResearchPublications/Publisher"
+import Result from "../Components/TrainigProgrammesOrganized/Result";
 
 const TRAINING_STEPS = [
   {
@@ -98,11 +99,19 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
   const location = useLocation();
   console.log("Location state:", location.state);
   const { label } = location.state || { label: "" };
-  console.log("Extracted label:", label);
+  
+  const selectedInstitute = localStorage.getItem("selectedInstitute");
+
+  const dynamicTrainingSteps = TRAINING_STEPS.map(step =>
+    step.name === "Reports" && selectedInstitute?.includes("Krishi Vigyan Kendras(KVK)")
+    ? { ...step, name: "Result" }
+    : step
+  );
+
   if (type == "training") {
     return (
       <StepperComponent
-        stepsConfig={TRAINING_STEPS}
+        stepsConfig={dynamicTrainingSteps}
         onSubmit={onSubmit}
         editData={editData}
         redirectPath={redirectPath}
