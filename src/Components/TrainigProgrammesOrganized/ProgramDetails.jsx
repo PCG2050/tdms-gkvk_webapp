@@ -12,6 +12,7 @@ import RequiredLabel from "../../Layouts/RequiredLabel"
 import TextField from "../../Layouts/TextField";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 import { useContext } from "react";
+import UploadVideo from "../../Layouts/UploadVideo";
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
   const { control, register, watch } = useForm();
@@ -132,6 +133,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "NICRA", label: "NICRA" },
     { value: "one year diploma", label: "One Year Diploma" },
     { value: "Organic farming (Postal)", label: "Organic Farming (Postal)" },
+    { value: "Organic farming", label: "Organic Farming" },
     { value: "Orientation", label: "Orientation" },
     { value: "Other", label: "Other" },
     { value: "Other mela's", label: "Other Mela's" },
@@ -396,7 +398,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const filteredCategoryOptions =
-    institute !== "ATIC"
+    institute === "ATIC"
       ? categoryOptions.filter(opt => !blockedForAtic.includes(opt.value))
       : categoryOptions;
 
@@ -409,6 +411,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     institute
   }) => {
     let options = [];
+    let removedOptions = [];
 
     if (categoryMapping[selectedCategory]) {
       // Category-specific mapped options + common
@@ -430,7 +433,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     // Filter Samethi(South) based on institute
     if (institute !== "Staff Training Unit(STU)") {
       // options = options.filter(opt => opt.value !== "Samethi(South)");
-       const blockedValues3 = ["KSDA", "Manage - Hyderabad", "EEI - Hyderabad","Agriculture","NGO",  "Samethi(South)"];
+      const blockedValues3 = ["KSDA", "EEI - Hyderabad", "Agriculture", "NGO", "Samethi(South)"];
       options = options.filter(opt => !blockedValues3.includes(opt.value));
     }
 
@@ -448,10 +451,15 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     }
 
     //  const allowedFtiStuInstitutes = ["State Training Unit (STU)", "Development Extension Unit (DEU)"];
-      if (institute !== "Farmers Training Institute(FTI)") {
-      const blockedValues2 = ["ICR",, "Manage - Hyderabad", "NAAR - Hyderabad"];
+    if (institute !== "Farmers Training Institute(FTI)") {
+      const blockedValues2 = ["ICR", "NAAR - Hyderabad", "Organic farming"];
+     
       options = options.filter(opt => !blockedValues2.includes(opt.value));
+
+      
     }
+
+
 
 
     return options;
@@ -1852,7 +1860,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       />
                     </div>
 
-                    {institute?.includes("Krishi Vigyan Kendra (KVK)") &&
+                    {
                       (formData.category === "Demonstration" || formData.category === "On Farm Testing(OFT)" ||
                         formData.category === "FLD" || formData.category === "Nutri Garden" ||
                         formData.category === "FFS" || formData.category === "EDP"
@@ -1983,9 +1991,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="broucherPhoto"
                   label="Upload Broucher:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2089,9 +2097,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="uniPermissionPhoto"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2196,9 +2204,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="abstractPhoto"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2229,9 +2237,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="uniPermissionPhoto"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2271,9 +2279,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="projectProposalPhoto"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2314,9 +2322,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="uniSanctionPhoto"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2354,9 +2362,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="projectSanctionPhoto"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2393,9 +2401,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="uniImplLetter"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2482,9 +2490,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                 <UploadPhoto
                   fieldKey="fundReleaseSanctionLetter"
                   label="Upload File:"
-                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                  note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                   accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                  maxSizeMB={2}
+                  maxSizeMB={5}
                   formData={formData}
                   setFormData={setFormData}
                   className={` ${styles.formItem}`}
@@ -2523,13 +2531,24 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               <UploadPhoto
                 fieldKey="fundSanctionPhoto"
                 label="Upload File:"
-                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 5MB)"
                 accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
-                maxSizeMB={2}
+                maxSizeMB={5}
                 formData={formData}
                 setFormData={setFormData}
                 className={` ${styles.formItem}`}
               />
+
+              {institute === "Farmers Training Institute(FTI)" &&
+              (
+                <UploadVideo
+                      fieldKey="reportingVideo"
+                      label="Upload Video:"
+                      note="(.MP3, .MP4 - max 50MB)"
+                      formData={formData}
+                      setFormData={setFormData}
+                    />
+              )}
             </div>
           </div>
         )

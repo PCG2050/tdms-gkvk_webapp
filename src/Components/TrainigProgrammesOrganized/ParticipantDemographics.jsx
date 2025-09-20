@@ -182,22 +182,22 @@ const ParticipantDemographics = () => {
 
                 <tr>
                   <th >SC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>ST</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th >Gen</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>OBC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
 
                   <th>SC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>ST</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th >Gen</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>OBC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                 </tr>
 
               </thead>
