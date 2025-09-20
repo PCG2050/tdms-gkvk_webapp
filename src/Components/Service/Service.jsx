@@ -127,15 +127,21 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const ServiceCategoryOptions =
-  institute === "Distance Education Unit(DEU)"
-    ? [
-        { value: "TrainingHallRented", label: "Training Hall/Conference Hall Rented" },
-        { value: "TechnologyProductProduce", label: "Technology Product/Produce" }, // learning/demos
-        { value: "visitors", label: "Visitors" }, // students, trainees
-        { value: "Others", label: "Others" },
-      ]
-    : 
-    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+    institute === "Distance Education Unit(DEU)"
+      ? [
+          {
+            value: "TrainingHallRented",
+            label: "Training Hall/Conference Hall Rented",
+          },
+          {
+            value: "TechnologyProductProduce",
+            label: "Technology Product/Produce",
+          }, // learning/demos
+          { value: "visitors", label: "Visitors" }, // students, trainees
+          { value: "Others", label: "Others" },
+        ]
+      : institute ===
+        "Institute of Baking Technology and Value Addition(IBT & VA)"
       ? [
           {
             value: "TechnologyProductProduce",
@@ -173,15 +179,15 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         ];
 
   const ThemeCategoryOptions =
-   institute === "Distance Education Unit(DEU)"
-    ? [
-        { value: "Samplings", label: "Samplings" },
-        { value: "SeedKit", label: "SeedKit" },
-        { value: "ValueAddedProducts", label: "Value Added Products" }, // if related to learning/demo
-        { value: "Others", label: "Others" }, // generic catch-all
-      ]
-    :
-    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+    institute === "Distance Education Unit(DEU)"
+      ? [
+          { value: "Samplings", label: "Samplings" },
+          { value: "SeedKit", label: "SeedKit" },
+          { value: "ValueAddedProducts", label: "Value Added Products" }, // if related to learning/demo
+          { value: "Others", label: "Others" }, // generic catch-all
+        ]
+      : institute ===
+        "Institute of Baking Technology and Value Addition(IBT & VA)"
       ? [
           { value: "BakeryProducts", label: "Bakery Products" },
           { value: "FarmProduce", label: "Farm produce" },
@@ -2346,7 +2352,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
               Purpose:
             </label>
             <div>
-              <label style={{ color: "rgb(30, 15, 165)"}}>
+              <label style={{ color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="purpose"
@@ -2358,12 +2364,12 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
-                  style={{color:"rgb(30, 15, 165)"}}
+                  style={{ color: "rgb(30, 15, 165)" }}
                 />
                 Guidance
               </label>
 
-              <label style={{ marginLeft: "15px", color: "rgb(30, 15, 165)"}}>
+              <label style={{ marginLeft: "15px", color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="purpose"
@@ -2375,7 +2381,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
-                  style={{color:"rgb(30, 15, 165)"}}
+                  style={{ color: "rgb(30, 15, 165)" }}
                 />
                 Office Work
               </label>
@@ -2387,14 +2393,16 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                   value="Others"
                   checked={visitorEntry.purpose === "Others"}
                   onChange={(e) =>
-                    setVisitorEntry({ ...visitorEntry, purpose: "Others" })
+                    setVisitorEntry({
+                      ...visitorEntry,
+                      purpose: e.target.value,
+                      customPurpose: "",
+                    })
                   }
-                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Others
               </label>
 
-              {/* Show textbox only if "Others" is selected */}
               {visitorEntry.purpose === "Others" && (
                 <input
                   type="text"
