@@ -1678,11 +1678,33 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                                     color: "green",
                                                   }}
                                                   onClick={() => {
-                                                    setVisitorEntry(item);
+                                                    let itemToEdit = {
+                                                      ...item,
+                                                    };
+
+                                                    // If it's a custom purpose, reset to "Others" + customPurpose
+                                                    if (
+                                                      itemToEdit.purpose !==
+                                                        "Guidance" &&
+                                                      itemToEdit.purpose !==
+                                                        "OfficeWork" &&
+                                                      itemToEdit.purpose !==
+                                                        "Others"
+                                                    ) {
+                                                      itemToEdit = {
+                                                        ...itemToEdit,
+                                                        purpose: "Others",
+                                                        customPurpose:
+                                                          itemToEdit.purpose,
+                                                      };
+                                                    }
+
+                                                    setVisitorEntry(itemToEdit);
                                                     setVisitorEditIndex(index);
                                                     setVisitorDialogOpen(true);
                                                   }}
                                                 />
+
                                                 <FaTrash
                                                   style={{
                                                     cursor: "pointer",
@@ -2438,15 +2460,22 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
               className={styles.continueButton}
               onClick={() => {
                 let updated = [...visitorDetails];
+                const finalEntry = {
+                  ...visitorEntry,
+                  purpose:
+                    visitorEntry.purpose === "Others"
+                      ? visitorEntry.customPurpose
+                      : visitorEntry.purpose,
+                };
+
                 if (visitorEditIndex !== null) {
-                  updated[visitorEditIndex] = visitorEntry;
+                  updated[visitorEditIndex] = finalEntry;
                 } else {
-                  updated.push(visitorEntry);
+                  updated.push(finalEntry);
                 }
                 setVisitorDetails(updated);
                 setVisitorDialogOpen(false);
               }}
-              style={{ marginRight: "" }}
             >
               {visitorEditIndex !== null ? "Save" : "Add"}
             </button>
