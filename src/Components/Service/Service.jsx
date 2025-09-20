@@ -127,15 +127,21 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const ServiceCategoryOptions =
-  institute === "Distance Education Unit(DEU)"
-    ? [
-        { value: "TrainingHallRented", label: "Training Hall/Conference Hall Rented" },
-        { value: "TechnologyProductProduce", label: "Technology Product/Produce" }, // learning/demos
-        { value: "visitors", label: "Visitors" }, // students, trainees
-        { value: "Others", label: "Others" },
-      ]
-    : 
-    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+    institute === "Distance Education Unit(DEU)"
+      ? [
+          {
+            value: "TrainingHallRented",
+            label: "Training Hall/Conference Hall Rented",
+          },
+          {
+            value: "TechnologyProductProduce",
+            label: "Technology Product/Produce",
+          }, // learning/demos
+          { value: "visitors", label: "Visitors" }, // students, trainees
+          { value: "Others", label: "Others" },
+        ]
+      : institute ===
+        "Institute of Baking Technology and Value Addition(IBT & VA)"
       ? [
           {
             value: "TechnologyProductProduce",
@@ -173,15 +179,15 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         ];
 
   const ThemeCategoryOptions =
-   institute === "Distance Education Unit(DEU)"
-    ? [
-        { value: "Samplings", label: "Samplings" },
-        { value: "SeedKit", label: "SeedKit" },
-        { value: "ValueAddedProducts", label: "Value Added Products" }, // if related to learning/demo
-        { value: "Others", label: "Others" }, // generic catch-all
-      ]
-    :
-    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+    institute === "Distance Education Unit(DEU)"
+      ? [
+          { value: "Samplings", label: "Samplings" },
+          { value: "SeedKit", label: "SeedKit" },
+          { value: "ValueAddedProducts", label: "Value Added Products" }, // if related to learning/demo
+          { value: "Others", label: "Others" }, // generic catch-all
+        ]
+      : institute ===
+        "Institute of Baking Technology and Value Addition(IBT & VA)"
       ? [
           { value: "BakeryProducts", label: "Bakery Products" },
           { value: "FarmProduce", label: "Farm produce" },
@@ -561,7 +567,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               <th>SL No</th>
                               <th>Opening Balance</th>
                               <th>Expenditure</th>
-                              <th>Receipt No</th>
+                              <th>Receipt</th>
                               <th>Closing Balance</th>
 
                               <th>Actions</th>
@@ -682,7 +688,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       </div>
 
                       <div className={styles.formItem}>
-                        <label>Receipt No</label>
+                        <label>Receipt</label>
                         <NumberField
                           value={revolvingFundEntry.receiptNo || 0}
                           onChange={(val) =>
@@ -1672,11 +1678,33 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                                     color: "green",
                                                   }}
                                                   onClick={() => {
-                                                    setVisitorEntry(item);
+                                                    let itemToEdit = {
+                                                      ...item,
+                                                    };
+
+                                                    // If it's a custom purpose, reset to "Others" + customPurpose
+                                                    if (
+                                                      itemToEdit.purpose !==
+                                                        "Guidance" &&
+                                                      itemToEdit.purpose !==
+                                                        "OfficeWork" &&
+                                                      itemToEdit.purpose !==
+                                                        "Others"
+                                                    ) {
+                                                      itemToEdit = {
+                                                        ...itemToEdit,
+                                                        purpose: "Others",
+                                                        customPurpose:
+                                                          itemToEdit.purpose,
+                                                      };
+                                                    }
+
+                                                    setVisitorEntry(itemToEdit);
                                                     setVisitorEditIndex(index);
                                                     setVisitorDialogOpen(true);
                                                   }}
                                                 />
+
                                                 <FaTrash
                                                   style={{
                                                     cursor: "pointer",
@@ -2346,7 +2374,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
               Purpose:
             </label>
             <div>
-              <label>
+              <label style={{ color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="purpose"
@@ -2358,12 +2386,12 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
-                  style={{color:"rgb(30, 15, 165)"}}
+                  style={{ color: "rgb(30, 15, 165)" }}
                 />
                 Guidance
               </label>
 
-              <label style={{ marginLeft: "15px" }}>
+              <label style={{ marginLeft: "15px", color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="purpose"
@@ -2375,26 +2403,28 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
-                  style={{color:"rgb(30, 15, 165)"}}
+                  style={{ color: "rgb(30, 15, 165)" }}
                 />
                 Office Work
               </label>
 
-              <label style={{ marginLeft: "15px" }}>
+              <label style={{ marginLeft: "15px", color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="purpose"
                   value="Others"
                   checked={visitorEntry.purpose === "Others"}
                   onChange={(e) =>
-                    setVisitorEntry({ ...visitorEntry, purpose: "Others" })
+                    setVisitorEntry({
+                      ...visitorEntry,
+                      purpose: e.target.value,
+                      customPurpose: "",
+                    })
                   }
-                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Others
               </label>
 
-              {/* Show textbox only if "Others" is selected */}
               {visitorEntry.purpose === "Others" && (
                 <input
                   type="text"
@@ -2430,15 +2460,22 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
               className={styles.continueButton}
               onClick={() => {
                 let updated = [...visitorDetails];
+                const finalEntry = {
+                  ...visitorEntry,
+                  purpose:
+                    visitorEntry.purpose === "Others"
+                      ? visitorEntry.customPurpose
+                      : visitorEntry.purpose,
+                };
+
                 if (visitorEditIndex !== null) {
-                  updated[visitorEditIndex] = visitorEntry;
+                  updated[visitorEditIndex] = finalEntry;
                 } else {
-                  updated.push(visitorEntry);
+                  updated.push(finalEntry);
                 }
                 setVisitorDetails(updated);
                 setVisitorDialogOpen(false);
               }}
-              style={{ marginRight: "" }}
             >
               {visitorEditIndex !== null ? "Save" : "Add"}
             </button>

@@ -790,7 +790,7 @@ const Publications = ({ formData = {}, setFormData }) => {
 
           <UploadPhoto
             fieldKey="secondpdf"
-            label="Whole publication:"
+            label="Whole Publication:"
             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 5MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
             maxSizeMB={5}

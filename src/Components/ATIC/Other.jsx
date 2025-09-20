@@ -3,6 +3,8 @@ import Header from "../../Layouts/Header";
 import styles from '/src/Styles/Stepper.module.css'
 import { useNavigate, useLocation } from "react-router-dom";
 import UploadPhoto from "../../Layouts/UploadPhoto";
+import { FaArrowLeft } from "react-icons/fa";
+
 const Other = ({ onSubmit, editData, type, redirectPath }) => {
   const [formData, setFormData] = useState({
     activityName: editData?.activityName || "",
@@ -26,6 +28,13 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
   return (
     <>
       <Header />
+         <button
+              onClick={() => navigate("/mainLayout")}
+              className={styles.landingBack}
+            >
+              <FaArrowLeft /> Back
+            </button>
+
       <div className={styles.stepperLabel}>
         <div className={styles.stepperLabel1}>
           {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
