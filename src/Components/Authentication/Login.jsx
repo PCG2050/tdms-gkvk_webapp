@@ -17,7 +17,7 @@ const Login = () => {
 
     // ✅ 10 valid users (email, mobile, password)
 const users = [
-  { email: "abc@fit.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Training Institute(FTI)", redirectPath: "/mainLayout" },
+  { email: "abc@fti.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Training Institute(FTI)", redirectPath: "/mainLayout" },
   { email: "abc@ibtva.com", mobileNumber: "9123456780", password: "654321", institute: "Institute of Baking Technology and Value Addition(IBT & VA)", redirectPath: "/mainLayout" },
   { email: "abc@kvk.com", mobileNumber: "9000000001", password: "654321", institute: "Krishi Vigyan Kendra (KVK)", redirectPath: "/mainLayout" },
   { email: "abc@stu.com", mobileNumber: "9000000002", password: "654321", institute: "Staff Training Unit(STU)", redirectPath: "/mainLayout" },
