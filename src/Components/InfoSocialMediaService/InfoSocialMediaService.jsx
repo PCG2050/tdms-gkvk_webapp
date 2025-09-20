@@ -810,7 +810,8 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
 
                         <div className={styles.formItem}>
                           <label>Total Beneficiaries:</label>
-                          <NumberField
+                          <input
+                            type="text"
                             value={formData.totalBeneficiaries || 0}
                             readOnly
                           />
