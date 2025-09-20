@@ -2346,7 +2346,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
               Purpose:
             </label>
             <div>
-              <label>
+              <label style={{ color: "rgb(30, 15, 165)"}}>
                 <input
                   type="radio"
                   name="purpose"
@@ -2363,7 +2363,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                 Guidance
               </label>
 
-              <label style={{ marginLeft: "15px" }}>
+              <label style={{ marginLeft: "15px", color: "rgb(30, 15, 165)"}}>
                 <input
                   type="radio"
                   name="purpose"
@@ -2380,7 +2380,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                 Office Work
               </label>
 
-              <label style={{ marginLeft: "15px" }}>
+              <label style={{ marginLeft: "15px", color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="purpose"
