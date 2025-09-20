@@ -428,19 +428,19 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     }
 
     // Filter Samethi(South) based on institute
-    if (institute !== "State Training Unit (STU)") {
+    if (institute !== "Staff Training Unit(STU)") {
       // options = options.filter(opt => opt.value !== "Samethi(South)");
        const blockedValues3 = ["KSDA", "Manage - Hyderabad", "EEI - Hyderabad","Agriculture","NGO",  "Samethi(South)"];
       options = options.filter(opt => !blockedValues3.includes(opt.value));
     }
 
-    const allowedStuDeuInstitutes = ["State Training Unit (STU)", "Development Extension Unit (DEU)"];
+    const allowedStuDeuInstitutes = ["Staff Training Unit(STU)", "Distance Education Unit(DEU)"];
     if (!allowedStuDeuInstitutes.includes(institute)) {
       const blockedValues = ["PGDAEM", "AC and ABC", "Agriculture Farming Maintainance"];
       options = options.filter(opt => !blockedValues.includes(opt.value));
     }
 
-    if (institute === "Institute of Biotechnology Training & Value Addition (IBTVA)") {
+    if (institute === "Institute of Baking Technology and Value Addition(IBT & VA)") {
       const blockedValues1 = ["Agroforestry", "Farm Implements", "Natural Resource Management", "Livestock Production and Management", "Ornamental Plants", "Plant Protection", "Problematic Soil Management",
         "Production of Inputs at Site", "Tuber Crops", "Soil Health & Fertility Management"
       ];
@@ -448,7 +448,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     }
 
     //  const allowedFtiStuInstitutes = ["State Training Unit (STU)", "Development Extension Unit (DEU)"];
-      if (institute !== "Farmers Training Institute (FTI)") {
+      if (institute !== "Farmers Training Institute(FTI)") {
       const blockedValues2 = ["ICR",, "Manage - Hyderabad", "NAAR - Hyderabad"];
       options = options.filter(opt => !blockedValues2.includes(opt.value));
     }
@@ -1370,7 +1370,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                 {(formData.category !== "meeting" &&
                   <>
-                    {(institute !== "Development Extension Unit (DEU)" &&
+                    {(institute !== "Distance Education Unit(DEU)" &&
                       formData.prgrmType === "Organized") && (
                         <>
                           <div className={styles.formItem}>
