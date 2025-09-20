@@ -101,20 +101,22 @@ const StepFieldsMap = ({ type, onSubmit, editData, redirectPath }) => {
   const location = useLocation();
   console.log("Location state:", location.state);
   const { label } = location.state || { label: "" };
-   const { institute } = useContext(LoginUserContext);
-  
+  const { institute } = useContext(LoginUserContext);
+
   // const selectedInstitute = localStorage.getItem("selectedInstitute");
 
-  const dynamicTrainingSteps = TRAINING_STEPS.map(step =>
-    step.name === "Reports" && institute?.includes("Krishi Vigyan Kendra (KVK)")
-    ? { ...step, name: "Result" }
-    : step
-  );
+  // const dynamicTrainingSteps = TRAINING_STEPS
+  //   .map(step =>
+  //     step.name === "Reports" && institute?.includes("Krishi Vigyan Kendra (KVK)")
+  //       ? { ...step, name: "Result" }
+  //       : step
+  //   )
+
 
   if (type == "training") {
     return (
       <StepperComponent
-        stepsConfig={dynamicTrainingSteps}
+        stepsConfig={TRAINING_STEPS}
         onSubmit={onSubmit}
         editData={editData}
         redirectPath={redirectPath}

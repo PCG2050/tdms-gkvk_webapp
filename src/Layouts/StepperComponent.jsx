@@ -4,6 +4,9 @@ import styles1 from "/src/Styles/MainLayouts.module.css";
 import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '../Layouts/Header'
 import {FaArrowLeft, FaArrowUp, FaArrowDown } from "react-icons/fa";
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+import { useContext } from "react";
+
 const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, label }) => {
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -16,6 +19,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
   });
 
   const navigate = useNavigate();
+  const { institute } = useContext(LoginUserContext);
 
   const [formData, setFormData] = useState(editData || {});
   const [showScrollButtons, setShowScrollButtons] = useState(false);
@@ -77,6 +81,13 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     return <></>
   }
 
+  const filteredSteps = stepsConfig.filter (step => {
+    if(formData.category === "meeting") {
+      return step.name !== "Reports" && step.name !== "Result";
+    }
+    return true;
+  })
+
 
   const handleNext = () => {
     setCurrentStep(prevStep => {
@@ -110,10 +121,10 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
   }
 
 
-  const ActiveComponent = stepsConfig[currentStep - 1]?.Component;
+  const ActiveComponent = filteredSteps[currentStep - 1]?.Component;
 
   const calculateProgressBarWidth = () => {
-    return ((currentStep - 1) / (stepsConfig.length - 1)) * 100;
+    return ((currentStep - 1) / (filteredSteps.length - 1)) * 100;
   }
 
   const scrollToTop = () => {
@@ -147,11 +158,13 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
 
           <div className={styles.fixedStepper}>
             <div className={styles.stepper}>
-              {stepsConfig.map((step, index) => {
+              {filteredSteps.map((step, index) => {
                 let stepName = step.name;
 
-                if (step.name === "Program Details" && (formData?.category === "Projects" || formData?.category === "Testing Trial")) {
-                  stepName = "Project";
+                if (step.name === "Reports" && (institute?.includes("Krishi Vigyan Kendra (KVK)") &&
+                (formData?.category === "On Farm Testing(OFT)" || formData?.category === "FLD" 
+                 ))) {
+                  stepName = "Result";
                 }
 
                 return (
@@ -201,7 +214,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
                     </button>
                   }
                   <button type='button' className={styles.continueButton} onClick={handleNext}>
-                    {currentStep === stepsConfig.length ? "Submit" : "Save & Next"}
+                    {currentStep === filteredSteps.length ? "Submit" : "Save & Next"}
                   </button>
                 </div>
 
