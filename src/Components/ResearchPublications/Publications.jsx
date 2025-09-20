@@ -10,53 +10,54 @@ import { FaArrowLeft } from "react-icons/fa";
 const Publications = ({ formData = {}, setFormData }) => {
   const { control, register, watch } = useForm();
 
-const PublicationTypes = [
-  { value: "Abstracts", label: "Abstracts" },
-  { value: "Book", label: "Book" },
-  { value: "Book Chapter", label: "Book Chapter" },
-  { value: "Booklet", label: "Booklet" },
-  { value: "Broucher", label: "Broucher" },
-  { value: "bulletin", label: "Bulletin" },
-  { value: "CaseStudies", label: "Case Studies" },
-  { value: "Composium", label: "Composium" },
-  { value: "coordinated to TV and radio programme", label: "coordinated to TV and radio programme" },
-  { value: "Flashcards", label: "Flashcards" },
-  { value: "Folder", label: "Folder" },
-  { value: "Handouts", label: "Handouts" },
-  { value: "Kvk times", label: "KVK times" },
-  { value: "Leaflets", label: "Leaflets" },
-  { value: "Literature/news", label: "Literature/news" },
-  { value: "localNewsPaper", label: "News Paper" },
-  { value: "Magazine", label: "Magazine" },
-   { value: "Mannual", label: "Mannual" },
-  { value: "News Letter", label: "News Letter" },
-  { value: "Popular Articles", label: "Popular Articles" },
-  { value: "Poster", label: "Poster" },
-  { value: "Research Articles", label: "Research Articles" },
-  { value: "Research Papers", label: "Research Papers" },
-  { value: "Review article", label: "Review article" },
-  { value: "Review Paper", label: "Review Paper" },
-  { value: "Short Communication", label: "Short Communication" },
-  { value: "Short note", label: "Short note" },
-  { value: "special article", label: "special article" },
-  { value: "succes stories", label: "succes stories" },
-  { value: "Training Manual", label: "Training Manual" },
-  { value: "Not Applicable", label: "Not Applicable" },
-  { value: "Other", label: "Other" },
-];
+  const PublicationTypes = [
+    { value: "Abstracts", label: "Abstracts" },
+    { value: "Book", label: "Book" },
+    { value: "Book Chapter", label: "Book Chapter" },
+    { value: "Booklet", label: "Booklet" },
+    { value: "Broucher", label: "Broucher" },
+    { value: "bulletin", label: "Bulletin" },
+    { value: "CaseStudies", label: "Case Studies" },
+    { value: "Composium", label: "Composium" },
+    {
+      value: "coordinated to TV and radio programme",
+      label: "coordinated to TV and radio programme",
+    },
+    { value: "Flashcards", label: "Flashcards" },
+    { value: "Folder", label: "Folder" },
+    { value: "Handouts", label: "Handouts" },
+    { value: "Kvk times", label: "KVK times" },
+    { value: "Leaflets", label: "Leaflets" },
+    { value: "Literature/news", label: "Literature/news" },
+    { value: "localNewsPaper", label: "News Paper" },
+    { value: "Magazine", label: "Magazine" },
+    { value: "Mannual", label: "Mannual" },
+    { value: "News Letter", label: "News Letter" },
+    { value: "Popular Articles", label: "Popular Articles" },
+    { value: "Poster", label: "Poster" },
+    { value: "Research Articles", label: "Research Articles" },
+    { value: "Research Papers", label: "Research Papers" },
+    { value: "Review article", label: "Review article" },
+    { value: "Review Paper", label: "Review Paper" },
+    { value: "Short Communication", label: "Short Communication" },
+    { value: "Short note", label: "Short note" },
+    { value: "special article", label: "special article" },
+    { value: "succes stories", label: "succes stories" },
+    { value: "Training Manual", label: "Training Manual" },
+    { value: "Not Applicable", label: "Not Applicable" },
+    { value: "Other", label: "Other" },
+  ];
 
-
-const modeOfPublicationTypes = [
-  { value: "Hardcopy", label: "Hardcopy" },
-  { value: "Journals", label: "Journals" },
-  { value: "NewsPaper", label: "NewsPaper" },
-  { value: "Online", label: "Online" },
-  { value: "Papers", label: "Papers" },
-  { value: "Periodical", label: "Periodical" },
-  { value: "Not Applicable", label: "Not Applicable" },
-  { value: "Other", label: "Other" },
-];
-
+  const modeOfPublicationTypes = [
+    { value: "Hardcopy", label: "Hardcopy" },
+    { value: "Journals", label: "Journals" },
+    { value: "NewsPaper", label: "NewsPaper" },
+    { value: "Online", label: "Online" },
+    { value: "Papers", label: "Papers" },
+    { value: "Periodical", label: "Periodical" },
+    { value: "Not Applicable", label: "Not Applicable" },
+    { value: "Other", label: "Other" },
+  ];
 
   const regionOptions = [
     { value: "District", label: "District" },
@@ -66,7 +67,6 @@ const modeOfPublicationTypes = [
     { value: "Other", label: "Other" },
   ];
 
-
   const SourceInfoOptions = [
     { value: "ExtensionWork", label: "Extension Work" },
     { value: "Project", label: "Project" },
@@ -74,111 +74,112 @@ const modeOfPublicationTypes = [
     { value: "Others", label: "Others" },
   ];
 
- const ExtensionWorkOptions = [
-  { value: "AICRP", label: "AICRP " },
-  { value: "AICRP - voluntary center", label: "AICRP - voluntary center " },
-  { value: "Annual Group Meeting", label: "Annual Group Meeting " },
-  { value: "Aracicide", label: "Aracicide " },
-  { value: "Awareness Programme", label: "Awareness Programme " },
-  { value: "Biofertilizer", label: "Biofertilizer " },
-  { value: "Biofuel", label: "Biofuel " },
-  { value: "Brainstorming session", label: "Brainstorming session " },
-  { value: "Campaign", label: "Campaign " },
-  { value: "Camps", label: "Camps " },
-  { value: "CCINM", label: "CCINM " },
-  { value: "Certificate Courses", label: "Certificate Courses " },
-  { value: "Collaborative", label: "Collaborative " },
-  { value: "Collaborative Programs", label: "Collaborative Programs " },
-  { value: "Compost", label: "Compost " },
-  { value: "Conference", label: "Conference " },
-  { value: "Conclave", label: "Conclave " },
-  { value: "Congress", label: "Congress " },
-  { value: "Demonstration", label: "Demonstration " },
-  { value: "Diploma courses", label: "Diploma courses " },
-  { value: "Educational tour", label: "Educational tour " },
-  { value: "Equipments", label: "Equipments " },
-  { value: "Exhibition", label: "Exhibition " },
-  { value: "FFS", label: "FFS " },
-  { value: "Fertilizer", label: "Fertilizer " },
-  { value: "Field days", label: "Field days " },
-  { value: "Form Trials Conducted", label: "Form Trials Conducted " },
-  { value: "Fungicide", label: "Fungicide " },
-  { value: "GOI", label: "GOI " },
-  { value: "GOK", label: "GOK " },
-  { value: "Group discussion", label: "Group discussion " },
-  { value: "Herbicide", label: "Herbicide " },
-  { value: "Hybrid", label: "Hybrid " },
-  { value: "ICAR", label: "ICAR " },
-  { value: "ICAR-Adhoc", label: "ICAR-Adhoc " },
-  { value: "ICAR-Emeritus", label: "ICAR-Emeritus " },
-  { value: "Important events/ days/ programs", label: "Important events/ days/ programs " },
-  { value: "Insecticide", label: "Insecticide " },
-  { value: "meeting", label: "Meeting " },
-  { value: "Mela's", label: "Mela's " },
-  { value: "On Farm Testing", label: "On Farm Testing " },
-  { value: "Orientation Programmes", label: "Orientation Programmes " },
-  { value: "PGDMA", label: "PGDMA " },
-  { value: "Pesticide", label: "Pesticide " },
-  { value: "Plant", label: "Plant " },
-  { value: "RKVY", label: "RKVY " },
-  { value: "Seed germination", label: "Seed germination " },
-  { value: "Seed pathogen", label: "Seed pathogen " },
-  { value: "seminars", label: "Seminars " },
-  { value: "Short term course", label: "Short term course " },
-  { value: "Soil", label: "Soil " },
-  { value: "summer school", label: "Summer School " },
-  { value: "Summer Special courses", label: "Summer Special courses " },
-  { value: "symposia", label: "symposia " },
-  { value: "training programmes", label: "training programmes " },
-  { value: "University", label: "University " },
-  { value: "Variety", label: "Variety " },
-  { value: "Visits", label: "Visits " },
-  { value: "Walkathon", label: "Walkathon " },
-  { value: "Water", label: "Water " },
-  { value: "winter school", label: "winter school " },
-  { value: "workshops", label: "workshops " },
-];
+  const ExtensionWorkOptions = [
+    { value: "AICRP", label: "AICRP " },
+    { value: "AICRP - voluntary center", label: "AICRP - voluntary center " },
+    { value: "Annual Group Meeting", label: "Annual Group Meeting " },
+    { value: "Aracicide", label: "Aracicide " },
+    { value: "Awareness Programme", label: "Awareness Programme " },
+    { value: "Biofertilizer", label: "Biofertilizer " },
+    { value: "Biofuel", label: "Biofuel " },
+    { value: "Brainstorming session", label: "Brainstorming session " },
+    { value: "Campaign", label: "Campaign " },
+    { value: "Camps", label: "Camps " },
+    { value: "CCINM", label: "CCINM " },
+    { value: "Certificate Courses", label: "Certificate Courses " },
+    { value: "Collaborative", label: "Collaborative " },
+    { value: "Collaborative Programs", label: "Collaborative Programs " },
+    { value: "Compost", label: "Compost " },
+    { value: "Conference", label: "Conference " },
+    { value: "Conclave", label: "Conclave " },
+    { value: "Congress", label: "Congress " },
+    { value: "Demonstration", label: "Demonstration " },
+    { value: "Diploma courses", label: "Diploma courses " },
+    { value: "Educational tour", label: "Educational tour " },
+    { value: "Equipments", label: "Equipments " },
+    { value: "Exhibition", label: "Exhibition " },
+    { value: "FFS", label: "FFS " },
+    { value: "Fertilizer", label: "Fertilizer " },
+    { value: "Field days", label: "Field days " },
+    { value: "Form Trials Conducted", label: "Form Trials Conducted " },
+    { value: "Fungicide", label: "Fungicide " },
+    { value: "GOI", label: "GOI " },
+    { value: "GOK", label: "GOK " },
+    { value: "Group discussion", label: "Group discussion " },
+    { value: "Herbicide", label: "Herbicide " },
+    { value: "Hybrid", label: "Hybrid " },
+    { value: "ICAR", label: "ICAR " },
+    { value: "ICAR-Adhoc", label: "ICAR-Adhoc " },
+    { value: "ICAR-Emeritus", label: "ICAR-Emeritus " },
+    {
+      value: "Important events/ days/ programs",
+      label: "Important events/ days/ programs ",
+    },
+    { value: "Insecticide", label: "Insecticide " },
+    { value: "meeting", label: "Meeting " },
+    { value: "Mela's", label: "Mela's " },
+    { value: "On Farm Testing", label: "On Farm Testing " },
+    { value: "Orientation Programmes", label: "Orientation Programmes " },
+    { value: "PGDMA", label: "PGDMA " },
+    { value: "Pesticide", label: "Pesticide " },
+    { value: "Plant", label: "Plant " },
+    { value: "RKVY", label: "RKVY " },
+    { value: "Seed germination", label: "Seed germination " },
+    { value: "Seed pathogen", label: "Seed pathogen " },
+    { value: "seminars", label: "Seminars " },
+    { value: "Short term course", label: "Short term course " },
+    { value: "Soil", label: "Soil " },
+    { value: "summer school", label: "Summer School " },
+    { value: "Summer Special courses", label: "Summer Special courses " },
+    { value: "symposia", label: "symposia " },
+    { value: "training programmes", label: "training programmes " },
+    { value: "University", label: "University " },
+    { value: "Variety", label: "Variety " },
+    { value: "Visits", label: "Visits " },
+    { value: "Walkathon", label: "Walkathon " },
+    { value: "Water", label: "Water " },
+    { value: "winter school", label: "winter school " },
+    { value: "workshops", label: "workshops " },
+  ];
 
-
-
-const kannadaMagazine=[
+  const kannadaMagazine = [
     { value: "Grihshobha", label: "Grihshobha" },
-  { value: "Roopatara", label: "Roopatara" },
-  { value: "StreeJagan", label: "Stree Jagan" },
-  { value: "Sudha", label: "Sudha" },
-  { value: "Taranga", label: "Taranga" },
-  { value: "VishwaKannada", label: "Vishwa Kannada" },
-] 
+    { value: "Roopatara", label: "Roopatara" },
+    { value: "StreeJagan", label: "Stree Jagan" },
+    { value: "Sudha", label: "Sudha" },
+    { value: "Taranga", label: "Taranga" },
+    { value: "VishwaKannada", label: "Vishwa Kannada" },
+  ];
 
-const englishMagazine=[
-  { value: "BusinessToday", label: "Business Today" },
-  { value: "Forbes", label: "Forbes" },
-  { value: "IndiaToday", label: "India Today" },
-  { value: "TheWeek", label: "The Week" },
-]
+  const englishMagazine = [
+    { value: "BusinessToday", label: "Business Today" },
+    { value: "Forbes", label: "Forbes" },
+    { value: "IndiaToday", label: "India Today" },
+    { value: "TheWeek", label: "The Week" },
+  ];
 
-const kannadaNewsPaper=[
-  { value: "HosaDigantha", label: "Hosa Digantha" },
-  { value: "KannadaPrabha", label: "Kannada Prabha" },
-  { value: "MangaluruSamchara", label: "Mangaluru Samachara" },
-  { value: "Prajavani", label: "Prajavani" },
-  { value: "SamyukthaKarnataka", label: "Samyuktha Karnataka" },
-  { value: "Sanjevani", label: "Sanjevani" },
-  { value: "Udayavani", label: "Udayavani" },
-  { value: "Varthabharathi", label: "Varthabharathi" },
-  { value: "VijayaKarnataka", label: "Vijaya Karnataka" },
-  { value: "Vijayavani", label: "Vijayavani" },
-  { value: "Vishwavani", label: "Vishwavani" },
-];
+  const kannadaNewsPaper = [
+    { value: "HosaDigantha", label: "Hosa Digantha" },
+    { value: "KannadaPrabha", label: "Kannada Prabha" },
+    { value: "MangaluruSamchara", label: "Mangaluru Samachara" },
+    { value: "Prajavani", label: "Prajavani" },
+    { value: "SamyukthaKarnataka", label: "Samyuktha Karnataka" },
+    { value: "Sanjevani", label: "Sanjevani" },
+    { value: "Udayavani", label: "Udayavani" },
+    { value: "Varthabharathi", label: "Varthabharathi" },
+    { value: "VijayaKarnataka", label: "Vijaya Karnataka" },
+    { value: "Vijayavani", label: "Vijayavani" },
+    { value: "Vishwavani", label: "Vishwavani" },
+  ];
 
-const englishNewsPaper=[
+  const englishNewsPaper = [
     { value: "BangaloreLine", label: "Bangalore Line" },
-     { value: "BangaloreMirror", label: "Bangalore Mirror" },
-      { value: "DeccanHerald", label: "Deccan Herald" },
-        { value: "TheHindu", label: "The Hindu" },
-          { value: "TheNewIndianExpress", label: "The New Indian Express" },
-           { value: "TheTimesofIndia", label: "The Times of India" },
-]
+    { value: "BangaloreMirror", label: "Bangalore Mirror" },
+    { value: "DeccanHerald", label: "Deccan Herald" },
+    { value: "TheHindu", label: "The Hindu" },
+    { value: "TheNewIndianExpress", label: "The New Indian Express" },
+    { value: "TheTimesofIndia", label: "The Times of India" },
+  ];
 
   const handleFileChange = (e, key) => {
     const file = e.target.files[0];
@@ -321,193 +322,209 @@ const englishNewsPaper=[
             className={styles.formItem}
           />
 
-          {formData.typeOfPublication=="Magazine" && formData.modeOfPublication == "Hardcopy" && (
-            <>
-              <div className={styles.formItem}>
-                <label>Kannada Magazine:</label>
-                <Controller
-                  name="magazine"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={kannadaMagazine}
-                      value={
-                        kannadaMagazine.find(
-                          (opt) => opt.value === formData.magazine
-                        ) || null
-                      }
-                      onChange={(opt) =>
-                        setFormData({ ...formData, magazine: opt.value })
-                      }
-                      placeholder="-- Select --"
-                      classNamePrefix="controllerSelect"
-                      className={styles.controllerSelect}
-                      isSearchable={true}
-                      styles={{
-                        control: (base, state) => ({
-                          ...base,
-                          borderColor: state.isFocused
-                            ? "transparent"
-                            : "black",
-                          boxShadow: "none",
-                        }),
-                        option: (base) => ({
-                          ...base,
-                          backgroundColor: undefined,
-                          color: undefined,
-                        }),
+          {formData.typeOfPublication == "Magazine" &&
+            formData.modeOfPublication == "Hardcopy" && (
+              <>
+                <div className={styles.formItem}>
+                  <label>Kannada Magazine:</label>
+                  <Controller
+                    name="kannadaMagazines"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={kannadaMagazine}
+                        value={kannadaMagazine.filter((opt) =>
+                          (formData.kannadaMagazines || []).includes(opt.value)
+                        )}
+                        onChange={(selected) =>
+                          setFormData({
+                            ...formData,
+                            kannadaMagazines: selected
+                              ? selected.map((s) => s.value)
+                              : [],
+                          })
+                        }
+                        placeholder="-- Select --"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                        isMulti
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused
+                              ? "transparent"
+                              : "black",
+                            boxShadow: "none",
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
+                </div>
 
-                        placeholder: (base) => ({
-                          ...base,
-                          color: "gray",
-                        }),
-                      }}
-                    />
-                  )}
-                />
-              </div>
+                <div className={styles.formItem}>
+                  <label>English Magazine:</label>
+                  <Controller
+                    name="englishMagazines"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={englishMagazine}
+                        value={englishMagazine.filter((opt) =>
+                          (formData.englishMagazines || []).includes(opt.value)
+                        )}
+                        onChange={(selected) =>
+                          setFormData({
+                            ...formData,
+                            englishMagazines: selected
+                              ? selected.map((s) => s.value)
+                              : [],
+                          })
+                        }
+                        placeholder="-- Select --"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                        isMulti
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused
+                              ? "transparent"
+                              : "black",
+                            boxShadow: "none",
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
+                </div>
+              </>
+            )}
 
-               <div className={styles.formItem}>
-                <label>English Magazine:</label>
-                <Controller
-                  name="englishmagazine"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={englishMagazine}
-                      value={
-                        englishMagazine.find(
-                          (opt) => opt.value === formData.englishmagazine
-                        ) || null
-                      }
-                      onChange={(opt) =>
-                        setFormData({ ...formData, englishmagazine: opt.value })
-                      }
-                      placeholder="-- Select --"
-                      classNamePrefix="controllerSelect"
-                      className={styles.controllerSelect}
-                      isSearchable={true}
-                      styles={{
-                        control: (base, state) => ({
-                          ...base,
-                          borderColor: state.isFocused
-                            ? "transparent"
-                            : "black",
-                          boxShadow: "none",
-                        }),
-                        option: (base) => ({
-                          ...base,
-                          backgroundColor: undefined,
-                          color: undefined,
-                        }),
+          {formData.typeOfPublication == "localNewsPaper" &&
+            formData.modeOfPublication == "Hardcopy" && (
+              <>
+                <div className={styles.formItem}>
+                  <label>Kannada NewsPaper:</label>
+                  <Controller
+                    name="localnewspapers"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={kannadaNewsPaper}
+                        value={kannadaNewsPaper.filter((opt) =>
+                          (formData.localnewspapers || []).includes(opt.value)
+                        )}
+                        onChange={(selected) =>
+                          setFormData({
+                            ...formData,
+                            localnewspapers: selected
+                              ? selected.map((s) => s.value)
+                              : [],
+                          })
+                        }
+                        placeholder="-- Select --"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                        isMulti
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused
+                              ? "transparent"
+                              : "black",
+                            boxShadow: "none",
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
+                </div>
 
-                        placeholder: (base) => ({
-                          ...base,
-                          color: "gray",
-                        }),
-                      }}
-                    />
-                  )}
-                />
-              </div>
-            </>
-          )}
-
-          {formData.typeOfPublication == "localNewsPaper" && formData.modeOfPublication == "Hardcopy" &&(
-            <>
-              <div className={styles.formItem}>
-                <label>Kannada NewsPaper:</label>
-                <Controller
-                  name="localnewspaper"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={kannadaNewsPaper}
-                      value={
-                        kannadaNewsPaper.find(
-                          (opt) => opt.value === formData.localnewspaper
-                        ) || null
-                      }
-                      onChange={(opt) =>
-                        setFormData({ ...formData, localnewspaper: opt.value })
-                      }
-                      placeholder="-- Select --"
-                      classNamePrefix="controllerSelect"
-                      className={styles.controllerSelect}
-                      isSearchable={true}
-                      styles={{
-                        control: (base, state) => ({
-                          ...base,
-                          borderColor: state.isFocused
-                            ? "transparent"
-                            : "black",
-                          boxShadow: "none",
-                        }),
-                        option: (base) => ({
-                          ...base,
-                          backgroundColor: undefined,
-                          color: undefined,
-                        }),
-
-                        placeholder: (base) => ({
-                          ...base,
-                          color: "gray",
-                        }),
-                      }}
-                    />
-                  )}
-                />
-              </div>
-
-              <div className={styles.formItem}>
-                <label>English NewsPaper:</label>
-                <Controller
-                  name="localEngnewspaper"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={englishNewsPaper}
-                      value={
-                        englishNewsPaper.find(
-                          (opt) => opt.value === formData.localEngnewspaper
-                        ) || null
-                      }
-                      onChange={(opt) =>
-                        setFormData({ ...formData, localEngnewspaper: opt.value })
-                      }
-                      placeholder="-- Select --"
-                      classNamePrefix="controllerSelect"
-                      className={styles.controllerSelect}
-                      isSearchable={true}
-                      styles={{
-                        control: (base, state) => ({
-                          ...base,
-                          borderColor: state.isFocused
-                            ? "transparent"
-                            : "black",
-                          boxShadow: "none",
-                        }),
-                        option: (base) => ({
-                          ...base,
-                          backgroundColor: undefined,
-                          color: undefined,
-                        }),
-
-                        placeholder: (base) => ({
-                          ...base,
-                          color: "gray",
-                        }),
-                      }}
-                    />
-                  )}
-                />
-              </div>
-            </>
-          )}
+                <div className={styles.formItem}>
+                  <label>English NewsPaper:</label>
+                  <Controller
+                    name="localEngnewspapers"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={englishNewsPaper}
+                        value={englishNewsPaper.filter((opt) =>
+                          (formData.localEngnewspapers || []).includes(
+                            opt.value
+                          )
+                        )}
+                        onChange={(selected) =>
+                          setFormData({
+                            ...formData,
+                            localEngnewspapers: selected
+                              ? selected.map((s) => s.value)
+                              : [],
+                          })
+                        }
+                        placeholder="-- Select --"
+                        classNamePrefix="controllerSelect"
+                        className={styles.controllerSelect}
+                        isSearchable={true}
+                        isMulti
+                        styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            borderColor: state.isFocused
+                              ? "transparent"
+                              : "black",
+                            boxShadow: "none",
+                          }),
+                          option: (base) => ({
+                            ...base,
+                            backgroundColor: undefined,
+                            color: undefined,
+                          }),
+                          placeholder: (base) => ({
+                            ...base,
+                            color: "gray",
+                          }),
+                        }}
+                      />
+                    )}
+                  />
+                </div>
+              </>
+            )}
 
           <div className={styles.formItem}>
             <label>Region:</label>
@@ -613,50 +630,52 @@ const englishNewsPaper=[
           </div>
 
           <div className={styles.formItem}>
-  <label>Year:</label>
-  <Controller
-    name="year"
-    control={control}
-    render={({ field }) => (
-      <Select
-        {...field}
-        options={Array.from({ length: 70 }, (_, i) => {
-          const year = new Date().getFullYear() - i;
-          return { value: year, label: year.toString() };
-        })}
-        value={
-          formData.year
-            ? { value: formData.year, label: formData.year.toString() }
-            : null
-        }
-        onChange={(opt) =>
-          setFormData({ ...formData, year: opt ? opt.value : "" })
-        }
-        placeholder="-- Select Year --"
-        classNamePrefix="controllerSelect"
-        className={styles.controllerSelect}
-        isSearchable={true}
-        styles={{
-          control: (base, state) => ({
-            ...base,
-            borderColor: state.isFocused ? "transparent" : "black",
-            boxShadow: "none",
-          }),
-          option: (base) => ({
-            ...base,
-            backgroundColor: undefined,
-            color: undefined,
-          }),
-          placeholder: (base) => ({
-            ...base,
-            color: "gray",
-          }),
-        }}
-      />
-    )}
-  />
-</div>
-
+            <label>Year:</label>
+            <Controller
+              name="year"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  options={Array.from({ length: 70 }, (_, i) => {
+                    const year = new Date().getFullYear() - i;
+                    return { value: year, label: year.toString() };
+                  })}
+                  value={
+                    formData.year
+                      ? {
+                          value: formData.year,
+                          label: formData.year.toString(),
+                        }
+                      : null
+                  }
+                  onChange={(opt) =>
+                    setFormData({ ...formData, year: opt ? opt.value : "" })
+                  }
+                  placeholder="-- Select Year --"
+                  classNamePrefix="controllerSelect"
+                  className={styles.controllerSelect}
+                  isSearchable={true}
+                  styles={{
+                    control: (base, state) => ({
+                      ...base,
+                      borderColor: state.isFocused ? "transparent" : "black",
+                      boxShadow: "none",
+                    }),
+                    option: (base) => ({
+                      ...base,
+                      backgroundColor: undefined,
+                      color: undefined,
+                    }),
+                    placeholder: (base) => ({
+                      ...base,
+                      color: "gray",
+                    }),
+                  }}
+                />
+              )}
+            />
+          </div>
 
           <div className={styles.formItem}>
             <label>Volume</label>
@@ -692,7 +711,7 @@ const englishNewsPaper=[
             />
           </div>
 
-             <div className={styles.formItem}>
+          <div className={styles.formItem}>
             <label>Pages To:</label>
             <NumberField
               value={formData.pagesto || 0}
@@ -765,7 +784,7 @@ const englishNewsPaper=[
             label="1st page/cover page:"
             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
-            maxSizeMB = {2}
+            maxSizeMB={2}
             formData={formData}
             setFormData={setFormData}
             className={` ${styles.formItem}`}
@@ -774,9 +793,9 @@ const englishNewsPaper=[
           <UploadPhoto
             fieldKey="secondpdf"
             label="Whole publication:"
-             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
-            maxSizeMB = {5}
+            maxSizeMB={5}
             formData={formData}
             setFormData={setFormData}
             className={` ${styles.formItem}`}
@@ -979,7 +998,7 @@ const englishNewsPaper=[
             label="Upload file:"
             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
-            maxSizeMB = {2}
+            maxSizeMB={2}
             formData={formData}
             setFormData={setFormData}
           />

@@ -12,8 +12,8 @@ import OtherTextField from "/src/Layouts/OtherTextField";
 
 import UploadPhoto from "../../Layouts/UploadPhoto";
 
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 import { useContext } from "react";
-import { SelectedInstituteContext } from "/src/Layouts/SelectedInstituteContext";
 
 const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   const [formData, setFormData] = useState({
@@ -26,7 +26,8 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
     totalBeneficiaries: 0,
   });
 
-  const { selectedInstitute } = useContext(SelectedInstituteContext);
+ 
+  const { institute } = useContext(LoginUserContext);
 
   useEffect(() => {
     if (initialData && Object.keys(initialData).length > 0) {
@@ -721,140 +722,143 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                 )} */}
 
-              {formData.modeAndOutreach === "total" && (
-  <>
-    {selectedInstitute?.value === "ATIC" ? (
-      // 🔹 ATIC special fields
-      <div className={styles.formGroup1}>
-        <div className={styles.formItem}>
-          <label>Group/Institute/Department Name:</label>
-          <input
-            type="text"
-            placeholder="Enter Name"
-            value={formData.groupName || ""}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                groupName: e.target.value,
-              })
-            }
-          />
-        </div>
+                {formData.modeAndOutreach === "total" && (
+                  <>
+                    {institute === "Agricultural Technology Information Centre (ATIC)" ? (
+                      // 🔹 ATIC special fields
+                      <div className={styles.formGroup1}>
+                        <div className={styles.formItem}>
+                          <label>Group/Institute/Department Name:</label>
+                          <input
+                            type="text"
+                            placeholder="Enter Name"
+                            value={formData.groupName || ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                groupName: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
 
-        <div className={styles.formItem}>
-          <label>Phone Number:</label>
-          <input
-            type="text"
-            placeholder="Enter Phone Number"
-            value={formData.phoneNumber || ""}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                phoneNumber: e.target.value,
-              })
-            }
-          />
-        </div>
+                        <div className={styles.formItem}>
+                          <label>Phone Number:</label>
+                          <input
+                            type="text"
+                            placeholder="Enter Phone Number"
+                            value={formData.phoneNumber || ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                phoneNumber: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
 
-        <div className={styles.formItem}>
-          <label>Location:</label>
-          <input
-            type="text"
-            placeholder="Enter Location"
-            value={formData.location || ""}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                location: e.target.value,
-              })
-            }
-          />
-        </div>
+                        <div className={styles.formItem}>
+                          <label>Location:</label>
+                          <input
+                            type="text"
+                            placeholder="Enter Location"
+                            value={formData.location || ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                location: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
 
-        <div className={styles.formItem}>
-          <label>No of Male Beneficiaries:</label>
-          <NumberField
-            value={formData.maleBeneficiaries || 0}
-            onChange={(val) =>
-              setFormData({
-                ...formData,
-                maleBeneficiaries: val,
-                totalBeneficiaries:
-                  (val || 0) + (formData.femaleBeneficiaries || 0),
-              })
-            }
-            min={0}
-            step={1}
-          />
-        </div>
+                        <div className={styles.formItem}>
+                          <label>No of Male Beneficiaries:</label>
+                          <NumberField
+                            value={formData.maleBeneficiaries || 0}
+                            onChange={(val) =>
+                              setFormData({
+                                ...formData,
+                                maleBeneficiaries: val,
+                                totalBeneficiaries:
+                                  (val || 0) +
+                                  (formData.femaleBeneficiaries || 0),
+                              })
+                            }
+                            min={0}
+                            step={1}
+                          />
+                        </div>
 
-        <div className={styles.formItem}>
-          <label>No of Female Beneficiaries:</label>
-          <NumberField
-            value={formData.femaleBeneficiaries || 0}
-            onChange={(val) =>
-              setFormData({
-                ...formData,
-                femaleBeneficiaries: val,
-                totalBeneficiaries:
-                  (formData.maleBeneficiaries || 0) + (val || 0),
-              })
-            }
-            min={0}
-            step={1}
-          />
-        </div>
+                        <div className={styles.formItem}>
+                          <label>No of Female Beneficiaries:</label>
+                          <NumberField
+                            value={formData.femaleBeneficiaries || 0}
+                            onChange={(val) =>
+                              setFormData({
+                                ...formData,
+                                femaleBeneficiaries: val,
+                                totalBeneficiaries:
+                                  (formData.maleBeneficiaries || 0) +
+                                  (val || 0),
+                              })
+                            }
+                            min={0}
+                            step={1}
+                          />
+                        </div>
 
-        <div className={styles.formItem}>
-          <label>Total Beneficiaries:</label>
-          <NumberField
-            value={formData.totalBeneficiaries || 0}
-            readOnly
-          />
-        </div>
-      </div>
-    ) : (
-      // 🔹 Normal category fields (non-ATIC case)
-      <div className={styles.formGroup1}>
-        {(categoryFieldMap[formData.category] || []).map((label, idx) => (
-          <div key={idx} className={styles.formItemNumber}>
-            <label>{label}</label>
-            <NumberField
-              value={formData[label] || 0}
-              onChange={(val) =>
-                setFormData({ ...formData, [label]: val })
-              }
-              min={0}
-              step={1}
-            />
-          </div>
-        ))}
-        {(categoryFieldMap[formData.category] || []).some(
-                      (label) =>
-                        label === "No of WhatsApp Groups" ||
-                        label === "No of WhatsApp Messages" ||
-                        label === "No of Answered WhatsApp Queries"
-                    ) && (
-                      <div className={styles.formItem}>
-                        <label>WhatsApp Group Name:</label>
-                        <input
-                          type="text"
-                          placeholder="Enter Group Name"
-                          value={formData.groupName || ""}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              groupName: e.target.value,
-                            })
-                          }
-                        />
+                        <div className={styles.formItem}>
+                          <label>Total Beneficiaries:</label>
+                          <NumberField
+                            value={formData.totalBeneficiaries || 0}
+                            readOnly
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      // 🔹 Normal category fields (non-ATIC case)
+                      <div className={styles.formGroup1}>
+                        {(categoryFieldMap[formData.category] || []).map(
+                          (label, idx) => (
+                            <div key={idx} className={styles.formItemNumber}>
+                              <label>{label}</label>
+                              <NumberField
+                                value={formData[label] || 0}
+                                onChange={(val) =>
+                                  setFormData({ ...formData, [label]: val })
+                                }
+                                min={0}
+                                step={1}
+                              />
+                            </div>
+                          )
+                        )}
+                        {(categoryFieldMap[formData.category] || []).some(
+                          (label) =>
+                            label === "No of WhatsApp Groups" ||
+                            label === "No of WhatsApp Messages" ||
+                            label === "No of Answered WhatsApp Queries"
+                        ) && (
+                          <div className={styles.formItem}>
+                            <label>WhatsApp Group Name:</label>
+                            <input
+                              type="text"
+                              placeholder="Enter Group Name"
+                              value={formData.groupName || ""}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  groupName: e.target.value,
+                                })
+                              }
+                            />
+                          </div>
+                        )}
                       </div>
                     )}
-      </div>
-    )}
-  </>
-)}
-
+                  </>
+                )}
 
                 {/* Last Row - Publisher, WebLinks, File */}
                 {(formData.category === "PortalDeveloped" ||

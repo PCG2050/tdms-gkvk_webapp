@@ -17,16 +17,16 @@ const Login = () => {
 
     // ✅ 10 valid users (email, mobile, password)
 const users = [
-  { email: "abc@fit.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Institute of Technology (FIT)", redirectPath: "/mainLayout" },
-  { email: "abc@ibtva.com", mobileNumber: "9123456780", password: "654321", institute: "Institute of Biotechnology Training & Value Addition (IBTVA)", redirectPath: "/mainLayout" },
+  { email: "abc@fit.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Training Institute(FTI)", redirectPath: "/mainLayout" },
+  { email: "abc@ibtva.com", mobileNumber: "9123456780", password: "654321", institute: "Institute of Baking Technology and Value Addition(IBT & VA)", redirectPath: "/mainLayout" },
   { email: "abc@kvk.com", mobileNumber: "9000000001", password: "654321", institute: "Krishi Vigyan Kendra (KVK)", redirectPath: "/mainLayout" },
-  { email: "abc@stu.com", mobileNumber: "9000000002", password: "654321", institute: "State Training Unit (STU)", redirectPath: "/mainLayout" },
+  { email: "abc@stu.com", mobileNumber: "9000000002", password: "654321", institute: "Staff Training Unit(STU)", redirectPath: "/mainLayout" },
   { email: "abc@eeu.com", mobileNumber: "9000000003", password: "654321", institute: "Extension Education Unit (EEU)", redirectPath: "/mainLayout" },
   { email: "abc@naep.com", mobileNumber: "9000000004", password: "654321", institute: "National Agricultural Extension Project (NAEP)", redirectPath: "/mainLayout" },
   { email: "abc@atic.com", mobileNumber: "9000000005", password: "654321", institute: "Agricultural Technology Information Centre (ATIC)", redirectPath: "/mainLayout" },
-  { email: "abc@fiu.com", mobileNumber: "9000000006", password: "654321", institute: "Farmers Training Institute (FTI)", redirectPath: "/fiuMain" },
-  { email: "abc@asm.com", mobileNumber: "9000000007", password: "654321", institute: "Agricultural Service Mission (ASM)", redirectPath: "/asmMain" },
-  { email: "abc@deu.com", mobileNumber: "9000000008", password: "654321", institute: "Development Extension Unit (DEU)", redirectPath: "/mainLayout" },
+  { email: "abc@fiu.com", mobileNumber: "9000000006", password: "654321", institute: "Farm Information Unit(FIU)", redirectPath: "/fiuMain" },
+  { email: "abc@asm.com", mobileNumber: "9000000007", password: "654321", institute: "Agricultural Science Museum(ASM)", redirectPath: "/asmMain" },
+  { email: "abc@deu.com", mobileNumber: "9000000008", password: "654321", institute: "Distance Education Unit(DEU)", redirectPath: "/mainLayout" },
 ];
 
 
