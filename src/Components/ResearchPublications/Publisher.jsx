@@ -15,9 +15,9 @@ const Publisher = ({ formData = {}, setFormData }) => {
             <UploadPhoto
               fieldKey="broucher"
               label="Broucher:"
-              note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+              note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 5MB)"
               accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
-              maxSizeMB = {2}
+              maxSizeMB = {5}
               formData={formData}
               setFormData={setFormData}
               className={` ${styles.formItem}`}

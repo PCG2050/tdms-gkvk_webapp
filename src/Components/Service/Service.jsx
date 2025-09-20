@@ -13,7 +13,12 @@ import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 import { FaArrowUp, FaArrowDown, FaArrowLeft } from "react-icons/fa";
 import { style } from "framer-motion/client";
 
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+import { useContext } from "react";
+
 const Service = ({ formData: initialData = {}, onSubmit }) => {
+  const { institute } = useContext(LoginUserContext);
+
   const [formData, setFormData] = useState(initialData);
   const { control } = useForm();
   const navigate = useNavigate();
@@ -121,52 +126,129 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     }
   };
 
-  const ServiceCategoryOptions = [
-    { value: "Accomodation", label: "Accomodation(Hostel)" },
-    { value: "Analysis", label: "Analysis" },
-    { value: "FarmProduce", label: "Farm Produce" },
-    { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
-    { value: "TechnologyProductProduce", label: "Technology Product/Produce" },
-    {
-      value: "TrainingHallRented",
-      label: "Training Hall/Conference Hall Rented",
-    },
-    { value: "visitors", label: "Visitors" },
-    { value: "Others", label: "Others" },
-  ];
+  const ServiceCategoryOptions =
+  institute === "Distance Education Unit(DEU)"
+    ? [
+        { value: "TrainingHallRented", label: "Training Hall/Conference Hall Rented" },
+        { value: "TechnologyProductProduce", label: "Technology Product/Produce" }, // learning/demos
+        { value: "visitors", label: "Visitors" }, // students, trainees
+        { value: "Others", label: "Others" },
+      ]
+    : 
+    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+      ? [
+          {
+            value: "TechnologyProductProduce",
+            label: "Technology Product/Produce",
+          },
+          {
+            value: "TrainingHallRented",
+            label: "Training Hall/Conference Hall Rented",
+          },
+          { value: "visitors", label: "Visitors" },
+          { value: "Others", label: "Others" },
+        ]
+      : institute === "Agricultural Technology Information Centre (ATIC)"
+      ? [
+          { value: "FarmProduce", label: "Farm Produce" },
+          { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
+          { value: "visitors", label: "Visitors" },
+          { value: "Others", label: "Others" },
+        ]
+      : [
+          { value: "Accomodation", label: "Accomodation(Hostel)" },
+          { value: "Analysis", label: "Analysis" },
+          { value: "FarmProduce", label: "Farm Produce" },
+          { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
+          {
+            value: "TechnologyProductProduce",
+            label: "Technology Product/Produce",
+          },
+          {
+            value: "TrainingHallRented",
+            label: "Training Hall/Conference Hall Rented",
+          },
+          { value: "visitors", label: "Visitors" },
+          { value: "Others", label: "Others" },
+        ];
 
-  const ThemeCategoryOptions = [
-    { value: "Azolla", label: "Azolla" },
-    { value: "BakeryProducts", label: "Bakery Products" },
-    { value: "BioAgents", label: "BioAgents" },
-    { value: "BioFertilizer", label: "Bio Fertilizer" },
-    { value: "Compost", label: "Compost" },
-    { value: "Earthworm", label: "Earthworm" },
-    { value: "Equipment", label: "Equipment/ Tools" },
-    { value: "FarmProduce", label: "Farm produce" },
-    { value: "FodderSeeds", label: "Fodder Seeds" },
-    { value: "FodderSlips", label: "Fodder Slips/Cutting" },
-    { value: "LiveStock", label: "Live Stock" },
-    { value: "MicroNutrient", label: "Micro Nutrient" },
-    { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture" },
-    {
-      value: "Millets",
-      label: "Millets processed at KVK milltes processing unit",
-    },
-    { value: "OtherAgarabhathi", label: "Any Other:Agarabathi" },
-    { value: "Plant", label: "Plant" },
-    { value: "PlantAndNutrient", label: "Plant And Nutrient" },
-    { value: "PlantingMaterial", label: "Planting Material" },
-    { value: "Samplings", label: "Samplings" },
-    { value: "SeedKit", label: "SeedKit" },
-    { value: "Seedlings", label: "Seedlings" },
-    { value: "Seeds", label: "Seeds" },
-    { value: "Soil", label: "Soil" },
-    { value: "ValueAddedProducts", label: "Value Added Products" },
-    { value: "VermiCompost", label: "Vermi Compost" },
-    { value: "Water", label: "Water" },
-    { value: "Others", label: "Others" },
-  ];
+  const ThemeCategoryOptions =
+   institute === "Distance Education Unit(DEU)"
+    ? [
+        { value: "Samplings", label: "Samplings" },
+        { value: "SeedKit", label: "SeedKit" },
+        { value: "ValueAddedProducts", label: "Value Added Products" }, // if related to learning/demo
+        { value: "Others", label: "Others" }, // generic catch-all
+      ]
+    :
+    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+      ? [
+          { value: "BakeryProducts", label: "Bakery Products" },
+          { value: "FarmProduce", label: "Farm produce" },
+          { value: "ValueAddedProducts", label: "Value Added Products" },
+          {
+            value: "Millets",
+            label: "Millets processed at KVK milltes processing unit",
+          },
+          { value: "Others", label: "Others" }, // generic catch-all
+        ]
+      : institute === "Agricultural Technology Information Centre (ATIC)"
+      ? [
+          { value: "BioAgents", label: "BioAgents" },
+          { value: "BioFertilizer", label: "Bio Fertilizer" },
+          { value: "Compost", label: "Compost" },
+          { value: "Equipment", label: "Equipment/ Tools" },
+          { value: "FarmProduce", label: "Farm produce" },
+          { value: "FodderSeeds", label: "Fodder Seeds" },
+          { value: "FodderSlips", label: "Fodder Slips/Cutting" },
+          { value: "MicroNutrient", label: "Micro Nutrient" },
+          { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture" },
+          {
+            value: "Millets",
+            label: "Millets processed at KVK milltes processing unit",
+          },
+          { value: "Plant", label: "Plant" },
+          { value: "PlantAndNutrient", label: "Plant And Nutrient" },
+          { value: "PlantingMaterial", label: "Planting Material" },
+          { value: "Samplings", label: "Samplings" },
+          { value: "SeedKit", label: "SeedKit" },
+          { value: "Seedlings", label: "Seedlings" },
+          { value: "Seeds", label: "Seeds" },
+          { value: "VermiCompost", label: "Vermi Compost" },
+          { value: "Others", label: "Others" },
+        ]
+      : [
+          { value: "Azolla", label: "Azolla" },
+          { value: "BakeryProducts", label: "Bakery Products" },
+          { value: "BioAgents", label: "BioAgents" },
+          { value: "BioFertilizer", label: "Bio Fertilizer" },
+          { value: "Compost", label: "Compost" },
+          { value: "Earthworm", label: "Earthworm" },
+          { value: "Equipment", label: "Equipment/ Tools" },
+          { value: "FarmProduce", label: "Farm produce" },
+          { value: "FodderSeeds", label: "Fodder Seeds" },
+          { value: "FodderSlips", label: "Fodder Slips/Cutting" },
+          { value: "LiveStock", label: "Live Stock" },
+          { value: "MicroNutrient", label: "Micro Nutrient" },
+          { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture" },
+          {
+            value: "Millets",
+            label: "Millets processed at KVK milltes processing unit",
+          },
+          { value: "OtherAgarabhathi", label: "Any Other:Agarabathi" },
+          { value: "Plant", label: "Plant" },
+          { value: "PlantAndNutrient", label: "Plant And Nutrient" },
+          { value: "PlantingMaterial", label: "Planting Material" },
+          { value: "Samplings", label: "Samplings" },
+          { value: "SeedKit", label: "SeedKit" },
+          { value: "Seedlings", label: "Seedlings" },
+          { value: "Seeds", label: "Seeds" },
+          { value: "Soil", label: "Soil" },
+          { value: "ValueAddedProducts", label: "Value Added Products" },
+          { value: "VermiCompost", label: "Vermi Compost" },
+          { value: "Water", label: "Water" },
+          { value: "Others", label: "Others" },
+        ];
 
   const FundOrGrantOptions = [
     { value: "GoK", label: "GoK" },
@@ -255,18 +337,36 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     setEditIndex(null);
 
     // reset dialog fields
-    setHostelEntry({
-      date: "",
-      male_scst: 0,
-      male_gen: 0,
-      female_scst: 0,
-      female_gen: 0,
-      village: "",
-      daysStayed: "",
-      purpose: "",
-      amountGenerated: 0,
-      submittedAt: new Date().toLocaleDateString(),
-    });
+
+    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+      setHostelEntry({
+        date: "",
+        male: 0,
+        female: 0,
+        village: "",
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      });
+    } else {
+      setHostelEntry({
+        date: "",
+        male_sc: 0,
+        male_st: 0,
+        male_obc: 0,
+        male_gen: 0,
+        female_sc: 0,
+        female_st: 0,
+        female_obc: 0,
+        female_gen: 0,
+        village: "",
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      });
+    }
   };
 
   // Delete entry
@@ -275,30 +375,67 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     setFormData({ ...formData, extensions: updated });
   };
 
-  const [hostelEntry, setHostelEntry] = useState({
-    date: "",
-    male_scst: 0,
-    male_gen: 0,
-    female_scst: 0,
-    female_gen: 0,
-    daysStayed: "",
-    purpose: "",
-    amountGenerated: 0,
-    submittedAt: new Date().toLocaleDateString(),
+  const [hostelEntry, setHostelEntry] = useState(() => {
+    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+      return {
+        date: "",
+        male: 0,
+        female: 0,
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      };
+    } else {
+      return {
+        date: "",
+        male_sc: 0,
+        male_st: 0,
+        male_obc: 0,
+        male_gen: 0,
+        female_sc: 0,
+        female_st: 0,
+        female_obc: 0,
+        female_gen: 0,
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      };
+    }
   });
 
   // Farmer Details Table
   const [farmerDetails, setFarmerDetails] = useState([]);
-  const [farmerEntry, setFarmerEntry] = useState({
-    name: "",
-    mobile: "",
-    location: "",
-    male_scst: 0,
-    male_gen: 0,
-    female_scst: 0,
-    female_gen: 0,
-    submittedDate: new Date().toLocaleDateString(),
+
+  const [farmerEntry, setFarmerEntry] = useState(() => {
+    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+      return {
+        name: "",
+        mobile: "",
+        location: "",
+        male: 0,
+        female: 0,
+        submittedDate: new Date().toLocaleDateString(),
+      };
+    } else {
+      return {
+        name: "",
+        mobile: "",
+        location: "",
+        male_sc: 0,
+        male_st: 0,
+        male_obc: 0,
+        male_gen: 0,
+        female_sc: 0,
+        female_st: 0,
+        female_obc: 0,
+        female_gen: 0,
+        submittedDate: new Date().toLocaleDateString(),
+      };
+    }
   });
+
   const [farmerDialogOpen, setFarmerDialogOpen] = useState(false);
   const [farmerEditIndex, setFarmerEditIndex] = useState(null);
 
@@ -374,7 +511,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                           className={styles.controllerSelect}
                           isSearchable={true}
                           menuPosition="fixed"
-                            menuPlacement="auto"
+                          menuPlacement="auto"
                         />
                       )}
                     />
@@ -397,85 +534,89 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                 {/* revolving fund status table */}
                 {formData.category === "RevolvingFundStatus" && (
                   <>
-                  <div
-                    className={`${styles.borderFields} ${styles.tabContent}`}
-                  >
-                    <div className={styles.addTables}>
-                      <p className={styles.titleaddbtn}>
-                        Revolving Fund Status
-                        <button
-                          type="button"
-                          className={styles.addbtn}
-                          onClick={() => {
-                            setEditRevolvingFundIndex(null);
-                            setRevolvingFundEntry({});
-                            setRevolvingFundDialogOpen(true);
-                          }}
-                        >
-                          <FaPlus style={{ color: "#ce5d13" }} /> Add
-                        </button>
-                      </p>
-                    </div>
+                    <div
+                      className={`${styles.borderFields} ${styles.tabContent}`}
+                    >
+                      <div className={styles.addTables}>
+                        <p className={styles.titleaddbtn}>
+                          Revolving Fund Status
+                          <button
+                            type="button"
+                            className={styles.addbtn}
+                            onClick={() => {
+                              setEditRevolvingFundIndex(null);
+                              setRevolvingFundEntry({});
+                              setRevolvingFundDialogOpen(true);
+                            }}
+                          >
+                            <FaPlus style={{ color: "#ce5d13" }} /> Add
+                          </button>
+                        </p>
+                      </div>
 
-                    <div className={styles.tableWrapper}>
-                      <table className={styles.table}>
-                        <thead>
-                          <tr>
-                            <th>SL No</th>
-                            <th>Opening Balance</th>
-                            <th>Expenditure</th>
-                            <th>Receipt No</th>
-                            <th>Closing Balance</th>
+                      <div className={styles.tableWrapper}>
+                        <table className={styles.table}>
+                          <thead>
+                            <tr>
+                              <th>SL No</th>
+                              <th>Opening Balance</th>
+                              <th>Expenditure</th>
+                              <th>Receipt No</th>
+                              <th>Closing Balance</th>
 
-                            <th>Actions</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {savedRevolvingFund.length > 0 ? (
-                            savedRevolvingFund.map((item, index) => (
-                              <tr key={index}>
-                                <td>{index + 1}</td>
-                                <td>{item.openingBalance}</td>
-                                <td>{item.expenditure}</td>
-                                <td>{item.receiptNo}</td>
-                                <td>{item.closingBalance}</td>
+                              <th>Actions</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {savedRevolvingFund.length > 0 ? (
+                              savedRevolvingFund.map((item, index) => (
+                                <tr key={index}>
+                                  <td>{index + 1}</td>
+                                  <td>{item.openingBalance}</td>
+                                  <td>{item.expenditure}</td>
+                                  <td>{item.receiptNo}</td>
+                                  <td>{item.closingBalance}</td>
 
-                                <td>
-                                  <FaEdit
-                                    style={{
-                                      cursor: "pointer",
-                                      marginRight: "10px",
-                                      color: "green",
-                                    }}
-                                    onClick={() => {
-                                      setRevolvingFundEntry(item);
-                                      setEditRevolvingFundIndex(index);
-                                      setRevolvingFundDialogOpen(true);
-                                    }}
-                                  />
-                                  <FaTrash
-                                    style={{ cursor: "pointer", color: "red" }}
-                                    onClick={() => {
-                                      const updated = savedRevolvingFund.filter(
-                                        (_, i) => i !== index
-                                      );
-                                      setSavedRevolvingFund(updated);
-                                    }}
-                                  />
+                                  <td>
+                                    <FaEdit
+                                      style={{
+                                        cursor: "pointer",
+                                        marginRight: "10px",
+                                        color: "green",
+                                      }}
+                                      onClick={() => {
+                                        setRevolvingFundEntry(item);
+                                        setEditRevolvingFundIndex(index);
+                                        setRevolvingFundDialogOpen(true);
+                                      }}
+                                    />
+                                    <FaTrash
+                                      style={{
+                                        cursor: "pointer",
+                                        color: "red",
+                                      }}
+                                      onClick={() => {
+                                        const updated =
+                                          savedRevolvingFund.filter(
+                                            (_, i) => i !== index
+                                          );
+                                        setSavedRevolvingFund(updated);
+                                      }}
+                                    />
+                                  </td>
+                                </tr>
+                              ))
+                            ) : (
+                              <tr>
+                                <td colSpan={7} style={{ textAlign: "center" }}>
+                                  No records yet
                                 </td>
                               </tr>
-                            ))
-                          ) : (
-                            <tr>
-                              <td colSpan={7} style={{ textAlign: "center" }}>
-                                No records yet
-                              </td>
-                            </tr>
-                          )}
-                        </tbody>
-                      </table>
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                  </div>
                   </>
                 )}
 
@@ -695,8 +836,18 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             <thead>
                               <tr>
                                 <th rowSpan="2">Date</th>
-                                <th colSpan="2">Male</th>
-                                <th colSpan="2">Female</th>
+                                {institute ===
+                                "Agricultural Technology Information Centre (ATIC)" ? (
+                                  <>
+                                    <th>Male</th>
+                                    <th>Female</th>
+                                  </>
+                                ) : (
+                                  <>
+                                    <th colSpan="4">Male</th>
+                                    <th colSpan="4">Female</th>
+                                  </>
+                                )}
                                 <th rowSpan="2">Total</th>
                                 <th rowSpan="2">No. of Days Stayed</th>
                                 <th rowSpan="2">Purpose</th>
@@ -704,28 +855,59 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 <th rowSpan="2">Submitted Date</th>
                                 <th rowSpan="2">Actions</th>
                               </tr>
-                              <tr>
-                                <th>SC/ST</th>
-                                <th>Gen</th>
-                                <th>SC/ST</th>
-                                <th>Gen</th>
-                              </tr>
+                              {institute !==
+                                "Agricultural Technology Information Centre (ATIC)" && (
+                                <tr>
+                                  <th>SC</th>
+                                  <th>ST</th>
+                                  <th>OBC</th>
+                                  <th>Gen</th>
+                                  <th>SC</th>
+                                  <th>ST</th>
+                                  <th>OBC</th>
+                                  <th>Gen</th>
+                                </tr>
+                              )}
                             </thead>
                             <tbody>
                               {savedData.table6.length > 0 ? (
                                 savedData.table6.map((item, index) => (
                                   <tr key={index}>
                                     <td>{item.date || "-"}</td>
-                                    <td>{item.male_scst || 0}</td>
-                                    <td>{item.male_gen || 0}</td>
-                                    <td>{item.female_scst || 0}</td>
-                                    <td>{item.female_gen || 0}</td>
-                                    <td>
-                                      {(item.male_scst || 0) +
-                                        (item.male_gen || 0) +
-                                        (item.female_scst || 0) +
-                                        (item.female_gen || 0)}
-                                    </td>
+
+                                    {institute ===
+                                    "Agricultural Technology Information Centre (ATIC)" ? (
+                                      <>
+                                        <td>{item.male || 0}</td>
+                                        <td>{item.female || 0}</td>
+                                        <td>
+                                          {(item.male || 0) +
+                                            (item.female || 0)}
+                                        </td>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <td>{item.male_sc || 0}</td>
+                                        <td>{item.male_st || 0}</td>
+                                        <td>{item.male_obc || 0}</td>
+                                        <td>{item.male_gen || 0}</td>
+                                        <td>{item.female_sc || 0}</td>
+                                        <td>{item.female_st || 0}</td>
+                                        <td>{item.female_obc || 0}</td>
+                                        <td>{item.female_gen || 0}</td>
+                                        <td>
+                                          {(item.male_sc || 0) +
+                                            (item.male_st || 0) +
+                                            (item.male_obc || 0) +
+                                            (item.male_gen || 0) +
+                                            (item.female_sc || 0) +
+                                            (item.female_st || 0) +
+                                            (item.female_obc || 0) +
+                                            (item.female_gen || 0)}
+                                        </td>
+                                      </>
+                                    )}
+
                                     <td>{item.daysStayed || "-"}</td>
                                     <td>{item.purpose || "-"}</td>
                                     <td>{item.amountGenerated || 0}</td>
@@ -768,7 +950,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               ) : (
                                 <tr>
                                   <td
-                                    colSpan={11}
+                                    colSpan={15}
                                     style={{
                                       textAlign: "center",
                                       color: "rgb(81, 70, 180)",
@@ -798,6 +980,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                           zIndex: 1000,
                           width: "500px",
                           borderRadius: "8px",
+                          maxHeight: "80vh",
+                          overflowY: "auto",
                         }}
                       >
                         {/* 🔹 Dialog Title */}
@@ -827,8 +1011,45 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                             />
                           </div>
 
-                          <div className={styles.formGroup11}>
-                            <div className={styles.formItemNumber}>
+                          {institute ===
+                          "Agricultural Technology Information Centre (ATIC)" ? (
+                            <>
+                              <div className={styles.formGroup11}>
+                                <div className={styles.formItemNumber}>
+                                  <div className={styles.formItem}>
+                                    <label>Male</label>
+                                    <NumberField
+                                      value={hostelEntry.male || 0}
+                                      onChange={(val) =>
+                                        setHostelEntry({
+                                          ...hostelEntry,
+                                          male: val,
+                                        })
+                                      }
+                                      className={styles.numberInput}
+                                    />
+                                  </div>
+                                </div>
+
+                                <div className={styles.formItemNumber}>
+                                  <div className={styles.formItem}>
+                                    <label>Female</label>
+                                    <NumberField
+                                      value={hostelEntry.female || 0}
+                                      onChange={(val) =>
+                                        setHostelEntry({
+                                          ...hostelEntry,
+                                          female: val,
+                                        })
+                                      }
+                                      className={styles.numberInput}
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                            </>
+                          ) : (
+                            <>
                               <strong style={{ color: "rgb(30, 15, 165)" }}>
                                 Male
                               </strong>
@@ -839,30 +1060,71 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                   width: "100%",
                                 }}
                               >
-                                <div className={styles.formItem}>
-                                  <label>SC/ST</label>
-                                  <NumberField
-                                    value={hostelEntry.male_scst || 0}
-                                    onChange={(val) =>
-                                      setHostelEntry({
-                                        ...hostelEntry,
-                                        male_scst: val,
-                                      })
-                                    }
-                                    className={styles.numberInput}
-                                  />
+                                <div className={styles.formGroup11}>
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>SC</label>
+                                      <NumberField
+                                        value={hostelEntry.male_sc || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            male_sc: val,
+                                          })
+                                        }
+                                        className={styles.numberInput}
+                                      />
+                                    </div>
+                                  </div>
+
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>ST</label>
+                                      <NumberField
+                                        value={hostelEntry.male_st || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            male_st: val,
+                                          })
+                                        }
+                                        className={styles.numberInput}
+                                      />
+                                    </div>
+                                  </div>
                                 </div>
-                                <div className={styles.formItem}>
-                                  <label>Gen</label>
-                                  <NumberField
-                                    value={hostelEntry.male_gen || 0}
-                                    onChange={(val) =>
-                                      setHostelEntry({
-                                        ...hostelEntry,
-                                        male_gen: val,
-                                      })
-                                    }
-                                  />
+
+                                <div className={styles.formGroup11}>
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>OBC</label>
+                                      <NumberField
+                                        value={hostelEntry.male_obc || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            male_obc: val,
+                                          })
+                                        }
+                                        className={styles.numberInput}
+                                      />
+                                    </div>
+                                  </div>
+
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>Gen</label>
+                                      <NumberField
+                                        value={hostelEntry.male_gen || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            male_gen: val,
+                                          })
+                                        }
+                                      />
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
 
@@ -870,34 +1132,73 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 Female
                               </strong>
                               <div style={{ display: "flex", gap: "15px" }}>
-                                <div className={styles.formItem}>
-                                  <label>SC/ST</label>
-                                  <NumberField
-                                    value={hostelEntry.female_scst || 0}
-                                    onChange={(val) =>
-                                      setHostelEntry({
-                                        ...hostelEntry,
-                                        female_scst: val,
-                                      })
-                                    }
-                                  />
-                                </div>
-                                <div className={styles.formItem}>
-                                  <label>Gen</label>
+                                <div className={styles.formGroup11}>
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>SC</label>
+                                      <NumberField
+                                        value={hostelEntry.female_sc || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            female_sc: val,
+                                          })
+                                        }
+                                      />
+                                    </div>
+                                  </div>
 
-                                  <NumberField
-                                    value={hostelEntry.female_gen || 0}
-                                    onChange={(val) =>
-                                      setHostelEntry({
-                                        ...hostelEntry,
-                                        female_gen: val,
-                                      })
-                                    }
-                                  />
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>ST</label>
+                                      <NumberField
+                                        value={hostelEntry.female_st || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            female_st: val,
+                                          })
+                                        }
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className={styles.formGroup11}>
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>OBC</label>
+                                      <NumberField
+                                        value={hostelEntry.female_obc || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            female_obc: val,
+                                          })
+                                        }
+                                      />
+                                    </div>
+                                  </div>
+
+                                  <div className={styles.formItemNumber}>
+                                    <div className={styles.formItem}>
+                                      <label>Gen</label>
+
+                                      <NumberField
+                                        value={hostelEntry.female_gen || 0}
+                                        onChange={(val) =>
+                                          setHostelEntry({
+                                            ...hostelEntry,
+                                            female_gen: val,
+                                          })
+                                        }
+                                      />
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          </div>
+                            </>
+                          )}
 
                           <div className={styles.formGroup1}>
                             <div className={styles.formItemNumber}>
@@ -974,17 +1275,41 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               onClick={() => {
                                 setDialogOpen(false);
                                 setEditIndex(null);
-                                setHostelEntry({
-                                  date: "",
-                                  male_scst: 0,
-                                  male_gen: 0,
-                                  female_scst: 0,
-                                  female_gen: 0,
-                                  daysStayed: "",
-                                  purpose: "",
-                                  amountGenerated: 0,
-                                  submittedAt: new Date().toLocaleDateString(),
-                                });
+
+                                if (
+                                  institute ===
+                                  "Agricultural Technology Information Centre (ATIC)"
+                                ) {
+                                  // 🔹 ATIC: only Male + Female
+                                  setHostelEntry({
+                                    date: "",
+                                    male: 0,
+                                    female: 0,
+                                    daysStayed: "",
+                                    purpose: "",
+                                    amountGenerated: 0,
+                                    submittedAt:
+                                      new Date().toLocaleDateString(),
+                                  });
+                                } else {
+                                  // 🔹 Others: caste-based reset
+                                  setHostelEntry({
+                                    date: "",
+                                    male_sc: 0,
+                                    male_st: 0,
+                                    male_obc: 0,
+                                    male_gen: 0,
+                                    female_sc: 0,
+                                    female_st: 0,
+                                    female_obc: 0,
+                                    female_gen: 0,
+                                    daysStayed: "",
+                                    purpose: "",
+                                    amountGenerated: 0,
+                                    submittedAt:
+                                      new Date().toLocaleDateString(),
+                                  });
+                                }
                               }}
                               style={{ marginRight: "10px" }}
                             >
@@ -1006,8 +1331,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
                 {formData.category !== "TrainingHallRented" &&
                   formData.category !== "Accomodation" &&
-                  formData.category !== "visitors" && 
-                    formData.category !== "RevolvingFundStatus" &&(
+                  formData.category !== "visitors" &&
+                  formData.category !== "RevolvingFundStatus" && (
                     <>
                       {/* ===================== OTHER FIELDS ===================== */}
                       <div className={styles.formGroup1}>
@@ -1372,7 +1697,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                           <tr>
                                             {/* total columns = 11, so colspan should be 11 */}
                                             <td
-                                              colSpan={7}
+                                              colSpan={11}
                                               style={{ textAlign: "center" }}
                                             >
                                               No records yet
@@ -1416,17 +1741,39 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                   type="button"
                                   className={styles.addbtn}
                                   onClick={() => {
-                                    setFarmerEntry({
-                                      name: "",
-                                      mobile: "",
-                                      location: "",
-                                      male_scst: 0,
-                                      male_gen: 0,
-                                      female_scst: 0,
-                                      female_gen: 0,
-                                      submittedDate:
-                                        new Date().toLocaleDateString(),
-                                    });
+                                    if (
+                                      institute ===
+                                      "Agricultural Technology Information Centre (ATIC)"
+                                    ) {
+                                      // 🔹 ATIC → Only Male / Female
+                                      setFarmerEntry({
+                                        name: "",
+                                        mobile: "",
+                                        location: "",
+                                        male: 0,
+                                        female: 0,
+                                        submittedDate:
+                                          new Date().toLocaleDateString(),
+                                      });
+                                    } else {
+                                      // 🔹 Others → Caste breakdown
+                                      setFarmerEntry({
+                                        name: "",
+                                        mobile: "",
+                                        location: "",
+                                        male_sc: 0,
+                                        male_st: 0,
+                                        male_obc: 0,
+                                        male_gen: 0,
+                                        female_sc: 0,
+                                        female_st: 0,
+                                        female_obc: 0,
+                                        female_gen: 0,
+                                        submittedDate:
+                                          new Date().toLocaleDateString(),
+                                      });
+                                    }
+
                                     setFarmerEditIndex(null);
                                     setFarmerDialogOpen(true);
                                   }}
@@ -1451,7 +1798,16 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                       <th rowSpan={2}>Location</th>
 
                                       {/* top-level header spanning the 4 farmer columns */}
-                                      <th colSpan={4}>No of Farmers</th>
+                                      {institute ===
+                                      "Agricultural Technology Information Centre (ATIC)" ? (
+                                        <>
+                                          <th colSpan={2}>No of Farmers</th>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <th colSpan={8}>No of Farmers</th>
+                                        </>
+                                      )}
 
                                       <th rowSpan={2}>Total</th>
                                       <th rowSpan={2}>Submitted Date</th>
@@ -1459,12 +1815,29 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                     </tr>
 
                                     {/* second header row: the four columns under "No of Farmers" */}
-                                    <tr>
-                                      <th>Male SC/ST</th>
-                                      <th>Male Gen</th>
-                                      <th>Female SC/ST</th>
-                                      <th>Female Gen</th>
-                                    </tr>
+
+                                    {institute ===
+                                    "Agricultural Technology Information Centre (ATIC)" ? (
+                                      <>
+                                        <tr>
+                                          <th>Male</th>
+                                          <th>Female</th>
+                                        </tr>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <tr>
+                                          <th>Male SC</th>
+                                          <th>Male ST</th>
+                                          <th>Male OBC</th>
+                                          <th>Male Gen</th>
+                                          <th>Female SC</th>
+                                          <th>Female ST</th>
+                                          <th>Female OBC</th>
+                                          <th>Female Gen</th>
+                                        </tr>
+                                      </>
+                                    )}
                                   </thead>
 
                                   <tbody>
@@ -1476,17 +1849,40 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                           <td>{item.mobile}</td>
                                           <td>{item.location}</td>
 
-                                          <td>{item.male_scst || 0}</td>
-                                          <td>{item.male_gen || 0}</td>
-                                          <td>{item.female_scst || 0}</td>
-                                          <td>{item.female_gen || 0}</td>
+                                          {institute ===
+                                          "Agricultural Technology Information Centre (ATIC)" ? (
+                                            <>
+                                              <td>{item.male || 0}</td>
+                                              <td>{item.female || 0}</td>
 
-                                          <td>
-                                            {(item.male_scst || 0) +
-                                              (item.male_gen || 0) +
-                                              (item.female_scst || 0) +
-                                              (item.female_gen || 0)}
-                                          </td>
+                                              <td>
+                                                {(item.male || 0) +
+                                                  (item.female || 0)}
+                                              </td>
+                                            </>
+                                          ) : (
+                                            <>
+                                              <td>{item.male_sc || 0}</td>
+                                              <td>{item.male_st || 0}</td>
+                                              <td>{item.male_obc || 0}</td>
+                                              <td>{item.male_gen || 0}</td>
+                                              <td>{item.female_sc || 0}</td>
+                                              <td>{item.female_st || 0}</td>
+                                              <td>{item.female_obc || 0}</td>
+                                              <td>{item.female_gen || 0}</td>
+
+                                              <td>
+                                                {(item.male_sc || 0) +
+                                                  (item.male_st || 0) +
+                                                  (item.male_obc || 0) +
+                                                  (item.male_gen || 0) +
+                                                  (item.female_sc || 0) +
+                                                  (item.female_st || 0) +
+                                                  (item.female_obc || 0) +
+                                                  (item.female_gen || 0)}
+                                              </td>
+                                            </>
+                                          )}
 
                                           <td>{item.submittedDate}</td>
                                           <td>
@@ -1522,7 +1918,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                       <tr>
                                         {/* total columns = 11, so colspan should be 11 */}
                                         <td
-                                          colSpan={11}
+                                          colSpan={15}
                                           style={{ textAlign: "center" }}
                                         >
                                           No records yet
@@ -1565,6 +1961,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
             zIndex: 1000,
             width: "400px",
             borderRadius: "8px",
+            maxHeight: "80vh", // limit height to 70% of viewport
+            overflowY: "auto",
           }}
         >
           <h2
@@ -1613,90 +2011,226 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
             />
           </div>
 
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Male SC/ST</label>
-              <NumberField
-                value={farmerEntry.male_scst || 0}
-                onChange={(val) =>
-                  setFarmerEntry({ ...farmerEntry, male_scst: val })
-                }
-                min={0}
-                step={1}
-              />
-            </div>
-          </div>
+          {institute === "Agricultural Technology Information Centre (ATIC)" ? (
+            <>
+              <div className={styles.formGroup11}>
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Male</label>
+                    <NumberField
+                      value={farmerEntry.male || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({ ...farmerEntry, male: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
 
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Male Gen</label>
-              <NumberField
-                value={farmerEntry.male_gen || 0}
-                onChange={(val) =>
-                  setFarmerEntry({ ...farmerEntry, male_gen: val })
-                }
-                min={0}
-                step={1}
-              />
-            </div>
-          </div>
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Female SC/ST</label>
-              <NumberField
-                value={farmerEntry.female_scst || 0}
-                onChange={(val) =>
-                  setFarmerEntry({
-                    ...farmerEntry,
-                    female_scst: val,
-                  })
-                }
-                min={0}
-                step={1}
-              />
-            </div>
-          </div>
-          <div className={styles.formItemNumber}>
-            <div className={styles.formItem}>
-              <label>Female Gen</label>
-              <NumberField
-                value={farmerEntry.female_gen || 0}
-                onChange={(val) =>
-                  setFarmerEntry({ ...farmerEntry, female_gen: val })
-                }
-                min={0}
-                step={1}
-              />
-            </div>
-          </div>
-          <div className={styles.totalField}>
-            <label
-              style={{
-                fontWeight: "bold",
-                marginTop: "5px",
-                textAlign: "start",
-                fontSize: "clamp(0.5rem, 10vw, 1rem)",
-                color: "rgb(30, 15, 165)",
-              }}
-            >
-              Total
-            </label>
-            <input
-              type="text"
-              value={
-                (farmerEntry.male_scst || 0) +
-                (farmerEntry.male_gen || 0) +
-                (farmerEntry.female_scst || 0) +
-                (farmerEntry.female_gen || 0)
-              }
-              style={{
-                border: "1px solid #ce5d13",
-                padding: "10px",
-                borderRadius: "10px",
-              }}
-              readOnly
-            />
-          </div>
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Female</label>
+                    <NumberField
+                      value={farmerEntry.female || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({ ...farmerEntry, female: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.totalField}>
+                <label
+                  style={{
+                    fontWeight: "bold",
+                    marginTop: "5px",
+                    textAlign: "start",
+                    fontSize: "clamp(0.5rem, 10vw, 1rem)",
+                    color: "rgb(30, 15, 165)",
+                  }}
+                >
+                  Total
+                </label>
+                <input
+                  type="text"
+                  value={(farmerEntry.male || 0) + (farmerEntry.female || 0)}
+                  style={{
+                    border: "1px solid #ce5d13",
+                    padding: "10px",
+                    borderRadius: "10px",
+                  }}
+                  readOnly
+                />
+              </div>
+            </>
+          ) : (
+            <>
+              <div className={styles.formGroup11}>
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Male SC</label>
+                    <NumberField
+                      value={farmerEntry.male_sc || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({ ...farmerEntry, male_sc: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Male ST</label>
+                    <NumberField
+                      value={farmerEntry.male_st || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({ ...farmerEntry, male_st: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.formGroup11}>
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Male OBC</label>
+                    <NumberField
+                      value={farmerEntry.male_obc || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({ ...farmerEntry, male_obc: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Male Gen</label>
+                    <NumberField
+                      value={farmerEntry.male_gen || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({ ...farmerEntry, male_gen: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.formGroup11}>
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Female SC</label>
+                    <NumberField
+                      value={farmerEntry.female_sc || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({
+                          ...farmerEntry,
+                          female_sc: val,
+                        })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Female ST</label>
+                    <NumberField
+                      value={farmerEntry.female_st || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({
+                          ...farmerEntry,
+                          female_st: val,
+                        })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className={styles.formGroup11}>
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Female OBC</label>
+                    <NumberField
+                      value={farmerEntry.female_obc || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({
+                          ...farmerEntry,
+                          female_obc: val,
+                        })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.formItemNumber}>
+                  <div className={styles.formItem}>
+                    <label>Female Gen</label>
+                    <NumberField
+                      value={farmerEntry.female_gen || 0}
+                      onChange={(val) =>
+                        setFarmerEntry({ ...farmerEntry, female_gen: val })
+                      }
+                      min={0}
+                      step={1}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className={styles.totalField}>
+                <label
+                  style={{
+                    fontWeight: "bold",
+                    marginTop: "5px",
+                    textAlign: "start",
+                    fontSize: "clamp(0.5rem, 10vw, 1rem)",
+                    color: "rgb(30, 15, 165)",
+                  }}
+                >
+                  Total
+                </label>
+                <input
+                  type="text"
+                  value={
+                    (farmerEntry.male_sc || 0) +
+                    (farmerEntry.male_st || 0) +
+                    (farmerEntry.male_obc || 0) +
+                    (farmerEntry.male_gen || 0) +
+                    (farmerEntry.female_sc || 0) +
+                    (farmerEntry.female_st || 0) +
+                    (farmerEntry.female_obc || 0) +
+                    (farmerEntry.female_gen || 0)
+                  }
+                  style={{
+                    border: "1px solid #ce5d13",
+                    padding: "10px",
+                    borderRadius: "10px",
+                  }}
+                  readOnly
+                />
+              </div>
+            </>
+          )}
 
           <div
             style={{ marginTop: "15px", textAlign: "center", display: "flex" }}
@@ -1824,6 +2358,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
+                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Guidance
               </label>
@@ -1840,6 +2375,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
+                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Office Work
               </label>
@@ -1853,6 +2389,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                   onChange={(e) =>
                     setVisitorEntry({ ...visitorEntry, purpose: "Others" })
                   }
+                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Others
               </label>
