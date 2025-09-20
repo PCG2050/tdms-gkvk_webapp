@@ -2358,6 +2358,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
+                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Guidance
               </label>
@@ -2374,6 +2375,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       purpose: e.target.value,
                     })
                   }
+                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Office Work
               </label>
@@ -2387,6 +2389,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                   onChange={(e) =>
                     setVisitorEntry({ ...visitorEntry, purpose: "Others" })
                   }
+                  style={{color:"rgb(30, 15, 165)"}}
                 />
                 Others
               </label>

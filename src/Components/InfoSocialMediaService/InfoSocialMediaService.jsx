@@ -899,7 +899,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                           <UploadPhoto
                             fieldKey="publisheddoc"
                             label="Published Document:"
-                            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+                            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 5MB)"
                             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
                             maxSizeMB={5}
                             formData={formData}

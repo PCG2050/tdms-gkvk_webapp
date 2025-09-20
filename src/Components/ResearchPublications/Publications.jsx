@@ -780,7 +780,7 @@ const Publications = ({ formData = {}, setFormData }) => {
           <UploadPhoto
             fieldKey="firstpdf"
             label="1st page/cover page:"
-            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 5MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
             maxSizeMB={5}
             formData={formData}
@@ -791,7 +791,7 @@ const Publications = ({ formData = {}, setFormData }) => {
           <UploadPhoto
             fieldKey="secondpdf"
             label="Whole publication:"
-            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 5MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
             maxSizeMB={5}
             formData={formData}
@@ -994,7 +994,7 @@ const Publications = ({ formData = {}, setFormData }) => {
           <UploadPhoto
             fieldKey="uniPermissionLtr"
             label="Upload file:"
-            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 5MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
             maxSizeMB={5}
             formData={formData}

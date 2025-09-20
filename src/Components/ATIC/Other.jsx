@@ -103,7 +103,7 @@ const Other = ({ onSubmit, editData, type, redirectPath }) => {
           <UploadPhoto
             fieldKey="fundReleaseSanctionLetter"
             label="Upload Photo/Video/file:"
-            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, .mp4 max 2MB)"
+            note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, .mp4 max 5MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg, .mp4"
               maxSizeMB = {5}
             formData={formData}
