@@ -901,7 +901,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             label="Published Document:"
                             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
                             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
-                            maxSizeMB={2}
+                            maxSizeMB={5}
                             formData={formData}
                             setFormData={setFormData}
                             className={` ${styles.formItem}`}

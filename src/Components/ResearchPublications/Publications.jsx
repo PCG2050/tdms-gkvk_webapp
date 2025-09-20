@@ -51,9 +51,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   const modeOfPublicationTypes = [
     { value: "Hardcopy", label: "Hardcopy" },
     { value: "Journals", label: "Journals" },
-    { value: "NewsPaper", label: "NewsPaper" },
     { value: "Online", label: "Online" },
-    { value: "Papers", label: "Papers" },
     { value: "Periodical", label: "Periodical" },
     { value: "Not Applicable", label: "Not Applicable" },
     { value: "Other", label: "Other" },
@@ -784,7 +782,7 @@ const Publications = ({ formData = {}, setFormData }) => {
             label="1st page/cover page:"
             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg."
-            maxSizeMB={2}
+            maxSizeMB={5}
             formData={formData}
             setFormData={setFormData}
             className={` ${styles.formItem}`}
@@ -998,7 +996,7 @@ const Publications = ({ formData = {}, setFormData }) => {
             label="Upload file:"
             note="(.doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv., .png, .jpeg, .jpg, max 2MB)"
             accept=".doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .csv, .png, .jpeg, .jpg,."
-            maxSizeMB={2}
+            maxSizeMB={5}
             formData={formData}
             setFormData={setFormData}
           />

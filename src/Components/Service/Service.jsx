@@ -17,8 +17,6 @@ import { LoginUserContext } from "/src/Components/Authentication/LoginUserContex
 import { useContext } from "react";
 
 const Service = ({ formData: initialData = {}, onSubmit }) => {
-
-
   const { institute } = useContext(LoginUserContext);
 
   const [formData, setFormData] = useState(initialData);
@@ -128,90 +126,129 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     }
   };
 
- 
-
   const ServiceCategoryOptions =
-  institute === "Agricultural Technology Information Centre (ATIC)"
+  institute === "Distance Education Unit(DEU)"
     ? [
-        { value: "FarmProduce", label: "Farm Produce" },
-        { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
-        { value: "visitors", label: "Visitors" },
+        { value: "TrainingHallRented", label: "Training Hall/Conference Hall Rented" },
+        { value: "TechnologyProductProduce", label: "Technology Product/Produce" }, // learning/demos
+        { value: "visitors", label: "Visitors" }, // students, trainees
         { value: "Others", label: "Others" },
       ]
-    : [
-        { value: "Accomodation", label: "Accomodation(Hostel)" },
-        { value: "Analysis", label: "Analysis" },
-        { value: "FarmProduce", label: "Farm Produce" },
-        { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
-        { value: "TechnologyProductProduce", label: "Technology Product/Produce" },
-        {
-          value: "TrainingHallRented",
-          label: "Training Hall/Conference Hall Rented",
-        },
-        { value: "visitors", label: "Visitors" },
-        { value: "Others", label: "Others" },
-      ];
+    : 
+    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+      ? [
+          {
+            value: "TechnologyProductProduce",
+            label: "Technology Product/Produce",
+          },
+          {
+            value: "TrainingHallRented",
+            label: "Training Hall/Conference Hall Rented",
+          },
+          { value: "visitors", label: "Visitors" },
+          { value: "Others", label: "Others" },
+        ]
+      : institute === "Agricultural Technology Information Centre (ATIC)"
+      ? [
+          { value: "FarmProduce", label: "Farm Produce" },
+          { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
+          { value: "visitors", label: "Visitors" },
+          { value: "Others", label: "Others" },
+        ]
+      : [
+          { value: "Accomodation", label: "Accomodation(Hostel)" },
+          { value: "Analysis", label: "Analysis" },
+          { value: "FarmProduce", label: "Farm Produce" },
+          { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
+          {
+            value: "TechnologyProductProduce",
+            label: "Technology Product/Produce",
+          },
+          {
+            value: "TrainingHallRented",
+            label: "Training Hall/Conference Hall Rented",
+          },
+          { value: "visitors", label: "Visitors" },
+          { value: "Others", label: "Others" },
+        ];
 
-
-
-    const ThemeCategoryOptions =
-  institute === "Agricultural Technology Information Centre (ATIC)"
+  const ThemeCategoryOptions =
+   institute === "Distance Education Unit(DEU)"
     ? [
-    { value: "BioAgents", label: "BioAgents" },
-    { value: "BioFertilizer", label: "Bio Fertilizer" },
-    { value: "Compost", label: "Compost" },
-    { value: "Equipment", label: "Equipment/ Tools" },
-    { value: "FarmProduce", label: "Farm produce" },
-    { value: "FodderSeeds", label: "Fodder Seeds" },
-    { value: "FodderSlips", label: "Fodder Slips/Cutting" },
-    { value: "MicroNutrient", label: "Micro Nutrient" },
-    { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture" },
-    {
-      value: "Millets",
-      label: "Millets processed at KVK milltes processing unit",
-    },
-    { value: "Plant", label: "Plant" },
-    { value: "PlantAndNutrient", label: "Plant And Nutrient" },
-    { value: "PlantingMaterial", label: "Planting Material" },
-    { value: "Samplings", label: "Samplings" },
-    { value: "SeedKit", label: "SeedKit" },
-    { value: "Seedlings", label: "Seedlings" },
-    { value: "Seeds", label: "Seeds" },
-    { value: "VermiCompost", label: "Vermi Compost" },
-    { value: "Others", label: "Others" },
+        { value: "Samplings", label: "Samplings" },
+        { value: "SeedKit", label: "SeedKit" },
+        { value: "ValueAddedProducts", label: "Value Added Products" }, // if related to learning/demo
+        { value: "Others", label: "Others" }, // generic catch-all
       ]
-    : [
-         { value: "Azolla", label: "Azolla" },
-    { value: "BakeryProducts", label: "Bakery Products" },
-    { value: "BioAgents", label: "BioAgents" },
-    { value: "BioFertilizer", label: "Bio Fertilizer" },
-    { value: "Compost", label: "Compost" },
-    { value: "Earthworm", label: "Earthworm" },
-    { value: "Equipment", label: "Equipment/ Tools" },
-    { value: "FarmProduce", label: "Farm produce" },
-    { value: "FodderSeeds", label: "Fodder Seeds" },
-    { value: "FodderSlips", label: "Fodder Slips/Cutting" },
-    { value: "LiveStock", label: "Live Stock" },
-    { value: "MicroNutrient", label: "Micro Nutrient" },
-    { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture" },
-    {
-      value: "Millets",
-      label: "Millets processed at KVK milltes processing unit",
-    },
-    { value: "OtherAgarabhathi", label: "Any Other:Agarabathi" },
-    { value: "Plant", label: "Plant" },
-    { value: "PlantAndNutrient", label: "Plant And Nutrient" },
-    { value: "PlantingMaterial", label: "Planting Material" },
-    { value: "Samplings", label: "Samplings" },
-    { value: "SeedKit", label: "SeedKit" },
-    { value: "Seedlings", label: "Seedlings" },
-    { value: "Seeds", label: "Seeds" },
-    { value: "Soil", label: "Soil" },
-    { value: "ValueAddedProducts", label: "Value Added Products" },
-    { value: "VermiCompost", label: "Vermi Compost" },
-    { value: "Water", label: "Water" },
-    { value: "Others", label: "Others" },
-      ];
+    :
+    institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+      ? [
+          { value: "BakeryProducts", label: "Bakery Products" },
+          { value: "FarmProduce", label: "Farm produce" },
+          { value: "ValueAddedProducts", label: "Value Added Products" },
+          {
+            value: "Millets",
+            label: "Millets processed at KVK milltes processing unit",
+          },
+          { value: "Others", label: "Others" }, // generic catch-all
+        ]
+      : institute === "Agricultural Technology Information Centre (ATIC)"
+      ? [
+          { value: "BioAgents", label: "BioAgents" },
+          { value: "BioFertilizer", label: "Bio Fertilizer" },
+          { value: "Compost", label: "Compost" },
+          { value: "Equipment", label: "Equipment/ Tools" },
+          { value: "FarmProduce", label: "Farm produce" },
+          { value: "FodderSeeds", label: "Fodder Seeds" },
+          { value: "FodderSlips", label: "Fodder Slips/Cutting" },
+          { value: "MicroNutrient", label: "Micro Nutrient" },
+          { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture" },
+          {
+            value: "Millets",
+            label: "Millets processed at KVK milltes processing unit",
+          },
+          { value: "Plant", label: "Plant" },
+          { value: "PlantAndNutrient", label: "Plant And Nutrient" },
+          { value: "PlantingMaterial", label: "Planting Material" },
+          { value: "Samplings", label: "Samplings" },
+          { value: "SeedKit", label: "SeedKit" },
+          { value: "Seedlings", label: "Seedlings" },
+          { value: "Seeds", label: "Seeds" },
+          { value: "VermiCompost", label: "Vermi Compost" },
+          { value: "Others", label: "Others" },
+        ]
+      : [
+          { value: "Azolla", label: "Azolla" },
+          { value: "BakeryProducts", label: "Bakery Products" },
+          { value: "BioAgents", label: "BioAgents" },
+          { value: "BioFertilizer", label: "Bio Fertilizer" },
+          { value: "Compost", label: "Compost" },
+          { value: "Earthworm", label: "Earthworm" },
+          { value: "Equipment", label: "Equipment/ Tools" },
+          { value: "FarmProduce", label: "Farm produce" },
+          { value: "FodderSeeds", label: "Fodder Seeds" },
+          { value: "FodderSlips", label: "Fodder Slips/Cutting" },
+          { value: "LiveStock", label: "Live Stock" },
+          { value: "MicroNutrient", label: "Micro Nutrient" },
+          { value: "MicroNutrientMixtureKg", label: "MicroNutrient Mixture" },
+          {
+            value: "Millets",
+            label: "Millets processed at KVK milltes processing unit",
+          },
+          { value: "OtherAgarabhathi", label: "Any Other:Agarabathi" },
+          { value: "Plant", label: "Plant" },
+          { value: "PlantAndNutrient", label: "Plant And Nutrient" },
+          { value: "PlantingMaterial", label: "Planting Material" },
+          { value: "Samplings", label: "Samplings" },
+          { value: "SeedKit", label: "SeedKit" },
+          { value: "Seedlings", label: "Seedlings" },
+          { value: "Seeds", label: "Seeds" },
+          { value: "Soil", label: "Soil" },
+          { value: "ValueAddedProducts", label: "Value Added Products" },
+          { value: "VermiCompost", label: "Vermi Compost" },
+          { value: "Water", label: "Water" },
+          { value: "Others", label: "Others" },
+        ];
 
   const FundOrGrantOptions = [
     { value: "GoK", label: "GoK" },
@@ -301,41 +338,35 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
     // reset dialog fields
 
-    if(institute ===
-                                "Agricultural Technology Information Centre (ATIC)" ){
-                                 
-                                                                         setHostelEntry({
-      date: "",
-      male: 0,
-      female: 0,
-      village: "",
-      daysStayed: "",
-      purpose: "",
-      amountGenerated: 0,
-      submittedAt: new Date().toLocaleDateString(),
-    });
-                                  
-                               }else{
-                                  
-                                     setHostelEntry({
-      date: "",
-      male_sc: 0,
-      male_st: 0,
-      male_obc: 0,
-      male_gen: 0,
-      female_sc: 0,
-      female_st: 0,
-      female_obc: 0,
-      female_gen: 0,
-      village: "",
-      daysStayed: "",
-      purpose: "",
-      amountGenerated: 0,
-      submittedAt: new Date().toLocaleDateString(),
-    });
-                                  
-                                }
-   
+    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+      setHostelEntry({
+        date: "",
+        male: 0,
+        female: 0,
+        village: "",
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      });
+    } else {
+      setHostelEntry({
+        date: "",
+        male_sc: 0,
+        male_st: 0,
+        male_obc: 0,
+        male_gen: 0,
+        female_sc: 0,
+        female_st: 0,
+        female_obc: 0,
+        female_gen: 0,
+        village: "",
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      });
+    }
   };
 
   // Delete entry
@@ -344,67 +375,66 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
     setFormData({ ...formData, extensions: updated });
   };
 
-const [hostelEntry, setHostelEntry] = useState(() => {
-  if (institute === "Agricultural Technology Information Centre (ATIC)") {
-    return {
-      date: "",
-      male: 0,
-      female: 0,
-      daysStayed: "",
-      purpose: "",
-      amountGenerated: 0,
-      submittedAt: new Date().toLocaleDateString(),
-    };
-  } else {
-    return {
-      date: "",
-      male_sc: 0,
-      male_st: 0,
-      male_obc: 0,
-      male_gen: 0,
-      female_sc: 0,
-      female_st: 0,
-      female_obc: 0,
-      female_gen: 0,
-      daysStayed: "",
-      purpose: "",
-      amountGenerated: 0,
-      submittedAt: new Date().toLocaleDateString(),
-    };
-  }
-});
-
+  const [hostelEntry, setHostelEntry] = useState(() => {
+    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+      return {
+        date: "",
+        male: 0,
+        female: 0,
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      };
+    } else {
+      return {
+        date: "",
+        male_sc: 0,
+        male_st: 0,
+        male_obc: 0,
+        male_gen: 0,
+        female_sc: 0,
+        female_st: 0,
+        female_obc: 0,
+        female_gen: 0,
+        daysStayed: "",
+        purpose: "",
+        amountGenerated: 0,
+        submittedAt: new Date().toLocaleDateString(),
+      };
+    }
+  });
 
   // Farmer Details Table
   const [farmerDetails, setFarmerDetails] = useState([]);
 
-const [farmerEntry, setFarmerEntry] = useState(() => {
-  if (institute === "Agricultural Technology Information Centre (ATIC)") {
-    return {
-      name: "",
-      mobile: "",
-      location: "",
-      male: 0,
-      female: 0,
-      submittedDate: new Date().toLocaleDateString(),
-    };
-  } else {
-    return {
-      name: "",
-      mobile: "",
-      location: "",
-      male_sc: 0,
-      male_st: 0,
-      male_obc: 0,
-      male_gen: 0,
-      female_sc: 0,
-      female_st: 0,
-      female_obc: 0,
-      female_gen: 0,
-      submittedDate: new Date().toLocaleDateString(),
-    };
-  }
-});
+  const [farmerEntry, setFarmerEntry] = useState(() => {
+    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+      return {
+        name: "",
+        mobile: "",
+        location: "",
+        male: 0,
+        female: 0,
+        submittedDate: new Date().toLocaleDateString(),
+      };
+    } else {
+      return {
+        name: "",
+        mobile: "",
+        location: "",
+        male_sc: 0,
+        male_st: 0,
+        male_obc: 0,
+        male_gen: 0,
+        female_sc: 0,
+        female_st: 0,
+        female_obc: 0,
+        female_gen: 0,
+        submittedDate: new Date().toLocaleDateString(),
+      };
+    }
+  });
 
   const [farmerDialogOpen, setFarmerDialogOpen] = useState(false);
   const [farmerEditIndex, setFarmerEditIndex] = useState(null);
