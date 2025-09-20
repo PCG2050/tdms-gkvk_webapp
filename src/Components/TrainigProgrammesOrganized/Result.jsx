@@ -155,7 +155,7 @@ const Result = ({ formData }) => {
                         <div className={styles.dialogOverlay}>
                             <div className={styles.dialogBox}>
                                 <div className={styles.formGroup5}>
-                                    <div className={`${styles.formItem} ${styles.paddingDialog}`}>
+                                    <div className={`${styles.formItem} `}>
                                         <label style={{ fontSize: "22px", textAlign: "center" }}>{editIndex !== null ? "Edit" : "Add"} </label>
                                         {schema.map(col => (
                                             <div className={`${styles.formItem}`} style={{ marginLeft: "5em" }} key={col.name}>

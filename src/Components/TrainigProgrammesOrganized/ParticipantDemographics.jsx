@@ -272,7 +272,7 @@ const ParticipantDemographics = () => {
             <div className={styles.dialogOverlay}>
               <div className={styles.dialogBox}>
                 <div className={styles.formGroup5}>
-                  <div className={`${styles.formItem} ${styles.paddingDialog}`}>
+                  <div className={`${styles.formItem} `}>
                     <label style={{ fontSize: "22px", textAlign: "center" }}>
                       {editIndex !== null ? "Edit Entry" : "Add Entry"}
                     </label>

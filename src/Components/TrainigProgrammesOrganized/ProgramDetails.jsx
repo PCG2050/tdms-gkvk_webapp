@@ -293,6 +293,11 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     "seminars", "symposia", "TestingTrials", "Demonstration", "Walkathon", "Conclave",
     "Congress", "Campaign", "Exhibition", "Field days", "Mela's", "Group discussion",
     "Short term course", "Camps", "Summer Special courses", "Diploma courses",
+  ];
+
+  const blockedForIbtva = [
+    "symposia", "Brainstorming session", "Walkathon", "Conclave", "Campaign", "Congress", "Field days", "Certificate Courses", "Diploma courses",
+    "Short term course", "Summer Special courses", "Extension Work / Activities",
   ]
 
 
@@ -398,9 +403,12 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const filteredCategoryOptions =
-    institute === "ATIC"
+    institute === "Agricultural Technology Information Centre (ATIC)"
       ? categoryOptions.filter(opt => !blockedForAtic.includes(opt.value))
-      : categoryOptions;
+      : institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+        ? categoryOptions.filter(opt => !blockedForIbtva.includes(opt.value))
+        : categoryOptions;
+
 
 
   const getFilteredOptions = ({
@@ -445,7 +453,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
     if (institute === "Institute of Baking Technology and Value Addition(IBT & VA)") {
       const blockedValues1 = ["Agroforestry", "Farm Implements", "Natural Resource Management", "Livestock Production and Management", "Ornamental Plants", "Plant Protection", "Problematic Soil Management",
-        "Production of Inputs at Site", "Tuber Crops", "Soil Health & Fertility Management"
+        "Production of Inputs at Site", "Tuber Crops", "Soil Health & Fertility Management",
       ];
       options = options.filter(opt => !blockedValues1.includes(opt.value));
     }
@@ -453,10 +461,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     //  const allowedFtiStuInstitutes = ["State Training Unit (STU)", "Development Extension Unit (DEU)"];
     if (institute !== "Farmers Training Institute(FTI)") {
       const blockedValues2 = ["ICR", "NAAR - Hyderabad", "Organic farming"];
-     
+
       options = options.filter(opt => !blockedValues2.includes(opt.value));
 
-      
+
     }
 
 
@@ -2540,15 +2548,15 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               />
 
               {institute === "Farmers Training Institute(FTI)" &&
-              (
-                <UploadVideo
-                      fieldKey="reportingVideo"
-                      label="Upload Video:"
-                      note="(.MP3, .MP4 - max 50MB)"
-                      formData={formData}
-                      setFormData={setFormData}
-                    />
-              )}
+                (
+                  <UploadVideo
+                    fieldKey="reportingVideo"
+                    label="Upload Video:"
+                    note="(.MP3, .MP4 - max 50MB)"
+                    formData={formData}
+                    setFormData={setFormData}
+                  />
+                )}
             </div>
           </div>
         )
