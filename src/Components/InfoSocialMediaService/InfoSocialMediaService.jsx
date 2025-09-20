@@ -26,7 +26,6 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
     totalBeneficiaries: 0,
   });
 
- 
   const { institute } = useContext(LoginUserContext);
 
   useEffect(() => {
@@ -236,6 +235,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
     Radio: ["No of Radio Programs", "Estimated Listeners"],
     TV: ["No of TV Shows Telecasted", "Estimated Viewers"],
     FilmShows: ["No of Film Shows Conducted", "No of Participants"],
+    Videos:["No of YouTube Videos"]
   };
 
   const ParticularsOptions = [
@@ -471,7 +471,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                   </div>
                   {/* Row 3 - Mode */}
 
-                  {formData.category != "PortalDeveloped" &&
+                  {formData.category != "portalDeveloped" &&
                     formData.category != "AppDeveloped" &&
                     formData.category != "LinksDeveloped" && (
                       <>
@@ -724,7 +724,8 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
 
                 {formData.modeAndOutreach === "total" && (
                   <>
-                    {institute === "Agricultural Technology Information Centre (ATIC)" ? (
+                    {institute ===
+                    "Agricultural Technology Information Centre (ATIC)" ? (
                       // 🔹 ATIC special fields
                       <div className={styles.formGroup1}>
                         <div className={styles.formItem}>
@@ -862,7 +863,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                 )}
 
                 {/* Last Row - Publisher, WebLinks, File */}
-                {(formData.category === "PortalDeveloped" ||
+                {(formData.category === "portalDeveloped" ||
                   formData.category === "AppDeveloped" ||
                   formData.category === "LinksDeveloped") && (
                   <>
@@ -977,11 +978,11 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
           </div>
 
           <div>
-            <label Style={{ color: "rgb(30, 15, 165);", fontWeight: "bold" }}>
+            <label style={{ color: "rgb(30, 15, 165)", fontWeight: "bold", fontSize:"18px" }}>
               Gender:
             </label>
             <div>
-              <label>
+              <label style={{ color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="gender"
@@ -993,12 +994,11 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                       gender: e.target.value,
                     })
                   }
-                  style={{ color: "rgb(30, 15, 165);" }}
                 />
                 Male
               </label>
 
-              <label style={{ marginLeft: "15px" }}>
+              <label style={{ marginLeft: "15px", color: "rgb(30, 15, 165)" }}>
                 <input
                   type="radio"
                   name="gender"
@@ -1010,7 +1010,6 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                       gender: e.target.value,
                     })
                   }
-                  style={{ color: "rgb(30, 15, 165);" }}
                 />
                 Female
               </label>
