@@ -567,7 +567,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               <th>SL No</th>
                               <th>Opening Balance</th>
                               <th>Expenditure</th>
-                              <th>Receipt No</th>
+                              <th>Receipt</th>
                               <th>Closing Balance</th>
 
                               <th>Actions</th>
@@ -688,7 +688,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                       </div>
 
                       <div className={styles.formItem}>
-                        <label>Receipt No</label>
+                        <label>Receipt</label>
                         <NumberField
                           value={revolvingFundEntry.receiptNo || 0}
                           onChange={(val) =>

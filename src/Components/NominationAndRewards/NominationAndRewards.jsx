@@ -7,11 +7,14 @@ import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import OtherTextField from "../../Layouts/OtherTextField";
 import UploadPhoto from "../../Layouts/UploadPhoto";
+import { FaArrowUp, FaArrowDown } from "react-icons/fa";
+import { useRef } from "react";
 
 import { FaArrowLeft, FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 
 const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
-  // 🟢 State for Farmers Recognised
+  // State for Farmers Recognised
+
   const [savedFarmersIFS, setSavedFarmersIFS] = useState([]); // Table 1
   const [savedFarmersInnovation, setSavedFarmersInnovation] = useState([]); // Table 2
   const [savedFarmersOrganic, setSavedFarmersOrganic] = useState([]); // Table 3
