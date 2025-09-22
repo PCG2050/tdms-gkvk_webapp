@@ -1,25 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react'
 import styles from '/src/Styles/Stepper.module.css'
 import styles1 from "/src/Styles/MainLayouts.module.css";
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Header from '../Layouts/Header'
-import {FaArrowLeft, FaArrowUp, FaArrowDown } from "react-icons/fa";
-const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, label }) => {
+import { FaArrowLeft, FaArrowUp, FaArrowDown } from "react-icons/fa";
 
+const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, label }) => {
   const [currentStep, setCurrentStep] = useState(1);
   const [isComplete, setIsComplete] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [shouldSubmit, setShouldSubmit] = useState(false);
-  const [margins, setMargins] = useState({
-    marginLeft: 0,
-    marginRight: 0
-  });
-
-  const navigate = useNavigate();
-
+  const [margins, setMargins] = useState({ marginLeft: 0, marginRight: 0 });
   const [formData, setFormData] = useState(editData || {});
   const [showScrollButtons, setShowScrollButtons] = useState(false);
+  const [isAtBottom, setIsAtBottom] = useState(false);
 
+  const navigate = useNavigate();
   const stepRef = useRef([]);
   const whiteBoxRef = useRef(null);
 
@@ -32,15 +28,13 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     }
   }, [stepsConfig]);
 
-
   useEffect(() => {
     if (!editData) {
-      setFormData({}); // reset form for new entry
+      setFormData({});
       setCurrentStep(1);
       setIsComplete(false);
       setHasSubmitted(false);
-    }
-    else {
+    } else {
       setFormData(editData);
       setCurrentStep(1);
       setIsComplete(false);
@@ -56,27 +50,29 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
   }, [shouldSubmit, onSubmit, formData]);
 
   useEffect(() => {
-
     const checkScroll = () => {
       if (whiteBoxRef.current) {
-        const { scrollHeight, clientHeight } = whiteBoxRef.current;
+        const { scrollHeight, clientHeight, scrollTop } = whiteBoxRef.current;
         setShowScrollButtons(scrollHeight > clientHeight);
+        setIsAtBottom(scrollTop + clientHeight >= scrollHeight - 10);
       }
     };
 
-    checkScroll(); // run once
-    window.addEventListener("resize", checkScroll); // re-check on resize
+    checkScroll();
+    if (whiteBoxRef.current) {
+      whiteBoxRef.current.addEventListener("scroll", checkScroll);
+    }
+    window.addEventListener("resize", checkScroll);
 
     return () => {
+      if (whiteBoxRef.current) {
+        whiteBoxRef.current.removeEventListener("scroll", checkScroll);
+      }
       window.removeEventListener("resize", checkScroll);
     };
   }, [currentStep, formData]);
 
-
-  if (!stepsConfig.length) {
-    return <></>
-  }
-
+  if (!stepsConfig.length) return <></>;
 
   const handleNext = () => {
     setCurrentStep(prevStep => {
@@ -91,7 +87,6 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
             setIsComplete(false);
             setCurrentStep(1);
             setHasSubmitted(false);
-
             navigate("/mainLayout", { state: { active: redirectPath } });
           }, 0);
         }
@@ -102,32 +97,26 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     });
   };
 
-
-
-
   const handleBack = () => {
-    setCurrentStep((prevStep) => (prevStep === 1 ? 1 : prevStep - 1))
-  }
-
+    setCurrentStep(prevStep => (prevStep === 1 ? 1 : prevStep - 1));
+  };
 
   const ActiveComponent = stepsConfig[currentStep - 1]?.Component;
 
   const calculateProgressBarWidth = () => {
     return ((currentStep - 1) / (stepsConfig.length - 1)) * 100;
-  }
-
-  const scrollToTop = () => {
-    if (whiteBoxRef.current) {
-      whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
-    }
   };
 
-  const scrollToBottom = () => {
+  const handleScrollToggle = () => {
     if (whiteBoxRef.current) {
-      whiteBoxRef.current.scrollTo({
-        top: whiteBoxRef.current.scrollHeight,
-        behavior: "smooth",
-      });
+      if (isAtBottom) {
+        whiteBoxRef.current.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        whiteBoxRef.current.scrollTo({
+          top: whiteBoxRef.current.scrollHeight,
+          behavior: "smooth",
+        });
+      }
     }
   };
 
@@ -138,94 +127,94 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
         <button onClick={() => navigate("/mainLayout")} className={styles1.landingBack}>
           <FaArrowLeft /> Back
         </button>
+
         <div className={styles.stepperLabel}>
           <div className={styles.stepperLabel1}>
             {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
           </div>
         </div>
-        <div className={styles.subMain}>
 
+        <div className={styles.subMain}>
           <div className={styles.fixedStepper}>
             <div className={styles.stepper}>
               {stepsConfig.map((step, index) => {
                 let stepName = step.name;
-
-                if (step.name === "Program Details" && (formData?.category === "Projects" || formData?.category === "Testing Trial")) {
+                if (
+                  step.name === "Program Details" &&
+                  (formData?.category === "Projects" || formData?.category === "Testing Trial")
+                ) {
                   stepName = "Project";
                 }
 
                 return (
-                  <div key={step.name}
+                  <div
+                    key={step.name}
                     ref={(el) => (stepRef.current[index] = el)}
-                    className={`${styles.step} ${currentStep > index + 1 || isComplete ? styles.complete : ""
-                      } ${currentStep === index + 1 ? styles.active : ""}`}>
-
-                    <div className={styles.stepNumber}>{
-                      currentStep > index + 1 || isComplete ? (<span>&#10003;</span>
+                    className={`${styles.step} 
+                      ${currentStep > index + 1 || isComplete ? styles.complete : ""} 
+                      ${currentStep === index + 1 ? styles.active : ""}`}
+                  >
+                    <div className={styles.stepNumber}>
+                      {currentStep > index + 1 || isComplete ? (
+                        <span>&#10003;</span>
                       ) : (
                         index + 1
-                      )}</div>
+                      )}
+                    </div>
                     <div className={styles.stepName}>{stepName}</div>
                   </div>
-                )
-              })
-              }
+                );
+              })}
+
               {stepsConfig.length > 1 && (
-                <div className={styles.progressBar}
+                <div
+                  className={styles.progressBar}
                   style={{
                     width: `calc(100% - ${margins.marginLeft + margins.marginRight}px)`,
                     marginLeft: margins.marginLeft,
                     marginRight: margins.marginRight,
-                  }}>
-                  <div className={styles.progress} style={{ width: `${calculateProgressBarWidth()}%` }}>
-
-                  </div>
-
+                  }}
+                >
+                  <div
+                    className={styles.progress}
+                    style={{ width: `${calculateProgressBarWidth()}%` }}
+                  />
                 </div>
               )}
             </div>
           </div>
+
           <div className={styles.whiteBgContainer} ref={whiteBoxRef}>
-
-            <ActiveComponent formData={formData} setFormData={setFormData}
-            />
-
+            <ActiveComponent formData={formData} setFormData={setFormData} />
 
             {!isComplete && (
-              <>
-                <div className={styles.backContinueBtn}>
-                  {currentStep > 1 &&
-                    <button type='button' className={styles.backButton} onClick={handleBack}>
-
-                      Back
-                    </button>
-                  }
-                  <button type='button' className={styles.continueButton} onClick={handleNext}>
-                    {currentStep === stepsConfig.length ? "Submit" : "Save & Next"}
+              <div className={styles.backContinueBtn}>
+                {currentStep > 1 && (
+                  <button type="button" className={styles.backButton} onClick={handleBack}>
+                    Back
                   </button>
-                </div>
-
-              </>
+                )}
+                <button type="button" className={styles.continueButton} onClick={handleNext}>
+                  {currentStep === stepsConfig.length ? "Submit" : "Save & Next"}
+                </button>
+              </div>
             )}
-
-
           </div>
 
           {showScrollButtons && (
             <div className={styles.scrollButtons}>
-              <button onClick={scrollToTop}>
-                <FaArrowUp />
-              </button>
-              <button onClick={scrollToBottom}>
-                <FaArrowDown />
+              <button onClick={handleScrollToggle} className={styles.scrollToggleBtn}>
+                {isAtBottom ? <FaArrowUp /> : <FaArrowDown />}
+                <span key={isAtBottom} className={styles.scrollText}>
+                  {isAtBottom ? "Page Up" : "Page Down"}
+                </span>
               </button>
             </div>
           )}
         </div>
-
       </div>
     </>
-  )
-}
+  );
+};
 
-export default StepperComponent
+export default StepperComponent;

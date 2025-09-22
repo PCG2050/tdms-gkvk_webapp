@@ -16,7 +16,11 @@ import { style } from "framer-motion/client";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 import { useContext } from "react";
 
+import ScrollToggleButton from "../../Layouts/ScrollToggleButton";
+
 const Service = ({ formData: initialData = {}, onSubmit }) => {
+  const containerRef = useRef(null);
+
   const { institute } = useContext(LoginUserContext);
 
   const [formData, setFormData] = useState(initialData);
@@ -490,7 +494,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
       <form onSubmit={handleSubmit}>
         <div className={styles.subMain}>
-          <div className={styles.whiteBackground}>
+          <div ref={containerRef}  className={styles.whiteBackground}>
             <div className={styles.borderFields}>
               <div className={styles.tabContent}>
                 <div className={styles.formGroup1}>
@@ -2493,6 +2497,8 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           </button>
         </div>
       )}
+
+        <ScrollToggleButton containerRef={containerRef} /> 
     </>
   );
 };
