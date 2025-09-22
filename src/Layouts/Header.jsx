@@ -7,8 +7,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useState, useContext, useEffect, useRef } from "react";
 import { UserNameContext } from '../Components/UserNameContext';
 
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+
 const Header = ({ style = {} }) => {
   const navigate = useNavigate();
+  const { redirectPath } = useContext(LoginUserContext);
 
   const { userDetails, setUserDetails } = useContext(UserNameContext);
   const [showDialog, setShowDialog] = useState(false);
@@ -56,7 +59,7 @@ const Header = ({ style = {} }) => {
   };
 
 
-  const hideHomeIcon = location.pathname === "/" || location.pathname === "/land";
+  const hideHomeIcon = location.pathname === "/" ;
   const hideProfileIcon = location.pathname === "/";
 
   return (
@@ -81,21 +84,11 @@ const Header = ({ style = {} }) => {
                 <FontAwesomeIcon
                   icon={faHome}
                   style={{ color: "white", height: "40px", width: "40px" }}
-                  onClick={() => { const selectedInstitute = localStorage.getItem("selectedInstitute");
-
-                    // Decide home path
-                    let homePath = "/mainLayout"; // default
-                    if (selectedInstitute === "fti" || selectedInstitute === "ibt_va" || selectedInstitute === "kvk" || selectedInstitute === "stu" || selectedInstitute === "eeu" || selectedInstitute === "naep" || selectedInstitute === "Agricultural Technology Information Center(ATIC)" || selectedInstitute === "Distance Education Unit(DEU)") {
-                      homePath = "/mainLayout";
-                    } else if (selectedInstitute === "Farm Information Unit(FIU)") {
-                      homePath = "/fiuMain";
-                    } else if (selectedInstitute === "Agriculatural Science Museum(ASM)") {
-                      homePath = "/asmMain";
-                    }
-
-                    navigate(homePath);
-                  }
-                }
+                  onClick={() => {
+                    // Use redirectPath from login context
+                    navigate(redirectPath);
+                  }}
+                
                 />
               </h3>
             )}

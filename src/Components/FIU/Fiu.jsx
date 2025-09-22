@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import { FaEdit, FaTrash, FaPlus, FaArrowLeft } from "react-icons/fa";
 import styles from "/src/Styles/Atic.module.css";
 import styles1 from "/src/Styles/MainLayouts.module.css";
+import styles2 from "/src/Styles/Training.module.css";
 import NumberField from "/src/Layouts/NumberField";
 import Header from "../../Layouts/Header";
 import { useNavigate } from "react-router-dom";
+import UploadPhoto from "../../Layouts/UploadPhoto";
 
 const Fiu = () => {
   const [data, setData] = useState([]);
@@ -113,7 +115,9 @@ const Fiu = () => {
                         <th>Sl No</th>
                         <th>Activity</th>
                         <th>Number</th>
+                        <th>Photo Upload</th>
                         <th>Submitted Date</th>
+
                         <th>Actions</th>
                       </tr>
                     </thead>
@@ -124,6 +128,27 @@ const Fiu = () => {
                             <td>{index + 1}</td>
                             <td>{item.activity}</td>
                             <td>{item.number}</td>
+                            <td>
+                              {item.fiuPhoto && item.fiuPhoto.length > 0 ? (
+                                item.fiuPhoto.map((file, i) => {
+                                  const filePath = typeof file === "string" ? file : URL.createObjectURL(file);
+                                  const fileName = typeof file === "string"
+                                    ? file.split("\\").pop().split("/").pop()
+                                    : file.name;
+
+                                  return (
+                                    <span key={i}>
+                                      <a href={filePath} target="_blank" rel="noopener noreferrer">
+                                        {fileName}
+                                      </a>
+                                      {i !== item.fiuPhoto.length - 1 ? ", " : ""}
+                                    </span>
+                                  );
+                                })
+                              ) : (
+                                ""
+                              )}
+                            </td>
                             <td>{item.submittedDate}</td>
                             <td>
                               <FaEdit
@@ -144,8 +169,8 @@ const Fiu = () => {
                       ) : (
                         <tr>
                           <td
-                            colSpan={5}
-                            style={{ textAlign: "center", color: "#999" }}
+                            colSpan={6}
+                            style={{ textAlign: "center", padding: "10px", color: "rgb(81, 70, 180)" }}
                           >
                             No records yet
                           </td>
@@ -156,7 +181,7 @@ const Fiu = () => {
                 </div>
 
                 {/* Photo Upload outside dialog box 👇 */}
-                <div
+                {/* <div
                   style={{
                     marginTop: "20px",
                     display: "flex",
@@ -179,7 +204,7 @@ const Fiu = () => {
                     accept="image/*"
                     onChange={(e) => setPhoto(e.target.files[0])}
                   />
-                </div>
+                </div> */}
 
                 {/* Dialog Box (no photo upload inside now) */}
                 {dialogOpen && (
@@ -210,86 +235,71 @@ const Fiu = () => {
                         alignItems: "center",
                       }}
                     >
-                      <h4
-                        style={{
-                          fontSize: "20px",
-                          fontWeight: "bold",
-                          marginBottom: "15px",
-                        }}
-                      >
-                        {editIndex !== null ? "Edit Entry" : "Add Entry"}
-                      </h4>
+                      <div className={styles2.formGroup5}>
 
-                      {/* Dropdown for activity */}
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          width: "100%",
-                          marginBottom: "15px",
-                        }}
-                      >
-                        <label
-                          style={{
-                            fontWeight: "bold",
-                            marginBottom: "5px",
-                            textAlign: "left",
-                            fontSize: "clamp(0.5rem, 2vw, 1rem)",
-                          }}
-                        >
-                          Activity
-                        </label>
-                        <select
-                          value={formData.activity}
-                          onChange={(e) =>
-                            setFormData({ ...formData, activity: e.target.value })
-                          }
-                          style={{
-                            border: "1px solid #ce5d13",
-                            borderRadius: "5px",
-                            width: "100%",
-                            padding: "8px",
-                            backgroundColor: "whitesmoke",
-                            fontSize: "clamp(0.5rem, 2vw, 1rem)",
-                          }}
-                        >
-                          <option value="">-- Select Activity --</option>
-                          {activityOptions.map((opt, i) => (
-                            <option key={i} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                        <div className={`${styles.formItem} `}>
+                          <label style={{ paddingLeft: '5em', fontSize: "22px" }}>
+                            {editIndex !== null ? "Edit Entry" : "Add Entry"}
+                          </label>
 
-                      {/* Number input */}
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          marginBottom: "15px",
-                          width: "100%",
-                        }}
-                      >
-                        <label
-                          style={{
-                            fontWeight: "bold",
-                            marginBottom: "5px",
-                            textAlign: "left",
-                            fontSize: "clamp(0.5rem, 2vw, 1rem)",
-                          }}
-                        >
-                          Number
-                        </label>
-                        <div className={styles.formItemNumber}>
+                          {/* Dropdown for activity */}
                           <div className={styles.formItem}>
-                            <NumberField
-                              value={formData.number}
-                              onChange={(val) =>
-                                setFormData({ ...formData, number: val })
+                            <label
+
+                            >
+                              Activity
+                            </label>
+                            <select
+                              value={formData.activity}
+                              onChange={(e) =>
+                                setFormData({ ...formData, activity: e.target.value })
                               }
-                            />
+                              style={{
+                                border: "1px solid #ce5d13",
+                                borderRadius: "5px",
+                                width: "100%",
+                                padding: "8px",
+                                backgroundColor: "whitesmoke",
+                                fontSize: "clamp(0.5rem, 2vw, 1rem)",
+                              }}
+                            >
+                              <option value="">-- Select Activity --</option>
+                              {activityOptions.map((opt, i) => (
+                                <option key={i} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
                           </div>
+
+
+                            <div className={styles.formItemNumber}>
+                              
+                                <label >
+                                  Number
+                                </label>
+                                <NumberField
+                                  value={formData.number}
+                                  onChange={(val) =>
+                                    setFormData({ ...formData, number: val })
+                                  }
+                                />
+                              
+                            </div>
+
+                            <UploadPhoto
+                              fieldKey="fiuPhoto"
+                              label="Upload File:"
+                              note="(.PDF, .DOC, .DOCX, .JPG, .JPEG, .PNG - max 2MB)"
+                              accept=".pdf,.doc,.docx, .jpg, .jpeg, .png"
+                              maxSizeMB={2}
+                              formData={formData}
+                              setFormData={setFormData}
+                              className={` ${styles.formItem}`}
+                              style={{ paddingLeft: "0", marginTop: "1em" }}
+                            />
+                          
+
                         </div>
                       </div>
 

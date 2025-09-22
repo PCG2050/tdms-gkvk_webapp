@@ -63,6 +63,7 @@ const FiuMain = () => {
     {
       label: "Other Activities",
       createPath: "/createAnyActivity",
+       historyPath: "/modifyAnyActivity",
       animation: "rightToLeft",
     },
 

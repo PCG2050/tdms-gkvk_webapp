@@ -4,7 +4,7 @@ export const LoginUserContext = createContext();
 
 export const LoginUserProvider = ({ children }) => {
   const [institute, setInstitute] = useState(null);
-
+const [redirectPath, setRedirectPath] = useState("/mainLayout");
   // Load from localStorage on app start
   useEffect(() => {
     const savedInstitute = localStorage.getItem("selectedInstitute");
@@ -21,7 +21,7 @@ export const LoginUserProvider = ({ children }) => {
   }, [institute]);
 
   return (
-    <LoginUserContext.Provider value={{ institute, setInstitute }}>
+    <LoginUserContext.Provider value={{ institute, setInstitute, redirectPath, setRedirectPath }}>
       {children}
     </LoginUserContext.Provider>
   );
