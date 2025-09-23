@@ -2487,16 +2487,6 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         </div>
       )}
 
-      {showScrollButtons && (
-        <div className={styles.scrollButtons}>
-          <button onClick={scrollToTop}>
-            <FaArrowUp />
-          </button>
-          <button onClick={scrollToBottom}>
-            <FaArrowDown />
-          </button>
-        </div>
-      )}
 
         <ScrollToggleButton containerRef={containerRef} /> 
     </>

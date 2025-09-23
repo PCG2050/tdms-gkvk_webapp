@@ -225,19 +225,21 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
                 </button>
               </div>
             )}
+
+            {/* Page Up / Down button */}
+            {showScrollButtons && (
+              <div className={styles.scrollButtons}>
+                <button onClick={handleScrollToggle} className={styles.scrollToggleBtn}>
+                  {isAtBottom ? <FaArrowUp /> : <FaArrowDown />}
+                  <span key={isAtBottom} className={styles.scrollText}>
+                    {isAtBottom ? "Page Up" : "Page Down"}
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Page Up / Down button */}
-          {showScrollButtons && (
-            <div className={styles.scrollButtons}>
-              <button onClick={handleScrollToggle} className={styles.scrollToggleBtn}>
-                {isAtBottom ? <FaArrowUp /> : <FaArrowDown />}
-                <span key={isAtBottom} className={styles.scrollText}>
-                  {isAtBottom ? "Page Up" : "Page Down"}
-                </span>
-              </button>
-            </div>
-          )}
+
         </div>
       </div>
     </>
