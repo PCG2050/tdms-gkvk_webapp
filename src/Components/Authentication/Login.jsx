@@ -9,45 +9,46 @@ import { useContext } from "react";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 
 const Login = () => {
-    const { setInstitute } = useContext(LoginUserContext);
+    const { setInstitute, setRedirectPath } = useContext(LoginUserContext);
 
     const { register, handleSubmit, formState: { errors } } = useForm({ mode: "onChange" });
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
 
-    // ✅ 10 valid users (email, mobile, password)
-const users = [
-  { email: "abc@fti.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Training Institute(FTI)", redirectPath: "/mainLayout" },
-  { email: "abc@ibtva.com", mobileNumber: "9123456780", password: "654321", institute: "Institute of Baking Technology and Value Addition(IBT & VA)", redirectPath: "/mainLayout" },
-  { email: "abc@kvk.com", mobileNumber: "9000000001", password: "654321", institute: "Krishi Vigyan Kendra (KVK)", redirectPath: "/mainLayout" },
-  { email: "abc@stu.com", mobileNumber: "9000000002", password: "654321", institute: "Staff Training Unit(STU)", redirectPath: "/mainLayout" },
-  { email: "abc@eeu.com", mobileNumber: "9000000003", password: "654321", institute: "Extension Education Unit (EEU)", redirectPath: "/mainLayout" },
-  { email: "abc@naep.com", mobileNumber: "9000000004", password: "654321", institute: "National Agricultural Extension Project (NAEP)", redirectPath: "/mainLayout" },
-  { email: "abc@atic.com", mobileNumber: "9000000005", password: "654321", institute: "Agricultural Technology Information Centre (ATIC)", redirectPath: "/mainLayout" },
-  { email: "abc@fiu.com", mobileNumber: "9000000006", password: "654321", institute: "Farm Information Unit(FIU)", redirectPath: "/fiuMain" },
-  { email: "abc@asm.com", mobileNumber: "9000000007", password: "654321", institute: "Agricultural Science Museum(ASM)", redirectPath: "/asmMain" },
-  { email: "abc@deu.com", mobileNumber: "9000000008", password: "654321", institute: "Distance Education Unit(DEU)", redirectPath: "/mainLayout" },
-];
+
+    const users = [
+        { email: "abc@fti.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Training Institute(FTI)", redirectPath: "/mainLayout" },
+        { email: "abc@ibtva.com", mobileNumber: "9123456780", password: "654321", institute: "Institute of Baking Technology and Value Addition(IBT & VA)", redirectPath: "/mainLayout" },
+        { email: "abc@kvk.com", mobileNumber: "9000000001", password: "654321", institute: "Krishi Vigyan Kendra (KVK)", redirectPath: "/mainLayout" },
+        { email: "abc@stu.com", mobileNumber: "9000000002", password: "654321", institute: "Staff Training Unit(STU)", redirectPath: "/mainLayout" },
+        { email: "abc@eeu.com", mobileNumber: "9000000003", password: "654321", institute: "Extension Education Unit (EEU)", redirectPath: "/mainLayout" },
+        { email: "abc@naep.com", mobileNumber: "9000000004", password: "654321", institute: "National Agricultural Extension Project (NAEP)", redirectPath: "/mainLayout" },
+        { email: "abc@atic.com", mobileNumber: "9000000005", password: "654321", institute: "Agricultural Technology Information Centre (ATIC)", redirectPath: "/mainLayout" },
+        { email: "abc@fiu.com", mobileNumber: "9000000006", password: "654321", institute: "Farm Information Unit(FIU)", redirectPath: "/fiuMain" },
+        { email: "abc@asm.com", mobileNumber: "9000000007", password: "654321", institute: "Agricultural Science Museum(ASM)", redirectPath: "/asmMain" },
+        { email: "abc@deu.com", mobileNumber: "9000000008", password: "654321", institute: "Distance Education Unit(DEU)", redirectPath: "/mainLayout" },
+    ];
 
 
-  const onSubmit = (data) => {
-  const input = data.email.trim();
-  const enteredPassword = data.password;
+    const onSubmit = (data) => {
+        const input = data.email.trim();
+        const enteredPassword = data.password;
 
-  // ✅ Find the actual user instead of just true/false
-  const foundUser = users.find(
-    (u) =>
-      (u.email === input || u.mobileNumber === input) &&
-      u.password === enteredPassword
-  );
+        // ✅ Find the actual user instead of just true/false
+        const foundUser = users.find(
+            (u) =>
+                (u.email === input || u.mobileNumber === input) &&
+                u.password === enteredPassword
+        );
 
-  if (foundUser) {
-    setInstitute(foundUser.institute);  // ✅ update context + localStorage
-    navigate(foundUser.redirectPath);            // ✅ go to main layout
-  } else {
-    alert("Invalid email/mobile or password");
-  }
-};
+        if (foundUser) {
+            setInstitute(foundUser.institute);  // ✅ update context + localStorage
+            setRedirectPath(foundUser.redirectPath); // e.g., "/fiuMain", "/asmMain", "/mainLayout"
+            navigate(foundUser.redirectPath);           // ✅ go to main layout
+        } else {
+            alert("Invalid email/mobile or password");
+        }
+    };
 
 
     return (

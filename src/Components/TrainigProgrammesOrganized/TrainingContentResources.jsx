@@ -250,14 +250,27 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
                         <td>{item.date}</td>
                         <td>{item.topicTitle}</td>
                         <td>
-                          {item.coveredTopicsPhoto && item.coveredTopicsPhoto.length > 0
-                            ? item.coveredTopicsPhoto.map((file, i) =>
-                              typeof file === "string"
-                                ? file.split("\\").pop().split("/").pop() // extract filename if it's a string path
-                                : file.name
-                            ).join(", ")
-                            : ""}
+                          {item.coveredTopicsPhoto && item.coveredTopicsPhoto.length > 0 ? (
+                            item.coveredTopicsPhoto.map((file, i) => {
+                              const filePath = typeof file === "string" ? file : URL.createObjectURL(file);
+                              const fileName = typeof file === "string"
+                                ? file.split("\\").pop().split("/").pop()
+                                : file.name;
+
+                              return (
+                                <span key={i}>
+                                  <a href={filePath} target="_blank" rel="noopener noreferrer">
+                                    {fileName}
+                                  </a>
+                                  {i !== item.coveredTopicsPhoto.length - 1 ? ", " : ""}
+                                </span>
+                              );
+                            })
+                          ) : (
+                            ""
+                          )}
                         </td>
+
 
 
 

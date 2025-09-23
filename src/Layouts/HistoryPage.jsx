@@ -1,14 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import styles from "/src/Styles/Stepper.module.css";
 import styles1 from "/src/Styles/MainLayouts.module.css";
 import { FaEdit, FaTrash, FaEye, FaArrowLeft } from "react-icons/fa";
 import Header from "./Header";
 import { useNavigate } from "react-router-dom";
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+
+
 
 const HistoryPage = ({ data = [], onEdit, onDelete, onView }) => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [filteredData, setFilteredData] = useState(data);
+  const { redirectPath } = useContext(LoginUserContext);
+   
 
   const navigate = useNavigate();
 
@@ -64,7 +69,10 @@ const HistoryPage = ({ data = [], onEdit, onDelete, onView }) => {
   return (
     <>
       <Header />
-      <button onClick={() => navigate("/mainLayout")} className={styles1.landingBack}>
+      <button
+        onClick={() => navigate(redirectPath || "/mainLayout")}
+        className={styles1.landingBack}
+      >
         <FaArrowLeft /> Back
       </button>
       <div className={styles.subMain}>

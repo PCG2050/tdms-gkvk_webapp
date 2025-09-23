@@ -81,7 +81,8 @@
     color: rgb(30, 15, 165);
 }
 
-.formItem3 input, .formItem3 textarea {
+.formItem3 input,
+.formItem3 textarea {
     padding: clamp(0.1rem, 1.3vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
     border: 1px solid #ce5d13;
     border-radius: 5px;
@@ -405,15 +406,20 @@ input[type="file"]::file-selector-button {
 
 .table th,
 .table td {
+
     border: 1px solid black;
     padding: 10px;
     text-align: left;
+     overflow: hidden;
+     text-overflow: ellipsis;
+     white-space: nowrap;
 }
 
 .table th {
     background-color: #fdcc19;
     font-weight: bold;
 }
+
 
 .table tr:nth-child(even) {
     background-color: #fafafa;
@@ -569,7 +575,7 @@ input[type="file"]::file-selector-button {
 .formItem1 {
     display: flex;
     flex-direction: column;
-    width: 100%!important;
+    width: 100% !important;
 }
 
 .formItem1 label {
@@ -585,7 +591,7 @@ input[type="file"]::file-selector-button {
     padding: clamp(0.1rem, 1.3vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
     border: 1px solid #ce5d13;
     border-radius: 5px;
-    width: 100%!important;
+    width: 100% !important;
     max-width: 400px;
     font-size: clamp(0.5rem, 10vw, 1rem);
     box-sizing: border-box;
@@ -596,30 +602,38 @@ input[type="file"]::file-selector-button {
     color: rgb(81, 70, 180) !important;
     font-size: 14px;
 }
+
 .pdLabel {
     margin-top: 1em;
 }
 
 .scrollButton {
-  position: absolute;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-size: 2rem;
-  color: #333;
-  animation: bounce 2s infinite;
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    color: #333;
+    animation: bounce 2s infinite;
 }
 
 @keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(6px);
-  }
-  60% {
-    transform: translateY(3px);
-  }
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(6px);
+    }
+
+    60% {
+        transform: translateY(3px);
+    }
 }
 
 .landingBack {
@@ -646,10 +660,10 @@ input[type="file"]::file-selector-button {
 }
 
 .note {
-  display: block;
-  font-size: 12px;
-  color: rgb(83, 82, 82);
-  margin-top: 2px;
+    display: block;
+    font-size: 12px;
+    color: rgb(83, 82, 82);
+    margin-top: 2px;
 }
 
 .addTables {
@@ -659,28 +673,28 @@ input[type="file"]::file-selector-button {
     /*gap: 2em;  spacing between multiple tables */
 }
 
-.addTables p{
+.addTables p {
     font-size: 24px;
-    font-weight:bold;
+    font-weight: bold;
 }
 
-.titleaddbtn{
-  display: flex;
-  width:100%;
-  justify-content: space-between;
-  color: rgb(30, 15, 165);
+.titleaddbtn {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    color: rgb(30, 15, 165);
 }
 
 .addbtn {
-   border: 2px solid #d98400;
+    border: 2px solid #d98400;
     border-radius: 5px;
     font-size: clamp(0.5rem, 10vw, 1rem);
     box-sizing: border-box;
     background-color: #FFC90E;
-    
+
 }
 
-.formGroupDialog{
+.formGroupDialog {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;

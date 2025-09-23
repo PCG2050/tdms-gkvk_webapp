@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
-import styles from '/src/Styles/Stepper.module.css'
+import React, { useEffect, useRef, useState, useContext } from 'react';
+import styles from '/src/Styles/Stepper.module.css';
 import styles1 from "/src/Styles/MainLayouts.module.css";
 import { useNavigate } from 'react-router-dom';
-import Header from '../Layouts/Header'
+import Header from '../Layouts/Header';
 import { FaArrowLeft, FaArrowUp, FaArrowDown } from "react-icons/fa";
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 
 const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, label }) => {
   const [currentStep, setCurrentStep] = useState(1);
@@ -11,14 +12,18 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [shouldSubmit, setShouldSubmit] = useState(false);
   const [margins, setMargins] = useState({ marginLeft: 0, marginRight: 0 });
+
+  const navigate = useNavigate();
+  const { institute } = useContext(LoginUserContext);
+
   const [formData, setFormData] = useState(editData || {});
   const [showScrollButtons, setShowScrollButtons] = useState(false);
   const [isAtBottom, setIsAtBottom] = useState(false);
 
-  const navigate = useNavigate();
   const stepRef = useRef([]);
   const whiteBoxRef = useRef(null);
 
+  // Stepper margins calculation
   useEffect(() => {
     if (stepRef.current[0] && stepRef.current[stepsConfig.length - 1]) {
       setMargins({
@@ -28,6 +33,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     }
   }, [stepsConfig]);
 
+  // Reset form when editData changes
   useEffect(() => {
     if (!editData) {
       setFormData({});
@@ -41,6 +47,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     }
   }, [editData]);
 
+  // Handle submit
   useEffect(() => {
     if (shouldSubmit && onSubmit) {
       onSubmit(formData);
@@ -49,6 +56,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     }
   }, [shouldSubmit, onSubmit, formData]);
 
+  // Scroll button visibility + bottom detection
   useEffect(() => {
     const checkScroll = () => {
       if (whiteBoxRef.current) {
@@ -72,8 +80,19 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     };
   }, [currentStep, formData]);
 
-  if (!stepsConfig.length) return <></>;
+  if (!stepsConfig.length) {
+    return <></>;
+  }
 
+  // Filter steps based on category
+  const filteredSteps = stepsConfig.filter(step => {
+    if (formData.category === "meeting") {
+      return step.name !== "Reports" && step.name !== "Result";
+    }
+    return true;
+  });
+
+  // Navigation handlers
   const handleNext = () => {
     setCurrentStep(prevStep => {
       if (prevStep === stepsConfig.length) {
@@ -87,6 +106,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
             setIsComplete(false);
             setCurrentStep(1);
             setHasSubmitted(false);
+
             navigate("/mainLayout", { state: { active: redirectPath } });
           }, 0);
         }
@@ -101,12 +121,14 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     setCurrentStep(prevStep => (prevStep === 1 ? 1 : prevStep - 1));
   };
 
-  const ActiveComponent = stepsConfig[currentStep - 1]?.Component;
+  const ActiveComponent = filteredSteps[currentStep - 1]?.Component;
 
+  // Progress bar width
   const calculateProgressBarWidth = () => {
-    return ((currentStep - 1) / (stepsConfig.length - 1)) * 100;
+    return ((currentStep - 1) / (filteredSteps.length - 1)) * 100;
   };
 
+  // Page up / down toggle
   const handleScrollToggle = () => {
     if (whiteBoxRef.current) {
       if (isAtBottom) {
@@ -135,21 +157,24 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
         </div>
 
         <div className={styles.subMain}>
+          {/* Stepper Header */}
           <div className={styles.fixedStepper}>
             <div className={styles.stepper}>
-              {stepsConfig.map((step, index) => {
+              {filteredSteps.map((step, index) => {
                 let stepName = step.name;
+
                 if (
-                  step.name === "Program Details" &&
-                  (formData?.category === "Projects" || formData?.category === "Testing Trial")
+                  step.name === "Reports" &&
+                  (institute?.includes("Krishi Vigyan Kendra (KVK)") &&
+                    (formData?.category === "On Farm Testing(OFT)" || formData?.category === "FLD"))
                 ) {
-                  stepName = "Project";
+                  stepName = "Result";
                 }
 
                 return (
                   <div
                     key={step.name}
-                    ref={(el) => (stepRef.current[index] = el)}
+                    ref={el => (stepRef.current[index] = el)}
                     className={`${styles.step} 
                       ${currentStep > index + 1 || isComplete ? styles.complete : ""} 
                       ${currentStep === index + 1 ? styles.active : ""}`}
@@ -184,6 +209,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
             </div>
           </div>
 
+          {/* Step Content */}
           <div className={styles.whiteBgContainer} ref={whiteBoxRef}>
             <ActiveComponent formData={formData} setFormData={setFormData} />
 
@@ -195,12 +221,13 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
                   </button>
                 )}
                 <button type="button" className={styles.continueButton} onClick={handleNext}>
-                  {currentStep === stepsConfig.length ? "Submit" : "Save & Next"}
+                  {currentStep === filteredSteps.length ? "Submit" : "Save & Next"}
                 </button>
               </div>
             )}
           </div>
 
+          {/* Page Up / Down button */}
           {showScrollButtons && (
             <div className={styles.scrollButtons}>
               <button onClick={handleScrollToggle} className={styles.scrollToggleBtn}>

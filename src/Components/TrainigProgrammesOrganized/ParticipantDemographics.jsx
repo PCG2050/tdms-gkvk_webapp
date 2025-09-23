@@ -96,7 +96,7 @@ const ParticipantDemographics = () => {
 
   const selectedInstitute = localStorage.getItem("selectedInstitute");
   const isStayedInHostel = (institute.includes("Development Extension Unit (DEU)") ||
-    institute.includes("Institute of Biotechnology Training & Value Addition (IBTVA)"));
+    institute.includes("Institute of Baking Technology and Value Addition(IBT & VA)"));
 
 
 
@@ -182,22 +182,22 @@ const ParticipantDemographics = () => {
 
                 <tr>
                   <th >SC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>ST</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th >Gen</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>OBC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
 
                   <th>SC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>ST</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th >Gen</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                   <th>OBC</th>
-                  {!isStayedInHostel && <th>Stayed In Hostel</th>}
+                  {!isStayedInHostel && <th style={{ maxWidth: "3em" }}>Stayed In Hostel</th>}
                 </tr>
 
               </thead>
@@ -272,7 +272,7 @@ const ParticipantDemographics = () => {
             <div className={styles.dialogOverlay}>
               <div className={styles.dialogBox}>
                 <div className={styles.formGroup5}>
-                  <div className={`${styles.formItem} ${styles.paddingDialog}`}>
+                  <div className={`${styles.formItem} `}>
                     <label style={{ fontSize: "22px", textAlign: "center" }}>
                       {editIndex !== null ? "Edit Entry" : "Add Entry"}
                     </label>

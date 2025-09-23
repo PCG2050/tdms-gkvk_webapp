@@ -1,16 +1,21 @@
-import React, { useState } from 'react'
-import { useLocation, useNavigate, Link, createPath } from "react-router-dom";
+import React, { useState, useContext } from 'react'
+import { useLocation, useNavigate,  } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 
 import styles from "../Styles/EntriesDropDown.module.css"
+import styles1 from '/src/Styles/Stepper.module.css'
+import styles2 from "/src/Styles/MainLayouts.module.css";
 import Header from '../Layouts/Header';
 import { motion } from "framer-motion";
+import { FaPlus, FaHistory, FaArrowLeft } from "react-icons/fa";
+import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 
 const EntriesDropDown = () => {
     const navigate = useNavigate();
     const { control } = useForm();
     const location = useLocation();
+    const { redirectPath } = useContext(LoginUserContext);
 
     const { type, label, createPath, historyPath } = location.state || {
         type: "training",
@@ -45,10 +50,19 @@ const EntriesDropDown = () => {
     return (
         <>
             <Header />
+            <button
+                onClick={() => navigate(redirectPath || "/mainLayout")}
+                className={styles2.landingBack}
+            >
+                <FaArrowLeft /> Back
+            </button>
 
             <div className={styles.btn1}>
-                {label && <h2 className={styles.dropdownLabel}>{label}</h2>}
-
+                <div className={styles1.stepperLabel}>
+                    <div className={styles1.stepperLabel1}>
+                        {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}
+                    </div>
+                </div>
 
                 <div className={styles.row1}>
                     <motion.button
@@ -56,7 +70,8 @@ const EntriesDropDown = () => {
                         whileHover={{ scale: 1.1 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
                         onClick={() => navigate(createPath, { state: { label, resetEdit: true } })}
-                    >
+
+                    > <FaPlus style={{ marginLeft: "1.2em" }} />
                         Create New Entries
                     </motion.button>
 
@@ -65,7 +80,7 @@ const EntriesDropDown = () => {
                         whileHover={{ scale: 1.1 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
                         onClick={() => navigate(historyPath, { state: { label } })}
-                    >
+                    ><FaHistory style={{ marginRight: "8px" }} />
                         History
                     </motion.button>
                 </div>
