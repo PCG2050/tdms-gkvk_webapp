@@ -190,13 +190,14 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
     { value: "Examiner", label: "Examiner" },
     { value: "Fellower", label: "Fellower" },
     { value: "Member", label: "Member" },
-    { value: "Others", label: "Others" },
+   
     { value: "President", label: "President" },
     { value: "Rapporteur", label: "Rapporteur" },
     { value: "Reviwer", label: "Reviwer" },
     { value: "Secratory", label: "Secratory" },
     { value: "Treasure", label: "Treasure" },
     { value: "VicePresident", label: "Vice President" },
+     { value: "Others", label: "Others" },
   ];
 
   const awardregionOptions = [
@@ -213,12 +214,13 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
     { value: "CertificationOfMerit", label: "Certification of Merit" },
     { value: "Extension", label: "Extension" },
     { value: "Innovation", label: "Innovation" },
-    { value: "Others", label: "Others" },
+    
     { value: "PaperPosterAbstractPresentation", label: "Paper  Poster  Abstract Presentation" },
     { value: "Research", label: "Research" },
     { value: "SanctionOfProject", label: "Sanction Of Project" },
     { value: "TechnologyTransfer", label: "Technology Transfer" },
     { value: "TechnologyTransfer", label: "Technology Transfer" },
+    { value: "Others", label: "Others" },
   ];
 
 

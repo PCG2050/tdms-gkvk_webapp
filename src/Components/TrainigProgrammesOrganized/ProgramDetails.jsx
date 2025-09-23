@@ -59,7 +59,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Hybrid", label: "Hybrid" },
     { value: "Insecticide", label: "Insecticide" },
     { value: "Not Applicable", label: "Not Applicable" },
-    { value: "Other", label: "Other" },
+   
     { value: "PD", label: "PD" },
     { value: "Paid Course", label: "Paid Course" },
     { value: "Plant", label: "Plant" },
@@ -73,6 +73,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Variety", label: "Variety" },
     { value: "Vocational", label: "Vocational" },
     { value: "Water", label: "Water" },
+     { value: "Other", label: "Other" },
   ];
 
 
@@ -95,7 +96,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       "Herbicide",
       "Hybrid",
       "Insecticide",
-      "Other",
+      
       "Plant",
       "Pesticide",
       "Seed germination",
@@ -103,6 +104,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       "Soil",
       "Variety",
       "Water",
+      "Other",
     ]
 
   }
@@ -138,7 +140,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Organic farming (Postal)", label: "Organic Farming (Postal)" },
     { value: "Organic farming", label: "Organic Farming" },
     { value: "Orientation", label: "Orientation" },
-    { value: "Other", label: "Other" },
+    
     { value: "Other mela's", label: "Other Mela's" },
     { value: "PGDA", label: "PGDA" },
     { value: "PGDAEM", label: "PGDAEM" },
@@ -149,6 +151,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Soil health", label: "Soil Health" },
     { value: "STRY", label: "STRY" },
     { value: "Village Adoptive Program", label: "Village Adoptive Program" },
+    { value: "Other", label: "Other" },
 
 
 
@@ -183,7 +186,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Natural Resource Management", label: "Natural Resource Management" },
     { value: "Nutrition Security", label: "Nutrition Security" },
     { value: "Ornamental Plants", label: "Ornamental Plants" },
-    { value: "Other", label: "Other" },
+    
     { value: "Plant Protection", label: "Plant Protection" },
     { value: "Plantation Crops", label: "Plantation Crops" },
     { value: "Problematic Soil Management", label: "Problematic Soil Management" },
@@ -194,6 +197,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Tuber Crops", label: "Tuber Crops" },
     { value: "Vegetable Crops", label: "Vegetable Crops" },
     { value: "Women Empowerment", label: "Women Empowerment" },
+    { value: "Other", label: "Other" },
 
   ];
 
@@ -203,13 +207,14 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "International women's day", label: "International Women's Day" },
     { value: "Kisan day", label: "Kisan Day" },
     { value: "National nutrition week", label: "National Nutrition Week" },
-    { value: "Other", label: "Other" },
+   
     { value: "Parthenium awareness week", label: "Parthenium Awareness Week" },
     { value: "Soil Health Day", label: "Soil Health Day" },
     { value: "Swatchhata abhiyana", label: "Swatchhata Abhiyana" },
     { value: "Women in agril day", label: "Women in Agril Day" },
     { value: "World food day", label: "World Food Day" },
     { value: "World water day", label: "World Water Day" },
+     { value: "Other", label: "Other" },
 
   ];
 
@@ -234,8 +239,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Kharif Campaigns", label: "Kharif Campaigns" },
     { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
     { value: "Line Department", label: "Line Department" },
-    { value: "Other", label: "Other" },
+   
     { value: "Scientist", label: "Scientist" },
+     { value: "Other", label: "Other" },
 
   ];
 
@@ -278,7 +284,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Nutri Garden", label: "Nutri Garden" },
     { value: "On Farm Testing(OFT)", label: "On Farm Testing(OFT)" },
     { value: "Orientation Programmes", label: "Orientation Programmes" },
-    { value: "Other", label: "Other" },
+    
     { value: "seminars", label: "Seminars " },
     { value: "Short term course", label: "Short Term Course" },
     { value: "Summer Special courses", label: "Summer Special Courses" },
@@ -290,6 +296,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Walkathon", label: "Walkathon " },
     { value: "winter school", label: "Winter School " },
     { value: "Workshops", label: "Workshops " },
+    { value: "Other", label: "Other" },
 
   ];
 
@@ -310,9 +317,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "District", label: "District" },
     { value: "InterNational", label: "InterNational" },
     { value: "National", label: "National" },
-    { value: "Other", label: "Others" },
+    
     { value: "State", label: "State" },
     { value: "Regional", label: "Regional" },
+    { value: "Other", label: "Others" },
   ];
 
   const FundOptions = [
@@ -324,10 +332,11 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "ICAR", label: "ICAR" },
     { value: "MNC", label: "MNC" },
     { value: "NGO", label: "NGO" },
-    { value: "Other", label: "Other" },
+    
     { value: "Private Company", label: "Private Company" },
     { value: "UAS", label: "UAS" },
     { value: "University", label: "University" },
+    { value: "Other", label: "Other" },
 
 
 
@@ -336,11 +345,12 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   const ParticipatedFundOptions = [
 
     { value: "Fellowship", label: "Fellowship" },
-    { value: "Other", label: "Other" },
+    
     { value: "Project", label: "Project" },
     { value: "Self", label: "Self" },
     { value: "Sponsored", label: "Sponsored" },
     { value: "Travel Grants", label: "Travel Grants" },
+    { value: "Other", label: "Other" },
 
   ];
 
@@ -362,9 +372,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "ICAR", label: "ICAR" },
     { value: "ICAR-Adhoc", label: "ICAR-Adhoc" },
     { value: "ICAR-Emeritus", label: "ICAR-Emeritus" },
-    { value: "Other", label: "Others" },
+   
     { value: "RKVY", label: "RKVY" },
-    { value: "University", label: "University" }
+    { value: "University", label: "University" },
+     { value: "Other", label: "Others" },
 
   ];
 
@@ -372,10 +383,11 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   const sourceInfoOptions = [
 
     { value: "Extension work", label: "Extension Work" },
-    { value: "Other", label: "Others" },
+   
     { value: "Project", label: "Project" },
     { value: "Review articles", label: "Review Articles" },
     { value: "Student Research work", label: "Student Research work" },
+     { value: "Other", label: "Others" },
 
 
 
@@ -389,11 +401,12 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Co-Ordinator", label: "Co-Ordinator" },
     { value: "Leader", label: "Leader" },
     { value: "Nodal Officer", label: "Nodal Officer" },
-    { value: "Other", label: "Others" },
+   
     { value: "Presenter", label: "Presenter" },
     { value: "Rapporteur", label: "Rapporteur" },
     { value: "Resource Person", label: "Resource Person" },
-    { value: "Trainee", label: "Trainee" }
+    { value: "Trainee", label: "Trainee" },
+     { value: "Other", label: "Others" },
 
 
   ];
