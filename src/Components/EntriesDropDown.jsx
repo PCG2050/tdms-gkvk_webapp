@@ -65,6 +65,7 @@ const EntriesDropDown = () => {
                 </div>
 
                 <div className={styles.row1}>
+                    <div className={styles.iconLabel}>
                     <motion.button
                         className={styles.navbtn}
                         whileHover={{ scale: 1.1 }}
@@ -83,6 +84,7 @@ const EntriesDropDown = () => {
                     ><FaHistory style={{ marginRight: "8px" }} />
                         History
                     </motion.button>
+                    </div>
                 </div>
 
 
