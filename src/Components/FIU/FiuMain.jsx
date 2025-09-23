@@ -79,9 +79,7 @@ const FiuMain = () => {
     >
       <Header />
 
-      <button onClick={() => navigate("/")} className={styles.landingBack}>
-        <FaArrowLeft /> Back
-      </button>
+      
       <div className={styles1.stepperLabel}>
         <div className={styles1.stepperLabel1}>
           {
