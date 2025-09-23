@@ -62,7 +62,7 @@ const SuccessStory = ({ formData = {}, setFormData }) => {
     { value: "seminars", label: "Seminars " },
     { value: "symposia", label: "Symposia " },
     { value: "workshops", label: "Workshops " },
-    { value: "Testing / Trials", label: "Testing / Trials" },
+    { value: "TestingTrials", label: "Testing / Trials" },
     { value: "Demonstration", label: "Demonstration " },
     { value: "training programmes", label: "Training Programmes " },
     { value: "winter school", label: "Winter School " },
