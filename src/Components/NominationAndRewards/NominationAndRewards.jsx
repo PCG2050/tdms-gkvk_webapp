@@ -12,7 +12,11 @@ import { useRef } from "react";
 
 import { FaArrowLeft, FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 
+import ScrollToggleButton from "../../Layouts/ScrollToggleButton";
+
 const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
+
+   const containerRef = useRef(null);
   // State for Farmers Recognised
 
   const [savedFarmersIFS, setSavedFarmersIFS] = useState([]); // Table 1
@@ -274,7 +278,7 @@ const contributionOptions = [
       >
         <FaArrowLeft /> Back
       </button>
-      <form onSubmit={handleSubmit}>
+      
         <div className={styles1.stepperLabel}>
           <div className={styles1.stepperLabel1}>
             {label && <h2 className={styles1.dropdownLabel}>{label}</h2>}
@@ -282,7 +286,8 @@ const contributionOptions = [
         </div>
 
         <div className={styles1.subMain}>
-          <div className={styles1.whiteBgContainer}>
+          <div  ref={containerRef} className={styles1.whiteBgContainer}>
+            <form onSubmit={handleSubmit}>
             <div className={`${styles.borderFields} ${styles.tabContent}`}>
               <div className={styles.formGroup1}>
                 <div className={styles.formItem}>
@@ -2147,9 +2152,14 @@ const contributionOptions = [
                 </button>
               </div>
             </div>
+            </form>
+                 
           </div>
+           
         </div>
-      </form>
+      
+     <ScrollToggleButton containerRef={containerRef} /> 
+        
     </>
   );
 };

@@ -7,8 +7,13 @@ import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
+import ScrollToggleButton from "../../Layouts/ScrollToggleButton";
+import { useRef } from "react";
+
 
 const SuccessStory = ({ formData = {}, setFormData }) => {
+     const containerRef = useRef(null);
+
   const navigate = useNavigate();
   const location = useLocation();
     const { control } = useForm();
@@ -167,7 +172,7 @@ const SuccessStory = ({ formData = {}, setFormData }) => {
       </div>
 
       <div className={styles.subMain}>
-        <div className={styles.whiteBackground}>
+        <div ref={containerRef} className={styles.whiteBackground}>
           <div className={styles.borderFields}>
             <div className={styles.tabContent}>
               <div className={styles.gridContainer}>
@@ -189,6 +194,8 @@ const SuccessStory = ({ formData = {}, setFormData }) => {
           </div>
         </div>
       </div>
+       <ScrollToggleButton containerRef={containerRef} /> 
+       
     </>
   );
 };

@@ -701,3 +701,28 @@ input[type="file"]::file-selector-button {
     margin-bottom: 15px;
 
 }
+
+.scrollButtonFixed {
+  position: fixed; /* float above everything */
+  right: 20px;     /* adjust as needed */
+  bottom: 20px;    /* always visible bottom corner */
+  z-index: 1000;   /* stay above container */
+    left: 50%;                /* push to middle */
+  transform: translateX(-50%);
+}
+
+.scrollButtonFixed button {
+  background-color: #FFC90E; /* match your theme */
+  color: black;
+  border: 2px solid #d98400;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+}
+
+.scrollButtonFixed button:hover {
+  background-color: #d98400;
+}

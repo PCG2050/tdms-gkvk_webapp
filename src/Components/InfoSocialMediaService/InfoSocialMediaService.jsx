@@ -1,6 +1,6 @@
 import { useForm, Controller, useWatch } from "react-hook-form";
 import Select from "react-select";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import styles from "/src/styles/InfoSocialMediaService.module.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles1 from "/src/Styles/Stepper.module.css";
@@ -15,7 +15,14 @@ import UploadPhoto from "../../Layouts/UploadPhoto";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 import { useContext } from "react";
 
+
+import ScrollToggleButton from "../../Layouts/ScrollToggleButton";
+
 const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
+
+
+      const containerRef = useRef(null);
+
   const [formData, setFormData] = useState({
     ...initialData,
     groupName: "",
@@ -270,9 +277,10 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit}>
+   
         <div className={styles.subMain}>
-          <div className={styles.whiteBackground}>
+          <div ref={containerRef} className={styles.whiteBackground}>
+               <form onSubmit={handleSubmit}>
             <div className={styles.borderFields}>
               <div className={styles.tabContent}>
                 {/* Row 1 - Category */}
@@ -841,7 +849,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                             label === "No of Answered WhatsApp Queries"
                         ) && (
                           <div className={styles.formItem}>
-                            <label>WhatsApp Group Name:</label>
+                            {/* <label>WhatsApp Group Name:</label>
                             <input
                               type="text"
                               placeholder="Enter Group Name"
@@ -852,7 +860,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                                   groupName: e.target.value,
                                 })
                               }
-                            />
+                            /> */}
                           </div>
                         )}
                       </div>
@@ -919,9 +927,10 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                 </div>
               </div>
             </div>
+              </form>
           </div>
         </div>
-      </form>
+    
 
       {individualDialogOpen && (
         <div
@@ -1042,6 +1051,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
           </div>
         </div>
       )}
+           <ScrollToggleButton containerRef={containerRef} /> 
     </>
   );
 };

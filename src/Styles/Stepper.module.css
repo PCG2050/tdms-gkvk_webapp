@@ -21,6 +21,7 @@
   border-radius: 10px 10px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
   overflow-y: auto;
+    position: relative;
 }
 
 .fixedStepper {
@@ -277,31 +278,71 @@
 .addbtn:hover{
   background-color: orange;
 }
-
 .scrollButtons {
-  /* position: absolute; */
-  /* bottom: 10px; */
-  right: 10px;
-  display: flex;
-margin-top: -1em;
+  /*position: fixed;    relative to whiteBgContainer */
+   right: 10px;
+   display: flex;
+   margin-top: -1em;
   gap: 10px;
   align-items: center;
+  z-index: 1000;
+  /* bottom: 20px;        
+  left: 50%;          
+  transform: translateX(-50%); 
+  z-index: 1000;
+  display: flex;
+  gap: 10px; */
+ 
 }
 
-.scrollButtons button {
-  border: 1px solid 5146b4;
-  
-  color: gray;
+.scrollToggleBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #FFC90E;
+  color: black;
+  border: 2px solid #d98400;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  padding: 14px;
   cursor: pointer;
-  font-size: 18px;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
 }
 
-.scrollButtons button:hover {
-  background: #5146b4;
-  color: white;
+.scrollToggleBtn:hover {
+  background: #d98400;
+  transform: scale(1.1);
+}
+
+.scrollToggleBtn svg {
+  font-size: 22px;
+  animation: bounce 1.5s infinite;
+}
+
+.scrollText {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0.9;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Arrow bounce */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Text animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .landingBack {
