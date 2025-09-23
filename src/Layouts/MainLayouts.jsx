@@ -159,12 +159,9 @@ const MainLayouts = () => {
     >
       <Header />
 
-      <button onClick={() => navigate("/")} className={styles.landingBack}>
-        <FaArrowLeft /> Back
-      </button>
 
-    <div className={styles1.stepperLabel}>
-  <div className={styles1.stepperLabel1}>
+      <div className={styles1.stepperLabel}>
+        <div className={styles1.stepperLabel1}>
           {institute && <h2 className={styles1.dropdownLabel}>{institute}</h2>}
 
         </div>
