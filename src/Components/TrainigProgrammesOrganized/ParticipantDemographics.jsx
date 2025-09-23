@@ -117,44 +117,7 @@ const ParticipantDemographics = () => {
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
-        {/* <div className={styles.formItem}>
-          {" "}
-          <label>Type:</label>{" "}
-          <Controller
-            name="typemode"
-            control={control}
-            render={({ field }) => (
-              <Select
-                {...field}
-                options={TypeOptions}
-                value={
-                  TypeOptions.find((opt) => opt.value === formData.typemode) ||
-                  null
-                }
-                onChange={(opt) =>
-                  setFormData({ ...formData, typemode: opt.value })
-                }
-                placeholder="-- Select --"
-                classNamePrefix="controllerSelect2"
-                className={styles.controllerSelect2}
-                isSearchable={true}
-                styles={{
-                  control: (base, state) => ({
-                    ...base,
-                    borderColor: state.isFocused ? "transparent" : "black",
-                    boxShadow: "none",
-                  }),
-                  option: (base) => ({
-                    ...base,
-                    backgroundColor: undefined,
-                    color: undefined,
-                  }),
-                  placeholder: (base) => ({ ...base, color: "gray" }),
-                }}
-              />
-            )}
-          />{" "}
-        </div> */}
+       
 
         <div className={styles.formGroup5}>
           <div className={styles.formItem5Label}>

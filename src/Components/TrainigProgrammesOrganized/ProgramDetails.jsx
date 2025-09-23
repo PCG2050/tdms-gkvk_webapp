@@ -13,13 +13,15 @@ import TextField from "../../Layouts/TextField";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 import { useContext } from "react";
 import UploadVideo from "../../Layouts/UploadVideo";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
   const { control, register, watch } = useForm();
   const location = useLocation();
 
   const { institute } = useContext(LoginUserContext);
-
+ const [year, setYear] = useState();
   const calculateDuration = (start, end) => {
     if (!start || !end) return "";
 
@@ -106,9 +108,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   }
 
   const SubTypeOptions = [
-    { value: "UAS", label: "UAS" },
-    { value: "SAGY", label: "SAGY" },
+
     { value: "Regular", label: "Regular" },
+    { value: "SAGY", label: "SAGY" },
+    { value: "UAS", label: "UAS" },
   ];
 
   const ThematicAreaOptions = [
@@ -231,13 +234,14 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Kharif Campaigns", label: "Kharif Campaigns" },
     { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
     { value: "Line Department", label: "Line Department" },
-    { value: "Scientist", label: "Scientist" },
     { value: "Other", label: "Other" },
+    { value: "Scientist", label: "Scientist" },
+
   ];
 
   const targetFarmersOptions = [
-    { value: "OFT", label: "OFT" },
     { value: "FLD", label: "FLD" },
+    { value: "OFT", label: "OFT" },
     { value: "Other", label: "Other" },
   ];
 
@@ -330,69 +334,68 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const ParticipatedFundOptions = [
-    { value: "Project", label: "Project" },
+
     { value: "Fellowship", label: "Fellowship" },
+    { value: "Other", label: "Other" },
+    { value: "Project", label: "Project" },
     { value: "Self", label: "Self" },
     { value: "Sponsored", label: "Sponsored" },
     { value: "Travel Grants", label: "Travel Grants" },
-    { value: "Other", label: "Other" },
+
   ];
 
   const StatusOptions = [
+    { value: "Completed", label: "Completed" },
     { value: "Ongoing", label: "Ongoing" },
     { value: "Planned", label: "Planned" },
-    { value: "Completed", label: "Completed" },
+
   ];
 
-  const fundReleaseOptions = [
-    { value: "1", label: "1" },
-    { value: "2", label: "2" },
-    { value: "3", label: "3" },
-    { value: "4", label: "4" },
-    { value: "5", label: "5" },
-    { value: "6", label: "6" },
-    { value: "7", label: "7" },
-    { value: "8", label: "8" },
-    { value: "9", label: "9" },
-    { value: "10", label: "10" },
-  ];
 
   const projectSubCategoryOptions = [
+    { value: "AICRP", label: "AICRP" },
+    { value: "AICRP - voluntary center", label: "AICRP - Voluntary Center" },
+    { value: "Collaborative", label: "Collaborative" },
+    { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "GOI", label: "GOI" },
     { value: "GOK", label: "GOK" },
-    { value: "Collaborative", label: "Collaborative" },
-    { value: "RKVY", label: "RKVY" },
     { value: "ICAR", label: "ICAR" },
     { value: "ICAR-Adhoc", label: "ICAR-Adhoc" },
     { value: "ICAR-Emeritus", label: "ICAR-Emeritus" },
-    { value: "AICRP", label: "AICRP" },
-    { value: "AICRP - voluntary center", label: "AICRP - Voluntary Center" },
-    { value: "University", label: "University" },
-    { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "Other", label: "Others" },
+    { value: "RKVY", label: "RKVY" },
+    { value: "University", label: "University" }
+
   ];
 
 
   const sourceInfoOptions = [
-    { value: "Project", label: "Project" },
-    { value: "Student Research work", label: "Student Research work" },
-    { value: "Review articles", label: "Review Articles" },
+
     { value: "Extension work", label: "Extension Work" },
     { value: "Other", label: "Others" },
+    { value: "Project", label: "Project" },
+    { value: "Review articles", label: "Review Articles" },
+    { value: "Student Research work", label: "Student Research work" },
+
+
+
   ];
 
   const participateOptions = [
-    { value: "Leader", label: "Leader" },
+
     { value: "Associate Leader", label: "Associate Leader" },
-    { value: "Co-Ordinator", label: "Co-Ordinator" },
-    { value: "Nodal Officer", label: "Nodal Officer" },
-    { value: "Resource Person", label: "Resource Person" },
     { value: "Chairman", label: "Chairman" },
     { value: "Co-Chairman", label: "Co-Chairman" },
+    { value: "Co-Ordinator", label: "Co-Ordinator" },
+    { value: "Leader", label: "Leader" },
+    { value: "Nodal Officer", label: "Nodal Officer" },
+    { value: "Other", label: "Others" },
     { value: "Presenter", label: "Presenter" },
     { value: "Rapporteur", label: "Rapporteur" },
-    { value: "Trainee", label: "Trainee" },
-    { value: "Other", label: "Others" },
+    { value: "Resource Person", label: "Resource Person" },
+    { value: "Trainee", label: "Trainee" }
+
+
   ];
 
   const ProgramTypeOptions = [
@@ -2425,48 +2428,16 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               </div>
               <div className={`${styles.formGroup1}`}>
                 <div className={styles.formItem}>
-                  <label>Fund Release:</label>
-                  <Controller
-                    name="fundRelease"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        {...field}
-                        options={fundReleaseOptions}
-                        value={
-                          fundReleaseOptions.find(
-                            (opt) => opt.value === formData.fundRelease
-                          ) || null
-                        }
-                        onChange={(opt) =>
-                          setFormData({ ...formData, fundRelease: opt.value })
-                        }
-                        placeholder="-- Select --"
-                        classNamePrefix="controllerSelect"
-                        className={styles.controllerSelect}
-                        isSearchable={true}
-                        styles={{
-                          control: (base, state) => ({
-                            ...base,
-                            borderColor: state.isFocused
-                              ? "transparent"
-                              : "black",
-                            boxShadow: "none",
-                          }),
-                          option: (base) => ({
-                            ...base,
-                            backgroundColor: undefined,
-                            color: undefined,
-                          }),
-
-                          placeholder: (base) => ({
-                            ...base,
-                            color: "gray",
-                          }),
-                        }}
-                      />
-                    )}
+                  <label>Fund Release Year:</label>
+                  <DatePicker
+                    selected={year}
+                    onChange={(date) => setYear(date)}
+                    showYearPicker
+                    dateFormat="yyyy"
+                    maxDate={new Date()}
+                    placeholderText="Choose Year"
                   />
+
                 </div>
                 <div className={styles.formItemNumber}>
                   <label>Amount(Rs):</label>
