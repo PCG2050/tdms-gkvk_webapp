@@ -29,7 +29,7 @@ import { motion } from "framer-motion";
 import projectIcon from "/src/assets/user1.gif";
 import publicationIcon from "/src/assets/newspaper1.gif";
 import nominateIcon from "/src/assets/medal1.gif";
-import shareIcon from "/src/assets/social-media1.gif";
+import shareIcon from "/src/assets/social-media2.gif";
 import serviceIcon from "/src/assets/box1.gif";
 import otherActivityIcon from "/src/assets/puzzle1.gif";
 import successIcon from "/src/assets/perseverance1.gif";
