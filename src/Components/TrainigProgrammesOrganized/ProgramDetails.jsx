@@ -21,7 +21,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   const location = useLocation();
 
   const { institute } = useContext(LoginUserContext);
- const [year, setYear] = useState();
+  const [year, setYear] = useState();
   const calculateDuration = (start, end) => {
     if (!start || !end) return "";
 
@@ -36,6 +36,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   };
 
   const TrainingModeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Hybrid", label: "Hybrid" },
     { value: "OffCampus", label: "OffCampus" },
     { value: "Offline", label: "Offline" },
@@ -45,6 +46,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const TypeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Aracicide", label: "Aracicide" },
     { value: "Biofuel", label: "Biofuel" },
     { value: "Biofertilizer", label: "Biofertilizer" },
@@ -59,7 +61,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Hybrid", label: "Hybrid" },
     { value: "Insecticide", label: "Insecticide" },
     { value: "Not Applicable", label: "Not Applicable" },
-   
+
     { value: "PD", label: "PD" },
     { value: "Paid Course", label: "Paid Course" },
     { value: "Plant", label: "Plant" },
@@ -73,12 +75,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Variety", label: "Variety" },
     { value: "Vocational", label: "Vocational" },
     { value: "Water", label: "Water" },
-     { value: "Other", label: "Other" },
+    { value: "Other", label: "Other" },
   ];
 
 
   const categoryToTypeMap = {
     meeting: [
+
       "SAC",
       "PD"
     ],
@@ -96,7 +99,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       "Herbicide",
       "Hybrid",
       "Insecticide",
-      
+
       "Plant",
       "Pesticide",
       "Seed germination",
@@ -104,19 +107,21 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       "Soil",
       "Variety",
       "Water",
-      "Other",
+
     ]
 
   }
 
   const SubTypeOptions = [
 
+    { value: "Select", label: "--Select--" },
     { value: "Regular", label: "Regular" },
     { value: "SAGY", label: "SAGY" },
     { value: "UAS", label: "UAS" },
   ];
 
   const ThematicAreaOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "AC and ABC", label: "AC and ABC" },
     { value: "Agriculture Farming Maintainance", label: "Agriculture Farming Maintainance" },
     { value: "Annual Group Meeting", label: "Annual Group Meeting " },
@@ -140,7 +145,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Organic farming (Postal)", label: "Organic Farming (Postal)" },
     { value: "Organic farming", label: "Organic Farming" },
     { value: "Orientation", label: "Orientation" },
-    
+
     { value: "Other mela's", label: "Other Mela's" },
     { value: "PGDA", label: "PGDA" },
     { value: "PGDAEM", label: "PGDAEM" },
@@ -159,6 +164,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
   const categoryToThematicMap = {
     Demonstration: [
+      "Select",
       "Method demonstration",
       "Result demonstration",
       "Skill demonstration"
@@ -166,9 +172,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
   }
 
-  const commonThematicValues = ["Other"];
+  const commonThematicValues = ["Select", "Other",];
 
   const ThemeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Agricultural Extension", label: "Agricultural Extension" },
     { value: "Agroforestry", label: "Agroforestry" },
     { value: "Capacity Building and Group Dynamics", label: "Capacity Building and Group Dynamics" },
@@ -186,7 +193,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Natural Resource Management", label: "Natural Resource Management" },
     { value: "Nutrition Security", label: "Nutrition Security" },
     { value: "Ornamental Plants", label: "Ornamental Plants" },
-    
+
     { value: "Plant Protection", label: "Plant Protection" },
     { value: "Plantation Crops", label: "Plantation Crops" },
     { value: "Problematic Soil Management", label: "Problematic Soil Management" },
@@ -202,23 +209,25 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const EventOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Breast feeding week", label: "Breast Feeding Week" },
     { value: "Environmental day", label: "Environmental Day" },
     { value: "International women's day", label: "International Women's Day" },
     { value: "Kisan day", label: "Kisan Day" },
     { value: "National nutrition week", label: "National Nutrition Week" },
-   
+
     { value: "Parthenium awareness week", label: "Parthenium Awareness Week" },
     { value: "Soil Health Day", label: "Soil Health Day" },
     { value: "Swatchhata abhiyana", label: "Swatchhata Abhiyana" },
     { value: "Women in agril day", label: "Women in Agril Day" },
     { value: "World food day", label: "World Food Day" },
     { value: "World water day", label: "World Water Day" },
-     { value: "Other", label: "Other" },
+    { value: "Other", label: "Other" },
 
   ];
 
   const collaborativeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Agriculture", label: "Agriculture" },
     { value: "Companies", label: "Companies" },
     { value: "DAH & VS", label: "DAH & VS" },
@@ -234,31 +243,34 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const CollaborativeProgramsOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "ATMA activities ", label: "Atma Activities " },
     { value: "Bhoochetana ", label: "Bhoochetana " },
     { value: "Kharif Campaigns", label: "Kharif Campaigns" },
     { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
     { value: "Line Department", label: "Line Department" },
-   
+
     { value: "Scientist", label: "Scientist" },
-     { value: "Other", label: "Other" },
+    { value: "Other", label: "Other" },
 
   ];
 
   const targetFarmersOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "FLD", label: "FLD" },
     { value: "OFT", label: "OFT" },
     { value: "Other", label: "Other" },
   ];
 
   const fieldDaysOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Crop", label: "Crop" },
     { value: "Variety", label: "Variety" },
     { value: "Technology", label: "Technology" },
     { value: "Other", label: "Other" },
   ];
   const categoryOptions = [
-
+    { value: "Select", label: "--Select--" },
     { value: "Awareness Programme", label: "Awareness Programme " },
     { value: "Brainstorming session", label: "Brainstorming Session " },
     { value: "Campaign", label: "Campaign " },
@@ -284,7 +296,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Nutri Garden", label: "Nutri Garden" },
     { value: "On Farm Testing(OFT)", label: "On Farm Testing(OFT)" },
     { value: "Orientation Programmes", label: "Orientation Programmes" },
-    
+
     { value: "seminars", label: "Seminars " },
     { value: "Short term course", label: "Short Term Course" },
     { value: "Summer Special courses", label: "Summer Special Courses" },
@@ -301,6 +313,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const blockedForAtic = [
+
     "seminars", "symposia", "TestingTrials", "Demonstration", "Walkathon", "Conclave",
     "Congress", "Campaign", "Exhibition", "Field days", "Mela's", "Group discussion",
     "Short term course", "Camps", "Summer Special courses", "Diploma courses",
@@ -314,16 +327,18 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
 
   const RegionOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "District", label: "District" },
     { value: "InterNational", label: "InterNational" },
     { value: "National", label: "National" },
-    
+
     { value: "State", label: "State" },
     { value: "Regional", label: "Regional" },
     { value: "Other", label: "Others" },
   ];
 
   const FundOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "ATARE", label: "ATARE" },
     { value: "Central / State Governament", label: "Central / State Governament" },
     { value: "Companies", label: "Companies" },
@@ -332,7 +347,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "ICAR", label: "ICAR" },
     { value: "MNC", label: "MNC" },
     { value: "NGO", label: "NGO" },
-    
+
     { value: "Private Company", label: "Private Company" },
     { value: "UAS", label: "UAS" },
     { value: "University", label: "University" },
@@ -343,9 +358,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const ParticipatedFundOptions = [
+    { value: "Select", label: "--Select--" },
 
     { value: "Fellowship", label: "Fellowship" },
-    
+
     { value: "Project", label: "Project" },
     { value: "Self", label: "Self" },
     { value: "Sponsored", label: "Sponsored" },
@@ -355,6 +371,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const StatusOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Completed", label: "Completed" },
     { value: "Ongoing", label: "Ongoing" },
     { value: "Planned", label: "Planned" },
@@ -363,6 +380,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
 
   const projectSubCategoryOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "AICRP", label: "AICRP" },
     { value: "AICRP - voluntary center", label: "AICRP - Voluntary Center" },
     { value: "Collaborative", label: "Collaborative" },
@@ -372,46 +390,47 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "ICAR", label: "ICAR" },
     { value: "ICAR-Adhoc", label: "ICAR-Adhoc" },
     { value: "ICAR-Emeritus", label: "ICAR-Emeritus" },
-   
+
     { value: "RKVY", label: "RKVY" },
     { value: "University", label: "University" },
-     { value: "Other", label: "Others" },
+    { value: "Other", label: "Others" },
 
   ];
 
 
   const sourceInfoOptions = [
-
+    { value: "Select", label: "--Select--" },
     { value: "Extension work", label: "Extension Work" },
-   
+
     { value: "Project", label: "Project" },
     { value: "Review articles", label: "Review Articles" },
     { value: "Student Research work", label: "Student Research work" },
-     { value: "Other", label: "Others" },
+    { value: "Other", label: "Others" },
 
 
 
   ];
 
   const participateOptions = [
-
+    { value: "Select", label: "--Select--" },
     { value: "Associate Leader", label: "Associate Leader" },
     { value: "Chairman", label: "Chairman" },
     { value: "Co-Chairman", label: "Co-Chairman" },
     { value: "Co-Ordinator", label: "Co-Ordinator" },
     { value: "Leader", label: "Leader" },
     { value: "Nodal Officer", label: "Nodal Officer" },
-   
+
     { value: "Presenter", label: "Presenter" },
     { value: "Rapporteur", label: "Rapporteur" },
     { value: "Resource Person", label: "Resource Person" },
     { value: "Trainee", label: "Trainee" },
-     { value: "Other", label: "Others" },
+    { value: "Other", label: "Others" },
 
 
   ];
 
   const ProgramTypeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Organized", label: "Organized" },
     { value: "Participated", label: "Participated" },
     { value: "Projects", label: "Projects" },
@@ -607,6 +626,27 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                         }
                         className={styles.formItem}
                       />
+                    </>
+                  )}
+
+                {(formData.prgrmType === "Participated" ||
+                  formData.prgrmType === "Organized") &&  (formData.category === "On Farm Testing(OFT)" ||
+                        formData.category === "FLD" || formData.category === "Nutri Garden" ||
+                        formData.category === "FFS" || formData.category === "EDP") &&(
+                    <>
+                      <div className={styles.formItem}>
+                        {/* <label>Title :</label> */}
+
+                        < label > Stage of the Crop: </label>
+                        <input
+                          type="text"
+                          value={formData?.stageOfTheCrop || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, stageOfTheCrop: e.target.value })
+                          }
+                          placeholder="Enter Stage of the Crop"
+                        />
+                      </div>
                     </>
                   )}
 
