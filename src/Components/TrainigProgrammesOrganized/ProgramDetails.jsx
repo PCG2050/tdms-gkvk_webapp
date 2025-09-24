@@ -313,15 +313,20 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const blockedForAtic = [
-
+    "On Farm Testing(OFT)", "EDP", "Nutri Garden", "TestingTrials", "FLD", "FFS",
     "seminars", "symposia", "TestingTrials", "Demonstration", "Walkathon", "Conclave",
     "Congress", "Campaign", "Exhibition", "Field days", "Mela's", "Group discussion",
     "Short term course", "Camps", "Summer Special courses", "Diploma courses",
   ];
 
   const blockedForIbtva = [
+    "On Farm Testing(OFT)", "EDP", "Nutri Garden", "TestingTrials", "FLD", "FFS",
     "symposia", "Brainstorming session", "Walkathon", "Conclave", "Campaign", "Congress", "Field days", "Certificate Courses", "Diploma courses",
     "Short term course", "Summer Special courses", "Extension Work / Activities",
+  ];
+
+  const blockedForDeuEeuNaep = [
+    "On Farm Testing(OFT)", "EDP", "Nutri Garden", "TestingTrials", "FLD", "FFS",
   ]
 
 
@@ -442,7 +447,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       ? categoryOptions.filter(opt => !blockedForAtic.includes(opt.value))
       : institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
         ? categoryOptions.filter(opt => !blockedForIbtva.includes(opt.value))
-        : categoryOptions;
+        : institute === "Extension Education Unit (EEU)"
+          ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
+          : institute === "National Agricultural Extension Project (NAEP)"
+            ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
+            : institute === "Agricultural Technology Information Centre (ATIC)"
+              ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
+              : categoryOptions;
 
 
 
@@ -495,7 +506,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
     //  const allowedFtiStuInstitutes = ["State Training Unit (STU)", "Development Extension Unit (DEU)"];
     if (institute !== "Farmers Training Institute(FTI)") {
-      const blockedValues2 = ["ICR", "NAAR - Hyderabad", "Organic farming"];
+      const blockedValues2 = ["ICR", "NAAR - Hyderabad", "Organic farming",];
 
       options = options.filter(opt => !blockedValues2.includes(opt.value));
 
@@ -630,9 +641,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   )}
 
                 {(formData.prgrmType === "Participated" ||
-                  formData.prgrmType === "Organized") &&  (formData.category === "On Farm Testing(OFT)" ||
-                        formData.category === "FLD" || formData.category === "Nutri Garden" ||
-                        formData.category === "FFS" || formData.category === "EDP") &&(
+                  formData.prgrmType === "Organized") && (formData.category === "On Farm Testing(OFT)" ||
+                    formData.category === "FLD" || formData.category === "Nutri Garden" ||
+                    formData.category === "FFS" || formData.category === "EDP") && (
                     <>
                       <div className={styles.formItem}>
                         {/* <label>Title :</label> */}
@@ -1523,52 +1534,57 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       />
                     </div>
 
-                    <div className={styles.formItem}>
-                      <label>Mode:</label>
-                      <Controller
-                        name="modeOfTraining"
-                        control={control}
-                        // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                        render={({ field }) => (
-                          <Select
-                            {...field}
-                            options={TrainingModeOptions}
-                            value={
-                              TrainingModeOptions.find(
-                                (opt) => opt.value === formData.modeOfTraining
-                              ) || null
-                            }
-                            onChange={(opt) =>
-                              setFormData({ ...formData, modeOfTraining: opt.value })
-                            }
-                            placeholder="-- Select --"
-                            classNamePrefix="controllerSelect"
-                            className={styles.controllerSelect}
-                            isSearchable={true}
-                            styles={{
-                              control: (base, state) => ({
-                                ...base,
-                                borderColor: state.isFocused
-                                  ? "transparent"
-                                  : "black",
-                                boxShadow: "none",
-                              }),
-                              option: (base) => ({
-                                ...base,
-                                backgroundColor: undefined,
-                                color: undefined,
-                              }),
+                    {((formData.category !== "On Farm Testing(OFT)" &&
+                      formData.category !== "FLD" && formData.category !== "Nutri Garden" &&
+                      formData.category !== "FFS" && formData.category !== "EDP" && formData.category !== "TestingTrials") &&
+                      <>
+                        <div className={styles.formItem}>
+                          <label>Mode:</label>
+                          <Controller
+                            name="modeOfTraining"
+                            control={control}
+                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={TrainingModeOptions}
+                                value={
+                                  TrainingModeOptions.find(
+                                    (opt) => opt.value === formData.modeOfTraining
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({ ...formData, modeOfTraining: opt.value })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
 
-                              placeholder: (base) => ({
-                                ...base,
-                                color: "gray",
-                              }),
-                            }}
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
                           />
-                        )}
-                      />
-                    </div>
-
+                        </div>
+                      </>
+                    )}
 
 
 
@@ -1670,16 +1686,20 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       }
                       className={styles.formItem}
                     />
-                    <div className={styles.formItemNumber}>
-                      <label>TP No:</label>
+                    {((formData.category !== "On Farm Testing(OFT)" &&
+                      formData.category !== "FLD" && formData.category !== "Nutri Garden" &&
+                      formData.category !== "FFS" && formData.category !== "EDP" && formData.category !== "TestingTrials") &&
+                      <div className={styles.formItemNumber}>
+                        <label>TP No:</label>
 
-                      <NumberField
-                        value={formData?.tpNo || 0}
-                        onChange={(val) => setFormData({ ...formData, tpNo: val })}
-                        min={0}
-                        step={1}
-                      />
-                    </div>
+                        <NumberField
+                          value={formData?.tpNo || 0}
+                          onChange={(val) => setFormData({ ...formData, tpNo: val })}
+                          min={0}
+                          step={1}
+                        />
+                      </div>
+                    )}
 
                     <div className={styles.formItem}>
                       <label>Location:</label>
@@ -1696,7 +1716,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
 
                     {(formData.prgrmType === "Projects" ||
-                      formData.prgrmType === "Organized") && (
+                      formData.prgrmType === "Organized") && (formData.category !== "On Farm Testing(OFT)" &&
+                        formData.category !== "FLD" && formData.category !== "Nutri Garden" &&
+                        formData.category !== "FFS" && formData.category !== "EDP" && formData.category !== "TestingTrials") && (
                         <div className={styles.formItemNumber}>
                           <label>Total Outlay(Rs):</label>
 
