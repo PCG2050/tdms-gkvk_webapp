@@ -101,6 +101,7 @@ const ParticipantDemographics = () => {
 
 
   const participantOrDealerOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Candidate / Student", label: "Candidate / Student" },
     { value: "Dealer", label: "Dealer" },
     { value: "Entrepreneurs", label: "Entrepreneurs" },

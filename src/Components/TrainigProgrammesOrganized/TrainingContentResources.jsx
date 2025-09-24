@@ -121,6 +121,7 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
   };
 
   const AidDevelopedOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "CDs", label: "CDs" },
     
     { value: "Posters", label: "Posters" },
@@ -131,12 +132,14 @@ const TrainingContentResources = ({ formData = {}, setFormData }) => {
   ];
 
   const ResourceTypeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "External", label: "External" },
     { value: "Internal", label: "Internal" },
 
   ];
 
   const ResponsibilityOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Associate Leader", label: "Associate Leader" },
     { value: "Chairman", label: "Chairman" },
     { value: "Co-Chairman", label: "Co-Chairman" },

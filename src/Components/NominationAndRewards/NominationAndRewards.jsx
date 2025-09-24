@@ -158,11 +158,13 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const NominationTypeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Awards", label: "Awards" },
     { value: "Nomination", label: "Nomination" },
   ];
 
   const NominationCategoryOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "entrepreneur", label: "Entrepreneur/SAG/FPO" },
     { value: "FarmersRecogniesd", label: "Farmers Recogniesd" },
     { value: "NonScientific", label: "Non-Scientific" },
@@ -170,17 +172,20 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const regionOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "InterNational", label: "InterNational" },
     { value: "National", label: "National" },
     { value: "State", label: "State" },
     { value: "Others", label: "Others" },
   ];
   const modeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Elected", label: "Elected" },
     { value: "Nominated", label: "Nominated" },
   ];
 
   const positionOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "AssociateEditor", label: "Associate Editor" },
     { value: "Chair", label: "Chair" },
     { value: "CoChair", label: "CoChair" },
@@ -201,6 +206,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const awardregionOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "International", label: "International" },
     { value: "National", label: "National" },
     { value: "Society", label: "Registered Society" },
@@ -210,6 +216,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const contributionOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "ArticleBookPublished", label: "Article  Book Published" },
     { value: "CertificationOfMerit", label: "Certification of Merit" },
     { value: "Extension", label: "Extension" },
@@ -225,6 +232,7 @@ const NominationAndRewards = ({ formData: initialData = {}, onSubmit }) => {
 
 
   const AwardModeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Offline", label: "Offline" },
     { value: "Online", label: "Online" },
   ];

@@ -67,6 +67,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
 
   // Dropdown Options
   const CategoryOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "AppDeveloped", label: "App Developed" },
     { value: "Consultancy", label: "Consultancy" },
     { value: "Facebook", label: "Facebook" },
@@ -92,6 +93,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const RelatedToOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "CapacityBuilding", label: "Capacity Building" },
     { value: "ExtensionActivity", label: "Extension Activity" },
     { value: "Project", label: "Project" },
@@ -100,6 +102,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const ExtensionActivityOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "AICRP", label: "AICRP" },
     { value: "AICRP - voluntary center", label: "AICRP - voluntary center" },
     { value: "Annual Group Meeting", label: "Annual Group Meeting " },
@@ -170,7 +173,9 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const ModeAndOutreachOptions = [
+    { value: "Select", label: "--Select--" },
     {
+      
       value: "total",
       label: "Group and total members / subscribers",
     },
@@ -244,6 +249,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const ParticularsOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "ExtensionPersonnel", label: "Extension Personnel" },
     { value: "Farmers", label: "Farmers" },
     { value: "Public", label: "Public" },

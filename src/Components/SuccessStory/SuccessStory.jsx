@@ -58,6 +58,7 @@ const SuccessStory = ({ formData = {}, setFormData }) => {
   ];
 
   const categoryOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Conference", label: "Conference " },
     { value: "seminars", label: "Seminars " },
     { value: "symposia", label: "Symposia " },

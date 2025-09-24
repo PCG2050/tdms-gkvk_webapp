@@ -162,8 +162,8 @@ const ExtensionLiterature = ({ formData = {}, setFormData }) => {
             {editIndex !== null ? "Edit Entry" : "Add Entry"}
           </h2>
 
-          <div className={styles.formGroupDialog}>
-            <div className={`${styles.formItem} ${styles.paddingDialog}`}>
+          <div className={styles.formGroup5}>
+            <div className={`${styles.formItem} `}>
               <label>Date:</label>
               <input
                 type="date"
