@@ -1800,16 +1800,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
                       </>
                     ))}
-                    <div className={styles.formItemNumber}>
-                      <label>TP No:</label>
-
-                      <NumberField
-                        value={formData?.tpNo || 0}
-                        onChange={(val) => setFormData({ ...formData, tpNo: val })}
-                        min={0}
-                        step={1}
-                      />
-                    </div>
+                    
                     {formData.region !== "District" && (
                       <div className={styles.formItem}>
                         <label>Location:</label>
