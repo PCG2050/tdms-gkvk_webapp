@@ -165,7 +165,7 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
 
                 if (
                   step.name === "Reports" &&
-                  (institute?.includes("Krishi Vigyan Kendra (KVK)") &&
+                  (institute?.includes("Krishi Vigyan Kendras") &&
                     (formData?.category === "On Farm Testing(OFT)" || formData?.category === "FLD"))
                 ) {
                   stepName = "Result";
