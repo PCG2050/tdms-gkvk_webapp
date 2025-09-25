@@ -5,9 +5,6 @@ import { useForm } from 'react-hook-form';
 import { Form, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { BsEye, BsEyeSlash } from "react-icons/bs";
-import axios from "axios";
-
-import styles from '/src/Styles/Login.module.css';
 import Header from '/src/Layouts/Header';
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 
@@ -60,6 +57,7 @@ const Login = () => {
         } finally {
             setLoading(false);
         }
+    };
 
     return (
         <>
