@@ -1,5 +1,4 @@
 
-
 import backgroundimg from "/src/assets/Background2.png";
 
 import styles from "/src/Styles/MainLayouts.module.css";
