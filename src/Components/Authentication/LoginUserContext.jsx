@@ -3,25 +3,25 @@ import { createContext, useState, useEffect } from "react";
 export const LoginUserContext = createContext();
 
 export const LoginUserProvider = ({ children }) => {
-  const [unitName, setUnitName] = useState(null);
+  const [institute, setInstitute] = useState(null);
 const [redirectPath, setRedirectPath] = useState("/mainLayout");
   // Load from localStorage on app start
   useEffect(() => {
-    const savedUnitName = localStorage.getItem("unitName");
-    if (savedUnitName) setUnitName(savedUnitName);
+    const savedInstitute = localStorage.getItem("selectedInstitute");
+    if (savedInstitute) setInstitute(savedInstitute);
   }, []);
 
   // Keep localStorage in sync
   useEffect(() => {
-    if (unitName) {
-      localStorage.setItem("unitName", unitName);
+    if (institute) {
+      localStorage.setItem("selectedInstitute", institute);
     } else {
-      localStorage.removeItem("unitName");
+      localStorage.removeItem("selectedInstitute");
     }
-  }, [unitName]);
+  }, [institute]);
 
   return (
-    <LoginUserContext.Provider value={{ unitName, setUnitName, redirectPath, setRedirectPath }}>
+    <LoginUserContext.Provider value={{ institute, setInstitute, redirectPath, setRedirectPath }}>
       {children}
     </LoginUserContext.Provider>
   );
