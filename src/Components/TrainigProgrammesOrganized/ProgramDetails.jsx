@@ -478,15 +478,15 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const filteredCategoryOptions =
-    institute === "Agricultural Technology Information Centre (ATIC)"
+    institute === "Agricultural Technology Information Centre"
       ? categoryOptions.filter(opt => !blockedForAtic.includes(opt.value))
-      : institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
+      : institute === "Institute of Baking Technology and Value Addition"
         ? categoryOptions.filter(opt => !blockedForIbtva.includes(opt.value))
-        : institute === "Extension Education Unit (EEU)"
+        : institute === "Extension Education Units"
           ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
-          : institute === "National Agricultural Extension Project (NAEP)"
+          : institute === "National Agriculture Extension Project"
             ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
-            : institute === "Agricultural Technology Information Centre (ATIC)"
+            : institute === "Agricultural Technology Information Centre"
               ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
               : categoryOptions;
 
@@ -517,22 +517,22 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       options = allOptions.filter(
         (opt) => !reservedValues.includes(opt.value) || commonOptions.includes(opt.value)
       );
-    }
+    } 
 
     // Filter Samethi(South) based on institute
-    if (institute !== "Staff Training Unit(STU)") {
+    if (institute !== "Staff Training Unit") {
       // options = options.filter(opt => opt.value !== "Samethi(South)");
       const blockedValues3 = ["KSDA", "EEI - Hyderabad", "Agriculture", "NGO", "Samethi(South)"];
       options = options.filter(opt => !blockedValues3.includes(opt.value));
     }
 
-    const allowedStuDeuInstitutes = ["Staff Training Unit(STU)", "Distance Education Unit(DEU)"];
+    const allowedStuDeuInstitutes = ["Staff Training Unit", "Distance Education Unit"];
     if (!allowedStuDeuInstitutes.includes(institute)) {
       const blockedValues = ["PGDAEM", "AC and ABC", "Agriculture Farming Maintainance"];
       options = options.filter(opt => !blockedValues.includes(opt.value));
     }
 
-    if (institute === "Institute of Baking Technology and Value Addition(IBT & VA)") {
+    if (institute === "Institute of Baking Technology and Value Addition") {
       const blockedValues1 = ["Agroforestry", "Farm Implements", "Natural Resource Management", "Livestock Production and Management", "Ornamental Plants", "Plant Protection", "Problematic Soil Management",
         "Production of Inputs at Site", "Tuber Crops", "Soil Health & Fertility Management",
       ];
@@ -540,7 +540,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     }
 
     //  const allowedFtiStuInstitutes = ["State Training Unit (STU)", "Development Extension Unit (DEU)"];
-    if (institute !== "Farmers Training Institute(FTI)") {
+    if (institute !== "Farmers Training Institute") {
       const blockedValues2 = ["ICR", "NAAR - Hyderabad", "Organic farming",];
 
       options = options.filter(opt => !blockedValues2.includes(opt.value));
