@@ -1,55 +1,71 @@
-import { useState } from 'react'
-import styles from '/src/Styles/Login.module.css'
+import { useState, useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { Form, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { BsEye, BsEyeSlash } from "react-icons/bs";
+import axios from "axios";
+
+import styles from '/src/Styles/Login.module.css';
 import Header from '/src/Layouts/Header';
-import { useContext } from "react";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 
 const Login = () => {
-    const { setInstitute, setRedirectPath } = useContext(LoginUserContext);
+   const { setUnitName, setRedirectPath } = useContext(LoginUserContext);
 
     const { register, handleSubmit, formState: { errors } } = useForm({ mode: "onChange" });
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
 
+    const onSubmit = async (data) => {
+        const email  = data.email.trim();
+        const password  = data.password;
+        setLoading(true);
 
-    const users = [
-        { email: "abc@fti.com", mobileNumber: "9876543210", password: "654321", institute: "Farmers Training Institute(FTI)", redirectPath: "/mainLayout" },
-        { email: "abc@ibtva.com", mobileNumber: "9123456780", password: "654321", institute: "Institute of Baking Technology and Value Addition(IBT & VA)", redirectPath: "/mainLayout" },
-        { email: "abc@kvk.com", mobileNumber: "9000000001", password: "654321", institute: "Krishi Vigyan Kendra (KVK)", redirectPath: "/mainLayout" },
-        { email: "abc@stu.com", mobileNumber: "9000000002", password: "654321", institute: "Staff Training Unit(STU)", redirectPath: "/mainLayout" },
-        { email: "abc@eeu.com", mobileNumber: "9000000003", password: "654321", institute: "Extension Education Unit (EEU)", redirectPath: "/mainLayout" },
-        { email: "abc@naep.com", mobileNumber: "9000000004", password: "654321", institute: "National Agricultural Extension Project (NAEP)", redirectPath: "/mainLayout" },
-        { email: "abc@atic.com", mobileNumber: "9000000005", password: "654321", institute: "Agricultural Technology Information Centre (ATIC)", redirectPath: "/mainLayout" },
-        { email: "abc@fiu.com", mobileNumber: "9000000006", password: "654321", institute: "Farm Information Unit(FIU)", redirectPath: "/fiuMain" },
-        { email: "abc@asm.com", mobileNumber: "9000000007", password: "654321", institute: "Agricultural Science Museum(ASM)", redirectPath: "/asmMain" },
-        { email: "abc@deu.com", mobileNumber: "9000000008", password: "654321", institute: "Distance Education Unit(DEU)", redirectPath: "/mainLayout" },
-    ];
+        try {
 
+            const response = await axios.post(
+                "https://gkvk-qaenv.azurewebsites.net/api/Auth/trainer-login",
+                JSON.stringify({
+                    email: email ,
+                    password: password 
+                }),
+                {
+                    headers: {
+                        "Content-Type": "application/json",   // 👈 required
+                        "Accept": "application/json"
+                    }
+                }
+            );
 
-    const onSubmit = (data) => {
-        const input = data.email.trim();
-        const enteredPassword = data.password;
+            // Example response: { token, user: { name, institute, redirectPath } }
+            const responseData = response.data;
+            const token = responseData.token;
+            // Save token if backend provides
+            localStorage.setItem("token", token);
 
-        // ✅ Find the actual user instead of just true/false
-        const foundUser = users.find(
-            (u) =>
-                (u.email === input || u.mobileNumber === input) &&
-                u.password === enteredPassword
-        );
+            // Update context
+            const firstUnitName = responseData.unitLocationDetails?.[0]?.unitName || "";
+            setUnitName(firstUnitName);
+            localStorage.setItem("unitName", firstUnitName);
 
-        if (foundUser) {
-            setInstitute(foundUser.institute);  // ✅ update context + localStorage
-            setRedirectPath(foundUser.redirectPath); // e.g., "/fiuMain", "/asmMain", "/mainLayout"
-            navigate(foundUser.redirectPath);           // ✅ go to main layout
-        } else {
+            const redirectPath = responseData.redirectPath || "/mainLayout";
+            setRedirectPath(redirectPath);
+
+            // Navigate
+            navigate(redirectPath);
+            // console.log("Login response:", responseData);
+        } catch (error) {
+            console.error(error);
             alert("Invalid email/mobile or password");
+        } finally {
+            setLoading(false);
         }
-    };
 
+        console.log("Sending:", { email: input, password: enteredPassword });
+
+
+    };
 
     return (
         <>
@@ -103,8 +119,12 @@ const Login = () => {
 
                             {/* Submit */}
                             <div className={styles.buttons}>
-                                <Button className={styles.submitButton} type="submit">
-                                    Login
+                                <Button
+                                    className={styles.submitButton}
+                                    type="submit"
+                                    disabled={loading}
+                                >
+                                    {loading ? "Logging in..." : "Login"}
                                 </Button>
                             </div>
                         </Form>

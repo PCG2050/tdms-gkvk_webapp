@@ -437,6 +437,41 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
   ];
 
+  const DistrictOptions = [
+    { value: "Select", label: "--Select--" },
+    { value: "Bagalkote", label: "Bagalkote" },
+    { value: "Ballari", label: "Ballari" },
+    { value: "Belagavi", label: "Belagavi" },
+    { value: "Bengaluru Rural", label: "Bengaluru Rural" },
+    { value: "Bengaluru Urban", label: "Bengaluru Urban" },
+    { value: "Bidar", label: "Bidar" },
+    { value: "Chamarajanagar", label: "Chamarajanagar" },
+    { value: "Chikkaballapur", label: "Chikkaballapur" },
+    { value: "Chikkamagaluru", label: "Chikkamagaluru" },
+    { value: "Chitradurga", label: "Chitradurga" },
+    { value: "Dakshina Kannada", label: "Dakshina Kannada" },
+    { value: "Davanagere", label: "Davanagere" },
+    { value: "Dharwad", label: "Dharwad" },
+    { value: "Gadag", label: "Gadag" },
+    { value: "Hassan", label: "Hassan" },
+    { value: "Kalaburagi", label: "Kalaburagi" },
+    { value: "Kolar", label: "Kolar" },
+    { value: "Kodagu", label: "Kodagu" },
+    { value: "Koppal", label: "Koppal" },
+    { value: "Mandya", label: "Mandya" },
+    { value: "Mysuru", label: "Mysuru" },
+    { value: "Ramanagara", label: "Ramanagara" },
+    { value: "Raichur", label: "Raichur" },
+    { value: "Shivamogga", label: "Shivamogga" },
+    { value: "Tumakuru", label: "Tumakuru" },
+    { value: "Udupi", label: "Udupi" },
+    { value: "Uttara Kannada", label: "Uttara Kannada" },
+    { value: "Vijayanagara", label: "Vijayanagara" },
+    { value: "Yadgir", label: "Yadgir" },
+     { value: "Other", label: "Other" },
+
+  ];
+
   const filteredCategoryOptions =
     institute === "Agricultural Technology Information Centre (ATIC)"
       ? categoryOptions.filter(opt => !blockedForAtic.includes(opt.value))
@@ -630,9 +665,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                   )}
 
                 {(formData.prgrmType === "Participated" ||
-                  formData.prgrmType === "Organized") &&  (formData.category === "On Farm Testing(OFT)" ||
-                        formData.category === "FLD" || formData.category === "Nutri Garden" ||
-                        formData.category === "FFS" || formData.category === "EDP") &&(
+                  formData.prgrmType === "Organized") && (formData.category === "On Farm Testing(OFT)" ||
+                    formData.category === "FLD" || formData.category === "Nutri Garden" ||
+                    formData.category === "FFS" || formData.category === "EDP") && (
                     <>
                       <div className={styles.formItem}>
                         {/* <label>Title :</label> */}
@@ -1670,6 +1705,70 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       }
                       className={styles.formItem}
                     />
+
+                    {(formData.region === "District" && (
+                      <>
+                        <div className={styles.formItem}>
+                          <label>District:</label>
+                          <Controller
+                            name="district"
+                            control={control}
+                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={DistrictOptions}
+                                value={
+                                  DistrictOptions.find(
+                                    (opt) => opt.value === formData.district
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({ ...formData, district: opt.value })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
+
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
+                          />
+                        </div>
+
+                        <OtherTextField
+                          watchValue={formData.district}
+                          expectedValue="Other"
+                          register={register}
+                          name="otherDistrict"
+                          label="Other Location"
+                          value={formData?.otherDistrict || ""}
+                          onChange={(val) =>
+                            setFormData({ ...formData, otherDistrict: val })
+                          }
+                          className={styles.formItem}
+                        />
+
+                      </>
+                    ))}
                     <div className={styles.formItemNumber}>
                       <label>TP No:</label>
 
@@ -1680,18 +1779,19 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                         step={1}
                       />
                     </div>
-
-                    <div className={styles.formItem}>
-                      <label>Location:</label>
-                      <input
-                        type="text"
-                        placeholder="Enter Location"
-                        value={formData?.location || ""}
-                        onChange={(e) =>
-                          setFormData({ ...formData, location: e.target.value })
-                        }
-                      />
-                    </div>
+                    {formData.region !== "District" && (
+                      <div className={styles.formItem}>
+                        <label>Location:</label>
+                        <input
+                          type="text"
+                          placeholder="Enter Location"
+                          value={formData?.location || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, location: e.target.value })
+                          }
+                        />
+                      </div>
+                    )}
 
 
 

@@ -13,6 +13,7 @@
     "@fortawesome/fontawesome-svg-core": "^7.0.0",
     "@fortawesome/free-solid-svg-icons": "^7.0.0",
     "@fortawesome/react-fontawesome": "^0.2.3",
+    "axios": "^1.12.2",
     "bootstrap": "^5.3.8",
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
