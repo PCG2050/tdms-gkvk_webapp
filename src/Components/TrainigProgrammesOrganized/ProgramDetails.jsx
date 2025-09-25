@@ -13,13 +13,15 @@ import TextField from "../../Layouts/TextField";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 import { useContext } from "react";
 import UploadVideo from "../../Layouts/UploadVideo";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 
 const ProgramDetails = ({ formData = {}, setFormData }) => {
   const { control, register, watch } = useForm();
   const location = useLocation();
 
   const { institute } = useContext(LoginUserContext);
-
+  const [year, setYear] = useState();
   const calculateDuration = (start, end) => {
     if (!start || !end) return "";
 
@@ -34,6 +36,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   };
 
   const TrainingModeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Hybrid", label: "Hybrid" },
     { value: "OffCampus", label: "OffCampus" },
     { value: "Offline", label: "Offline" },
@@ -43,6 +46,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const TypeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Aracicide", label: "Aracicide" },
     { value: "Biofuel", label: "Biofuel" },
     { value: "Biofertilizer", label: "Biofertilizer" },
@@ -57,7 +61,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Hybrid", label: "Hybrid" },
     { value: "Insecticide", label: "Insecticide" },
     { value: "Not Applicable", label: "Not Applicable" },
-    { value: "Other", label: "Other" },
+
     { value: "PD", label: "PD" },
     { value: "Paid Course", label: "Paid Course" },
     { value: "Plant", label: "Plant" },
@@ -71,11 +75,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Variety", label: "Variety" },
     { value: "Vocational", label: "Vocational" },
     { value: "Water", label: "Water" },
+    { value: "Other", label: "Other" },
   ];
 
 
   const categoryToTypeMap = {
     meeting: [
+
       "SAC",
       "PD"
     ],
@@ -93,7 +99,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       "Herbicide",
       "Hybrid",
       "Insecticide",
-      "Other",
+
       "Plant",
       "Pesticide",
       "Seed germination",
@@ -101,17 +107,21 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       "Soil",
       "Variety",
       "Water",
+
     ]
 
   }
 
   const SubTypeOptions = [
-    { value: "UAS", label: "UAS" },
-    { value: "SAGY", label: "SAGY" },
+
+    { value: "Select", label: "--Select--" },
     { value: "Regular", label: "Regular" },
+    { value: "SAGY", label: "SAGY" },
+    { value: "UAS", label: "UAS" },
   ];
 
   const ThematicAreaOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "AC and ABC", label: "AC and ABC" },
     { value: "Agriculture Farming Maintainance", label: "Agriculture Farming Maintainance" },
     { value: "Annual Group Meeting", label: "Annual Group Meeting " },
@@ -135,7 +145,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Organic farming (Postal)", label: "Organic Farming (Postal)" },
     { value: "Organic farming", label: "Organic Farming" },
     { value: "Orientation", label: "Orientation" },
-    { value: "Other", label: "Other" },
+
     { value: "Other mela's", label: "Other Mela's" },
     { value: "PGDA", label: "PGDA" },
     { value: "PGDAEM", label: "PGDAEM" },
@@ -146,6 +156,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Soil health", label: "Soil Health" },
     { value: "STRY", label: "STRY" },
     { value: "Village Adoptive Program", label: "Village Adoptive Program" },
+    { value: "Other", label: "Other" },
 
 
 
@@ -153,6 +164,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
   const categoryToThematicMap = {
     Demonstration: [
+      "Select",
       "Method demonstration",
       "Result demonstration",
       "Skill demonstration"
@@ -160,9 +172,10 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
   }
 
-  const commonThematicValues = ["Other"];
+  const commonThematicValues = ["Select", "Other",];
 
   const ThemeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Agricultural Extension", label: "Agricultural Extension" },
     { value: "Agroforestry", label: "Agroforestry" },
     { value: "Capacity Building and Group Dynamics", label: "Capacity Building and Group Dynamics" },
@@ -180,7 +193,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Natural Resource Management", label: "Natural Resource Management" },
     { value: "Nutrition Security", label: "Nutrition Security" },
     { value: "Ornamental Plants", label: "Ornamental Plants" },
-    { value: "Other", label: "Other" },
+
     { value: "Plant Protection", label: "Plant Protection" },
     { value: "Plantation Crops", label: "Plantation Crops" },
     { value: "Problematic Soil Management", label: "Problematic Soil Management" },
@@ -191,26 +204,30 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Tuber Crops", label: "Tuber Crops" },
     { value: "Vegetable Crops", label: "Vegetable Crops" },
     { value: "Women Empowerment", label: "Women Empowerment" },
+    { value: "Other", label: "Other" },
 
   ];
 
   const EventOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Breast feeding week", label: "Breast Feeding Week" },
     { value: "Environmental day", label: "Environmental Day" },
     { value: "International women's day", label: "International Women's Day" },
     { value: "Kisan day", label: "Kisan Day" },
     { value: "National nutrition week", label: "National Nutrition Week" },
-    { value: "Other", label: "Other" },
+
     { value: "Parthenium awareness week", label: "Parthenium Awareness Week" },
     { value: "Soil Health Day", label: "Soil Health Day" },
     { value: "Swatchhata abhiyana", label: "Swatchhata Abhiyana" },
     { value: "Women in agril day", label: "Women in Agril Day" },
     { value: "World food day", label: "World Food Day" },
     { value: "World water day", label: "World Water Day" },
+    { value: "Other", label: "Other" },
 
   ];
 
   const collaborativeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Agriculture", label: "Agriculture" },
     { value: "Companies", label: "Companies" },
     { value: "DAH & VS", label: "DAH & VS" },
@@ -226,29 +243,34 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
   ];
 
   const CollaborativeProgramsOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "ATMA activities ", label: "Atma Activities " },
     { value: "Bhoochetana ", label: "Bhoochetana " },
     { value: "Kharif Campaigns", label: "Kharif Campaigns" },
     { value: "Krishi Abhiyan", label: "Krishi Abhiyan" },
     { value: "Line Department", label: "Line Department" },
+
     { value: "Scientist", label: "Scientist" },
     { value: "Other", label: "Other" },
+
   ];
 
   const targetFarmersOptions = [
-    { value: "OFT", label: "OFT" },
+    { value: "Select", label: "--Select--" },
     { value: "FLD", label: "FLD" },
+    { value: "OFT", label: "OFT" },
     { value: "Other", label: "Other" },
   ];
 
   const fieldDaysOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Crop", label: "Crop" },
     { value: "Variety", label: "Variety" },
     { value: "Technology", label: "Technology" },
     { value: "Other", label: "Other" },
   ];
   const categoryOptions = [
-
+    { value: "Select", label: "--Select--" },
     { value: "Awareness Programme", label: "Awareness Programme " },
     { value: "Brainstorming session", label: "Brainstorming Session " },
     { value: "Campaign", label: "Campaign " },
@@ -274,7 +296,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Nutri Garden", label: "Nutri Garden" },
     { value: "On Farm Testing(OFT)", label: "On Farm Testing(OFT)" },
     { value: "Orientation Programmes", label: "Orientation Programmes" },
-    { value: "Other", label: "Other" },
+
     { value: "seminars", label: "Seminars " },
     { value: "Short term course", label: "Short Term Course" },
     { value: "Summer Special courses", label: "Summer Special Courses" },
@@ -286,32 +308,42 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Walkathon", label: "Walkathon " },
     { value: "winter school", label: "Winter School " },
     { value: "Workshops", label: "Workshops " },
+    { value: "Other", label: "Other" },
 
   ];
 
   const blockedForAtic = [
+    "On Farm Testing(OFT)", "EDP", "Nutri Garden", "TestingTrials", "FLD", "FFS",
     "seminars", "symposia", "TestingTrials", "Demonstration", "Walkathon", "Conclave",
     "Congress", "Campaign", "Exhibition", "Field days", "Mela's", "Group discussion",
     "Short term course", "Camps", "Summer Special courses", "Diploma courses",
   ];
 
   const blockedForIbtva = [
+    "On Farm Testing(OFT)", "EDP", "Nutri Garden", "TestingTrials", "FLD", "FFS",
     "symposia", "Brainstorming session", "Walkathon", "Conclave", "Campaign", "Congress", "Field days", "Certificate Courses", "Diploma courses",
     "Short term course", "Summer Special courses", "Extension Work / Activities",
+  ];
+
+  const blockedForDeuEeuNaep = [
+    "On Farm Testing(OFT)", "EDP", "Nutri Garden", "TestingTrials", "FLD", "FFS",
   ]
 
 
 
   const RegionOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "District", label: "District" },
     { value: "InterNational", label: "InterNational" },
     { value: "National", label: "National" },
-    { value: "Other", label: "Others" },
+
     { value: "State", label: "State" },
     { value: "Regional", label: "Regional" },
+    { value: "Other", label: "Others" },
   ];
 
   const FundOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "ATARE", label: "ATARE" },
     { value: "Central / State Governament", label: "Central / State Governament" },
     { value: "Companies", label: "Companies" },
@@ -320,85 +352,128 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "ICAR", label: "ICAR" },
     { value: "MNC", label: "MNC" },
     { value: "NGO", label: "NGO" },
-    { value: "Other", label: "Other" },
+
     { value: "Private Company", label: "Private Company" },
     { value: "UAS", label: "UAS" },
     { value: "University", label: "University" },
+    { value: "Other", label: "Other" },
 
 
 
   ];
 
   const ParticipatedFundOptions = [
-    { value: "Project", label: "Project" },
+    { value: "Select", label: "--Select--" },
+
     { value: "Fellowship", label: "Fellowship" },
+
+    { value: "Project", label: "Project" },
     { value: "Self", label: "Self" },
     { value: "Sponsored", label: "Sponsored" },
     { value: "Travel Grants", label: "Travel Grants" },
     { value: "Other", label: "Other" },
+
   ];
 
   const StatusOptions = [
+    { value: "Select", label: "--Select--" },
+    { value: "Completed", label: "Completed" },
     { value: "Ongoing", label: "Ongoing" },
     { value: "Planned", label: "Planned" },
-    { value: "Completed", label: "Completed" },
+
   ];
 
-  const fundReleaseOptions = [
-    { value: "1", label: "1" },
-    { value: "2", label: "2" },
-    { value: "3", label: "3" },
-    { value: "4", label: "4" },
-    { value: "5", label: "5" },
-    { value: "6", label: "6" },
-    { value: "7", label: "7" },
-    { value: "8", label: "8" },
-    { value: "9", label: "9" },
-    { value: "10", label: "10" },
-  ];
 
   const projectSubCategoryOptions = [
+    { value: "Select", label: "--Select--" },
+    { value: "AICRP", label: "AICRP" },
+    { value: "AICRP - voluntary center", label: "AICRP - Voluntary Center" },
+    { value: "Collaborative", label: "Collaborative" },
+    { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "GOI", label: "GOI" },
     { value: "GOK", label: "GOK" },
-    { value: "Collaborative", label: "Collaborative" },
-    { value: "RKVY", label: "RKVY" },
     { value: "ICAR", label: "ICAR" },
     { value: "ICAR-Adhoc", label: "ICAR-Adhoc" },
     { value: "ICAR-Emeritus", label: "ICAR-Emeritus" },
-    { value: "AICRP", label: "AICRP" },
-    { value: "AICRP - voluntary center", label: "AICRP - Voluntary Center" },
+
+    { value: "RKVY", label: "RKVY" },
     { value: "University", label: "University" },
-    { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "Other", label: "Others" },
+
   ];
 
 
   const sourceInfoOptions = [
-    { value: "Project", label: "Project" },
-    { value: "Student Research work", label: "Student Research work" },
-    { value: "Review articles", label: "Review Articles" },
+    { value: "Select", label: "--Select--" },
     { value: "Extension work", label: "Extension Work" },
+
+    { value: "Project", label: "Project" },
+    { value: "Review articles", label: "Review Articles" },
+    { value: "Student Research work", label: "Student Research work" },
     { value: "Other", label: "Others" },
+
+
+
   ];
 
   const participateOptions = [
-    { value: "Leader", label: "Leader" },
+    { value: "Select", label: "--Select--" },
     { value: "Associate Leader", label: "Associate Leader" },
-    { value: "Co-Ordinator", label: "Co-Ordinator" },
-    { value: "Nodal Officer", label: "Nodal Officer" },
-    { value: "Resource Person", label: "Resource Person" },
     { value: "Chairman", label: "Chairman" },
     { value: "Co-Chairman", label: "Co-Chairman" },
+    { value: "Co-Ordinator", label: "Co-Ordinator" },
+    { value: "Leader", label: "Leader" },
+    { value: "Nodal Officer", label: "Nodal Officer" },
+
     { value: "Presenter", label: "Presenter" },
     { value: "Rapporteur", label: "Rapporteur" },
+    { value: "Resource Person", label: "Resource Person" },
     { value: "Trainee", label: "Trainee" },
     { value: "Other", label: "Others" },
+
+
   ];
 
   const ProgramTypeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Organized", label: "Organized" },
     { value: "Participated", label: "Participated" },
     { value: "Projects", label: "Projects" },
+
+  ];
+
+  const DistrictOptions = [
+    { value: "Select", label: "--Select--" },
+    { value: "Bagalkote", label: "Bagalkote" },
+    { value: "Ballari", label: "Ballari" },
+    { value: "Belagavi", label: "Belagavi" },
+    { value: "Bengaluru Rural", label: "Bengaluru Rural" },
+    { value: "Bengaluru Urban", label: "Bengaluru Urban" },
+    { value: "Bidar", label: "Bidar" },
+    { value: "Chamarajanagar", label: "Chamarajanagar" },
+    { value: "Chikkaballapur", label: "Chikkaballapur" },
+    { value: "Chikkamagaluru", label: "Chikkamagaluru" },
+    { value: "Chitradurga", label: "Chitradurga" },
+    { value: "Dakshina Kannada", label: "Dakshina Kannada" },
+    { value: "Davanagere", label: "Davanagere" },
+    { value: "Dharwad", label: "Dharwad" },
+    { value: "Gadag", label: "Gadag" },
+    { value: "Hassan", label: "Hassan" },
+    { value: "Kalaburagi", label: "Kalaburagi" },
+    { value: "Kolar", label: "Kolar" },
+    { value: "Kodagu", label: "Kodagu" },
+    { value: "Koppal", label: "Koppal" },
+    { value: "Mandya", label: "Mandya" },
+    { value: "Mysuru", label: "Mysuru" },
+    { value: "Ramanagara", label: "Ramanagara" },
+    { value: "Raichur", label: "Raichur" },
+    { value: "Shivamogga", label: "Shivamogga" },
+    { value: "Tumakuru", label: "Tumakuru" },
+    { value: "Udupi", label: "Udupi" },
+    { value: "Uttara Kannada", label: "Uttara Kannada" },
+    { value: "Vijayanagara", label: "Vijayanagara" },
+    { value: "Yadgir", label: "Yadgir" },
+    { value: "Other", label: "Other" },
 
   ];
 
@@ -407,7 +482,13 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       ? categoryOptions.filter(opt => !blockedForAtic.includes(opt.value))
       : institute === "Institute of Baking Technology and Value Addition(IBT & VA)"
         ? categoryOptions.filter(opt => !blockedForIbtva.includes(opt.value))
-        : categoryOptions;
+        : institute === "Extension Education Unit (EEU)"
+          ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
+          : institute === "National Agricultural Extension Project (NAEP)"
+            ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
+            : institute === "Agricultural Technology Information Centre (ATIC)"
+              ? categoryOptions.filter(opt => !blockedForDeuEeuNaep.includes(opt.value))
+              : categoryOptions;
 
 
 
@@ -460,7 +541,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
 
     //  const allowedFtiStuInstitutes = ["State Training Unit (STU)", "Development Extension Unit (DEU)"];
     if (institute !== "Farmers Training Institute(FTI)") {
-      const blockedValues2 = ["ICR", "NAAR - Hyderabad", "Organic farming"];
+      const blockedValues2 = ["ICR", "NAAR - Hyderabad", "Organic farming",];
 
       options = options.filter(opt => !blockedValues2.includes(opt.value));
 
@@ -591,6 +672,27 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                         }
                         className={styles.formItem}
                       />
+                    </>
+                  )}
+
+                {(formData.prgrmType === "Participated" ||
+                  formData.prgrmType === "Organized") && (formData.category === "On Farm Testing(OFT)" ||
+                    formData.category === "FLD" || formData.category === "Nutri Garden" ||
+                    formData.category === "FFS" || formData.category === "EDP") && (
+                    <>
+                      <div className={styles.formItem}>
+                        {/* <label>Title :</label> */}
+
+                        < label > Stage of the Crop: </label>
+                        <input
+                          type="text"
+                          value={formData?.stageOfTheCrop || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, stageOfTheCrop: e.target.value })
+                          }
+                          placeholder="Enter Stage of the Crop"
+                        />
+                      </div>
                     </>
                   )}
 
@@ -1467,52 +1569,57 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       />
                     </div>
 
-                    <div className={styles.formItem}>
-                      <label>Mode:</label>
-                      <Controller
-                        name="modeOfTraining"
-                        control={control}
-                        // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
-                        render={({ field }) => (
-                          <Select
-                            {...field}
-                            options={TrainingModeOptions}
-                            value={
-                              TrainingModeOptions.find(
-                                (opt) => opt.value === formData.modeOfTraining
-                              ) || null
-                            }
-                            onChange={(opt) =>
-                              setFormData({ ...formData, modeOfTraining: opt.value })
-                            }
-                            placeholder="-- Select --"
-                            classNamePrefix="controllerSelect"
-                            className={styles.controllerSelect}
-                            isSearchable={true}
-                            styles={{
-                              control: (base, state) => ({
-                                ...base,
-                                borderColor: state.isFocused
-                                  ? "transparent"
-                                  : "black",
-                                boxShadow: "none",
-                              }),
-                              option: (base) => ({
-                                ...base,
-                                backgroundColor: undefined,
-                                color: undefined,
-                              }),
+                    {((formData.category !== "On Farm Testing(OFT)" &&
+                      formData.category !== "FLD" && formData.category !== "Nutri Garden" &&
+                      formData.category !== "FFS" && formData.category !== "EDP" && formData.category !== "TestingTrials") &&
+                      <>
+                        <div className={styles.formItem}>
+                          <label>Mode:</label>
+                          <Controller
+                            name="modeOfTraining"
+                            control={control}
+                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={TrainingModeOptions}
+                                value={
+                                  TrainingModeOptions.find(
+                                    (opt) => opt.value === formData.modeOfTraining
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({ ...formData, modeOfTraining: opt.value })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
 
-                              placeholder: (base) => ({
-                                ...base,
-                                color: "gray",
-                              }),
-                            }}
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
                           />
-                        )}
-                      />
-                    </div>
-
+                        </div>
+                      </>
+                    )}
 
 
 
@@ -1614,33 +1721,106 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                       }
                       className={styles.formItem}
                     />
-                    <div className={styles.formItemNumber}>
-                      <label>TP No:</label>
+                    {((formData.category !== "On Farm Testing(OFT)" &&
+                      formData.category !== "FLD" && formData.category !== "Nutri Garden" &&
+                      formData.category !== "FFS" && formData.category !== "EDP" && formData.category !== "TestingTrials") &&
+                      <div className={styles.formItemNumber}>
+                        <label>TP No:</label>
 
-                      <NumberField
-                        value={formData?.tpNo || 0}
-                        onChange={(val) => setFormData({ ...formData, tpNo: val })}
-                        min={0}
-                        step={1}
-                      />
-                    </div>
+                        <NumberField
+                          value={formData?.tpNo || 0}
+                          onChange={(val) => setFormData({ ...formData, tpNo: val })}
+                          min={0}
+                          step={1}
+                        />
+                      </div>
+                    )}
 
-                    <div className={styles.formItem}>
-                      <label>Location:</label>
-                      <input
-                        type="text"
-                        placeholder="Enter Location"
-                        value={formData?.location || ""}
-                        onChange={(e) =>
-                          setFormData({ ...formData, location: e.target.value })
-                        }
-                      />
-                    </div>
+
+                    {(formData.region === "District" && (
+                      <>
+                        <div className={styles.formItem}>
+                          <label>District:</label>
+                          <Controller
+                            name="district"
+                            control={control}
+                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={DistrictOptions}
+                                value={
+                                  DistrictOptions.find(
+                                    (opt) => opt.value === formData.district
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({ ...formData, district: opt.value })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
+
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
+                          />
+                        </div>
+
+                        <OtherTextField
+                          watchValue={formData.district}
+                          expectedValue="Other"
+                          register={register}
+                          name="otherDistrict"
+                          label="Other Location"
+                          value={formData?.otherDistrict || ""}
+                          onChange={(val) =>
+                            setFormData({ ...formData, otherDistrict: val })
+                          }
+                          className={styles.formItem}
+                        />
+
+                      </>
+                    ))}
+                    
+                    {formData.region !== "District" && (
+                      <div className={styles.formItem}>
+                        <label>Location:</label>
+                        <input
+                          type="text"
+                          placeholder="Enter Location"
+                          value={formData?.location || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, location: e.target.value })
+                          }
+                        />
+                      </div>
+                    )}
 
 
 
                     {(formData.prgrmType === "Projects" ||
-                      formData.prgrmType === "Organized") && (
+                      formData.prgrmType === "Organized") && (formData.category !== "On Farm Testing(OFT)" &&
+                        formData.category !== "FLD" && formData.category !== "Nutri Garden" &&
+                        formData.category !== "FFS" && formData.category !== "EDP" && formData.category !== "TestingTrials") && (
                         <div className={styles.formItemNumber}>
                           <label>Total Outlay(Rs):</label>
 
@@ -1965,17 +2145,83 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     />
 
 
-                    <div className={styles.formItem}>
-                      <label>Location:</label>
-                      <input
-                        type="text"
-                        placeholder="Enter Location"
-                        value={formData?.location || ""}
-                        onChange={(e) =>
-                          setFormData({ ...formData, location: e.target.value })
-                        }
-                      />
-                    </div>
+                    {(formData.region === "District" && (
+                      <>
+                        <div className={styles.formItem}>
+                          <label>District:</label>
+                          <Controller
+                            name="district"
+                            control={control}
+                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={DistrictOptions}
+                                value={
+                                  DistrictOptions.find(
+                                    (opt) => opt.value === formData.district
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({ ...formData, district: opt.value })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
+
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
+                          />
+                        </div>
+
+                        <OtherTextField
+                          watchValue={formData.district}
+                          expectedValue="Other"
+                          register={register}
+                          name="otherDistrict"
+                          label="Other Location"
+                          value={formData?.otherDistrict || ""}
+                          onChange={(val) =>
+                            setFormData({ ...formData, otherDistrict: val })
+                          }
+                          className={styles.formItem}
+                        />
+
+                      </>
+                    ))}
+
+                    {(formData.region !== "District" && 
+                      <div className={styles.formItem}>
+                        <label>Location:</label>
+                        <input
+                          type="text"
+                          placeholder="Enter Location"
+                          value={formData?.location || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, location: e.target.value })
+                          }
+                        />
+                      </div>
+                    )}
 
                   </>
 
@@ -2425,48 +2671,16 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
               </div>
               <div className={`${styles.formGroup1}`}>
                 <div className={styles.formItem}>
-                  <label>Fund Release:</label>
-                  <Controller
-                    name="fundRelease"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        {...field}
-                        options={fundReleaseOptions}
-                        value={
-                          fundReleaseOptions.find(
-                            (opt) => opt.value === formData.fundRelease
-                          ) || null
-                        }
-                        onChange={(opt) =>
-                          setFormData({ ...formData, fundRelease: opt.value })
-                        }
-                        placeholder="-- Select --"
-                        classNamePrefix="controllerSelect"
-                        className={styles.controllerSelect}
-                        isSearchable={true}
-                        styles={{
-                          control: (base, state) => ({
-                            ...base,
-                            borderColor: state.isFocused
-                              ? "transparent"
-                              : "black",
-                            boxShadow: "none",
-                          }),
-                          option: (base) => ({
-                            ...base,
-                            backgroundColor: undefined,
-                            color: undefined,
-                          }),
-
-                          placeholder: (base) => ({
-                            ...base,
-                            color: "gray",
-                          }),
-                        }}
-                      />
-                    )}
+                  <label>Fund Release Year:</label>
+                  <DatePicker
+                    selected={year}
+                    onChange={(date) => setYear(date)}
+                    showYearPicker
+                    dateFormat="yyyy"
+                    maxDate={new Date()}
+                    placeholderText="Choose Year"
                   />
+
                 </div>
                 <div className={styles.formItemNumber}>
                   <label>Amount(Rs):</label>

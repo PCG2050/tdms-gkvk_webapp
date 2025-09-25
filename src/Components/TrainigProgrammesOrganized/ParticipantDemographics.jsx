@@ -101,60 +101,25 @@ const ParticipantDemographics = () => {
 
 
   const participantOrDealerOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Candidate / Student", label: "Candidate / Student" },
     { value: "Dealer", label: "Dealer" },
     { value: "Entrepreneurs", label: "Entrepreneurs" },
     { value: "Extension Personnel", label: "Extension Personnel" },
     { value: "Farmer", label: "Farmer" },
     { value: "Line Departments / Extension Functionaries", label: "Line Departments / Extension Functionaries" },
-    { value: "Other", label: "Others" },
+   
     { value: "Rural Youths", label: "Rural Youths" },
     { value: "Scientist", label: "Scientist" },
     { value: "Women", label: "Women" },
+     { value: "Other", label: "Others" },
 
   ];
 
   return (
     <>
       <div className={`${styles.borderFields} ${styles.tabContent}`}>
-        {/* <div className={styles.formItem}>
-          {" "}
-          <label>Type:</label>{" "}
-          <Controller
-            name="typemode"
-            control={control}
-            render={({ field }) => (
-              <Select
-                {...field}
-                options={TypeOptions}
-                value={
-                  TypeOptions.find((opt) => opt.value === formData.typemode) ||
-                  null
-                }
-                onChange={(opt) =>
-                  setFormData({ ...formData, typemode: opt.value })
-                }
-                placeholder="-- Select --"
-                classNamePrefix="controllerSelect2"
-                className={styles.controllerSelect2}
-                isSearchable={true}
-                styles={{
-                  control: (base, state) => ({
-                    ...base,
-                    borderColor: state.isFocused ? "transparent" : "black",
-                    boxShadow: "none",
-                  }),
-                  option: (base) => ({
-                    ...base,
-                    backgroundColor: undefined,
-                    color: undefined,
-                  }),
-                  placeholder: (base) => ({ ...base, color: "gray" }),
-                }}
-              />
-            )}
-          />{" "}
-        </div> */}
+       
 
         <div className={styles.formGroup5}>
           <div className={styles.formItem5Label}>

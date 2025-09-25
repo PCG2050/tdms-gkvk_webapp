@@ -59,7 +59,8 @@ const Header = ({ style = {} }) => {
   };
 
 
-  const hideHomeIcon = location.pathname === "/" ;
+  const hideHomeIcon = location.pathname === "/"  || location.pathname === "/mainLayout"
+                       || location.pathname === "/fiuMain"  || location.pathname === "/asmMain";
   const hideProfileIcon = location.pathname === "/";
 
   return (

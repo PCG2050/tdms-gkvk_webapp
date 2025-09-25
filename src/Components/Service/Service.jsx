@@ -133,6 +133,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   const ServiceCategoryOptions =
     institute === "Distance Education Unit(DEU)"
       ? [
+        { value: "Select", label: "--Select--" },
           {
             value: "TrainingHallRented",
             label: "Training Hall/Conference Hall Rented",
@@ -147,6 +148,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
       : institute ===
         "Institute of Baking Technology and Value Addition(IBT & VA)"
       ? [
+        { value: "Select", label: "--Select--" },
           {
             value: "TechnologyProductProduce",
             label: "Technology Product/Produce",
@@ -160,12 +162,14 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         ]
       : institute === "Agricultural Technology Information Centre (ATIC)"
       ? [
+        { value: "Select", label: "--Select--" },
           { value: "FarmProduce", label: "Farm Produce" },
           { value: "RevolvingFundStatus", label: "Revolving Fund Status" },
           { value: "visitors", label: "Visitors" },
           { value: "Others", label: "Others" },
         ]
       : [
+        { value: "Select", label: "--Select--" },
           { value: "Accomodation", label: "Accomodation(Hostel)" },
           { value: "Analysis", label: "Analysis" },
           { value: "FarmProduce", label: "Farm Produce" },
@@ -185,6 +189,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   const ThemeCategoryOptions =
     institute === "Distance Education Unit(DEU)"
       ? [
+        { value: "Select", label: "--Select--" },
           { value: "Samplings", label: "Samplings" },
           { value: "SeedKit", label: "SeedKit" },
           { value: "ValueAddedProducts", label: "Value Added Products" }, // if related to learning/demo
@@ -193,6 +198,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
       : institute ===
         "Institute of Baking Technology and Value Addition(IBT & VA)"
       ? [
+        { value: "Select", label: "--Select--" },
           { value: "BakeryProducts", label: "Bakery Products" },
           { value: "FarmProduce", label: "Farm produce" },
           { value: "ValueAddedProducts", label: "Value Added Products" },
@@ -204,6 +210,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         ]
       : institute === "Agricultural Technology Information Centre (ATIC)"
       ? [
+        { value: "Select", label: "--Select--" },
           { value: "BioAgents", label: "BioAgents" },
           { value: "BioFertilizer", label: "Bio Fertilizer" },
           { value: "Compost", label: "Compost" },
@@ -228,6 +235,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           { value: "Others", label: "Others" },
         ]
       : [
+        { value: "Select", label: "--Select--" },
           { value: "Azolla", label: "Azolla" },
           { value: "BakeryProducts", label: "Bakery Products" },
           { value: "BioAgents", label: "BioAgents" },
@@ -261,6 +269,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         ];
 
   const FundOrGrantOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "GoK", label: "GoK" },
     { value: "GoL", label: "GoL" },
     { value: "ICARSponsored", label: "ICARSponsored" },
@@ -271,11 +280,13 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const QuantityOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Kilogram", label: "Kilogram" },
     { value: "Liter", label: "Liter" },
   ];
 
   const VisitorOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Administrator", label: "Dist.Administrator" },
     { value: "company", label: "Company" },
     { value: "dealers", label: "Dealers" },
@@ -291,6 +302,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   ];
 
   const PurposeOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "Guidance", label: "Guidance" },
     { value: "officework", label: "Office work" },
     { value: "Others", label: "Others" },
@@ -2487,16 +2499,6 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         </div>
       )}
 
-      {showScrollButtons && (
-        <div className={styles.scrollButtons}>
-          <button onClick={scrollToTop}>
-            <FaArrowUp />
-          </button>
-          <button onClick={scrollToBottom}>
-            <FaArrowDown />
-          </button>
-        </div>
-      )}
 
         <ScrollToggleButton containerRef={containerRef} /> 
     </>

@@ -11,6 +11,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   const { control, register, watch } = useForm();
 
   const PublicationTypes = [
+    { value: "Select", label: "--Select--" },
     { value: "Abstracts", label: "Abstracts" },
     { value: "Book", label: "Book" },
     { value: "Book Chapter", label: "Book Chapter" },
@@ -49,6 +50,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const modeOfPublicationTypes = [
+    { value: "Select", label: "--Select--" },
     { value: "Hardcopy", label: "Hardcopy" },
     { value: "Journals", label: "Journals" },
     { value: "Online", label: "Online" },
@@ -58,6 +60,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const regionOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "District", label: "District" },
     { value: "State", label: "State" },
     { value: "National", label: "National" },
@@ -66,6 +69,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const SourceInfoOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "ExtensionWork", label: "Extension Work" },
     { value: "Project", label: "Project" },
     { value: "StudentResearchWork", label: "Student ResearchWork" },
@@ -73,6 +77,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const ExtensionWorkOptions = [
+    { value: "Select", label: "--Select--" },
     { value: "AICRP", label: "AICRP " },
     { value: "AICRP - voluntary center", label: "AICRP - voluntary center " },
     { value: "Annual Group Meeting", label: "Annual Group Meeting " },
@@ -141,6 +146,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const kannadaMagazine = [
+    { value: "Select", label: "--Select--" },
     { value: "Grihshobha", label: "Grihshobha" },
     { value: "Roopatara", label: "Roopatara" },
     { value: "StreeJagan", label: "Stree Jagan" },
@@ -150,6 +156,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const englishMagazine = [
+    { value: "Select", label: "--Select--" },
     { value: "BusinessToday", label: "Business Today" },
     { value: "Forbes", label: "Forbes" },
     { value: "IndiaToday", label: "India Today" },
@@ -157,6 +164,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const kannadaNewsPaper = [
+    { value: "Select", label: "--Select--" },
     { value: "HosaDigantha", label: "Hosa Digantha" },
     { value: "KannadaPrabha", label: "Kannada Prabha" },
     { value: "MangaluruSamchara", label: "Mangaluru Samachara" },
@@ -171,6 +179,7 @@ const Publications = ({ formData = {}, setFormData }) => {
   ];
 
   const englishNewsPaper = [
+    { value: "Select", label: "--Select--" },
     { value: "BangaloreLine", label: "Bangalore Line" },
     { value: "BangaloreMirror", label: "Bangalore Mirror" },
     { value: "DeccanHerald", label: "Deccan Herald" },

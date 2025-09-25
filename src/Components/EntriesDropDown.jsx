@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react'
-import { useLocation, useNavigate,  } from "react-router-dom";
+import { useLocation, useNavigate, } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 
@@ -10,6 +10,9 @@ import Header from '../Layouts/Header';
 import { motion } from "framer-motion";
 import { FaPlus, FaHistory, FaArrowLeft } from "react-icons/fa";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
+
+import createNewEntry from "/src/assets/createNewEntry.gif";
+import successIcon from "/src/assets/History.gif";
 
 const EntriesDropDown = () => {
     const navigate = useNavigate();
@@ -71,17 +74,24 @@ const EntriesDropDown = () => {
                         transition={{ duration: 0.2, ease: "easeOut" }}
                         onClick={() => navigate(createPath, { state: { label, resetEdit: true } })}
 
-                    > <FaPlus style={{ marginLeft: "1.2em" }} />
-                        Create New Entries
+                    >
+                        <div className={styles2.iconLabel}>
+                            <img src={createNewEntry} className={`${styles2.myIcon} `} />
+                            Create New Entries
+                        </div>
                     </motion.button>
+
 
                     <motion.button
                         className={styles.navbtn}
                         whileHover={{ scale: 1.1 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
                         onClick={() => navigate(historyPath, { state: { label } })}
-                    ><FaHistory style={{ marginRight: "8px" }} />
-                        History
+                    >
+                        <div className={styles2.iconLabel}>
+                            <img src={successIcon} className={`${styles2.myIcon} `} />
+                            History
+                        </div>
                     </motion.button>
                 </div>
 

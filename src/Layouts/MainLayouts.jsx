@@ -29,7 +29,7 @@ import { motion } from "framer-motion";
 import projectIcon from "/src/assets/user1.gif";
 import publicationIcon from "/src/assets/newspaper1.gif";
 import nominateIcon from "/src/assets/medal1.gif";
-import shareIcon from "/src/assets/social-media1.gif";
+import shareIcon from "/src/assets/social-media2.gif";
 import serviceIcon from "/src/assets/box1.gif";
 import otherActivityIcon from "/src/assets/puzzle1.gif";
 import successIcon from "/src/assets/perseverance1.gif";
@@ -38,7 +38,10 @@ import { LoginUserContext } from "/src/Components/Authentication/LoginUserContex
 import { useContext } from "react";
 
 const MainLayouts = () => {
-  const { institute } = useContext(LoginUserContext);
+  const { unitName  } = useContext(LoginUserContext);
+  const institute = unitName  || localStorage.getItem("unitName ");
+
+
 
   const animations = {
     leftToRight: {
@@ -149,6 +152,9 @@ const MainLayouts = () => {
       animation: "bottomToTop",
     },
   ];
+
+  console.log("Current institute:", institute);
+
   return (
     <div
       className={styles.container1}
@@ -159,13 +165,13 @@ const MainLayouts = () => {
     >
       <Header />
 
-      <button onClick={() => navigate("/")} className={styles.landingBack}>
-        <FaArrowLeft /> Back
-      </button>
 
-    <div className={styles1.stepperLabel}>
-  <div className={styles1.stepperLabel1}>
-          {institute && <h2 className={styles1.dropdownLabel}>{institute}</h2>}
+      <div className={styles1.stepperLabel}>
+        <div className={styles1.stepperLabel1}>
+          <h2 className={styles1.dropdownLabel}>
+            {institute}
+          </h2>
+
 
         </div>
       </div>
