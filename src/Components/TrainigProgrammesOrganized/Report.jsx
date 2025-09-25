@@ -27,7 +27,7 @@ const Report = ({ formData = {}, setFormData }) => {
   return (
     <>
 
-      {institute?.includes("Krishi Vigyan Kendra (KVK)") && (formData.category === "On Farm Testing(OFT)" || 
+      {institute?.includes("Krishi Vigyan Kendras") && (formData.category === "On Farm Testing(OFT)" || 
         formData.category === "FLD") ? (
 
         <>
