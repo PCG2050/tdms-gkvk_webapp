@@ -38,7 +38,10 @@ import { LoginUserContext } from "/src/Components/Authentication/LoginUserContex
 import { useContext } from "react";
 
 const MainLayouts = () => {
-  const { institute } = useContext(LoginUserContext);
+  const { unitName  } = useContext(LoginUserContext);
+  const institute = unitName  || localStorage.getItem("unitName ");
+
+
 
   const animations = {
     leftToRight: {
@@ -149,6 +152,9 @@ const MainLayouts = () => {
       animation: "bottomToTop",
     },
   ];
+
+  console.log("Current institute:", institute);
+
   return (
     <div
       className={styles.container1}
@@ -162,7 +168,10 @@ const MainLayouts = () => {
 
       <div className={styles1.stepperLabel}>
         <div className={styles1.stepperLabel1}>
-          {institute && <h2 className={styles1.dropdownLabel}>{institute}</h2>}
+          <h2 className={styles1.dropdownLabel}>
+            {institute}
+          </h2>
+
 
         </div>
       </div>
