@@ -468,7 +468,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Uttara Kannada", label: "Uttara Kannada" },
     { value: "Vijayanagara", label: "Vijayanagara" },
     { value: "Yadgir", label: "Yadgir" },
-     { value: "Other", label: "Other" },
+    { value: "Other", label: "Other" },
 
   ];
 
@@ -2121,17 +2121,83 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
                     />
 
 
-                    <div className={styles.formItem}>
-                      <label>Location:</label>
-                      <input
-                        type="text"
-                        placeholder="Enter Location"
-                        value={formData?.location || ""}
-                        onChange={(e) =>
-                          setFormData({ ...formData, location: e.target.value })
-                        }
-                      />
-                    </div>
+                    {(formData.region === "District" && (
+                      <>
+                        <div className={styles.formItem}>
+                          <label>District:</label>
+                          <Controller
+                            name="district"
+                            control={control}
+                            // rules={{ required: t("PersonalDetails.bloodGroupRequired") }}
+                            render={({ field }) => (
+                              <Select
+                                {...field}
+                                options={DistrictOptions}
+                                value={
+                                  DistrictOptions.find(
+                                    (opt) => opt.value === formData.district
+                                  ) || null
+                                }
+                                onChange={(opt) =>
+                                  setFormData({ ...formData, district: opt.value })
+                                }
+                                placeholder="-- Select --"
+                                classNamePrefix="controllerSelect"
+                                className={styles.controllerSelect}
+                                isSearchable={true}
+                                styles={{
+                                  control: (base, state) => ({
+                                    ...base,
+                                    borderColor: state.isFocused
+                                      ? "transparent"
+                                      : "black",
+                                    boxShadow: "none",
+                                  }),
+                                  option: (base) => ({
+                                    ...base,
+                                    backgroundColor: undefined,
+                                    color: undefined,
+                                  }),
+
+                                  placeholder: (base) => ({
+                                    ...base,
+                                    color: "gray",
+                                  }),
+                                }}
+                              />
+                            )}
+                          />
+                        </div>
+
+                        <OtherTextField
+                          watchValue={formData.district}
+                          expectedValue="Other"
+                          register={register}
+                          name="otherDistrict"
+                          label="Other Location"
+                          value={formData?.otherDistrict || ""}
+                          onChange={(val) =>
+                            setFormData({ ...formData, otherDistrict: val })
+                          }
+                          className={styles.formItem}
+                        />
+
+                      </>
+                    ))}
+
+                    {(formData.region !== "District" && 
+                      <div className={styles.formItem}>
+                        <label>Location:</label>
+                        <input
+                          type="text"
+                          placeholder="Enter Location"
+                          value={formData?.location || ""}
+                          onChange={(e) =>
+                            setFormData({ ...formData, location: e.target.value })
+                          }
+                        />
+                      </div>
+                    )}
 
                   </>
 
