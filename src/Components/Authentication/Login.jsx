@@ -47,7 +47,12 @@ const Login = () => {
             localStorage.setItem("accessToken", result.accessToken);
 
             // Redirect path (can be dynamic if API provides it)
-            const redirectPath = "/mainLayout";
+            let redirectPath = "/mainLayout";
+            if (unitName === "Farm Information Unit") {
+                redirectPath = "/fiuMain";
+            } else if (unitName === "Agricultural Sciences Museum") {
+                redirectPath = "/asmMain";
+            }
             setRedirectPath(redirectPath);
 
             navigate(redirectPath);
@@ -101,7 +106,7 @@ const Login = () => {
 
                             {/* Submit */}
                             <div className={styles.buttons}>
-                                <Button className={styles.submitButton} type="submit" disabled={loading}>
+                                <Button className={styles.submitButton} type="submit" disabled={loading} style={{ width: "70%", minHeight: "40px" }}>
                                     {loading ? "Logging in..." : "Login"}
                                 </Button>
                             </div>
