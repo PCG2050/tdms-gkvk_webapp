@@ -7,9 +7,11 @@ import NumberField from "../../Layouts/NumberField";
 import { LoginUserContext } from "/src/Components/Authentication/LoginUserContext";
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
+import UploadPhoto from "../../Layouts/UploadPhoto";
+import DecimalNumber from "../../Layouts/DecimalNumber";
 
 const Result = ({ formData }) => {
-    const schemaObj = TableSchema[formData.category] || { columns: [], tableLabel: "" };
+    const schemaObj = TableSchema[formData.category] ||TableSchema[formData.type] || { columns: [], tableLabel: "" };
     const schema = schemaObj.columns;
     const tableLabel = schemaObj.tableLabel;
 
@@ -42,48 +44,6 @@ const Result = ({ formData }) => {
 
     const handleDelete = (index) => {
         setData(data.filter((_, i) => i !== index));
-    };
-
-    // --- Excel download ---
-    const handleDownloadExcel = async () => {
-        if (data.length === 0) {
-            alert("No data to download!");
-            return;
-        }
-
-        const workbook = new ExcelJS.Workbook();
-        const worksheet = workbook.addWorksheet(tableLabel || "Sheet1");
-
-        // Add headers
-        worksheet.addRow(["Sl No", ...schema.map(col => col.label)]);
-
-        // Add data rows
-        data.forEach((row, i) => {
-            const rowValues = [
-                i + 1,
-                ...schema.map(col => row[col.name] ?? "") // fallback to empty string
-            ];
-            worksheet.addRow(rowValues);
-        });
-
-
-        // Optional: make headers bold
-        worksheet.getRow(1).eachCell(cell => {
-            cell.font = { bold: true };
-        });
-
-        // Adjust column widths
-        worksheet.columns.forEach((col, idx) => {
-            const maxLength = Math.max(
-                ...worksheet.getColumn(idx + 1).values.map(v => (v ? v.toString().length : 10))
-            );
-            col.width = Math.min(maxLength + 2, 30); // max width 30
-        });
-
-        // Save as file
-        const buffer = await workbook.xlsx.writeBuffer();
-        const blob = new Blob([buffer], { type: "application/octet-stream" });
-        saveAs(blob, `${tableLabel || "Result"}_${new Date().toISOString().slice(0, 10)}.xlsx`);
     };
 
     return (
@@ -136,19 +96,17 @@ const Result = ({ formData }) => {
                         </table>
                     </div>
 
-                    {/* Download Excel */}
-                    {data.length > 0 && (
-                        <div className={styles.formItem5Label}>
-                            <button
-                                className={styles.dialogbtn}
-                                onClick={handleDownloadExcel}
-                                // className={styles.continueButton}
-                                style={{padding: '0.5em'}}
-                            >
-                                Download Excel
-                            </button>
-                        </div>
-                    )}
+                    <UploadPhoto
+                        fieldKey="excelSheet"
+                        label="Upload Excel:"
+                        note="(.xls, .xlsx - max 5MB)"
+                        accept=".xls,.xlsx"
+                        maxSizeMB={5}
+                        formData={rowData}
+                        setFormData={setRowData}
+                        className={` ${styles.formItem}`}
+                    />
+
 
                     {/* Dialog */}
                     {dialogOpen && (
@@ -167,6 +125,15 @@ const Result = ({ formData }) => {
                                                     <NumberField
                                                         value={rowData[col.name]}
                                                         onChange={(val) => setRowData({ ...rowData, [col.name]: val })}
+                                                        min={0}
+                                                    />
+                                                )}
+                                                {col.type === "decimalNumber" && (
+                                                    <DecimalNumber
+                                                        value={rowData[col.name]|| 0}
+                                                        onChange={(val) => setFormData({ ...rowData, [col.name]: val })}
+                                                        min={0}
+                                                        step={0.1}
                                                     />
                                                 )}
                                                 {col.type === "dropdown" && (

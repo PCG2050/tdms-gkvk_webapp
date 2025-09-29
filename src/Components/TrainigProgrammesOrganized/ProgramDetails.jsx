@@ -54,8 +54,9 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Compost", label: "Compost" },
     { value: "Equipments", label: "Equipments" },
     { value: "Extension Work", label: "Extension Work" },
+    { value: "Farm Trials Conducted(FTC)", label: "Farm Trials Conducted" },
     { value: "Fertilizer", label: "Fertilizer" },
-    { value: "Form Trials Conducted", label: "Form Trials Conducted" },
+    
     { value: "Fungicide", label: "Fungicide" },
     { value: "Herbicide", label: "Herbicide" },
     { value: "Hybrid", label: "Hybrid" },
@@ -94,7 +95,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
       "Equipments",
       "Extension Work",
       "Fertilizer",
-      "Form Trials Conducted",
+      "Farm Trials Conducted(FTC)",
       "Fungicide",
       "Herbicide",
       "Hybrid",
@@ -286,6 +287,7 @@ const ProgramDetails = ({ formData = {}, setFormData }) => {
     { value: "Exhibition", label: "Exhibition " },
     { value: "Extension Work / Activities", label: "Extension Work / Activities" },
     { value: "Exposure visit", label: "Exposure Visit" },
+   
     { value: "FFS", label: "Farmer Field School(FFS)" },
     { value: "Field days", label: "Field Days " },
     { value: "FLD", label: "FLD" },

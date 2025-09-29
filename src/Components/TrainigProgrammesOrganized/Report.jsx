@@ -18,20 +18,22 @@ const Report = ({ formData = {}, setFormData }) => {
 
   const { control } = useForm();
   const [year, setYear] = useState();
+  
 
   const location = useLocation();
   console.log("Location state:", location.state);
   const { institute } = useContext(LoginUserContext);
-   
+
 
   return (
     <>
 
-      {institute?.includes("Krishi Vigyan Kendras") && (formData.category === "On Farm Testing(OFT)" || 
-        formData.category === "FLD") ? (
+      {institute?.includes("Krishi Vigyan Kendras") && (formData.category === "On Farm Testing(OFT)" ||
+        formData.category === "FLD" || formData.category === "FFS" || formData.category === "Nutri Garden" || formData.category === "EDP") ||
+        (formData?.type === "Farm Trials Conducted(FTC)") ? (
 
         <>
-          <Result formData={formData} setFormData={setFormData}/>
+          <Result formData={formData} setFormData={setFormData} />
         </>
       ) : (
         <>

@@ -56,6 +56,16 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
     }
   }, [shouldSubmit, onSubmit, formData]);
 
+
+useEffect(() => {
+  setFormData((prev) => ({
+    ...prev,
+    type: undefined,  // always clear type when category changes
+  }));
+}, [formData.category]);
+
+
+
   // Scroll button visibility + bottom detection
   useEffect(() => {
     const checkScroll = () => {
@@ -166,7 +176,10 @@ const StepperComponent = ({ stepsConfig = [], onSubmit, editData, redirectPath, 
                 if (
                   step.name === "Reports" &&
                   (institute?.includes("Krishi Vigyan Kendras") &&
-                    (formData?.category === "On Farm Testing(OFT)" || formData?.category === "FLD"))
+                    (formData?.category === "On Farm Testing(OFT)" || formData?.category === "FLD" || 
+                      formData?.category === "FFS" || formData?.category === "Nutri Garden" ||
+                      formData?.category === "EDP" || formData?.type === "Farm Trials Conducted(FTC)"
+                    ))
                 ) {
                   stepName = "Result";
                 }
