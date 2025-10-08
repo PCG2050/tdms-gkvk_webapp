@@ -1,0 +1,64 @@
+
+.scrollButtons {
+  position:absolute;
+
+   display: flex;
+
+  gap: 10px;
+  /* align-items: center; */
+  z-index: 1000;
+ 
+  bottom:10%;
+  left: 88%;          
+ 
+}
+
+.scrollToggleBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #FFC90E;
+  color: black;
+  border: 2px solid #d98400;
+  border-radius: 50%;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.scrollToggleBtn:hover {
+  background: #d98400;
+  transform: scale(1.1);
+}
+
+.scrollToggleBtn svg {
+  font-size: 22px;
+  animation: bounce 1.5s infinite;
+}
+
+.scrollText {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0.9;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Arrow bounce */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Text animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

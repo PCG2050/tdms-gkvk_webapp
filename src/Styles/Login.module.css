@@ -1,0 +1,116 @@
+/* Hide default password reveal icon in Edge/IE */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}
+
+/* Hide default password reveal icon in Chrome/Safari */
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+}
+
+
+.subMain {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.whiteBgContainer {
+    background-color: white;
+    width: 40%;
+    max-height: 70vh;
+    padding: 20px;
+    margin: 5em 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+
+.logContainer {
+    display: flex;
+    justify-content: center;
+}
+
+.formItem {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* padding-left: 2em; */
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: 18px;
+}
+
+.formItem label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgba(10, 44, 238, 0.89);
+}
+
+.formInput {
+    padding: clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 5px;
+    width: 100%;
+    max-width: 350px;
+    min-width: 260px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background-color: whitesmoke;
+    margin-bottom: 5px;
+    
+}
+
+.formInput::placeholder {
+  color: rgb(81, 70, 180) !important;
+
+}
+
+
+
+/* .formSubContainer {
+    width: 50%;
+    margin: auto;
+
+} */
+
+.formLabel {
+    font-size: 'clamp(0.5rem, 2vw, 1rem)' !important;
+    font-weight: 600 !important;
+    color: rgb(30, 15, 165);
+}
+
+
+.buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.submitButton {
+    display: block;
+    margin: auto;
+    cursor: pointer;
+    height: 2rem;
+    width: 100px;
+    border: 2px solid #d98400;
+    color: black;
+    background-color: #FFC90E;
+    border-radius: 20px;
+    font-size: 18px;
+    margin-top: 5PX;
+}
+
+.submitButton:hover,
+.backButton:hover {
+    background-color: orange !important;
+}

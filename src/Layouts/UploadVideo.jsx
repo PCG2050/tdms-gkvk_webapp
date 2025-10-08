@@ -1,0 +1,106 @@
+import React, { useRef } from "react";
+import { FaTimes } from "react-icons/fa";
+import styles from "/src/styles/Training.module.css";
+
+const UploadVideo = ({
+  fieldKey,
+  label,
+  note,
+  accept = ".mp3,.mp4", // allowed video formats
+  formData,
+  setFormData,
+  maxSizeMB = 50, // default max size 50 MB
+  style = {},
+}) => {
+  const fileInputRefs = useRef({});
+
+  const handleFileChange = (e, key) => {
+    const files = Array.from(e.target.files);
+
+    const validFiles = [];
+    const rejectedFiles = [];
+
+    files.forEach((file) => {
+      if (file.size <= maxSizeMB * 1024 * 1024) {
+        validFiles.push(file);
+      } else {
+        rejectedFiles.push(file.name);
+      }
+    });
+
+    if (rejectedFiles.length > 0) {
+      alert(
+        `These files exceed the size limit (${maxSizeMB}MB):\n${rejectedFiles.join(
+          ", "
+        )}`
+      );
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      [key]: [...(prev[key] || []), ...validFiles],
+    }));
+
+    if (fileInputRefs.current[key]) {
+      const dt = new DataTransfer();
+      [...(formData[key] || []), ...validFiles].forEach((file) =>
+        dt.items.add(file)
+      );
+      fileInputRefs.current[key].files = dt.files;
+    }
+  };
+
+  const handleRemoveFile = (key, index) => {
+    const updatedFiles = [...(formData[key] || [])];
+    updatedFiles.splice(index, 1);
+
+    setFormData((prev) => ({
+      ...prev,
+      [key]: updatedFiles,
+    }));
+
+    if (fileInputRefs.current[key]) {
+      const dt = new DataTransfer();
+      updatedFiles.forEach((file) => dt.items.add(file));
+      fileInputRefs.current[key].files = dt.files;
+    }
+  };
+
+  return (
+    <div className={styles.formItem} style={style}>
+      <label>{label}</label>
+
+      <input
+        type="file"
+        ref={(el) => (fileInputRefs.current[fieldKey] = el)}
+        accept={accept}
+        onChange={(e) => handleFileChange(e, fieldKey)}
+        multiple
+      />
+
+      {note && <div className={styles.note}>{note}</div>}
+
+      {formData[fieldKey] && formData[fieldKey].length > 0 && (
+        <div>
+          <p>Selected videos:</p>
+          <ul>
+            {formData[fieldKey].map((file, index) => (
+              <li key={index} className="listFile">
+                <strong>{file.name}</strong> ({(file.size / 1024 / 1024).toFixed(2)} MB)
+                <button
+                  type="button"
+                  onClick={() => handleRemoveFile(fieldKey, index)}
+                  className={styles.fileRemove}
+                >
+                  <FaTimes />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default UploadVideo;

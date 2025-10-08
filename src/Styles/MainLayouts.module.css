@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&display=swap');
+
+
+.container {
+    max-width: 100%;
+    margin: auto;
+}
+
+.container1 {
+    height: 100vh;
+    width: 100%;
+    background-size: cover;
+    position: relative;
+    overflow-y: hidden;
+}
+
+/*Header Section */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* pushes icons to right */
+    padding: 10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    background-color: none;
+    padding-left: 20px;
+    width: 100%;
+    gap: 10px;
+}
+
+.logo img {
+    width: 80px;
+}
+
+.landingIcons {
+    display: flex;
+    gap: 2em;
+    margin-left: 65%;
+}
+
+.logo,
+.landingIcons {
+    width: 25%;
+}
+
+.whiteheader {
+    color: white;
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    white-space: nowrap;
+}
+
+
+/* .mainContent {
+   display: grid;
+   grid-template-columns: ;
+
+}  */
+
+.navButtons {
+    display: flex;
+    flex-direction: column;
+    /* stack buttons vertically */
+    gap: 1rem;
+}
+
+.btn {
+    width: 100%;
+    background: white;
+    border: 2px solid #d98400 !important;
+    color: black !important;
+    /* background-color: #FFC90E; */
+    border-radius: 5px;
+    font-size: clamp(0.7rem, 1.2vw, 1.8rem);
+    height: 60px;
+}
+
+.dropdown {
+    display: flex;
+    justify-content: center;
+    /* center horizontally */
+    width: 400px;
+    /*square width */
+    height: 250px;
+    /*square height*/
+    background-color: white;
+    border-radius: 10px;
+    /*optional: rounded corners*/
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /*optional: shadow */
+    margin: auto;
+    /*center if inside flex/parent*/
+}
+
+.activeBtn {
+    background-color: #FFC90E;
+}
+
+.btn1 {
+    margin-top: 3%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.row1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 20px;
+    width: 80%;
+    gap: 4%;
+    /* justify-content: center; */
+    margin-top: 0px;
+    flex-wrap: wrap;
+}
+
+
+
+.navbtn {
+    width: 80%;
+    /* background: linear-gradient(40deg, rgb(247, 238, 141), rgb(255, 187, 0), rgb(255, 145, 0)); */
+    background: rgba(255, 255, 255, 0.849);
+    height: 15vh;
+    border: 5px solid transparent;
+    margin: 10px;
+    font-size: clamp(1rem, 1.5vw, 2rem);
+    font-weight: 600;
+    /* background-image: linear-gradient(40deg, rgb(0, 140, 255), rgba(255, 255, 255, 0.877), rgb(35, 153, 250)); */
+    transition: border-image 500ms linear;
+    text-decoration: none;
+    color: rgb(30, 15, 165);
+    text-align: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 0 0 5px rgb(77, 67, 165);
+}
+
+.navbtn:hover {
+    background: linear-gradient(130deg, rgba(255, 255, 255, 0.849),rgb(106, 101, 151));
+}
+
+.landingBack {
+    display: block;
+    /* margin: auto; */
+    cursor: pointer;
+    height: 2rem;
+    width: 10%;
+    border: 2px solid #d98400;
+    color: black;
+    background-color: #FFC90E;
+    border-radius: 20px;
+    font-size: 18px;
+    margin-top: 5PX;
+}
+
+.landingBack:hover {
+    background-color: orange !important;
+}
+
+.iconLabel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.myIcon {
+    width: 3.8em;
+    height: 1.8em;
+    /* color: rgb(81, 70, 180); */
+    padding: 0 5px;
+}
+
+.row2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 20px;
+    width: 50%;
+    gap: 4%;
+    /* justify-content: center; */
+    margin-top:3em;
+    flex-wrap: wrap;
+}
+
+.progrmIcon {
+    color: tomato;
+}
+
+.nominateIcon {
+   /* background: linear-gradient(45deg, blue, gold); */
+   color: #d98400;
+}
+
+.publicationIcon {
+    color:blue;
+}
+
+.shareIcon {
+    color: black;
+}
+.otherActivityIcon {
+    color: darkgreen;
+}
+
+.serviceIcon {
+    color: rgb(100, 99, 99);
+}

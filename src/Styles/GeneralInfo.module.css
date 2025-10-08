@@ -1,0 +1,274 @@
+
+
+/* Make each table scrollable independently if too tall */
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto; /* horizontal scroll for wide tables */
+    margin-bottom: 2em; /* spacing between tables */
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 700px; /* ensures horizontal scroll for narrow screens */
+}
+
+.table th,
+.table td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: left;
+}
+
+.table th {
+    background-color: #fdcc19;
+    font-weight: bold;
+    font-size:18px;
+}
+.table td {
+    font-size: 20px;
+}
+
+.table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.table tr:hover {
+    background-color: #e6f7ff;
+}
+
+.titleaddbtn{
+  display: flex;
+  width:100%;
+  justify-content: space-between;
+  color: rgb(30, 15, 165);
+}
+
+.addbtn {
+   border: 2px solid #d98400;
+    border-radius: 5px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: #FFC90E;
+    
+}
+
+
+
+.activeBtn {
+    background-color: orange;
+}
+
+.addTables {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /*gap: 2em;  spacing between multiple tables */
+}
+
+.incDec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+
+.borderFields {
+    border: 1px solid #333;
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    margin:30px;
+    overflow-y: auto;
+    overflow-x: auto;
+    padding: 10px;
+}
+
+.formItem label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
+}
+.tabContent {
+
+    padding: 20px;
+    background: transparent;
+    margin-top: 10px;
+    border-radius: 10px;
+    
+}
+
+
+
+.formItemNumber input {
+    padding: clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 15px;
+ 
+
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: whitesmoke;
+
+}
+
+.formItemNumber label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+}
+
+.formItemNumber input::placeholder {
+     color: rgb(81, 70, 180);
+    
+}
+
+
+.formGroup1 {
+  margin-bottom: 15px;
+  padding-left:120px;
+  padding-top:30px;
+}
+
+.formItemNumber {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 20px;
+}
+
+.formItem {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.formItem label{
+    font-size:18px;
+}
+
+.addTables p{
+    font-size: 24px;
+    font-weight:bold;
+}
+
+/*Dialog box*/
+.dialogOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.dialogBox2 {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 600px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 93vh;
+}
+
+.textareaalign {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* align nicely */
+  gap: 12px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fafafa;
+  width: 70%;
+  margin: 20px auto;
+}
+
+.label {
+    font-size:  clamp(0.5rem, 2vw, 1rem);
+    font-weight: 600 ;
+    color: rgb(30, 15, 165);
+}
+
+.textarea {
+  border: 2px solid orange;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  min-height: 120px;
+  font-size: 0.95rem;
+  resize: vertical;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.textarea:focus {
+  border-color: #ce5d13;
+  box-shadow: 0 0 4px rgba(206, 93, 19, 0.4);
+}
+
+.fileInput {
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.imagePreview {
+  max-width: 200px;
+  border-radius: 10px;
+  margin-top: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto; /* horizontal scroll */
+  margin-bottom: 20px;
+}
+.textarea::placeholder{
+  color: rgb(81, 70, 180);
+}
+
+.fileInput::file-selector-button{
+   color: rgb(30, 15, 165);
+}
+
+.formInput::placeholder {
+  color: rgb(81, 70, 180);
+}
+
+.inputField::placeholder {
+  color: rgb(81, 70, 180);
+ 
+}
+
+.textareaField::placeholder {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  color: rgb(81, 70, 180); /* changes text inside */
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: rgb(81, 70, 180);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5); /* optional: recolor the calendar icon */
+}

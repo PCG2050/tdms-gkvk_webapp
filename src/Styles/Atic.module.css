@@ -1,0 +1,230 @@
+.container1 {
+    height: 100vh;
+    width: 100%;
+    background-size: cover;
+    position: relative;
+    overflow-y: hidden;
+}
+
+.mainContent {
+    display: flex;
+    justify-content: space-between;
+    /* buttons left, dropdown right */
+    align-items: center;
+    height: 80vh;
+    /* take full screen height */
+    padding-left: 5%;
+    padding-right: 10%;
+
+}
+
+
+
+
+
+.navButtons {
+    display: flex;
+    flex-direction: column;
+    /* stack buttons vertically */
+    gap: 1rem;
+}
+
+.btn {
+    width: 100%;
+    background: white;
+    border: 2px solid orangered;
+    border-radius: 5px;
+    font-size: clamp(0.7rem, 1.2vw, 1.8rem);
+    height: 60px;
+}
+
+.activeBtn {
+    background-color: #FFC90E;
+}
+
+.borderFields {
+    border: 1px solid #333;
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+
+    overflow-y: auto;
+    overflow-x: auto;
+
+}
+
+.tabContent {
+
+    padding: 20px;
+    background: transparent;
+    margin-top: 10px;
+    border-radius: 10px;
+
+}
+
+.addTables p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.addTables {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /*gap: 2em;  spacing between multiple tables */
+}
+
+.titleaddbtn {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    color: rgb(30, 15, 165);
+
+}
+
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto;
+    /* horizontal scroll for wide tables */
+    margin-bottom: 2em;
+    /* spacing between tables */
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 700px;
+    /* ensures horizontal scroll for narrow screens */
+}
+
+.table th,
+.table td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: left;
+}
+
+.table th {
+    background-color: #fdcc19;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.table td {
+    font-size: 20px;
+}
+
+.table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.table tr:hover {
+    background-color: #e6f7ff;
+}
+
+.rightContainer {
+    flex: 1;
+    /* take remaining space after buttons */
+    display: flex;
+    justify-content: center;
+    /* center child horizontally */
+    align-items: center;
+    /* center child vertically */
+}
+
+.fiuContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5em;
+}
+
+.container {
+    background-color: white;
+    height: auto;
+    padding: 20px;
+    width: 70%;
+    /* keep same width for all tabs */
+    border-radius: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.formItem {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.formItem label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    color: rgb(30, 15, 165);
+}
+
+
+.formItemNumber input {
+    padding: clamp(0.1rem, 1vh, 1rem) clamp(0.5rem, 1vw, 1.2rem);
+    border: 1px solid #ce5d13;
+    border-radius: 15px;
+
+
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: whitesmoke;
+
+}
+
+.formItemNumber label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: start;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+}
+
+.formItem>input:focus {
+    outline: #ce4813;
+    /* border-color: #ce4813 !important; */
+    box-shadow: 0 0 0 2px rgba(240, 152, 38, 0.884) !important;
+}
+
+.formItem input::placeholder {
+    color: rgb(81, 70, 180) !important;
+    font-size: 14px;
+}
+
+.dropdown {
+    display: flex;
+    justify-content: center;
+    /* center horizontally */
+    width: 300px;
+    /*square width */
+    height: 250px;
+    /*square height*/
+    background-color: white;
+    border-radius: 10px;
+    /*optional: rounded corners*/
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /*optional: shadow */
+    margin: auto;
+    /*center if inside flex/parent*/
+}
+
+.dialogbtn {
+    border: 2px solid #d98400;
+    border-radius: 5px;
+    font-size: clamp(0.5rem, 10vw, 1rem);
+    box-sizing: border-box;
+    background-color: #FFC90E;
+    border-radius: 20px;
+}
+
+.inputField::placeholder {
+    color: rgb(81, 70, 180);
+}
+
+textarea::placeholder {
+    color: rgb(81, 70, 180);
+}

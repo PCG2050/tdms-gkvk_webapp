@@ -1,0 +1,26 @@
+
+.mandatoryStar {
+  margin-left: 6px;
+  font-weight: bold;
+  font-size: 26px;   /* control star size */
+  line-height: 1;    /* prevent stretching */
+  vertical-align: middle;
+  animation: blink 1s infinite;
+
+  
+}
+
+.redStar {
+  color: red;
+}
+
+.greenStar {
+  color: rgb(2, 92, 2);
+  animation: none; /* stop blinking once filled */
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
