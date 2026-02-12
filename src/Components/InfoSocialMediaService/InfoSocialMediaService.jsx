@@ -737,7 +737,7 @@ const InfoSocialMediaService = ({ formData: initialData = {}, onSubmit }) => {
                 {formData.modeAndOutreach === "total" && (
                   <>
                     {institute ===
-                    "Agricultural Technology Information Centre (ATIC)" ? (
+                    "Agricultural Technology Information Centre" ? (
                       // 🔹 ATIC special fields
                       <div className={styles.formGroup1}>
                         <div className={styles.formItem}>

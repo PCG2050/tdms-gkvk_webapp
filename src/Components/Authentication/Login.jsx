@@ -76,12 +76,14 @@ const Login = () => {
                                 <Form.Label className={`mt-5 ${styles.formItem} ${styles.formLabel}`}>
                                     Enter Email or Mobile Number
                                 </Form.Label>
+                                <div style={{display: "flex", flexDirection:"column"}}>
                                 <Form.Control
                                     className={styles.formInput}
                                     placeholder="Enter Email or Mobile Number"
                                     {...register("email", { required: true })}
                                 />
                                 {errors.email && <span style={{ color: 'red' }}>This field is required</span>}
+                                </div>
                             </Form.Group>
 
                             {/* Password */}

@@ -131,7 +131,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const ServiceCategoryOptions =
-    institute === "Distance Education Unit(DEU)"
+    institute === "Distance Education Unit"
       ? [
         { value: "Select", label: "--Select--" },
           {
@@ -146,7 +146,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           { value: "Others", label: "Others" },
         ]
       : institute ===
-        "Institute of Baking Technology and Value Addition(IBT & VA)"
+        "Institute of Baking Technology and Value Addition"
       ? [
         { value: "Select", label: "--Select--" },
           {
@@ -160,7 +160,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           { value: "visitors", label: "Visitors" },
           { value: "Others", label: "Others" },
         ]
-      : institute === "Agricultural Technology Information Centre (ATIC)"
+      : institute === "Agricultural Technology Information Centre"
       ? [
         { value: "Select", label: "--Select--" },
           { value: "FarmProduce", label: "Farm Produce" },
@@ -187,7 +187,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
         ];
 
   const ThemeCategoryOptions =
-    institute === "Distance Education Unit(DEU)"
+    institute === "Distance Education Unit"
       ? [
         { value: "Select", label: "--Select--" },
           { value: "Samplings", label: "Samplings" },
@@ -196,7 +196,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           { value: "Others", label: "Others" }, // generic catch-all
         ]
       : institute ===
-        "Institute of Baking Technology and Value Addition(IBT & VA)"
+        "Institute of Baking Technology and Value Addition"
       ? [
         { value: "Select", label: "--Select--" },
           { value: "BakeryProducts", label: "Bakery Products" },
@@ -208,7 +208,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
           },
           { value: "Others", label: "Others" }, // generic catch-all
         ]
-      : institute === "Agricultural Technology Information Centre (ATIC)"
+      : institute === "Agricultural Technology Information Centre"
       ? [
         { value: "Select", label: "--Select--" },
           { value: "BioAgents", label: "BioAgents" },
@@ -360,7 +360,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
     // reset dialog fields
 
-    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+    if (institute === "Agricultural Technology Information Centre") {
       setHostelEntry({
         date: "",
         male: 0,
@@ -398,7 +398,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   };
 
   const [hostelEntry, setHostelEntry] = useState(() => {
-    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+    if (institute === "Agricultural Technology Information Centre") {
       return {
         date: "",
         male: 0,
@@ -431,7 +431,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
   const [farmerDetails, setFarmerDetails] = useState([]);
 
   const [farmerEntry, setFarmerEntry] = useState(() => {
-    if (institute === "Agricultural Technology Information Centre (ATIC)") {
+    if (institute === "Agricultural Technology Information Centre") {
       return {
         name: "",
         mobile: "",
@@ -859,7 +859,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                               <tr>
                                 <th rowSpan="2">Date</th>
                                 {institute ===
-                                "Agricultural Technology Information Centre (ATIC)" ? (
+                                "Agricultural Technology Information Centre" ? (
                                   <>
                                     <th>Male</th>
                                     <th>Female</th>
@@ -878,7 +878,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                 <th rowSpan="2">Actions</th>
                               </tr>
                               {institute !==
-                                "Agricultural Technology Information Centre (ATIC)" && (
+                                "Agricultural Technology Information Centre" && (
                                 <tr>
                                   <th>SC</th>
                                   <th>ST</th>
@@ -898,7 +898,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                     <td>{item.date || "-"}</td>
 
                                     {institute ===
-                                    "Agricultural Technology Information Centre (ATIC)" ? (
+                                    "Agricultural Technology Information Centre" ? (
                                       <>
                                         <td>{item.male || 0}</td>
                                         <td>{item.female || 0}</td>
@@ -1034,7 +1034,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                           </div>
 
                           {institute ===
-                          "Agricultural Technology Information Centre (ATIC)" ? (
+                          "Agricultural Technology Information Centre" ? (
                             <>
                               <div className={styles.formGroup11}>
                                 <div className={styles.formItemNumber}>
@@ -1300,7 +1300,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
                                 if (
                                   institute ===
-                                  "Agricultural Technology Information Centre (ATIC)"
+                                  "Agricultural Technology Information Centre"
                                 ) {
                                   // 🔹 ATIC: only Male + Female
                                   setHostelEntry({
@@ -1787,7 +1787,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                   onClick={() => {
                                     if (
                                       institute ===
-                                      "Agricultural Technology Information Centre (ATIC)"
+                                      "Agricultural Technology Information Centre"
                                     ) {
                                       // 🔹 ATIC → Only Male / Female
                                       setFarmerEntry({
@@ -1843,7 +1843,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
 
                                       {/* top-level header spanning the 4 farmer columns */}
                                       {institute ===
-                                      "Agricultural Technology Information Centre (ATIC)" ? (
+                                      "Agricultural Technology Information Centre" ? (
                                         <>
                                           <th colSpan={2}>No of Farmers</th>
                                         </>
@@ -1861,7 +1861,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                     {/* second header row: the four columns under "No of Farmers" */}
 
                                     {institute ===
-                                    "Agricultural Technology Information Centre (ATIC)" ? (
+                                    "Agricultural Technology Information Centre" ? (
                                       <>
                                         <tr>
                                           <th>Male</th>
@@ -1894,7 +1894,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
                                           <td>{item.location}</td>
 
                                           {institute ===
-                                          "Agricultural Technology Information Centre (ATIC)" ? (
+                                          "Agricultural Technology Information Centre" ? (
                                             <>
                                               <td>{item.male || 0}</td>
                                               <td>{item.female || 0}</td>
@@ -2055,7 +2055,7 @@ const Service = ({ formData: initialData = {}, onSubmit }) => {
             />
           </div>
 
-          {institute === "Agricultural Technology Information Centre (ATIC)" ? (
+          {institute === "Agricultural Technology Information Centre" ? (
             <>
               <div className={styles.formGroup11}>
                 <div className={styles.formItemNumber}>
